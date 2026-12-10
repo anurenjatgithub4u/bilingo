@@ -1,0 +1,119 @@
+history:harappan|1|Which Harappan site is known for its dockyard?|Lothal|Kalibangan|Dholavira|Mohenjo-daro|Lothal in Gujarat had a brick dockyard.
+history:harappan|2|The Great Bath was found at which Harappan site?|Mohenjo-daro|Harappa|Lothal|Banawali|Mohenjo-daro, in Sindh.
+history:harappan|2|Evidence of ploughed fields has been found at which Harappan site?|Kalibangan|Lothal|Chanhudaro|Rakhigarhi|Kalibangan in Rajasthan shows a ploughed field.
+history:harappan|2|Which Harappan site is noted for its water reservoirs and a large signboard?|Dholavira|Lothal|Ropar|Alamgirpur|Dholavira in Kutch is also a UNESCO World Heritage Site.
+history:harappan|2|The Harappan site of Chanhudaro is known for what?|Bead-making workshops|A dockyard|Fire altars|The Great Granary|Chanhudaro was a bead-making centre and had no citadel.
+history:harappan|3|Which metal was not known to the Harappans?|Iron|Copper|Bronze|Gold|The Harappans used copper, bronze, gold and silver; iron came later.
+history:harappan|2|On which river is Harappa located?|Ravi|Indus|Sutlej|Ghaggar|Harappa lies on the Ravi in Punjab, Pakistan.
+history:vedic|1|What is the oldest Veda?|Rigveda|Samaveda|Yajurveda|Atharvaveda|The Rigveda is the earliest.
+history:vedic|2|The Gayatri Mantra appears in which text?|Rigveda|Samaveda|Atharvaveda|Upanishads|It is in the Rigveda, Mandala III.
+history:vedic|2|Which Veda deals with charms, spells and folk medicine?|Atharvaveda|Rigveda|Samaveda|Yajurveda|The Atharvaveda covers spells and remedies.
+history:vedic|2|India's national motto 'Satyameva Jayate' is taken from which text?|Mundaka Upanishad|Rigveda|Bhagavad Gita|Katha Upanishad|It comes from the Mundaka Upanishad.
+history:vedic|3|In the Rigvedic period, which river is most frequently mentioned?|Indus|Ganga|Yamuna|Saraswati|The Indus (Sindhu) is mentioned most often; the Saraswati is the most praised.
+history:buddhism|1|Where did Gautama Buddha attain enlightenment?|Bodh Gaya|Sarnath|Kushinagar|Lumbini|Under the Bodhi tree at Bodh Gaya.
+history:buddhism|1|Where did the Buddha give his first sermon?|Sarnath|Bodh Gaya|Rajgir|Vaishali|At the Deer Park, Sarnath, known as Dharmachakra Pravartana.
+history:buddhism|2|Where was the Fourth Buddhist Council held, under Kanishka?|Kashmir (Kundalvana)|Rajgir|Vaishali|Pataliputra|It was held in Kashmir; Mahayana and Hinayana divided around this time.
+history:buddhism|2|The Third Buddhist Council was held during whose reign?|Ashoka|Kanishka|Ajatashatru|Kalashoka|At Pataliputra under Ashoka, presided over by Moggaliputta Tissa.
+history:buddhism|2|The Tripitakas are written in which language?|Pali|Sanskrit|Prakrit|Magadhi|Pali is the language of the Theravada canon.
+history:buddhism|2|Where did the Buddha attain mahaparinirvana?|Kushinagar|Sarnath|Lumbini|Shravasti|Kushinagar in Uttar Pradesh.
+history:jainism|2|Who is regarded as the first Tirthankara of Jainism?|Rishabhanatha|Parshvanatha|Mahavira|Neminatha|Rishabhanatha (Adinatha); Mahavira was the 24th.
+history:jainism|2|What are the 'Triratna' of Jainism?|Right faith, right knowledge and right conduct|Truth, non-violence and non-stealing|Buddha, Dhamma and Sangha|Karma, dharma and moksha|The three jewels lead to liberation.
+history:jainism|3|The Jain sect of 'Shvetambaras' took shape after a famine in Magadha during whose reign?|Chandragupta Maurya|Ashoka|Bimbisara|Harsha|Bhadrabahu went south with Chandragupta; Sthulabhadra's followers became Shvetambaras.
+history:mahajanapadas|2|Which was the most powerful of the sixteen Mahajanapadas?|Magadha|Kosala|Avanti|Vatsa|Magadha became the dominant kingdom.
+history:mahajanapadas|2|Who founded the Haryanka dynasty of Magadha?|Bimbisara|Ajatashatru|Udayin|Shishunaga|Bimbisara, a contemporary of the Buddha.
+history:mahajanapadas|3|Who shifted the capital of Magadha from Rajgir to Pataliputra?|Udayin|Ajatashatru|Bimbisara|Mahapadma Nanda|Udayin founded Pataliputra at the confluence of the Ganga and Son.
+history:maurya|1|Who founded the Maurya Empire?|Chandragupta Maurya|Ashoka|Bindusara|Bimbisara|Chandragupta Maurya, helped by Chanakya.
+history:maurya|2|Who wrote the 'Indica', describing Mauryan India?|Megasthenes|Fa-Hien|Hiuen Tsang|Ptolemy|Megasthenes was the Seleucid envoy at Chandragupta's court.
+history:maurya|2|Which war led Ashoka to adopt Dhamma?|Kalinga War|Battle of Hydaspes|Battle of Tarain|Battle of Takkolam|Ashoka describes the Kalinga war's suffering in Rock Edict XIII.
+history:maurya|3|Most Ashokan inscriptions are written in which script?|Brahmi|Kharosthi|Greek|Devanagari|Most use Brahmi; north-western ones use Kharosthi.
+history:maurya|3|Who first deciphered the Brahmi script of Ashoka's edicts?|James Prinsep|Alexander Cunningham|William Jones|John Marshall|James Prinsep deciphered it in 1837.
+history:maurya|2|The Arthashastra, on statecraft, is attributed to whom?|Kautilya|Kalidasa|Banabhatta|Vishakhadatta|Kautilya, also called Chanakya.
+history:gupta|2|Which Gupta ruler is called the 'Napoleon of India'?|Samudragupta|Chandragupta II|Skandagupta|Kumaragupta|V. A. Smith called him that for his conquests.
+history:gupta|2|The Allahabad Pillar inscription praising Samudragupta was composed by whom?|Harisena|Kalidasa|Banabhatta|Ravikirti|Harisena, his court poet.
+history:gupta|2|Which Chinese pilgrim visited India during the reign of Chandragupta II?|Fa-Hien|Hiuen Tsang|I-Tsing|Sung Yun|Fa-Hien visited in the early 5th century.
+history:gupta|2|Nalanda University was founded during the rule of which dynasty?|Gupta|Maurya|Pala|Kushan|Kumaragupta I is credited with founding it.
+history:gupta|3|Who wrote the 'Aryabhatiya'?|Aryabhata|Varahamihira|Brahmagupta|Bhaskara I|Aryabhata wrote it in 499 CE.
+history:post_gupta|2|Hiuen Tsang visited India during the reign of which king?|Harshavardhana|Chandragupta II|Pulakeshin II|Dharmapala|He stayed at Harsha's court and studied at Nalanda.
+history:post_gupta|2|Who wrote the 'Harshacharita'?|Banabhatta|Harsha|Kalidasa|Bilhana|Banabhatta was Harsha's court poet.
+history:post_gupta|3|Which Chalukya king defeated Harshavardhana on the Narmada?|Pulakeshin II|Pulakeshin I|Vikramaditya II|Kirtivarman|The Aihole inscription by Ravikirti records this.
+history:south|2|The Sangam assemblies were held under the patronage of which dynasty?|Pandyas|Cholas|Cheras|Pallavas|The Pandyas of Madurai.
+history:south|2|The Shore Temple at Mahabalipuram was built by which dynasty?|Pallavas|Cholas|Chalukyas|Rashtrakutas|Built under Narasimhavarman II (Rajasimha).
+history:south|2|Which Chola ruler built the Brihadeeswara Temple at Thanjavur?|Rajaraja I|Rajendra I|Karikala|Kulottunga I|Rajaraja I, completed around 1010 CE.
+history:south|2|Which Chola king led a naval expedition to Southeast Asia and took the title 'Gangaikonda'?|Rajendra I|Rajaraja I|Parantaka I|Rajadhiraja|Rajendra I built Gangaikonda Cholapuram.
+history:south|3|The Kailasa temple at Ellora was built by which dynasty?|Rashtrakutas|Chalukyas|Pallavas|Cholas|Krishna I of the Rashtrakutas built it from a single rock.
+history:south|3|The Uttaramerur inscriptions describe what?|Village assemblies and elections under the Cholas|Ashoka's Dhamma|Gupta land grants|Pallava naval trade|They describe the sabha's election by lot.
+history:medieval|2|In which battle did Muhammad Ghori defeat Prithviraj Chauhan?|Second Battle of Tarain, 1192|First Battle of Tarain, 1191|Battle of Chandawar, 1194|First Battle of Panipat, 1526|Prithviraj won in 1191 but lost in 1192.
+history:medieval|2|Who founded the Slave (Mamluk) dynasty of Delhi?|Qutb-ud-din Aibak|Iltutmish|Balban|Razia Sultan|Aibak ruled from 1206.
+history:medieval|2|Who introduced the 'iqta' system on a large scale and the coins 'tanka' and 'jital'?|Iltutmish|Balban|Alauddin Khalji|Aibak|Iltutmish organised the iqta and coinage.
+history:medieval|2|Which Delhi Sultan introduced market-price control?|Alauddin Khalji|Muhammad bin Tughlaq|Firoz Shah Tughlaq|Balban|Alauddin fixed prices to maintain a large army.
+history:medieval|2|Which Sultan shifted the capital from Delhi to Daulatabad?|Muhammad bin Tughlaq|Firoz Shah Tughlaq|Alauddin Khalji|Ghiyasuddin Tughlaq|Muhammad bin Tughlaq moved it to Daulatabad (Devagiri).
+history:medieval|3|Which Sultan introduced token currency of copper and brass?|Muhammad bin Tughlaq|Alauddin Khalji|Iltutmish|Sikandar Lodi|The experiment failed because of forgery.
+history:medieval|2|Who founded the Vijayanagara Empire?|Harihara and Bukka|Krishnadevaraya|Devaraya II|Rama Raya|Harihara and Bukka of the Sangama dynasty, 1336.
+history:medieval|2|Who wrote 'Amuktamalyada' in Telugu?|Krishnadevaraya|Allasani Peddana|Tenali Rama|Harihara|Krishnadevaraya of the Tuluva dynasty.
+history:medieval|2|In which battle was Vijayanagara defeated in 1565?|Battle of Talikota|Battle of Raichur|Battle of Khanwa|Battle of Haldighati|Also called Rakshasa-Tangadi.
+history:medieval|2|Who founded the Bahmani Sultanate?|Alauddin Hasan Bahman Shah|Mahmud Gawan|Firoz Shah Bahmani|Yusuf Adil Shah|Founded in 1347 at Gulbarga.
+history:mughal|1|Which battle founded Mughal rule in India in 1526?|First Battle of Panipat|Battle of Khanwa|Battle of Ghaghra|Second Battle of Panipat|Babur defeated Ibrahim Lodi.
+history:mughal|2|In the Battle of Khanwa (1527), Babur defeated whom?|Rana Sanga|Ibrahim Lodi|Hemu|Sher Shah|Rana Sanga of Mewar.
+history:mughal|2|Who introduced the 'Mansabdari' system?|Akbar|Babur|Humayun|Shah Jahan|Akbar graded officials by mansab rank.
+history:mughal|2|Who introduced the rupiya silver coin and built the Grand Trunk Road's predecessor?|Sher Shah Suri|Akbar|Islam Shah|Babur|Sher Shah Suri issued the rupiya and improved the road network.
+history:mughal|2|Akbar's land revenue system, devised with Todar Mal, is called what?|Zabti (dahsala)|Iqta|Ryotwari|Mahalwari|The dahsala system averaged ten years of produce and prices.
+history:mughal|2|Who wrote the 'Akbarnama'?|Abul Fazl|Badauni|Faizi|Nizamuddin Ahmad|Abul Fazl; its third volume is the Ain-i-Akbari.
+history:mughal|2|In which year was the Second Battle of Panipat fought?|1556|1526|1761|1576|Akbar's forces under Bairam Khan defeated Hemu.
+history:mughal|3|Which Mughal emperor wrote his memoirs 'Tuzuk-i-Jahangiri'?|Jahangir|Babur|Shah Jahan|Aurangzeb|Babur wrote the Baburnama; Jahangir wrote the Tuzuk.
+history:mughal|2|Which Mughal emperor built the Taj Mahal?|Shah Jahan|Akbar|Jahangir|Aurangzeb|Built in memory of Mumtaz Mahal.
+history:mughal|3|The Sikh Guru executed on Aurangzeb's orders in 1675 was whom?|Guru Tegh Bahadur|Guru Arjan Dev|Guru Gobind Singh|Guru Har Rai|Guru Arjan Dev was executed in 1606 under Jahangir.
+history:mughal|2|Who founded the Khalsa in 1699?|Guru Gobind Singh|Guru Nanak|Guru Tegh Bahadur|Banda Bahadur|At Anandpur Sahib on Baisakhi.
+history:maratha|2|Shivaji was crowned Chhatrapati in which year?|1674|1664|1680|1707|At Raigad in 1674.
+history:maratha|3|In Shivaji's administration, what was the 'Peshwa'?|The chief minister|The finance minister|The army commander|The foreign minister|The Ashtapradhan's head was the Peshwa.
+history:maratha|2|The Third Battle of Panipat (1761) was fought between the Marathas and whom?|Ahmad Shah Abdali|Nadir Shah|The British|The Mughals|The Marathas lost to Ahmad Shah Abdali.
+history:bhakti|2|Who founded the Vishishtadvaita philosophy?|Ramanuja|Shankaracharya|Madhvacharya|Nimbarka|Ramanuja's qualified non-dualism.
+history:bhakti|2|Kabir was a disciple of which saint, according to tradition?|Ramananda|Ramanuja|Chaitanya|Vallabhacharya|Tradition names Ramananda as his guru.
+history:bhakti|2|Who composed the 'Ramcharitmanas'?|Tulsidas|Surdas|Valmiki|Kabir|Tulsidas wrote it in Awadhi.
+history:bhakti|3|The Alvars and Nayanars were devotees of which deities respectively?|Vishnu and Shiva|Shiva and Vishnu|Vishnu and Devi|Krishna and Rama|The Alvars were Vaishnava, the Nayanars Shaiva.
+history:bhakti|3|Which saint is associated with the Varkari tradition of Pandharpur?|Namdev|Chaitanya|Shankaradeva|Basavanna|The Varkaris worship Vithoba at Pandharpur; Namdev, Jnaneshwar and Tukaram belong to it.
+history:bhakti|3|Basavanna is associated with which movement?|Lingayat (Virashaiva)|Varkari|Sufi Chishti|Gaudiya Vaishnava|Basavanna was a 12th-century Lingayat reformer in Karnataka.
+history:european|2|Who reached Calicut by sea in 1498?|Vasco da Gama|Francisco de Almeida|Afonso de Albuquerque|Bartolomeu Dias|He landed at Kappad near Calicut.
+history:european|2|The Battle of Plassey in 1757 was fought between the East India Company and whom?|Siraj-ud-Daulah|Mir Qasim|Tipu Sultan|Shuja-ud-Daulah|Clive won through Mir Jafar's betrayal.
+history:european|2|The Battle of Buxar (1764) ended with which treaty?|Treaty of Allahabad, 1765|Treaty of Salbai|Treaty of Srirangapatna|Treaty of Bassein|The Company received the Diwani of Bengal, Bihar and Odisha.
+history:european|3|Who introduced the 'Subsidiary Alliance'?|Lord Wellesley|Lord Dalhousie|Lord Cornwallis|Warren Hastings|Hyderabad was the first state to accept it, in 1798.
+history:european|3|Who applied the 'Doctrine of Lapse'?|Lord Dalhousie|Lord Wellesley|Lord Canning|Lord Bentinck|Satara, Jhansi and Nagpur were annexed under it.
+history:european|2|The Permanent Settlement of Bengal (1793) was introduced by whom?|Lord Cornwallis|Warren Hastings|Lord Wellesley|Thomas Munro|It fixed revenue permanently with the zamindars.
+history:european|3|The Ryotwari system was associated mainly with whom?|Thomas Munro|Lord Cornwallis|Holt Mackenzie|Lord Dalhousie|Introduced in Madras and Bombay presidencies.
+history:european|3|The Mahalwari system was introduced in which region?|North-Western Provinces and Punjab|Bengal|Madras|Bombay|Holt Mackenzie devised it; revenue was settled with the village community.
+history:reform|2|Who founded the Brahmo Samaj?|Raja Ram Mohan Roy|Debendranath Tagore|Keshab Chandra Sen|Ishwar Chandra Vidyasagar|Founded in 1828 as the Brahmo Sabha.
+history:reform|2|Sati was abolished in 1829 by which Governor-General?|Lord William Bentinck|Lord Dalhousie|Lord Canning|Lord Ripon|Supported by Raja Ram Mohan Roy's campaign.
+history:reform|2|The Hindu Widows' Remarriage Act of 1856 owes much to whose efforts?|Ishwar Chandra Vidyasagar|Raja Ram Mohan Roy|Jyotiba Phule|Dayanand Saraswati|Vidyasagar campaigned for it.
+history:reform|2|Who founded the Arya Samaj?|Swami Dayanand Saraswati|Swami Vivekananda|Ramakrishna|Keshab Chandra Sen|Founded in Bombay in 1875; slogan 'Go back to the Vedas'.
+history:reform|2|Who founded the Satyashodhak Samaj?|Jyotiba Phule|B. R. Ambedkar|Narayana Guru|E. V. Ramasamy|Founded in 1873 in Pune.
+history:reform|2|Who founded the Ramakrishna Mission?|Swami Vivekananda|Ramakrishna Paramahamsa|Dayanand Saraswati|Aurobindo Ghosh|Founded in 1897.
+history:revolt1857|2|The Revolt of 1857 began at which place?|Meerut|Delhi|Kanpur|Lucknow|Sepoys rose at Meerut on 10 May 1857.
+history:revolt1857|2|Who led the 1857 revolt at Kanpur?|Nana Saheb|Kunwar Singh|Begum Hazrat Mahal|Tatya Tope alone|Nana Saheb, with Tatya Tope.
+history:revolt1857|2|Who led the revolt in Bihar in 1857?|Kunwar Singh|Maulvi Ahmadullah|Khan Bahadur Khan|Nana Saheb|Kunwar Singh of Jagdishpur.
+history:revolt1857|3|Who was the Governor-General during the Revolt of 1857?|Lord Canning|Lord Dalhousie|Lord Elgin|Lord Lytton|He became the first Viceroy in 1858.
+history:national|1|The Indian National Congress was founded in which year?|1885|1857|1905|1920|In Bombay, with A. O. Hume's help.
+history:national|2|Who presided over the first session of the Indian National Congress?|W. C. Bonnerjee|Dadabhai Naoroji|A. O. Hume|Surendranath Banerjee|W. C. Bonnerjee presided in Bombay, 1885.
+history:national|2|The 'drain of wealth' theory is associated with whom?|Dadabhai Naoroji|Bal Gangadhar Tilak|Gopal Krishna Gokhale|R. C. Dutt only|Naoroji wrote 'Poverty and Un-British Rule in India'.
+history:national|2|The Partition of Bengal (1905) was carried out under which Viceroy?|Lord Curzon|Lord Minto|Lord Ripon|Lord Hardinge|It was annulled in 1911.
+history:national|2|The Muslim League was founded in which year?|1906|1909|1916|1919|At Dacca in 1906.
+history:national|2|Separate electorates for Muslims were introduced by which reform?|Morley-Minto Reforms, 1909|Montagu-Chelmsford Reforms, 1919|Government of India Act, 1935|Indian Councils Act, 1892|The Indian Councils Act 1909.
+history:national|2|The Lucknow Pact of 1916 was between which two organisations?|Congress and the Muslim League|Congress and the Swaraj Party|Moderates and Extremists only|The Muslim League and the British|It also reunited the Moderates and Extremists.
+history:national|2|Gandhi's first satyagraha in India was at which place?|Champaran, 1917|Kheda, 1918|Ahmedabad, 1918|Bardoli, 1928|Against the tinkathia system of indigo cultivation.
+history:national|2|The Jallianwala Bagh massacre took place in which year?|1919|1920|1922|1918|On 13 April 1919 at Amritsar.
+history:national|2|The Non-Cooperation Movement was withdrawn after which incident?|Chauri Chaura|Jallianwala Bagh|Kakori|Moplah uprising|Gandhi called it off in February 1922.
+history:national|2|Why was the Simon Commission (1927) boycotted?|It had no Indian members|It recommended partition|It abolished dyarchy|It was led by Indians loyal to Britain|It was an all-white commission.
+history:national|2|At which Congress session was 'Purna Swaraj' adopted as the goal?|Lahore, 1929|Karachi, 1931|Calcutta, 1928|Haripura, 1938|Presided over by Jawaharlal Nehru.
+history:national|1|The Dandi March of 1930 was against what?|The salt law|Land revenue|The Rowlatt Act|The partition of Bengal|It launched the Civil Disobedience Movement.
+history:national|2|The Poona Pact (1932) was between Gandhi and whom?|B. R. Ambedkar|Muhammad Ali Jinnah|Lord Irwin|Ramsay MacDonald|It replaced separate electorates for depressed classes with reserved seats.
+history:national|2|The Quit India Movement was launched in which year?|1942|1940|1930|1945|On 8 August 1942 in Bombay; 'Do or Die'.
+history:national|2|Who founded the Indian National Army's 'Azad Hind Government'?|Subhas Chandra Bose|Rash Behari Bose|Mohan Singh|Bhagat Singh|Proclaimed in Singapore in 1943.
+history:national|3|Which Act introduced 'provincial autonomy'?|Government of India Act, 1935|Government of India Act, 1919|Indian Councils Act, 1909|Indian Independence Act, 1947|The 1919 Act had introduced dyarchy in provinces.
+history:national|3|Who was the President of the Indian National Congress at the time of Independence?|J. B. Kripalani|Jawaharlal Nehru|Maulana Azad|Rajendra Prasad|Acharya J. B. Kripalani was President in 1947.
+history:national|3|Which revolutionary group carried out the Kakori train action of 1925?|Hindustan Republican Association|Ghadar Party|Anushilan Samiti|Abhinav Bharat|Ram Prasad Bismil and others of the HRA.
+history:national|2|The Ghadar Party was founded in which country?|USA|Canada|Germany|Japan|Founded in 1913 at San Francisco, led by Lala Har Dayal.
+history:national|3|Who started the newspaper 'Kesari'?|Bal Gangadhar Tilak|Gopal Krishna Gokhale|Lala Lajpat Rai|Bipin Chandra Pal|Tilak published Kesari (Marathi) and Mahratta (English).
+history:national|3|Who led the Bardoli Satyagraha of 1928?|Vallabhbhai Patel|Mahatma Gandhi|Jawaharlal Nehru|Rajendra Prasad|The women of Bardoli gave him the title 'Sardar'.
+history:national|3|The Cripps Mission came to India in which year?|1942|1946|1940|1945|It offered dominion status after the war; Congress rejected it.
+history:national|2|Who was the last Governor-General of independent India?|C. Rajagopalachari|Lord Mountbatten|Rajendra Prasad|Lord Wavell|Rajagopalachari succeeded Mountbatten in 1948.
+history:post|2|The States Reorganisation Commission of 1953 was headed by whom?|Fazl Ali|K. M. Panikkar|H. N. Kunzru|S. K. Dhar|States were reorganised on linguistic lines in 1956.
+history:post|2|Which was the first state formed on a linguistic basis?|Andhra State|Kerala|Gujarat|Maharashtra|Formed in 1953 after Potti Sriramulu's fast.
+history:post|3|The Panchsheel Agreement was signed between India and which country?|China|Nepal|Pakistan|Sri Lanka|Signed in 1954.

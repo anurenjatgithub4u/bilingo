@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Google Play subscription ids. Create subscriptions with exactly these
@@ -12,7 +13,76 @@ const kPremiumProducts = {kPremiumMonthly, kPremiumYearly};
 
 /// What the free version allows.
 const kFreeTrackedApps = 3;
-const kFreeHardPerDay = 5;
+
+/// A plan on sale: the offer to buy, its regular price, and the free
+/// trial when Play offers this learner one.
+class PremiumPlan {
+  const PremiumPlan({
+    required this.details,
+    required this.price,
+    required this.raw,
+    required this.symbol,
+    this.trialDays,
+  });
+
+  /// What [PremiumStore.buy] buys: the trial offer when there is one.
+  final ProductDetails details;
+
+  /// The price after any trial, e.g. ₹599.
+  final String price;
+  final double raw;
+  final String symbol;
+
+  /// Days free before the first charge, when the offer starts with a trial.
+  final int? trialDays;
+
+  String get id => details.id;
+
+  /// Reads one entry from Play. A subscription comes back once per offer;
+  /// a trial offer's first phase is free, so the regular price is its last
+  /// phase.
+  static PremiumPlan from(ProductDetails p) {
+    if (p is GooglePlayProductDetails && p.subscriptionIndex != null) {
+      final offer =
+          p.productDetails.subscriptionOfferDetails?[p.subscriptionIndex!];
+      final phases = offer?.pricingPhases ?? const [];
+      if (phases.isNotEmpty) {
+        final regular = phases.last;
+        final first = phases.first;
+        final trial = phases.length > 1 && first.priceAmountMicros == 0
+            ? periodDays(first.billingPeriod) *
+                  (first.billingCycleCount < 1 ? 1 : first.billingCycleCount)
+            : null;
+        return PremiumPlan(
+          details: p,
+          price: regular.formattedPrice,
+          raw: regular.priceAmountMicros / 1000000,
+          symbol: p.currencySymbol,
+          trialDays: trial == null || trial <= 0 ? null : trial,
+        );
+      }
+    }
+    return PremiumPlan(
+      details: p,
+      price: p.price,
+      raw: p.rawPrice,
+      symbol: p.currencySymbol,
+    );
+  }
+
+  /// Days in an ISO 8601 period such as P7D, P1W, P1M or P1Y.
+  static int periodDays(String period) {
+    final m = RegExp(r'^P(\d+)([DWMY])$').firstMatch(period);
+    if (m == null) return 0;
+    final n = int.parse(m[1]!);
+    return switch (m[2]) {
+      'D' => n,
+      'W' => n * 7,
+      'M' => n * 30,
+      _ => n * 365,
+    };
+  }
+}
 
 /// BiLingo Premium: whether the learner has it, the plans on sale, buying
 /// and restoring them through Google Play.
@@ -40,7 +110,7 @@ class PremiumStore extends ChangeNotifier {
   InAppPurchase? _iap;
   StreamSubscription<List<PurchaseDetails>>? _sub;
   bool _storeAvailable = false;
-  List<ProductDetails> _plans = const [];
+  List<PremiumPlan> _plans = const [];
   bool _busy = false;
   String? _error;
 
@@ -67,7 +137,7 @@ class PremiumStore extends ChangeNotifier {
   bool get storeAvailable => _storeAvailable;
 
   /// The plans Play offers, monthly first; empty until Play Console has them.
-  List<ProductDetails> get plans => _plans;
+  List<PremiumPlan> get plans => _plans;
 
   bool get busy => _busy;
 
@@ -115,10 +185,16 @@ class PremiumStore extends ChangeNotifier {
     final iap = _iap;
     if (iap == null || !_storeAvailable) return;
     final response = await iap.queryProductDetails(kPremiumProducts);
-    // A subscription can come back once per offer; one card per plan.
-    final byId = <String, ProductDetails>{};
+    // A subscription comes back once per offer; one card per plan, on the
+    // free-trial offer when Play gives this learner one (Play only lists
+    // offers they can take).
+    final byId = <String, PremiumPlan>{};
     for (final p in response.productDetails) {
-      byId.putIfAbsent(p.id, () => p);
+      final plan = PremiumPlan.from(p);
+      final kept = byId[p.id];
+      if (kept == null || (kept.trialDays == null && plan.trialDays != null)) {
+        byId[p.id] = plan;
+      }
     }
     _plans = [
       for (final id in [kPremiumMonthly, kPremiumYearly]) ?byId[id],

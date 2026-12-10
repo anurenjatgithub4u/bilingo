@@ -33,6 +33,25 @@ class AppUsage {
   );
 }
 
+/// One app's time on each day of a [UsageSummary], oldest day first.
+class AppDays {
+  const AppDays({
+    required this.package,
+    required this.label,
+    required this.dayMs,
+  });
+
+  final String package;
+  final String label;
+  final List<int> dayMs;
+
+  factory AppDays.fromMap(Map<Object?, Object?> m) => AppDays(
+    package: m['package']! as String,
+    label: m['label']! as String,
+    dayMs: [for (final d in m['dayMs']! as List) (d as num).toInt()],
+  );
+}
+
 /// Whole days since 1970 for [t]'s local date.
 int dayNumber(DateTime t) =>
     DateTime.utc(t.year, t.month, t.day).difference(DateTime.utc(1970)).inDays;
@@ -97,6 +116,7 @@ class UsageSummary {
     this.categories = const {},
     this.hourly = const [],
     this.hasData = const [],
+    this.appDays = const [],
   });
 
   final bool granted;
@@ -113,6 +133,9 @@ class UsageSummary {
   /// Per day, whether the phone has any usage data (it keeps only some days).
   final List<bool> hasData;
 
+  /// Every counted app's time per day, for the daily history.
+  final List<AppDays> appDays;
+
   factory UsageSummary.fromMap(Map<Object?, Object?> m) {
     if (m['granted'] != true) return const UsageSummary(granted: false);
     return UsageSummary(
@@ -127,12 +150,17 @@ class UsageSummary {
       },
       hourly: [for (final h in m['hourly']! as List) (h as num).toInt()],
       hasData: [for (final d in m['hasData']! as List) d as bool],
+      appDays: [
+        for (final a in (m['appDays'] as List?) ?? const [])
+          AppDays.fromMap((a as Map).cast<Object?, Object?>()),
+      ],
     );
   }
 
   int get _dayCount => hasData.length;
 
-  int _dayTotal(int day) {
+  /// Counted milliseconds on the [day]th day.
+  int dayTotal(int day) {
     var total = 0;
     for (var h = 0; h < _hoursPerDay; h++) {
       total += hourly[day * _hoursPerDay + h];
@@ -140,7 +168,7 @@ class UsageSummary {
     return total;
   }
 
-  int get todayMs => _dayCount == 0 ? 0 : _dayTotal(_dayCount - 1);
+  int get todayMs => _dayCount == 0 ? 0 : dayTotal(_dayCount - 1);
 
   /// Finished days the phone has data for.
   int get finishedDaysWithData =>
@@ -152,7 +180,7 @@ class UsageSummary {
     if (count == 0) return null;
     var total = 0;
     for (var d = 0; d < _dayCount - 1; d++) {
-      if (hasData[d]) total += _dayTotal(d);
+      if (hasData[d]) total += dayTotal(d);
     }
     return total ~/ count;
   }
@@ -189,7 +217,7 @@ class UsageSummary {
     for (var d = 0; d < _dayCount - 1; d++) {
       final number = today - (_dayCount - 1 - d);
       if (number < baseline.day || !hasData[d]) continue;
-      final saved = baseline.totalMs - _dayTotal(d);
+      final saved = baseline.totalMs - dayTotal(d);
       if (saved > 0) total += saved;
     }
     return total;

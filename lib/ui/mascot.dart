@@ -57,7 +57,8 @@ class Mascot extends StatefulWidget {
   /// Centred, unmoving pose without sparkles or shadow, for rendering icons.
   final bool still;
 
-  /// Draws this character whatever the profile says (e.g. in the picker).
+  /// [MascotStyle.police] draws the police officer (arrest screens only);
+  /// anything else draws the ghost.
   final MascotStyle? style;
 
   @override
@@ -87,9 +88,11 @@ const _idleMoods = [
 (GhostMood, GhostMood, double) _idleMood(double t) {
   const period = 7.5;
   const calmFor = 4.8;
-  GhostMood pick(int k) => _idleMoods[((_rand(k) + 1) / 2 * _idleMoods.length)
-      .floor()
-      .clamp(0, _idleMoods.length - 1)];
+  GhostMood pick(int k) =>
+      _idleMoods[((_rand(k) + 1) / 2 * _idleMoods.length).floor().clamp(
+        0,
+        _idleMoods.length - 1,
+      )];
   final k = (t / period).floor();
   final p = t - k * period;
   if (p < calmFor) {
@@ -210,9 +213,9 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
                 to: to,
                 moodT: p,
                 still: widget.still,
-                police:
-                    (widget.style ?? ProfileStore.instance.mascot) ==
-                    MascotStyle.police,
+                // The ghost is the app's character. The police officer only
+                // appears where a screen asks for it: arrests.
+                police: widget.style == MascotStyle.police,
               ),
             );
           },
@@ -290,7 +293,9 @@ class _GhostPainter extends CustomPainter {
   /// Gentle up-and-down drift, -1..1; calmer while listening or sleepy.
   double get _float => still
       ? 0
-      : math.sin(t * 1.7) * (1 - listen * 0.6) * (1 - _w(GhostMood.sleepy) * 0.5);
+      : math.sin(t * 1.7) *
+            (1 - listen * 0.6) *
+            (1 - _w(GhostMood.sleepy) * 0.5);
 
   /// Side-to-side lean in radians, plus a quick wiggle after a tap. A sleepy
   /// ghost droops its head to one side.
@@ -302,7 +307,8 @@ class _GhostPainter extends CustomPainter {
         : 0.0;
     final droop = _w(GhostMood.sleepy) * (0.09 + 0.02 * math.sin(t * 0.9));
     // Shocked shivers a little; worried trembles.
-    final shiver = math.sin(t * 38) *
+    final shiver =
+        math.sin(t * 38) *
         (0.012 * _w(GhostMood.shocked) + 0.025 * _w(GhostMood.worried));
     return math.sin(t * 1.1) * 0.045 * (1 - listen) + tap + droop + shiver;
   }
@@ -357,8 +363,8 @@ class _GhostPainter extends CustomPainter {
   static const _pinkShade = Color(0xFFE2729A);
   // Police cap matches the navy uniform.
   static const _beanieLight = Color(0xFF3D5FAD); // same as _navyLight
-  static const _beanie = Color(0xFF2B4689);      // same as _navy
-  static const _beanieDark = Color(0xFF1C3065);  // same as _navyDark
+  static const _beanie = Color(0xFF2B4689); // same as _navy
+  static const _beanieDark = Color(0xFF1C3065); // same as _navyDark
   static const _navyLight = Color(0xFF3D5FAD);
   static const _navy = Color(0xFF2B4689);
   static const _navyDark = Color(0xFF1C3065);
@@ -513,8 +519,7 @@ class _GhostPainter extends CustomPainter {
       final u = i / n;
       final lobe = math.sin(u * math.pi * 3).abs();
       final depth = r * (0.13 + 0.04 * math.sin(t * 3.2 + u * 7));
-      final sway =
-          r * 0.03 * math.sin(t * 2.4 + u * 5) * math.sin(u * math.pi);
+      final sway = r * 0.03 * math.sin(t * 2.4 + u * 5) * math.sin(u * math.pi);
       path.lineTo(hc.dx + flare - u * flare * 2 + sway, hemY + lobe * depth);
     }
 
@@ -580,11 +585,7 @@ class _GhostPainter extends CustomPainter {
     }
 
     // Button line.
-    canvas.drawLine(
-      Offset(c.dx, top + r * 0.19),
-      Offset(c.dx, beltTop),
-      edge,
-    );
+    canvas.drawLine(Offset(c.dx, top + r * 0.19), Offset(c.dx, beltTop), edge);
     for (final y in [0.26, 0.34]) {
       canvas.drawCircle(
         Offset(c.dx + r * 0.035, top + r * y),
@@ -687,7 +688,9 @@ class _GhostPainter extends CustomPainter {
         ? math.sin(tapAge / 0.6 * math.pi * 3) * 0.07 * (1 - tapAge / 0.6)
         : 0.0;
     canvas.translate(pivot.dx, pivot.dy);
-    canvas.rotate(still ? 0 : math.sin(t * 1.3) * 0.025 - _tilt * 0.25 + bounce);
+    canvas.rotate(
+      still ? 0 : math.sin(t * 1.3) * 0.025 - _tilt * 0.25 + bounce,
+    );
     canvas.translate(-pivot.dx, -pivot.dy);
 
     // ── Crown: smooth rounded dome, same navy gradient as the uniform.
@@ -766,9 +769,12 @@ class _GhostPainter extends CustomPainter {
     final brimPath = Path()
       ..moveTo(hc.dx - w * 0.72, brimY)
       ..cubicTo(
-        hc.dx - w * 0.68, brimY + r * 0.14,
-        hc.dx + w * 0.68, brimY + r * 0.14,
-        hc.dx + w * 0.72, brimY,
+        hc.dx - w * 0.68,
+        brimY + r * 0.14,
+        hc.dx + w * 0.68,
+        brimY + r * 0.14,
+        hc.dx + w * 0.72,
+        brimY,
       )
       ..lineTo(hc.dx + w * 0.72, brimY)
       ..lineTo(hc.dx - w * 0.72, brimY)
@@ -798,8 +804,18 @@ class _GhostPainter extends CustomPainter {
         c.dy - h * 0.42,
       )
       ..lineTo(c.dx + w * 0.5, c.dy)
-      ..quadraticBezierTo(c.dx + w * 0.45, c.dy + h * 0.32, c.dx, c.dy + h * 0.5)
-      ..quadraticBezierTo(c.dx - w * 0.45, c.dy + h * 0.32, c.dx - w * 0.5, c.dy)
+      ..quadraticBezierTo(
+        c.dx + w * 0.45,
+        c.dy + h * 0.32,
+        c.dx,
+        c.dy + h * 0.5,
+      )
+      ..quadraticBezierTo(
+        c.dx - w * 0.45,
+        c.dy + h * 0.32,
+        c.dx - w * 0.5,
+        c.dy,
+      )
       ..lineTo(c.dx - w * 0.5, c.dy - h * 0.42)
       ..quadraticBezierTo(
         c.dx - w * 0.28,
@@ -877,10 +893,11 @@ class _GhostPainter extends CustomPainter {
   (double, double) _arm(int side) {
     var a = 0.7 + (still ? 0 : 0.06 * math.sin(t * 1.7 + side));
     var len = 1.0;
-    final startled = (_w(GhostMood.surprised) +
-            _w(GhostMood.shocked) +
-            _w(GhostMood.worried))
-        .clamp(0.0, 1.0);
+    final startled =
+        (_w(GhostMood.surprised) +
+                _w(GhostMood.shocked) +
+                _w(GhostMood.worried))
+            .clamp(0.0, 1.0);
     // Cheer, hands up by the cheeks, hanging, cupping the cheeks.
     a = _lerp(a, 2.5, _w(GhostMood.happy));
     a = _lerp(a, 2.95, startled);
@@ -1019,7 +1036,9 @@ class _GhostPainter extends CustomPainter {
           height: s * 0.06 * (1 - lift * 0.3),
         ),
         Paint()
-          ..color = _ink.withValues(alpha: 0.18 * (1 - lift * 0.5) * intro.clamp(0.0, 1.0))
+          ..color = _ink.withValues(
+            alpha: 0.18 * (1 - lift * 0.5) * intro.clamp(0.0, 1.0),
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.02),
       );
     }
@@ -1027,7 +1046,8 @@ class _GhostPainter extends CustomPainter {
     if (!still) _paintSparkles(canvas, center, r, front: false);
 
     // Surprise makes it jump up tall for a moment.
-    final shock = _w(GhostMood.surprised) +
+    final shock =
+        _w(GhostMood.surprised) +
         1.4 * _w(GhostMood.shocked) +
         _w(GhostMood.worried);
     canvas.save();
@@ -1111,7 +1131,12 @@ class _GhostPainter extends CustomPainter {
 
     final path = Path()
       ..moveTo(hc.dx - headR, hc.dy)
-      ..arcTo(Rect.fromCircle(center: hc, radius: headR), math.pi, math.pi, false)
+      ..arcTo(
+        Rect.fromCircle(center: hc, radius: headR),
+        math.pi,
+        math.pi,
+        false,
+      )
       ..cubicTo(
         hc.dx + headR,
         hc.dy + r * 0.55,
@@ -1127,7 +1152,8 @@ class _GhostPainter extends CustomPainter {
       final u = i / n;
       final lobe = math.sin(u * math.pi * 4).abs();
       final depth = r * (0.15 + 0.045 * math.sin(t * 3.2 + u * 7));
-      final sway = r * 0.035 * math.sin(t * 2.4 + u * 5) * math.sin(u * math.pi);
+      final sway =
+          r * 0.035 * math.sin(t * 2.4 + u * 5) * math.sin(u * math.pi);
       path.lineTo(hc.dx + flare - u * flare * 2 + sway, hemY + lobe * depth);
     }
 
@@ -1145,10 +1171,16 @@ class _GhostPainter extends CustomPainter {
   }
 
   /// Sparkles on a tilted orbit: the back half is drawn behind the body.
-  void _paintSparkles(Canvas canvas, Offset c, double r, {required bool front}) {
+  void _paintSparkles(
+    Canvas canvas,
+    Offset c,
+    double r, {
+    required bool front,
+  }) {
     const n = 9;
     // Sleepy dims them; happy and love make them brighter.
-    final glow = (1 - _w(GhostMood.sleepy) * 0.7) *
+    final glow =
+        (1 - _w(GhostMood.sleepy) * 0.7) *
         (1 + 0.3 * (_w(GhostMood.happy) + _w(GhostMood.love)));
     for (var i = 0; i < n; i++) {
       final a = i * 2 * math.pi / n + t * 0.45;
@@ -1161,7 +1193,10 @@ class _GhostPainter extends CustomPainter {
       final scale = 0.75 + 0.25 * depth;
       final len = r * (0.06 + 0.07 * twinkle) * scale;
       final color = _sparkle[i % _sparkle.length].withValues(
-        alpha: ((0.45 + 0.55 * twinkle) * (front ? 1 : 0.6) * glow).clamp(0.0, 1.0),
+        alpha: ((0.45 + 0.55 * twinkle) * (front ? 1 : 0.6) * glow).clamp(
+          0.0,
+          1.0,
+        ),
       );
       if (i.isEven) {
         _star(canvas, p, len, color, t * 0.8 + i);
@@ -1195,7 +1230,8 @@ class _GhostPainter extends CustomPainter {
     for (var i = 0; i < n; i++) {
       final a = i * 2 * math.pi / n + 0.3;
       final d = r * (1.1 + p * 0.9);
-      final pos = c + Offset(math.cos(a), math.sin(a)) * d + Offset(0, p * p * r * 0.4);
+      final pos =
+          c + Offset(math.cos(a), math.sin(a)) * d + Offset(0, p * p * r * 0.4);
       _star(
         canvas,
         pos,
@@ -1209,8 +1245,22 @@ class _GhostPainter extends CustomPainter {
   /// Heart centred on [c], [s] across roughly 2s.
   static Path _heartPath(Offset c, double s) => Path()
     ..moveTo(c.dx, c.dy + s * 0.8)
-    ..cubicTo(c.dx - s * 1.25, c.dy, c.dx - s * 0.7, c.dy - s * 1.0, c.dx, c.dy - s * 0.35)
-    ..cubicTo(c.dx + s * 0.7, c.dy - s * 1.0, c.dx + s * 1.25, c.dy, c.dx, c.dy + s * 0.8)
+    ..cubicTo(
+      c.dx - s * 1.25,
+      c.dy,
+      c.dx - s * 0.7,
+      c.dy - s * 1.0,
+      c.dx,
+      c.dy - s * 0.35,
+    )
+    ..cubicTo(
+      c.dx + s * 0.7,
+      c.dy - s * 1.0,
+      c.dx + s * 1.25,
+      c.dy,
+      c.dx,
+      c.dy + s * 0.8,
+    )
     ..close();
 
   _Eye _eyeFor(GhostMood mood, int side) => switch (mood) {
@@ -1239,9 +1289,14 @@ class _GhostPainter extends CustomPainter {
 
     // Cheeks: rosier when happy or in love, pale when sad.
     final rosy = _w(GhostMood.happy) + _w(GhostMood.love) + _w(GhostMood.wink);
-    final pale = _w(GhostMood.sad) + 0.3 * _w(GhostMood.concerned) + 0.7 * _w(GhostMood.worried);
+    final pale =
+        _w(GhostMood.sad) +
+        0.3 * _w(GhostMood.concerned) +
+        0.7 * _w(GhostMood.worried);
     final blushAlpha =
-        (police ? 0.55 + 0.25 * rosy - 0.35 * pale : 0.8 + 0.2 * rosy - 0.45 * pale)
+        (police
+                ? 0.55 + 0.25 * rosy - 0.35 * pale
+                : 0.8 + 0.2 * rosy - 0.45 * pale)
             .clamp(0.0, 1.0);
     final blushGrow = 1 + 0.25 * _w(GhostMood.love);
     for (final side in [-1, 1]) {
@@ -1261,7 +1316,8 @@ class _GhostPainter extends CustomPainter {
     _paintBrows(canvas, c, r);
 
     // Eyes
-    final eyeScale = (1 + 0.08 * listen) *
+    final eyeScale =
+        (1 + 0.08 * listen) *
         (1 +
             0.22 * _w(GhostMood.surprised) +
             0.34 * _w(GhostMood.shocked) +
@@ -1299,7 +1355,12 @@ class _GhostPainter extends CustomPainter {
           canvas.drawPath(
             Path()
               ..moveTo(eye.dx - w, eye.dy + w * 0.4)
-              ..quadraticBezierTo(eye.dx, eye.dy + w * 0.4 - lift, eye.dx + w, eye.dy + w * 0.4),
+              ..quadraticBezierTo(
+                eye.dx,
+                eye.dy + w * 0.4 - lift,
+                eye.dx + w,
+                eye.dy + w * 0.4,
+              ),
             stroke,
           );
         case _Eye.closed:
@@ -1317,7 +1378,10 @@ class _GhostPainter extends CustomPainter {
           canvas.save();
           canvas.translate(eye.dx, eye.dy);
           canvas.scale(beat, beat * math.max(0.08, swapOpen));
-          canvas.drawPath(_heartPath(Offset.zero, r * 0.13), Paint()..color = _heart);
+          canvas.drawPath(
+            _heartPath(Offset.zero, r * 0.13),
+            Paint()..color = _heart,
+          );
           canvas.drawCircle(
             Offset(-r * 0.05, -r * 0.05),
             r * 0.025,
@@ -1357,7 +1421,11 @@ class _GhostPainter extends CustomPainter {
         _lensMouth(canvas, r * 0.14, -r * 0.1, 0.45 + 0.15 * o, r, stroke);
       case GhostMood.sleepy:
         final breathe = 0.5 + 0.5 * math.sin(t * 1.6);
-        _oMouth(canvas, r * (0.06 + 0.02 * breathe), r * (0.07 + 0.04 * breathe + 0.08 * o));
+        _oMouth(
+          canvas,
+          r * (0.06 + 0.02 * breathe),
+          r * (0.07 + 0.04 * breathe + 0.08 * o),
+        );
       case GhostMood.happy:
         // Big open grin with a tongue.
         final w = r * 0.14;
@@ -1371,7 +1439,11 @@ class _GhostPainter extends CustomPainter {
         canvas.save();
         canvas.clipPath(grin);
         canvas.drawOval(
-          Rect.fromCenter(center: Offset(0, depth * 0.78), width: w * 1.2, height: depth * 0.6),
+          Rect.fromCenter(
+            center: Offset(0, depth * 0.78),
+            width: w * 1.2,
+            height: depth * 0.6,
+          ),
           Paint()..color = const Color(0xFFFF7A9C),
         );
         canvas.restore();
@@ -1408,7 +1480,14 @@ class _GhostPainter extends CustomPainter {
 
   /// A curved line (smile when [curve] > 0, frown when < 0) that opens into a
   /// filled bowl below it as [open] rises.
-  void _lensMouth(Canvas canvas, double w, double curve, double open, double r, Paint stroke) {
+  void _lensMouth(
+    Canvas canvas,
+    double w,
+    double curve,
+    double open,
+    double r,
+    Paint stroke,
+  ) {
     final line = Path()
       ..moveTo(-w, 0)
       ..quadraticBezierTo(0, curve, w, 0);
@@ -1428,7 +1507,10 @@ class _GhostPainter extends CustomPainter {
 
   /// Brows only appear for the faces that need them, fading with the face.
   void _paintBrows(Canvas canvas, Offset c, double r) {
-    final sad = _w(GhostMood.sad) + 0.75 * _w(GhostMood.concerned) + _w(GhostMood.worried);
+    final sad =
+        _w(GhostMood.sad) +
+        0.75 * _w(GhostMood.concerned) +
+        _w(GhostMood.worried);
     final shock = _w(GhostMood.surprised) + _w(GhostMood.shocked);
     final think = _w(GhostMood.thinking);
     final steady = police ? (1 - sad - shock - think).clamp(0.0, 1.0) : 0.0;
@@ -1485,11 +1567,16 @@ class _GhostPainter extends CustomPainter {
       for (var i = 0; i < 3; i++) {
         final p = (t * 0.55 + i / 3) % 1;
         final side = i.isEven ? 1 : -1;
-        final pos = head +
-            Offset(side * r * (0.75 + 0.1 * math.sin(t * 2 + i)), -r * 0.5 - p * r * 0.9);
+        final pos =
+            head +
+            Offset(
+              side * r * (0.75 + 0.1 * math.sin(t * 2 + i)),
+              -r * 0.5 - p * r * 0.9,
+            );
         canvas.drawPath(
           _heartPath(pos, r * (0.06 + 0.04 * p)),
-          Paint()..color = _heart.withValues(alpha: love * math.sin(math.pi * p)),
+          Paint()
+            ..color = _heart.withValues(alpha: love * math.sin(math.pi * p)),
         );
       }
     }
@@ -1504,8 +1591,18 @@ class _GhostPainter extends CustomPainter {
       canvas.drawPath(
         Path()
           ..moveTo(pos.dx, pos.dy - size * 1.8)
-          ..quadraticBezierTo(pos.dx + size * 1.1, pos.dy - size * 0.2, pos.dx, pos.dy + size)
-          ..quadraticBezierTo(pos.dx - size * 1.1, pos.dy - size * 0.2, pos.dx, pos.dy - size * 1.8)
+          ..quadraticBezierTo(
+            pos.dx + size * 1.1,
+            pos.dy - size * 0.2,
+            pos.dx,
+            pos.dy + size,
+          )
+          ..quadraticBezierTo(
+            pos.dx - size * 1.1,
+            pos.dy - size * 0.2,
+            pos.dx,
+            pos.dy - size * 1.8,
+          )
           ..close(),
         Paint()..color = _tear.withValues(alpha: sad * (1 - p * 0.6)),
       );
@@ -1514,17 +1611,33 @@ class _GhostPainter extends CustomPainter {
     // A bead of sweat slides down the side of the head.
     final sweat = _w(GhostMood.shocked) + _w(GhostMood.worried);
     if (sweat > 0.01) {
-      for (final (i, side) in [(0, 1), if (_w(GhostMood.worried) > 0.5) (1, -1)]) {
+      for (final (i, side) in [
+        (0, 1),
+        if (_w(GhostMood.worried) > 0.5) (1, -1),
+      ]) {
         final p = (t * 0.7 + i * 0.5) % 1;
         final pos = head + Offset(side * r * 0.72, -r * 0.3 + p * r * 0.35);
         final size = r * 0.07;
         canvas.drawPath(
           Path()
             ..moveTo(pos.dx, pos.dy - size * 1.8)
-            ..quadraticBezierTo(pos.dx + size * 1.1, pos.dy - size * 0.2, pos.dx, pos.dy + size)
-            ..quadraticBezierTo(pos.dx - size * 1.1, pos.dy - size * 0.2, pos.dx, pos.dy - size * 1.8)
+            ..quadraticBezierTo(
+              pos.dx + size * 1.1,
+              pos.dy - size * 0.2,
+              pos.dx,
+              pos.dy + size,
+            )
+            ..quadraticBezierTo(
+              pos.dx - size * 1.1,
+              pos.dy - size * 0.2,
+              pos.dx,
+              pos.dy - size * 1.8,
+            )
             ..close(),
-          Paint()..color = _tear.withValues(alpha: sweat.clamp(0.0, 1.0) * (1 - p * 0.7)),
+          Paint()
+            ..color = _tear.withValues(
+              alpha: sweat.clamp(0.0, 1.0) * (1 - p * 0.7),
+            ),
         );
       }
     }
@@ -1571,11 +1684,22 @@ class _GhostPainter extends CustomPainter {
     }
   }
 
-  void _text(Canvas canvas, String text, Offset at, double size, Color color, {double angle = 0}) {
+  void _text(
+    Canvas canvas,
+    String text,
+    Offset at,
+    double size,
+    Color color, {
+    double angle = 0,
+  }) {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: size, fontWeight: FontWeight.w900, color: color),
+        style: TextStyle(
+          fontSize: size,
+          fontWeight: FontWeight.w900,
+          color: color,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

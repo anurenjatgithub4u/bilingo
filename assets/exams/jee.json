@@ -1,0 +1,7637 @@
+[
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the mass percentage of oxygen in water?",
+"options": [
+"About 88.9%",
+"About 11.1%",
+"50%",
+"About 66.7%"
+],
+"answer": 0,
+"explanation": "16/18 × 100.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the molarity of pure water?",
+"options": [
+"About 55.5 M",
+"1 M",
+"18 M",
+"100 M"
+],
+"answer": 0,
+"explanation": "1000 g/L ÷ 18 g/mol.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many grams of oxygen are needed to burn 16 g of methane completely?",
+"options": [
+"64 g",
+"32 g",
+"16 g",
+"48 g"
+],
+"answer": 0,
+"explanation": "CH4 + 2O2 → CO2 + 2H2O: 1 mol CH4 needs 2 mol O2.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the limiting reagent when 2 mol H2 react with 2 mol O2 to form water?",
+"options": [
+"H2",
+"O2",
+"Neither",
+"Both"
+],
+"answer": 0,
+"explanation": "2H2 + O2: 2 mol H2 needs only 1 mol O2.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "The equivalent weight of H2SO4 (M = 98) in a reaction where both H+ are replaced is what?",
+"options": [
+"49",
+"98",
+"196",
+"32.7"
+],
+"answer": 0,
+"explanation": "M / basicity.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What volume of 0.1 M HCl neutralises 20 mL of 0.2 M NaOH?",
+"options": [
+"40 mL",
+"20 mL",
+"10 mL",
+"80 mL"
+],
+"answer": 0,
+"explanation": "M1V1 = M2V2.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the mole fraction of solute in a solution of 1 mol urea in 9 mol water?",
+"options": [
+"0.1",
+"0.9",
+"0.11",
+"1"
+],
+"answer": 0,
+"explanation": "1/(1 + 9).",
+"topic": "chemistry:basic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "How many orbitals are in the subshell with l = 2?",
+"options": [
+"5",
+"3",
+"7",
+"1"
+],
+"answer": 0,
+"explanation": "2l + 1.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the energy ratio of the first and second Bohr orbits of hydrogen (E1 : E2)?",
+"options": [
+"4 : 1",
+"1 : 4",
+"2 : 1",
+"1 : 2"
+],
+"answer": 0,
+"explanation": "En ∝ −1/n², so E1 = 4 × E2 in magnitude.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many spectral lines appear when an electron falls from n = 4 to n = 1 (all transitions)?",
+"options": [
+"6",
+"3",
+"4",
+"10"
+],
+"answer": 0,
+"explanation": "n(n − 1)/2.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the spin-only magnetic moment of Mn2+ (Z = 25)?",
+"options": [
+"About 5.92 BM",
+"About 4.90 BM",
+"About 3.87 BM",
+"0 BM"
+],
+"answer": 0,
+"explanation": "Five unpaired electrons: √(5 × 7).",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the spin-only magnetic moment of a species with 3 unpaired electrons?",
+"options": [
+"√15 BM ≈ 3.87 BM",
+"√3 BM",
+"√8 BM",
+"√24 BM"
+],
+"answer": 0,
+"explanation": "√(n(n + 2)).",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which orbital is filled after 4s according to the Aufbau principle?",
+"options": [
+"3d",
+"4p",
+"4d",
+"5s"
+],
+"answer": 0,
+"explanation": "The n + l rule.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does Heisenberg's uncertainty principle state?",
+"options": [
+"Position and momentum cannot both be known exactly at once",
+"Electrons have fixed orbits",
+"Energy is quantised",
+"Two electrons differ in spin"
+],
+"answer": 0,
+"explanation": "Δx Δp ≥ h/4π.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which period of the periodic table contains the lanthanoids?",
+"options": [
+"6",
+"5",
+"7",
+"4"
+],
+"answer": 0,
+"explanation": "They follow lanthanum.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which has the larger ionic radius: Na+ or Mg2+?",
+"options": [
+"Na+",
+"Mg2+",
+"Both equal",
+"Cannot say"
+],
+"answer": 0,
+"explanation": "Isoelectronic; Mg2+ has higher nuclear charge.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which oxide is amphoteric?",
+"options": [
+"Al2O3",
+"Na2O",
+"SO3",
+"CaO"
+],
+"answer": 0,
+"explanation": "It reacts with both acids and bases.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why does the second ionisation enthalpy of sodium jump sharply?",
+"options": [
+"The second electron comes from a stable noble-gas core",
+"Sodium is a metal",
+"Sodium has low density",
+"Nuclear charge decreases"
+],
+"answer": 0,
+"explanation": "Na+ has a neon configuration.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the diagonal relationship?",
+"options": [
+"Similar properties between some diagonal elements like Li and Mg",
+"Elements in the same group",
+"Elements in the same period",
+"Isotopes"
+],
+"answer": 0,
+"explanation": "Similar charge-to-size ratio.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of carbon in CO2?",
+"options": [
+"sp",
+"sp2",
+"sp3",
+"dsp2"
+],
+"answer": 0,
+"explanation": "Linear molecule.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the shape of ClF3?",
+"options": [
+"T-shaped",
+"Trigonal planar",
+"Pyramidal",
+"See-saw"
+],
+"answer": 0,
+"explanation": "sp3d with two lone pairs.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the shape of SF4?",
+"options": [
+"See-saw",
+"Tetrahedral",
+"Square planar",
+"Octahedral"
+],
+"answer": 0,
+"explanation": "sp3d with one lone pair.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the shape of I3-?",
+"options": [
+"Linear",
+"Bent",
+"Trigonal planar",
+"T-shaped"
+],
+"answer": 0,
+"explanation": "sp3d with three lone pairs on central iodine.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which species is diamagnetic?",
+"options": [
+"N2",
+"O2",
+"O2-",
+"B2"
+],
+"answer": 0,
+"explanation": "N2 has all electrons paired in MO theory.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the bond order of N2?",
+"options": [
+"3",
+"2",
+"2.5",
+"1"
+],
+"answer": 0,
+"explanation": "(10 − 4)/2.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which has the highest bond angle?",
+"options": [
+"BeCl2",
+"BF3",
+"CH4",
+"H2O"
+],
+"answer": 0,
+"explanation": "Linear: 180°.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Arrange in increasing bond angle: H2O, NH3, CH4.",
+"options": [
+"H2O < NH3 < CH4",
+"CH4 < NH3 < H2O",
+"NH3 < H2O < CH4",
+"All equal"
+],
+"answer": 0,
+"explanation": "More lone pairs compress angles.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which compound has intramolecular hydrogen bonding?",
+"options": [
+"o-Nitrophenol",
+"p-Nitrophenol",
+"Water",
+"Ethanol"
+],
+"answer": 0,
+"explanation": "Groups are close in the ortho position.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the formal charge on the central oxygen in O3?",
+"options": [
+"+1",
+"0",
+"−1",
+"+2"
+],
+"answer": 0,
+"explanation": "It forms three bonds and has one lone pair.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "For which reaction is ΔH = ΔU?",
+"options": [
+"H2(g) + Cl2(g) → 2HCl(g)",
+"N2 + 3H2 → 2NH3",
+"PCl5 → PCl3 + Cl2",
+"2H2 + O2 → 2H2O(l)"
+],
+"answer": 0,
+"explanation": "Δn(gas) = 0.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A reaction has ΔH = −ve and ΔS = −ve. When is it spontaneous?",
+"options": [
+"At low temperatures",
+"At high temperatures",
+"At all temperatures",
+"Never"
+],
+"answer": 0,
+"explanation": "ΔG = ΔH − TΔS is negative only when T is small.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A reaction has ΔH = +ve and ΔS = +ve. When is it spontaneous?",
+"options": [
+"At high temperatures",
+"At low temperatures",
+"Always",
+"Never"
+],
+"answer": 0,
+"explanation": "TΔS must exceed ΔH.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the standard enthalpy of formation of an element in its standard state?",
+"options": [
+"Zero",
+"Positive",
+"Negative",
+"Depends on the element"
+],
+"answer": 0,
+"explanation": "By definition.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the relation between ΔH and ΔU for gases?",
+"options": [
+"ΔH = ΔU + ΔnRT",
+"ΔH = ΔU − ΔnRT",
+"ΔH = ΔU",
+"ΔH = ΔnRT"
+],
+"answer": 0,
+"explanation": "Δn is the change in gas moles.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the entropy change in a reversible adiabatic process?",
+"options": [
+"Zero",
+"Positive",
+"Negative",
+"Infinite"
+],
+"answer": 0,
+"explanation": "It is isentropic.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "For the reaction N2 + 3H2 ⇌ 2NH3, what is Δn?",
+"options": [
+"−2",
+"2",
+"−1",
+"4"
+],
+"answer": 0,
+"explanation": "2 − 4.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the pH of 0.001 M NaOH?",
+"options": [
+"11",
+"3",
+"10",
+"12"
+],
+"answer": 0,
+"explanation": "pOH = 3, so pH = 14 − 3.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the pH of a buffer when [salt] = [acid] and pKa = 4.76?",
+"options": [
+"4.76",
+"7",
+"9.24",
+"2.38"
+],
+"answer": 0,
+"explanation": "Henderson equation: pH = pKa + log(salt/acid).",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "The solubility product of AgCl is 1 × 10^-10. What is its solubility in mol/L?",
+"options": [
+"1 × 10^-5",
+"1 × 10^-10",
+"1 × 10^-20",
+"2 × 10^-5"
+],
+"answer": 0,
+"explanation": "s = √Ksp.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the relation between Ksp and solubility s for CaF2?",
+"options": [
+"Ksp = 4s³",
+"Ksp = s²",
+"Ksp = 2s³",
+"Ksp = 27s⁴"
+],
+"answer": 0,
+"explanation": "[Ca2+] = s, [F-] = 2s.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Adding NaCl to a saturated AgCl solution lowers AgCl's solubility. This is called what?",
+"options": [
+"Common ion effect",
+"Salt hydrolysis",
+"Buffer action",
+"Le Chatelier's failure"
+],
+"answer": 0,
+"explanation": "Extra Cl- pushes equilibrium back.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which salt gives an acidic solution in water?",
+"options": [
+"NH4Cl",
+"NaCl",
+"CH3COONa",
+"Na2CO3"
+],
+"answer": 0,
+"explanation": "Salt of a strong acid and weak base.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the pKa + pKb of a conjugate acid–base pair at 25 °C?",
+"options": [
+"14",
+"7",
+"1",
+"0"
+],
+"answer": 0,
+"explanation": "Ka × Kb = Kw.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the n-factor of KMnO4 in acidic medium?",
+"options": [
+"5",
+"3",
+"1",
+"7"
+],
+"answer": 0,
+"explanation": "Mn goes from +7 to +2.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the n-factor of KMnO4 in neutral or weakly basic medium?",
+"options": [
+"3",
+"5",
+"1",
+"2"
+],
+"answer": 0,
+"explanation": "Mn goes from +7 to +4 (MnO2).",
+"topic": "chemistry:redox"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In which compound does oxygen have a positive oxidation state?",
+"options": [
+"OF2",
+"H2O2",
+"H2O",
+"Na2O"
+],
+"answer": 0,
+"explanation": "F is more electronegative: O is +2.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the oxidation number of oxygen in H2O2?",
+"options": [
+"−1",
+"−2",
+"0",
+"+1"
+],
+"answer": 0,
+"explanation": "Peroxides have O–O bonds.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is a disproportionation reaction?",
+"options": [
+"One species is both oxidised and reduced",
+"Two species exchange electrons",
+"A reaction with oxygen",
+"A decomposition with heat only"
+],
+"answer": 0,
+"explanation": "E.g. 2H2O2 → 2H2O + O2.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which boron compound has three-centre two-electron bonds?",
+"options": [
+"Diborane (B2H6)",
+"Boric acid",
+"Borax",
+"BF3"
+],
+"answer": 0,
+"explanation": "Banana bonds bridge the two borons.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why is boric acid a weak monobasic acid?",
+"options": [
+"It accepts OH- from water rather than donating H+",
+"It donates three protons",
+"It is a strong acid",
+"It is a base"
+],
+"answer": 0,
+"explanation": "B(OH)3 + H2O → [B(OH)4]- + H+.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which allotrope of phosphorus is most reactive?",
+"options": [
+"White phosphorus",
+"Red phosphorus",
+"Black phosphorus",
+"All equally"
+],
+"answer": 0,
+"explanation": "It has strained P4 tetrahedra.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the basicity of H3PO3 (phosphorous acid)?",
+"options": [
+"2",
+"3",
+"1",
+"0"
+],
+"answer": 0,
+"explanation": "One H is bonded directly to P.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the basicity of H3PO2 (hypophosphorous acid)?",
+"options": [
+"1",
+"2",
+"3",
+"0"
+],
+"answer": 0,
+"explanation": "Two H atoms are bonded to P.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the order of acidic strength of hydrogen halides?",
+"options": [
+"HF < HCl < HBr < HI",
+"HI < HBr < HCl < HF",
+"HCl < HF < HBr < HI",
+"All equal"
+],
+"answer": 0,
+"explanation": "Bond strength decreases down the group.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the order of thermal stability of group 15 hydrides?",
+"options": [
+"NH3 > PH3 > AsH3 > SbH3",
+"SbH3 > AsH3 > PH3 > NH3",
+"PH3 > NH3 > AsH3",
+"All equal"
+],
+"answer": 0,
+"explanation": "Bond strength falls down the group.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which noble gas forms the most compounds?",
+"options": [
+"Xenon",
+"Helium",
+"Neon",
+"Argon"
+],
+"answer": 0,
+"explanation": "Its low ionisation energy allows bonding with F and O.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the oxidation state of sulphur in H2S2O8 (peroxodisulphuric acid)?",
+"options": [
+"+6",
+"+7",
+"+8",
+"+5"
+],
+"answer": 0,
+"explanation": "The peroxide O atoms are −1.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does the brown ring test detect?",
+"options": [
+"Nitrate ions",
+"Sulphate ions",
+"Chloride ions",
+"Carbonate ions"
+],
+"answer": 0,
+"explanation": "A brown [Fe(H2O)5NO]2+ complex forms.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the structure of solid PCl5?",
+"options": [
+"[PCl4]+ [PCl6]-",
+"PCl5 molecules only",
+"P2Cl10",
+"[PCl3]2+ [Cl]2-"
+],
+"answer": 0,
+"explanation": "Ionic in the solid state.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which oxidation state of manganese is most common and stable in water?",
+"options": [
+"+2",
+"+7",
+"+4",
+"+6"
+],
+"answer": 0,
+"explanation": "Mn2+ has a half-filled d subshell.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the colour of K2Cr2O7 solution?",
+"options": [
+"Orange",
+"Yellow",
+"Green",
+"Purple"
+],
+"answer": 0,
+"explanation": "Chromate is yellow; they interconvert with pH.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In basic solution, dichromate changes to which ion?",
+"options": [
+"Chromate (CrO4 2-)",
+"Cr3+",
+"CrO3",
+"Cr2+"
+],
+"answer": 0,
+"explanation": "Cr2O7 2- + 2OH- → 2CrO4 2- + H2O.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which ion is colourless in water?",
+"options": [
+"Sc3+",
+"Ti3+",
+"Cu2+",
+"Ni2+"
+],
+"answer": 0,
+"explanation": "Sc3+ has no d electrons.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which ion is colourless: Cu+ or Cu2+?",
+"options": [
+"Cu+",
+"Cu2+",
+"Both coloured",
+"Both colourless"
+],
+"answer": 0,
+"explanation": "Cu+ is d10.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the common oxidation state of lanthanoids?",
+"options": [
+"+3",
+"+2",
+"+4",
+"+1"
+],
+"answer": 0,
+"explanation": "Some show +2 and +4 as well.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why do transition metals have high melting points?",
+"options": [
+"Strong metallic bonding involving d electrons",
+"They are light",
+"They have filled shells",
+"They are covalent networks"
+],
+"answer": 0,
+"explanation": "More unpaired d electrons strengthen bonding.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why are transition metals good catalysts?",
+"options": [
+"Variable oxidation states and ability to form complexes",
+"They are cheap",
+"They are inert",
+"They are soft"
+],
+"answer": 0,
+"explanation": "E.g. Fe in Haber, V2O5 in Contact process.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of Ni in [Ni(CN)4]2-?",
+"options": [
+"dsp2",
+"sp3",
+"d2sp3",
+"sp3d2"
+],
+"answer": 0,
+"explanation": "Square planar; CN- is a strong-field ligand.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of Ni in [NiCl4]2-?",
+"options": [
+"sp3",
+"dsp2",
+"d2sp3",
+"sp3d2"
+],
+"answer": 0,
+"explanation": "Tetrahedral and paramagnetic.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the geometry of [Ni(CO)4]?",
+"options": [
+"Tetrahedral",
+"Square planar",
+"Octahedral",
+"Linear"
+],
+"answer": 0,
+"explanation": "Ni(0), sp3.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is the correct order in the spectrochemical series?",
+"options": [
+"I- < Cl- < H2O < NH3 < CN-",
+"CN- < NH3 < H2O < Cl- < I-",
+"H2O < I- < CN-",
+"NH3 < I- < Cl-"
+],
+"answer": 0,
+"explanation": "Ligands that split d orbitals more come later.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many geometrical isomers does [Pt(NH3)2Cl2] have?",
+"options": [
+"2",
+"1",
+"3",
+"4"
+],
+"answer": 0,
+"explanation": "Cis and trans forms.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the EAN (effective atomic number) of iron in K4[Fe(CN)6]?",
+"options": [
+"36",
+"26",
+"24",
+"30"
+],
+"answer": 0,
+"explanation": "Fe2+ has 24 electrons + 12 from six CN-.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which complex is low-spin?",
+"options": [
+"[Fe(CN)6]4-",
+"[FeF6]3-",
+"[CoF6]3-",
+"[Fe(H2O)6]2+"
+],
+"answer": 0,
+"explanation": "CN- is a strong-field ligand.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the CFSE of a d6 low-spin octahedral complex (in Δo)?",
+"options": [
+"−2.4 Δo",
+"−0.4 Δo",
+"0",
+"−1.2 Δo"
+],
+"answer": 0,
+"explanation": "Six electrons in t2g: 6 × (−0.4).",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which type of isomerism is shown by [Co(NH3)5Br]SO4 and [Co(NH3)5SO4]Br?",
+"options": [
+"Ionisation isomerism",
+"Linkage isomerism",
+"Geometrical isomerism",
+"Optical isomerism"
+],
+"answer": 0,
+"explanation": "They give different ions in solution.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the order of stability of carbanions?",
+"options": [
+"CH3- > 1° > 2° > 3°",
+"3° > 2° > 1° > CH3-",
+"All equal",
+"2° > 1° > 3°"
+],
+"answer": 0,
+"explanation": "Alkyl groups destabilise negative charge.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which effect explains why chloroacetic acid is stronger than acetic acid?",
+"options": [
+"The −I effect of chlorine",
+"The +I effect of chlorine",
+"Resonance",
+"Hyperconjugation"
+],
+"answer": 0,
+"explanation": "It stabilises the carboxylate ion.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is the strongest acid?",
+"options": [
+"Trifluoroacetic acid",
+"Acetic acid",
+"Chloroacetic acid",
+"Formic acid"
+],
+"answer": 0,
+"explanation": "Three F atoms have strong −I effect.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is more acidic: phenol or ethanol?",
+"options": [
+"Phenol",
+"Ethanol",
+"Equal",
+"Neither is acidic"
+],
+"answer": 0,
+"explanation": "The phenoxide ion is resonance-stabilised.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is the most acidic among these phenols?",
+"options": [
+"p-Nitrophenol",
+"Phenol",
+"p-Cresol",
+"p-Methoxyphenol"
+],
+"answer": 0,
+"explanation": "-NO2 withdraws electrons by −R and −I.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the electrophile in the nitration of benzene?",
+"options": [
+"NO2+",
+"NO3-",
+"HNO3",
+"NO2-"
+],
+"answer": 0,
+"explanation": "Made from HNO3 with H2SO4.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which group is ortho/para directing and activating?",
+"options": [
+"-OH",
+"-NO2",
+"-COOH",
+"-CHO"
+],
+"answer": 0,
+"explanation": "It donates electrons by resonance.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Halogens on benzene are what kind of groups?",
+"options": [
+"Deactivating but ortho/para directing",
+"Activating and meta directing",
+"Activating and ortho/para directing",
+"Deactivating and meta directing"
+],
+"answer": 0,
+"explanation": "−I outweighs +R, but +R sets direction.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the IUPAC name of CH3CH(CH3)CH2CH3?",
+"options": [
+"2-Methylbutane",
+"3-Methylbutane",
+"Pentane",
+"Isopentane only"
+],
+"answer": 0,
+"explanation": "Number from the end nearer the branch.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many structural isomers does C5H12 have?",
+"options": [
+"3",
+"2",
+"4",
+"5"
+],
+"answer": 0,
+"explanation": "Pentane, isopentane and neopentane.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is aromatic by Hückel's rule?",
+"options": [
+"Cyclopentadienyl anion",
+"Cyclobutadiene",
+"Cyclooctatetraene (planar)",
+"Cyclopentadiene"
+],
+"answer": 0,
+"explanation": "It has 6 π electrons (4n + 2, n = 1).",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many stereoisomers does 2,3-dihydroxybutanedioic acid (tartaric acid) have?",
+"options": [
+"3",
+"4",
+"2",
+"1"
+],
+"answer": 0,
+"explanation": "Two enantiomers and one meso form.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is a meso compound?",
+"options": [
+"One with chiral centres but an internal plane of symmetry",
+"One with no chiral centres",
+"An enantiomer",
+"A racemic mixture"
+],
+"answer": 0,
+"explanation": "It is optically inactive.",
+"topic": "chemistry:goc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction converts an alkyne to a cis-alkene?",
+"options": [
+"H2 with Lindlar's catalyst",
+"Na in liquid NH3",
+"H2 with Ni",
+"HBr"
+],
+"answer": 0,
+"explanation": "Na/NH3 gives the trans alkene.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Ozonolysis of 2-butene gives what?",
+"options": [
+"Two molecules of ethanal",
+"Acetone",
+"Formaldehyde and propanal",
+"Butanal"
+],
+"answer": 0,
+"explanation": "The double bond splits into two C=O groups.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which alkyne is acidic enough to react with sodamide?",
+"options": [
+"Terminal alkynes",
+"Internal alkynes",
+"All alkynes",
+"None"
+],
+"answer": 0,
+"explanation": "The sp C–H is acidic.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the product of Kolbe's electrolysis of sodium acetate?",
+"options": [
+"Ethane",
+"Methane",
+"Propane",
+"Ethene"
+],
+"answer": 0,
+"explanation": "2CH3COO- → C2H6 + 2CO2.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which conformation of ethane is most stable?",
+"options": [
+"Staggered",
+"Eclipsed",
+"Skew",
+"All equal"
+],
+"answer": 0,
+"explanation": "Torsional strain is least.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which conformation of cyclohexane is most stable?",
+"options": [
+"Chair",
+"Boat",
+"Twist-boat",
+"Half-chair"
+],
+"answer": 0,
+"explanation": "It has no angle or torsional strain.",
+"topic": "chemistry:hydrocarbons"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which alkyl halide reacts fastest by SN1?",
+"options": [
+"Tertiary butyl bromide",
+"Methyl bromide",
+"Ethyl bromide",
+"n-Propyl bromide"
+],
+"answer": 0,
+"explanation": "It forms the most stable carbocation.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which alkyl halide reacts fastest by SN2?",
+"options": [
+"Methyl bromide",
+"tert-Butyl bromide",
+"Isopropyl bromide",
+"Neopentyl bromide"
+],
+"answer": 0,
+"explanation": "Least steric hindrance.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is the best leaving group?",
+"options": [
+"I-",
+"F-",
+"Cl-",
+"OH-"
+],
+"answer": 0,
+"explanation": "Weak bases leave best.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does Saytzeff's rule predict in dehydrohalogenation?",
+"options": [
+"The more substituted alkene is the major product",
+"The less substituted alkene is major",
+"Only one product forms",
+"An alkyne forms"
+],
+"answer": 0,
+"explanation": "More substituted alkenes are more stable.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction makes alkyl iodides from alkyl chlorides using NaI in acetone?",
+"options": [
+"Finkelstein reaction",
+"Swarts reaction",
+"Wurtz reaction",
+"Sandmeyer reaction"
+],
+"answer": 0,
+"explanation": "NaCl precipitates in acetone.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction converts a benzenediazonium salt to chlorobenzene using CuCl?",
+"options": [
+"Sandmeyer reaction",
+"Gattermann–Koch reaction",
+"Wurtz–Fittig reaction",
+"Reimer–Tiemann reaction"
+],
+"answer": 0,
+"explanation": "Cu(I) salts are used.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why is chlorobenzene less reactive than chloromethane to nucleophilic substitution?",
+"options": [
+"The C–Cl bond has partial double-bond character from resonance",
+"Chlorobenzene is a gas",
+"Benzene is a nucleophile",
+"Chlorine is absent"
+],
+"answer": 0,
+"explanation": "The sp2 carbon also holds the bond tighter.",
+"topic": "chemistry:haloalkanes"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the product of oxidising a secondary alcohol with PCC?",
+"options": [
+"A ketone",
+"An aldehyde",
+"A carboxylic acid",
+"An ether"
+],
+"answer": 0,
+"explanation": "Primary alcohols give aldehydes with PCC.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction makes salicylaldehyde from phenol and chloroform in base?",
+"options": [
+"Reimer–Tiemann reaction",
+"Kolbe reaction",
+"Williamson synthesis",
+"Cannizzaro reaction"
+],
+"answer": 0,
+"explanation": "Dichlorocarbene is the electrophile.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction makes salicylic acid from sodium phenoxide and CO2?",
+"options": [
+"Kolbe's reaction",
+"Reimer–Tiemann reaction",
+"Friedel–Crafts reaction",
+"Etard reaction"
+],
+"answer": 0,
+"explanation": "Done under pressure.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "The Williamson synthesis prepares what?",
+"options": [
+"Ethers",
+"Esters",
+"Aldehydes",
+"Amines"
+],
+"answer": 0,
+"explanation": "An alkoxide reacts with a primary alkyl halide.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Phenol with bromine water gives what?",
+"options": [
+"2,4,6-Tribromophenol (white precipitate)",
+"Bromobenzene",
+"o-Bromophenol only",
+"No reaction"
+],
+"answer": 0,
+"explanation": "-OH strongly activates the ring.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which alcohol gives an immediate turbidity in the Lucas test?",
+"options": [
+"2-Methylpropan-2-ol",
+"Ethanol",
+"Propan-1-ol",
+"Methanol"
+],
+"answer": 0,
+"explanation": "Tertiary alcohols form carbocations fast.",
+"topic": "chemistry:alcohols"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reagent converts a carbonyl group directly to CH2 in basic medium?",
+"options": [
+"Hydrazine and KOH (Wolff–Kishner)",
+"Zn-Hg and HCl",
+"LiAlH4",
+"NaBH4"
+],
+"answer": 0,
+"explanation": "Clemmensen uses acid.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is formed when acetone reacts with HCN?",
+"options": [
+"Acetone cyanohydrin",
+"Acetic acid",
+"Acetonitrile",
+"Propanal"
+],
+"answer": 0,
+"explanation": "Nucleophilic addition.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is more reactive towards nucleophilic addition: formaldehyde or acetone?",
+"options": [
+"Formaldehyde",
+"Acetone",
+"Equal",
+"Neither reacts"
+],
+"answer": 0,
+"explanation": "Fewer alkyl groups and less hindrance.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction makes benzaldehyde from toluene using CrO2Cl2?",
+"options": [
+"Etard reaction",
+"Rosenmund reduction",
+"Stephen reaction",
+"Gattermann reaction"
+],
+"answer": 0,
+"explanation": "Chromyl chloride oxidises the methyl group.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction reduces an acid chloride to an aldehyde with H2/Pd-BaSO4?",
+"options": [
+"Rosenmund reduction",
+"Stephen reduction",
+"Clemmensen reduction",
+"Birch reduction"
+],
+"answer": 0,
+"explanation": "The poisoned catalyst stops at the aldehyde.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does the Hell–Volhard–Zelinsky reaction do?",
+"options": [
+"Halogenates the alpha-carbon of carboxylic acids",
+"Reduces acids to alcohols",
+"Decarboxylates acids",
+"Makes esters"
+],
+"answer": 0,
+"explanation": "Uses X2 with red phosphorus.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which carboxylic acid is strongest among these?",
+"options": [
+"Formic acid",
+"Acetic acid",
+"Propanoic acid",
+"Butanoic acid"
+],
+"answer": 0,
+"explanation": "No electron-donating alkyl group.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Esterification of a carboxylic acid with an alcohol needs what?",
+"options": [
+"An acid catalyst such as conc. H2SO4",
+"A base catalyst",
+"Light",
+"No catalyst"
+],
+"answer": 0,
+"explanation": "Fischer esterification is reversible.",
+"topic": "chemistry:carbonyl"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which amine gives a foul-smelling isocyanide in the carbylamine test?",
+"options": [
+"Primary amines",
+"Secondary amines",
+"Tertiary amines",
+"All amines"
+],
+"answer": 0,
+"explanation": "With CHCl3 and alcoholic KOH.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "The Hinsberg reagent is what?",
+"options": [
+"Benzenesulphonyl chloride",
+"Acetyl chloride",
+"Nitrous acid",
+"Chloroform"
+],
+"answer": 0,
+"explanation": "It distinguishes 1°, 2° and 3° amines.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which method makes pure primary amines from alkyl halides via phthalimide?",
+"options": [
+"Gabriel phthalimide synthesis",
+"Hofmann degradation",
+"Carbylamine reaction",
+"Sandmeyer reaction"
+],
+"answer": 0,
+"explanation": "It does not work for aryl amines.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Aniline with NaNO2 and HCl at 0–5 °C gives what?",
+"options": [
+"Benzenediazonium chloride",
+"Phenol",
+"Nitrobenzene",
+"Benzylamine"
+],
+"answer": 0,
+"explanation": "Diazotisation.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Diazonium salts couple with phenol to give what?",
+"options": [
+"Azo dyes",
+"Esters",
+"Ethers",
+"Amides"
+],
+"answer": 0,
+"explanation": "E.g. p-hydroxyazobenzene, orange.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why is direct nitration of aniline a problem?",
+"options": [
+"The amino group gets oxidised and protonated, giving mixtures including meta products",
+"Aniline does not react",
+"It explodes",
+"It gives only ortho product"
+],
+"answer": 0,
+"explanation": "Acetylation protects it first.",
+"topic": "chemistry:amines"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which test detects proteins?",
+"options": [
+"Biuret test",
+"Molisch test",
+"Iodine test",
+"Benedict's test"
+],
+"answer": 0,
+"explanation": "A violet colour forms.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is a non-reducing sugar?",
+"options": [
+"Sucrose",
+"Glucose",
+"Maltose",
+"Lactose"
+],
+"answer": 0,
+"explanation": "No free anomeric carbon.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the linkage in maltose?",
+"options": [
+"α-1,4 glycosidic",
+"β-1,4 glycosidic",
+"α-1,6 glycosidic",
+"β-1,2 glycosidic"
+],
+"answer": 0,
+"explanation": "Two α-glucose units.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Glucose pentaacetate does not react with hydroxylamine. What does this show?",
+"options": [
+"Glucose exists mostly in a cyclic form",
+"Glucose has no -OH groups",
+"Glucose is a ketone",
+"Glucose has six -OH groups"
+],
+"answer": 0,
+"explanation": "No free -CHO in the ring form.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which amino acid is not optically active?",
+"options": [
+"Glycine",
+"Alanine",
+"Valine",
+"Leucine"
+],
+"answer": 0,
+"explanation": "Its alpha-carbon has two H atoms.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What are zwitterions?",
+"options": [
+"Molecules with both a positive and negative charge",
+"Ions with two positive charges",
+"Neutral molecules",
+"Free radicals"
+],
+"answer": 0,
+"explanation": "Amino acids exist as zwitterions at their isoelectric point.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the relative lowering of vapour pressure equal to?",
+"options": [
+"Mole fraction of the solute",
+"Molality",
+"Molarity",
+"Mole fraction of solvent"
+],
+"answer": 0,
+"explanation": "Raoult's law for a non-volatile solute.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the elevation in boiling point of a 1 molal non-electrolyte aqueous solution (Kb = 0.52 K kg/mol)?",
+"options": [
+"0.52 K",
+"1.86 K",
+"1 K",
+"0.26 K"
+],
+"answer": 0,
+"explanation": "ΔTb = Kb × m.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which solution has the highest boiling point?",
+"options": [
+"0.1 M Al2(SO4)3",
+"0.1 M NaCl",
+"0.1 M glucose",
+"0.1 M urea"
+],
+"answer": 0,
+"explanation": "It gives 5 ions (i = 5).",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A solution showing positive deviation from Raoult's law has what?",
+"options": [
+"Weaker solute–solvent interactions and a minimum-boiling azeotrope",
+"Stronger interactions",
+"No deviation",
+"A maximum-boiling azeotrope"
+],
+"answer": 0,
+"explanation": "E.g. ethanol + water.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is osmotic pressure given by?",
+"options": [
+"π = iCRT",
+"π = CR/T",
+"π = iC/RT",
+"π = RT/C"
+],
+"answer": 0,
+"explanation": "van 't Hoff equation.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What happens in reverse osmosis?",
+"options": [
+"Solvent is forced from concentrated to dilute side by pressure",
+"Solute moves to dilute side",
+"Solvent moves from dilute to concentrated freely",
+"Nothing moves"
+],
+"answer": 0,
+"explanation": "Used in water purification.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is E°cell for the Daniell cell (Zn/Cu)? Given E°(Zn2+/Zn) = −0.76 V, E°(Cu2+/Cu) = +0.34 V.",
+"options": [
+"1.10 V",
+"0.42 V",
+"−1.10 V",
+"0.76 V"
+],
+"answer": 0,
+"explanation": "E°cathode − E°anode.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How much charge deposits 1 mol of Cu from Cu2+?",
+"options": [
+"2 F",
+"1 F",
+"0.5 F",
+"4 F"
+],
+"answer": 0,
+"explanation": "Each Cu2+ needs 2 electrons.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How does the molar conductivity of a strong electrolyte change on dilution?",
+"options": [
+"It increases slightly",
+"It decreases",
+"It stays constant",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "Interionic attraction falls.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does Kohlrausch's law help find?",
+"options": [
+"Limiting molar conductivity of weak electrolytes",
+"Cell emf",
+"Rate constants",
+"Osmotic pressure"
+],
+"answer": 0,
+"explanation": "From individual ion conductivities.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In the electrolysis of aqueous NaCl, what forms at the cathode?",
+"options": [
+"Hydrogen gas",
+"Sodium metal",
+"Chlorine gas",
+"Oxygen gas"
+],
+"answer": 0,
+"explanation": "Water is reduced more easily than Na+.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is used in a lead–acid battery as electrolyte?",
+"options": [
+"Dilute sulphuric acid",
+"Hydrochloric acid",
+"KOH",
+"NaCl"
+],
+"answer": 0,
+"explanation": "About 38% H2SO4.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Rusting of iron is what kind of process?",
+"options": [
+"Electrochemical",
+"Purely chemical without electrons",
+"Physical",
+"Nuclear"
+],
+"answer": 0,
+"explanation": "Iron acts as an anode, oxygen is reduced.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "For a zero-order reaction, how does half-life depend on initial concentration?",
+"options": [
+"Directly proportional",
+"Inversely proportional",
+"Independent",
+"Proportional to the square"
+],
+"answer": 0,
+"explanation": "t½ = [A]₀/2k.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the order of a reaction whose rate constant has units mol⁻¹ L s⁻¹?",
+"options": [
+"Second order",
+"First order",
+"Zero order",
+"Third order"
+],
+"answer": 0,
+"explanation": "(mol/L)^(1−n) s⁻¹.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "By the rule of thumb, how much does rate increase for a 10 °C rise?",
+"options": [
+"About 2 to 3 times",
+"About 10 times",
+"No change",
+"About 100 times"
+],
+"answer": 0,
+"explanation": "Temperature coefficient.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is a pseudo-first-order reaction?",
+"options": [
+"A higher-order reaction behaving as first order because one reactant is in large excess",
+"A reaction with no order",
+"A zero-order reaction",
+"A reversible reaction"
+],
+"answer": 0,
+"explanation": "E.g. acid hydrolysis of an ester in water.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the molecularity of an elementary reaction?",
+"options": [
+"The number of species colliding in that step",
+"The sum of exponents in the rate law always",
+"Always 1",
+"A fraction"
+],
+"answer": 0,
+"explanation": "It must be a whole number.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A first-order reaction is 75% complete in 30 min. What is its half-life?",
+"options": [
+"15 min",
+"30 min",
+"7.5 min",
+"60 min"
+],
+"answer": 0,
+"explanation": "75% means two half-lives.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which cation gives a blue-green flame?",
+"options": [
+"Copper",
+"Calcium",
+"Barium",
+"Strontium"
+],
+"answer": 0,
+"explanation": "Barium gives apple-green.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reagent identifies Fe3+ with a blood-red colour?",
+"options": [
+"Potassium thiocyanate",
+"Potassium ferrocyanide only",
+"Nessler's reagent",
+"Dimethylglyoxime"
+],
+"answer": 0,
+"explanation": "Forms [Fe(SCN)]2+.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Dimethylglyoxime gives a red precipitate with which ion?",
+"options": [
+"Ni2+",
+"Co2+",
+"Fe2+",
+"Cu2+"
+],
+"answer": 0,
+"explanation": "A standard test for nickel.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Nessler's reagent is used to detect what?",
+"options": [
+"Ammonium ions",
+"Chloride ions",
+"Sulphate ions",
+"Nitrate ions"
+],
+"answer": 0,
+"explanation": "A brown precipitate forms.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which indicator is suitable for titrating a strong acid with a weak base?",
+"options": [
+"Methyl orange",
+"Phenolphthalein",
+"Litmus only",
+"None"
+],
+"answer": 0,
+"explanation": "The end point is acidic.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which indicator is used for titrating a weak acid with a strong base?",
+"options": [
+"Phenolphthalein",
+"Methyl orange",
+"Methyl red only",
+"Starch"
+],
+"answer": 0,
+"explanation": "The end point is basic.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In iodometric titration, which indicator is used?",
+"options": [
+"Starch",
+"Phenolphthalein",
+"Methyl orange",
+"Litmus"
+],
+"answer": 0,
+"explanation": "It turns blue-black with iodine.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In KMnO4 titrations, why is no indicator needed?",
+"options": [
+"KMnO4 acts as a self-indicator",
+"It is colourless",
+"An indicator would explode",
+"The solution is acidic"
+],
+"answer": 0,
+"explanation": "The first excess drop turns the solution pink.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which group reagent precipitates group II cations in salt analysis?",
+"options": [
+"H2S in acidic medium",
+"HCl",
+"NH4OH with NH4Cl",
+"(NH4)2CO3"
+],
+"answer": 0,
+"explanation": "E.g. Cu2+, Pb2+ as sulphides.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Lassaigne's test detects which elements in organic compounds?",
+"options": [
+"Nitrogen, sulphur and halogens",
+"Carbon and hydrogen",
+"Oxygen only",
+"Metals"
+],
+"answer": 0,
+"explanation": "By fusing with sodium.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In Lassaigne's test, a Prussian blue colour shows what?",
+"options": [
+"Nitrogen",
+"Sulphur",
+"Chlorine",
+"Phosphorus"
+],
+"answer": 0,
+"explanation": "From sodium cyanide formed during fusion.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the value of 5! ?",
+"options": [
+"120",
+"60",
+"25",
+"720"
+],
+"answer": 0,
+"explanation": "5 × 4 × 3 × 2 × 1.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the slope of a line parallel to the x-axis?",
+"options": [
+"0",
+"1",
+"Undefined",
+"−1"
+],
+"answer": 0,
+"explanation": "It is horizontal.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the derivative of a constant?",
+"options": [
+"0",
+"1",
+"The constant itself",
+"Undefined"
+],
+"answer": 0,
+"explanation": "Constants do not change.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is cos 0°?",
+"options": [
+"1",
+"0",
+"−1",
+"1/2"
+],
+"answer": 0,
+"explanation": "A standard value.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the value of log 1 (any base)?",
+"options": [
+"0",
+"1",
+"Undefined",
+"10"
+],
+"answer": 0,
+"explanation": "Any base to the power 0 is 1.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the sum of interior angles of a triangle?",
+"options": [
+"180°",
+"360°",
+"90°",
+"270°"
+],
+"answer": 0,
+"explanation": "A basic geometry fact.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the equation of a circle with centre at the origin and radius 3?",
+"options": [
+"x² + y² = 9",
+"x² + y² = 3",
+"x + y = 3",
+"x² − y² = 9"
+],
+"answer": 0,
+"explanation": "x² + y² = r².",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the value of tan 45°?",
+"options": [
+"1",
+"0",
+"√3",
+"1/√3"
+],
+"answer": 0,
+"explanation": "sin and cos are equal at 45°.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ⁶P₂?",
+"options": [
+"30",
+"15",
+"12",
+"36"
+],
+"answer": 0,
+"explanation": "6 × 5.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ∫ 2x dx?",
+"options": [
+"x² + C",
+"2x² + C",
+"x + C",
+"2 + C"
+],
+"answer": 0,
+"explanation": "Reverse of d/dx (x²).",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the determinant of the 2×2 identity matrix?",
+"options": [
+"1",
+"0",
+"2",
+"−1"
+],
+"answer": 0,
+"explanation": "Product of the diagonal.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the sum of the first 10 odd numbers?",
+"options": [
+"100",
+"50",
+"55",
+"110"
+],
+"answer": 0,
+"explanation": "n² for the first n odd numbers.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the angle between the vectors i and j?",
+"options": [
+"90°",
+"0°",
+"45°",
+"180°"
+],
+"answer": 0,
+"explanation": "They are perpendicular unit vectors.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If sin θ = 3/5 and θ is acute, what is cos θ?",
+"options": [
+"4/5",
+"3/4",
+"5/3",
+"5/4"
+],
+"answer": 0,
+"explanation": "cos θ = √(1 − 9/25).",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the derivative of cos x?",
+"options": [
+"−sin x",
+"sin x",
+"−cos x",
+"tan x"
+],
+"answer": 0,
+"explanation": "A standard result.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the value of i³?",
+"options": [
+"−i",
+"i",
+"1",
+"−1"
+],
+"answer": 0,
+"explanation": "i² × i.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the mode of 2, 3, 3, 5, 7, 3, 2?",
+"options": [
+"3",
+"2",
+"5",
+"7"
+],
+"answer": 0,
+"explanation": "3 appears most often.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the x-intercept of the line 2x + 3y = 6?",
+"options": [
+"3",
+"2",
+"6",
+"−3"
+],
+"answer": 0,
+"explanation": "Put y = 0.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the probability of an impossible event?",
+"options": [
+"0",
+"1",
+"1/2",
+"−1"
+],
+"answer": 0,
+"explanation": "Probabilities lie between 0 and 1.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is lim (x→3) (2x + 1)?",
+"options": [
+"7",
+"6",
+"3",
+"1"
+],
+"answer": 0,
+"explanation": "Substitute directly.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is (a + b)² − (a − b)²?",
+"options": [
+"4ab",
+"2ab",
+"0",
+"2a² + 2b²"
+],
+"answer": 0,
+"explanation": "Expand and simplify.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the HCF of 12 and 18?",
+"options": [
+"6",
+"3",
+"36",
+"2"
+],
+"answer": 0,
+"explanation": "The largest common factor.",
+"topic": "maths:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "What is the SI unit of velocity?",
+"options": [
+"m/s",
+"m/s²",
+"km/h",
+"m"
+],
+"answer": 0,
+"explanation": "Displacement per unit time.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "What is the SI unit of momentum?",
+"options": [
+"kg m/s",
+"N",
+"J",
+"kg m/s²"
+],
+"answer": 0,
+"explanation": "p = mv.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "Which is a vector quantity?",
+"options": [
+"Velocity",
+"Speed",
+"Mass",
+"Energy"
+],
+"answer": 0,
+"explanation": "It has magnitude and direction.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "Which is a scalar quantity?",
+"options": [
+"Work",
+"Force",
+"Displacement",
+"Acceleration"
+],
+"answer": 0,
+"explanation": "Work has no direction.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "What is the SI unit of frequency?",
+"options": [
+"Hertz",
+"Second",
+"Metre",
+"Radian"
+],
+"answer": 0,
+"explanation": "1 Hz = 1 per second.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the acceleration of a body moving with constant velocity?",
+"options": [
+"Zero",
+"Constant non-zero",
+"Increasing",
+"Equal to g"
+],
+"answer": 0,
+"explanation": "No change in velocity.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A car accelerates from 0 to 20 m/s in 5 s. What is its acceleration?",
+"options": [
+"4 m/s²",
+"100 m/s²",
+"5 m/s²",
+"20 m/s²"
+],
+"answer": 0,
+"explanation": "a = Δv/t.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the weight of a 10 kg mass on Earth? (g = 10 m/s²)",
+"options": [
+"100 N",
+"10 N",
+"1 N",
+"1000 N"
+],
+"answer": 0,
+"explanation": "W = mg.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the work done in lifting 5 kg by 2 m? (g = 10)",
+"options": [
+"100 J",
+"10 J",
+"50 J",
+"20 J"
+],
+"answer": 0,
+"explanation": "W = mgh.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the resistance of a bulb drawing 2 A at 220 V?",
+"options": [
+"110 Ω",
+"440 Ω",
+"220 Ω",
+"55 Ω"
+],
+"answer": 0,
+"explanation": "R = V/I.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Two 4 Ω resistors in series give what resistance?",
+"options": [
+"8 Ω",
+"2 Ω",
+"4 Ω",
+"16 Ω"
+],
+"answer": 0,
+"explanation": "Series resistances add.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the frequency of a wave of speed 340 m/s and wavelength 2 m?",
+"options": [
+"170 Hz",
+"680 Hz",
+"342 Hz",
+"338 Hz"
+],
+"answer": 0,
+"explanation": "f = v/λ.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the period of a wave of frequency 50 Hz?",
+"options": [
+"0.02 s",
+"50 s",
+"0.5 s",
+"2 s"
+],
+"answer": 0,
+"explanation": "T = 1/f.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does a voltmeter measure?",
+"options": [
+"Potential difference",
+"Current",
+"Resistance",
+"Power"
+],
+"answer": 0,
+"explanation": "It is connected in parallel.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the image formed by a plane mirror?",
+"options": [
+"Virtual, upright and same size",
+"Real and inverted",
+"Virtual and magnified",
+"Real and diminished"
+],
+"answer": 0,
+"explanation": "Laterally inverted too.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which colour of light has the longest wavelength?",
+"options": [
+"Red",
+"Violet",
+"Blue",
+"Green"
+],
+"answer": 0,
+"explanation": "About 700 nm.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What happens to the speed of light when it enters glass from air?",
+"options": [
+"It decreases",
+"It increases",
+"It stays the same",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "Glass has a higher refractive index.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the SI unit of electric potential?",
+"options": [
+"Volt",
+"Ampere",
+"Ohm",
+"Coulomb"
+],
+"answer": 0,
+"explanation": "1 V = 1 J/C.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the energy of a photon proportional to?",
+"options": [
+"Its frequency",
+"Its wavelength",
+"Its speed",
+"Its amplitude"
+],
+"answer": 0,
+"explanation": "E = hν.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the charge of an electron?",
+"options": [
+"−1.6 × 10^-19 C",
+"+1.6 × 10^-19 C",
+"−9.1 × 10^-31 C",
+"0"
+],
+"answer": 0,
+"explanation": "The elementary charge.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the mass of an electron, approximately?",
+"options": [
+"9.1 × 10^-31 kg",
+"1.67 × 10^-27 kg",
+"1.6 × 10^-19 kg",
+"6.6 × 10^-34 kg"
+],
+"answer": 0,
+"explanation": "About 1/1836 of a proton.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the kinetic energy of a 1 kg body at 10 m/s?",
+"options": [
+"50 J",
+"100 J",
+"10 J",
+"5 J"
+],
+"answer": 0,
+"explanation": "½ × 1 × 100.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the pressure of 100 N on 2 m²?",
+"options": [
+"50 Pa",
+"200 Pa",
+"100 Pa",
+"0.02 Pa"
+],
+"answer": 0,
+"explanation": "P = F/A.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A body moving in a circle at constant speed has what?",
+"options": [
+"Changing velocity",
+"Constant velocity",
+"Zero acceleration",
+"No force on it"
+],
+"answer": 0,
+"explanation": "Direction changes continuously.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the unit of power of a lens?",
+"options": [
+"Dioptre",
+"Metre",
+"Watt",
+"Lux"
+],
+"answer": 0,
+"explanation": "1 D = 1/m.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which device converts mechanical energy into electrical energy?",
+"options": [
+"Generator",
+"Motor",
+"Transformer",
+"Battery"
+],
+"answer": 0,
+"explanation": "It works by electromagnetic induction.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which device converts electrical energy into mechanical energy?",
+"options": [
+"Electric motor",
+"Generator",
+"Dynamo",
+"Transformer"
+],
+"answer": 0,
+"explanation": "It uses the force on a current in a magnetic field.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the momentum of a body at rest?",
+"options": [
+"Zero",
+"Infinite",
+"Equal to its mass",
+"Equal to its weight"
+],
+"answer": 0,
+"explanation": "p = mv with v = 0.",
+"topic": "physics:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Chemistry",
+"prompt": "What is the atomic number of carbon?",
+"options": [
+"6",
+"12",
+"8",
+"14"
+],
+"answer": 0,
+"explanation": "Carbon has 6 protons.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Chemistry",
+"prompt": "What is the chemical formula of common salt?",
+"options": [
+"NaCl",
+"KCl",
+"Na2CO3",
+"NaOH"
+],
+"answer": 0,
+"explanation": "Sodium chloride.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Chemistry",
+"prompt": "Which gas is produced when zinc reacts with dilute HCl?",
+"options": [
+"Hydrogen",
+"Oxygen",
+"Chlorine",
+"Carbon dioxide"
+],
+"answer": 0,
+"explanation": "Zn + 2HCl → ZnCl2 + H2.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Chemistry",
+"prompt": "What is the pH of a strong acid solution likely to be?",
+"options": [
+"Less than 7",
+"Exactly 7",
+"More than 7",
+"14"
+],
+"answer": 0,
+"explanation": "Acids have pH below 7.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "How many electrons can the second shell hold?",
+"options": [
+"8",
+"2",
+"18",
+"32"
+],
+"answer": 0,
+"explanation": "2n² with n = 2.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the valency of oxygen?",
+"options": [
+"2",
+"1",
+"3",
+"4"
+],
+"answer": 0,
+"explanation": "It needs two electrons to complete its octet.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What type of bond is formed in NaCl?",
+"options": [
+"Ionic",
+"Covalent",
+"Metallic",
+"Hydrogen"
+],
+"answer": 0,
+"explanation": "Electron transfer from Na to Cl.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the formula of methane?",
+"options": [
+"CH4",
+"C2H6",
+"CH3OH",
+"C2H4"
+],
+"answer": 0,
+"explanation": "The simplest alkane.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Isotopes of an element differ in the number of what?",
+"options": [
+"Neutrons",
+"Protons",
+"Electrons",
+"Atomic number"
+],
+"answer": 0,
+"explanation": "Same Z, different mass number.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which acid is present in vinegar?",
+"options": [
+"Acetic acid",
+"Citric acid",
+"Formic acid",
+"Lactic acid"
+],
+"answer": 0,
+"explanation": "About 5–8% acetic acid.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the functional group of carboxylic acids?",
+"options": [
+"-COOH",
+"-OH",
+"-CHO",
+"-NH2"
+],
+"answer": 0,
+"explanation": "E.g. acetic acid.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of carbon in ethyne?",
+"options": [
+"sp",
+"sp2",
+"sp3",
+"dsp2"
+],
+"answer": 0,
+"explanation": "A triple bond.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "How many sigma and pi bonds are in ethene (C2H4)?",
+"options": [
+"5 sigma and 1 pi",
+"4 sigma and 2 pi",
+"6 sigma and 0 pi",
+"5 sigma and 2 pi"
+],
+"answer": 0,
+"explanation": "4 C–H, 1 C–C sigma, 1 pi.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the oxidation number of an element in its free state?",
+"options": [
+"0",
+"+1",
+"−1",
+"Depends on the element"
+],
+"answer": 0,
+"explanation": "E.g. O2, Na, Cl2.",
+"topic": "chemistry:basics"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "If A = {1, 2, 3} and B = {2, 3, 4}, what is A ∩ B?",
+"options": [
+"{2, 3}",
+"{1, 2, 3, 4}",
+"{1}",
+"{4}"
+],
+"answer": 0,
+"explanation": "Common elements.",
+"topic": "maths:sets"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "How many subsets does a set with 4 elements have?",
+"options": [
+"16",
+"8",
+"4",
+"24"
+],
+"answer": 0,
+"explanation": "2^n subsets.",
+"topic": "maths:sets"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If n(A) = 10, n(B) = 15 and n(A ∩ B) = 5, what is n(A ∪ B)?",
+"options": [
+"20",
+"25",
+"30",
+"15"
+],
+"answer": 0,
+"explanation": "n(A∪B) = 10 + 15 − 5.",
+"topic": "maths:sets"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "A relation R on {1, 2, 3} is {(1,1), (2,2), (3,3), (1,2)}. Which is it?",
+"options": [
+"Reflexive but not symmetric",
+"Symmetric only",
+"An equivalence relation",
+"Neither reflexive nor transitive"
+],
+"answer": 0,
+"explanation": "(1,2) is present but (2,1) is not.",
+"topic": "maths:sets"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "How many relations are possible from a set of 2 elements to a set of 3 elements?",
+"options": [
+"64",
+"6",
+"8",
+"32"
+],
+"answer": 0,
+"explanation": "2^(2×3) = 64.",
+"topic": "maths:sets"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the domain of f(x) = √(x − 2)?",
+"options": [
+"x ≥ 2",
+"x > 2",
+"All real x",
+"x ≤ 2"
+],
+"answer": 0,
+"explanation": "The expression under the root must be non-negative.",
+"topic": "maths:functions"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If f(x) = 2x + 3, what is f⁻¹(x)?",
+"options": [
+"(x − 3)/2",
+"(x + 3)/2",
+"2x − 3",
+"1/(2x + 3)"
+],
+"answer": 0,
+"explanation": "Swap and solve: x = 2y + 3.",
+"topic": "maths:functions"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If f(x) = x² and g(x) = x + 1, what is f(g(2))?",
+"options": [
+"9",
+"5",
+"4",
+"7"
+],
+"answer": 0,
+"explanation": "g(2) = 3, f(3) = 9.",
+"topic": "maths:functions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "How many one-one functions are there from a set of 3 elements to a set of 4 elements?",
+"options": [
+"24",
+"64",
+"12",
+"81"
+],
+"answer": 0,
+"explanation": "4 × 3 × 2.",
+"topic": "maths:functions"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the range of f(x) = sin x + cos x?",
+"options": [
+"[−√2, √2]",
+"[−1, 1]",
+"[−2, 2]",
+"[0, √2]"
+],
+"answer": 0,
+"explanation": "sin x + cos x = √2 sin(x + π/4).",
+"topic": "maths:functions"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is sin 30°?",
+"options": [
+"1/2",
+"√3/2",
+"1",
+"1/√2"
+],
+"answer": 0,
+"explanation": "A standard value.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the value of sin²θ + cos²θ?",
+"options": [
+"1",
+"0",
+"2",
+"tan θ"
+],
+"answer": 0,
+"explanation": "A Pythagorean identity.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is sin 2θ equal to?",
+"options": [
+"2 sin θ cos θ",
+"sin²θ − cos²θ",
+"2 sin θ",
+"cos²θ − sin²θ"
+],
+"answer": 0,
+"explanation": "Double-angle formula.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the period of tan x?",
+"options": [
+"π",
+"2π",
+"π/2",
+"4π"
+],
+"answer": 0,
+"explanation": "sin and cos have period 2π.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the value of cos 120°?",
+"options": [
+"−1/2",
+"1/2",
+"−√3/2",
+"√3/2"
+],
+"answer": 0,
+"explanation": "cos(180° − 60°) = −cos 60°.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the general solution of sin x = 0?",
+"options": [
+"x = nπ, n an integer",
+"x = 2nπ",
+"x = nπ/2",
+"x = (2n + 1)π/2"
+],
+"answer": 0,
+"explanation": "sin is zero at multiples of π.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the maximum value of 3 sin x + 4 cos x?",
+"options": [
+"5",
+"7",
+"4",
+"3"
+],
+"answer": 0,
+"explanation": "√(3² + 4²) = 5.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is tan 15°?",
+"options": [
+"2 − √3",
+"2 + √3",
+"√3 − 1",
+"1/√3"
+],
+"answer": 0,
+"explanation": "tan(45° − 30°).",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the principal value of sin⁻¹(−1/2)?",
+"options": [
+"−π/6",
+"7π/6",
+"−π/3",
+"5π/6"
+],
+"answer": 0,
+"explanation": "Principal range is [−π/2, π/2].",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3)?",
+"options": [
+"π",
+"π/2",
+"3π/4",
+"2π"
+],
+"answer": 0,
+"explanation": "A well-known identity.",
+"topic": "maths:trig"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is i² where i = √−1?",
+"options": [
+"−1",
+"1",
+"i",
+"0"
+],
+"answer": 0,
+"explanation": "By definition.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is i^100?",
+"options": [
+"1",
+"−1",
+"i",
+"−i"
+],
+"answer": 0,
+"explanation": "100 is a multiple of 4.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the modulus of 3 + 4i?",
+"options": [
+"5",
+"7",
+"1",
+"25"
+],
+"answer": 0,
+"explanation": "√(9 + 16).",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the conjugate of 2 − 5i?",
+"options": [
+"2 + 5i",
+"−2 + 5i",
+"−2 − 5i",
+"5 − 2i"
+],
+"answer": 0,
+"explanation": "Change the sign of the imaginary part.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the sum of the cube roots of unity?",
+"options": [
+"0",
+"1",
+"−1",
+"3"
+],
+"answer": 0,
+"explanation": "1 + ω + ω² = 0.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the argument of −1 + i (principal value)?",
+"options": [
+"3π/4",
+"π/4",
+"−π/4",
+"5π/4"
+],
+"answer": 0,
+"explanation": "It is in the second quadrant.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If z = cos θ + i sin θ, what is ∣z∣?",
+"options": [
+"1",
+"θ",
+"0",
+"2"
+],
+"answer": 0,
+"explanation": "cos² + sin² = 1.",
+"topic": "maths:complex"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the sum of roots of 2x² − 5x + 3 = 0?",
+"options": [
+"5/2",
+"−5/2",
+"3/2",
+"−3/2"
+],
+"answer": 0,
+"explanation": "−b/a.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the product of roots of x² − 7x + 12 = 0?",
+"options": [
+"12",
+"7",
+"−12",
+"−7"
+],
+"answer": 0,
+"explanation": "c/a.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "For which condition does ax² + bx + c = 0 have equal roots?",
+"options": [
+"b² = 4ac",
+"b² > 4ac",
+"b² < 4ac",
+"a = c"
+],
+"answer": 0,
+"explanation": "The discriminant is zero.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "For what value of k does x² + kx + 9 = 0 have equal roots (k > 0)?",
+"options": [
+"6",
+"3",
+"9",
+"12"
+],
+"answer": 0,
+"explanation": "k² = 36.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If α and β are roots of x² − 3x + 1 = 0, what is α² + β²?",
+"options": [
+"7",
+"9",
+"11",
+"5"
+],
+"answer": 0,
+"explanation": "(α + β)² − 2αβ = 9 − 2.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "The quadratic with roots 2 and −3 is which?",
+"options": [
+"x² + x − 6 = 0",
+"x² − x − 6 = 0",
+"x² + x + 6 = 0",
+"x² − 5x + 6 = 0"
+],
+"answer": 0,
+"explanation": "Sum −1, product −6.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "For what values of x is x² − 5x + 6 < 0?",
+"options": [
+"2 < x < 3",
+"x < 2 or x > 3",
+"x > 3",
+"x < 2"
+],
+"answer": 0,
+"explanation": "The roots are 2 and 3; the parabola is below zero between them.",
+"topic": "maths:quadratic"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "In how many ways can 5 people sit in a row?",
+"options": [
+"120",
+"25",
+"60",
+"24"
+],
+"answer": 0,
+"explanation": "5! = 120.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ⁵C₂?",
+"options": [
+"10",
+"20",
+"5",
+"15"
+],
+"answer": 0,
+"explanation": "5!/(2! 3!).",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "How many ways can a committee of 3 be chosen from 7 people?",
+"options": [
+"35",
+"210",
+"21",
+"7"
+],
+"answer": 0,
+"explanation": "⁷C₃.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "How many arrangements of the letters of 'LEVEL' are there?",
+"options": [
+"30",
+"120",
+"60",
+"20"
+],
+"answer": 0,
+"explanation": "5!/(2! 2!) = 30.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "In how many ways can 6 people sit around a round table?",
+"options": [
+"120",
+"720",
+"360",
+"60"
+],
+"answer": 0,
+"explanation": "(n − 1)!.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "How many diagonals does a hexagon have?",
+"options": [
+"9",
+"6",
+"15",
+"12"
+],
+"answer": 0,
+"explanation": "n(n − 3)/2 = 9.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "How many 3-digit numbers can be formed using digits 1–5 without repetition?",
+"options": [
+"60",
+"125",
+"10",
+"120"
+],
+"answer": 0,
+"explanation": "5 × 4 × 3.",
+"topic": "maths:pnc"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "How many terms are in the expansion of (x + y)^10?",
+"options": [
+"11",
+"10",
+"12",
+"20"
+],
+"answer": 0,
+"explanation": "n + 1 terms.",
+"topic": "maths:binomial"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the sum of binomial coefficients in (1 + x)^6?",
+"options": [
+"64",
+"32",
+"12",
+"36"
+],
+"answer": 0,
+"explanation": "Put x = 1: 2^6.",
+"topic": "maths:binomial"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the coefficient of x² in (1 + x)^5?",
+"options": [
+"10",
+"5",
+"20",
+"1"
+],
+"answer": 0,
+"explanation": "⁵C₂.",
+"topic": "maths:binomial"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the middle term's coefficient in (1 + x)^8?",
+"options": [
+"70",
+"56",
+"28",
+"8"
+],
+"answer": 0,
+"explanation": "⁸C₄.",
+"topic": "maths:binomial"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the term independent of x in (x + 1/x)^4?",
+"options": [
+"6",
+"4",
+"1",
+"12"
+],
+"answer": 0,
+"explanation": "⁴C₂ x²·x⁻² = 6.",
+"topic": "maths:binomial"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the 10th term of the AP 2, 5, 8, ...?",
+"options": [
+"29",
+"30",
+"32",
+"27"
+],
+"answer": 0,
+"explanation": "a + 9d = 2 + 27.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the sum of the first 20 natural numbers?",
+"options": [
+"210",
+"200",
+"190",
+"420"
+],
+"answer": 0,
+"explanation": "n(n + 1)/2.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the sum of the infinite GP 1 + 1/2 + 1/4 + ...?",
+"options": [
+"2",
+"1",
+"1.5",
+"Infinite"
+],
+"answer": 0,
+"explanation": "a/(1 − r) = 1/(1/2).",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the 5th term of the GP 3, 6, 12, ...?",
+"options": [
+"48",
+"24",
+"96",
+"36"
+],
+"answer": 0,
+"explanation": "3 × 2⁴.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "For two positive numbers, how do the AM and GM compare?",
+"options": [
+"AM ≥ GM",
+"AM ≤ GM",
+"AM = GM always",
+"No fixed relation"
+],
+"answer": 0,
+"explanation": "Equality holds only when the numbers are equal.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the sum of squares of the first n natural numbers?",
+"options": [
+"n(n + 1)(2n + 1)/6",
+"n(n + 1)/2",
+"[n(n + 1)/2]²",
+"n²(n + 1)/2"
+],
+"answer": 0,
+"explanation": "For n = 3: 1 + 4 + 9 = 14.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the sum of cubes of the first 10 natural numbers?",
+"options": [
+"3025",
+"385",
+"55",
+"1000"
+],
+"answer": 0,
+"explanation": "(10 × 11 / 2)² = 55².",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If a, b, c are in AP and also in GP, what must be true?",
+"options": [
+"a = b = c",
+"a + c = b",
+"b = 0",
+"ac = 1"
+],
+"answer": 0,
+"explanation": "Only a constant sequence is both.",
+"topic": "maths:sequences"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the slope of the line 3x + 4y = 12?",
+"options": [
+"−3/4",
+"3/4",
+"−4/3",
+"4/3"
+],
+"answer": 0,
+"explanation": "y = −(3/4)x + 3.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the distance between points (1, 2) and (4, 6)?",
+"options": [
+"5",
+"7",
+"25",
+"√7"
+],
+"answer": 0,
+"explanation": "√(9 + 16).",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "Two lines are perpendicular when the product of their slopes is what?",
+"options": [
+"−1",
+"1",
+"0",
+"Infinity"
+],
+"answer": 0,
+"explanation": "m1 m2 = −1.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the midpoint of (2, 4) and (6, 8)?",
+"options": [
+"(4, 6)",
+"(8, 12)",
+"(2, 2)",
+"(3, 4)"
+],
+"answer": 0,
+"explanation": "Average the coordinates.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the distance of the point (3, 4) from the line 3x + 4y − 5 = 0?",
+"options": [
+"4",
+"5",
+"3",
+"20"
+],
+"answer": 0,
+"explanation": "∣9 + 16 − 5∣/5 = 4.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the area of the triangle with vertices (0, 0), (4, 0) and (0, 3)?",
+"options": [
+"6",
+"12",
+"7",
+"3.5"
+],
+"answer": 0,
+"explanation": "½ × 4 × 3.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the distance between the parallel lines 3x + 4y = 5 and 3x + 4y = 15?",
+"options": [
+"2",
+"10",
+"5",
+"1"
+],
+"answer": 0,
+"explanation": "∣15 − 5∣/5.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the centroid of the triangle (0,0), (6,0), (0,9)?",
+"options": [
+"(2, 3)",
+"(3, 4.5)",
+"(6, 9)",
+"(2, 4)"
+],
+"answer": 0,
+"explanation": "Average of vertices.",
+"topic": "maths:straight"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the radius of the circle x² + y² − 4x − 6y + 9 = 0?",
+"options": [
+"2",
+"3",
+"4",
+"√13"
+],
+"answer": 0,
+"explanation": "Centre (2, 3); r² = 4 + 9 − 9.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the centre of the circle (x − 1)² + (y + 2)² = 25?",
+"options": [
+"(1, −2)",
+"(−1, 2)",
+"(1, 2)",
+"(5, 5)"
+],
+"answer": 0,
+"explanation": "Read off from the standard form.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the focus of the parabola y² = 8x?",
+"options": [
+"(2, 0)",
+"(8, 0)",
+"(0, 2)",
+"(4, 0)"
+],
+"answer": 0,
+"explanation": "y² = 4ax with a = 2.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the length of the latus rectum of y² = 12x?",
+"options": [
+"12",
+"3",
+"6",
+"24"
+],
+"answer": 0,
+"explanation": "4a with a = 3.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the eccentricity of the ellipse x²/25 + y²/16 = 1?",
+"options": [
+"3/5",
+"4/5",
+"5/3",
+"1/5"
+],
+"answer": 0,
+"explanation": "b² = a²(1 − e²): 16 = 25(1 − e²).",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the eccentricity of a rectangular hyperbola?",
+"options": [
+"√2",
+"1",
+"2",
+"1/√2"
+],
+"answer": 0,
+"explanation": "x² − y² = a².",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the equation of the directrix of y² = 4x?",
+"options": [
+"x = −1",
+"x = 1",
+"y = −1",
+"x = 4"
+],
+"answer": 0,
+"explanation": "x = −a with a = 1.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the eccentricity of the hyperbola x²/9 − y²/16 = 1?",
+"options": [
+"5/3",
+"4/3",
+"3/5",
+"5/4"
+],
+"answer": 0,
+"explanation": "e² = 1 + 16/9 = 25/9.",
+"topic": "maths:conics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is lim (x→0) sin x / x?",
+"options": [
+"1",
+"0",
+"Infinity",
+"Undefined"
+],
+"answer": 0,
+"explanation": "A standard limit.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is lim (x→2) (x² − 4)/(x − 2)?",
+"options": [
+"4",
+"0",
+"2",
+"Undefined"
+],
+"answer": 0,
+"explanation": "Factor: x + 2 → 4.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is lim (x→0) (eˣ − 1)/x?",
+"options": [
+"1",
+"0",
+"e",
+"Infinity"
+],
+"answer": 0,
+"explanation": "A standard limit.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is lim (x→∞) (1 + 1/x)^x?",
+"options": [
+"e",
+"1",
+"Infinity",
+"0"
+],
+"answer": 0,
+"explanation": "The definition of e.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is lim (x→0) (1 − cos x)/x²?",
+"options": [
+"1/2",
+"1",
+"0",
+"2"
+],
+"answer": 0,
+"explanation": "1 − cos x ≈ x²/2.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is lim (x→0) tan 3x / x?",
+"options": [
+"3",
+"1",
+"1/3",
+"0"
+],
+"answer": 0,
+"explanation": "tan 3x ≈ 3x.",
+"topic": "maths:limits"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "At x = 0, the function f(x) = ∣x∣ is what?",
+"options": [
+"Continuous but not differentiable",
+"Differentiable but not continuous",
+"Both",
+"Neither"
+],
+"answer": 0,
+"explanation": "It has a corner at 0.",
+"topic": "maths:continuity"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is d/dx (x³)?",
+"options": [
+"3x²",
+"x²",
+"3x",
+"x⁴/4"
+],
+"answer": 0,
+"explanation": "Power rule.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is d/dx (sin x)?",
+"options": [
+"cos x",
+"−cos x",
+"−sin x",
+"tan x"
+],
+"answer": 0,
+"explanation": "A standard derivative.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is d/dx (eˣ)?",
+"options": [
+"eˣ",
+"x eˣ⁻¹",
+"1",
+"e"
+],
+"answer": 0,
+"explanation": "eˣ is its own derivative.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is d/dx (ln x)?",
+"options": [
+"1/x",
+"ln x",
+"x",
+"eˣ"
+],
+"answer": 0,
+"explanation": "For x > 0.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is d/dx (x² sin x)?",
+"options": [
+"2x sin x + x² cos x",
+"2x cos x",
+"x² cos x",
+"2x sin x − x² cos x"
+],
+"answer": 0,
+"explanation": "Product rule.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is d/dx (sin(x²))?",
+"options": [
+"2x cos(x²)",
+"cos(x²)",
+"2 cos x",
+"2x sin(x²)"
+],
+"answer": 0,
+"explanation": "Chain rule.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is d/dx (tan⁻¹ x)?",
+"options": [
+"1/(1 + x²)",
+"1/√(1 − x²)",
+"−1/(1 + x²)",
+"sec² x"
+],
+"answer": 0,
+"explanation": "A standard result.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If y = xˣ, what is dy/dx?",
+"options": [
+"xˣ(1 + ln x)",
+"x · xˣ⁻¹",
+"xˣ ln x",
+"ln x"
+],
+"answer": 0,
+"explanation": "Take logs: ln y = x ln x.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the second derivative of x⁴?",
+"options": [
+"12x²",
+"4x³",
+"12x",
+"24"
+],
+"answer": 0,
+"explanation": "Differentiate twice.",
+"topic": "maths:derivatives"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the slope of the tangent to y = x² at x = 3?",
+"options": [
+"6",
+"9",
+"3",
+"2"
+],
+"answer": 0,
+"explanation": "dy/dx = 2x.",
+"topic": "maths:applications"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the minimum value of f(x) = x² − 4x + 7?",
+"options": [
+"3",
+"7",
+"4",
+"0"
+],
+"answer": 0,
+"explanation": "At x = 2: 4 − 8 + 7.",
+"topic": "maths:applications"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "On what interval is f(x) = x² decreasing?",
+"options": [
+"(−∞, 0)",
+"(0, ∞)",
+"All real x",
+"Nowhere"
+],
+"answer": 0,
+"explanation": "f'(x) = 2x < 0 for x < 0.",
+"topic": "maths:applications"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "The radius of a circle grows at 2 cm/s. How fast does its area grow when r = 5 cm?",
+"options": [
+"20π cm²/s",
+"10π cm²/s",
+"25π cm²/s",
+"4π cm²/s"
+],
+"answer": 0,
+"explanation": "dA/dt = 2πr dr/dt.",
+"topic": "maths:applications"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the maximum value of f(x) = x(10 − x)?",
+"options": [
+"25",
+"10",
+"50",
+"100"
+],
+"answer": 0,
+"explanation": "At x = 5.",
+"topic": "maths:applications"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is ∫ x² dx?",
+"options": [
+"x³/3 + C",
+"2x + C",
+"x³ + C",
+"3x² + C"
+],
+"answer": 0,
+"explanation": "Power rule.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ∫ cos x dx?",
+"options": [
+"sin x + C",
+"−sin x + C",
+"cos x + C",
+"−cos x + C"
+],
+"answer": 0,
+"explanation": "A standard integral.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ∫ 1/x dx?",
+"options": [
+"ln∣x∣ + C",
+"x⁻² + C",
+"1/x² + C",
+"eˣ + C"
+],
+"answer": 0,
+"explanation": "For x ≠ 0.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is ∫₀¹ x dx?",
+"options": [
+"1/2",
+"1",
+"2",
+"0"
+],
+"answer": 0,
+"explanation": "[x²/2] from 0 to 1.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫₀^π sin x dx?",
+"options": [
+"2",
+"0",
+"1",
+"π"
+],
+"answer": 0,
+"explanation": "[−cos x] from 0 to π.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫ eˣ (sin x + cos x) dx?",
+"options": [
+"eˣ sin x + C",
+"eˣ cos x + C",
+"eˣ + C",
+"−eˣ sin x + C"
+],
+"answer": 0,
+"explanation": "∫ eˣ [f + f'] dx = eˣ f.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫ 1/(1 + x²) dx?",
+"options": [
+"tan⁻¹ x + C",
+"ln(1 + x²) + C",
+"sin⁻¹ x + C",
+"x/(1 + x²) + C"
+],
+"answer": 0,
+"explanation": "A standard integral.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫₋₁¹ x³ dx?",
+"options": [
+"0",
+"1/2",
+"1",
+"2"
+],
+"answer": 0,
+"explanation": "An odd function over a symmetric interval.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫ x eˣ dx?",
+"options": [
+"(x − 1)eˣ + C",
+"x eˣ + C",
+"(x + 1)eˣ + C",
+"x²eˣ/2 + C"
+],
+"answer": 0,
+"explanation": "Integration by parts.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∫₀^(π/2) sin²x dx?",
+"options": [
+"π/4",
+"π/2",
+"1",
+"1/2"
+],
+"answer": 0,
+"explanation": "Using the average of sin² and cos² over this range.",
+"topic": "maths:integrals"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the area under y = x² from x = 0 to x = 3?",
+"options": [
+"9",
+"27",
+"3",
+"6"
+],
+"answer": 0,
+"explanation": "[x³/3] from 0 to 3.",
+"topic": "maths:area"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the area enclosed by the circle x² + y² = 16?",
+"options": [
+"16π",
+"8π",
+"4π",
+"64π"
+],
+"answer": 0,
+"explanation": "πr² with r = 4.",
+"topic": "maths:area"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the order of the differential equation d²y/dx² + 3 dy/dx = 0?",
+"options": [
+"2",
+"1",
+"3",
+"0"
+],
+"answer": 0,
+"explanation": "The highest derivative is second order.",
+"topic": "maths:diffeq"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the general solution of dy/dx = y?",
+"options": [
+"y = Ceˣ",
+"y = x + C",
+"y = Cx",
+"y = eˣ + C"
+],
+"answer": 0,
+"explanation": "Separate variables: dy/y = dx.",
+"topic": "maths:diffeq"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the degree of (d²y/dx²)³ + (dy/dx)² = 0?",
+"options": [
+"3",
+"2",
+"1",
+"6"
+],
+"answer": 0,
+"explanation": "The power of the highest-order derivative.",
+"topic": "maths:diffeq"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the integrating factor of dy/dx + y/x = x²?",
+"options": [
+"x",
+"1/x",
+"eˣ",
+"ln x"
+],
+"answer": 0,
+"explanation": "e^∫(1/x)dx = x.",
+"topic": "maths:diffeq"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If A is a 2×3 matrix and B is a 3×4 matrix, what is the order of AB?",
+"options": [
+"2×4",
+"3×3",
+"2×3",
+"4×2"
+],
+"answer": 0,
+"explanation": "Inner dimensions match.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the determinant of [[2, 3], [1, 4]]?",
+"options": [
+"5",
+"11",
+"8",
+"−5"
+],
+"answer": 0,
+"explanation": "2×4 − 3×1.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "A square matrix with determinant zero is called what?",
+"options": [
+"Singular",
+"Non-singular",
+"Identity",
+"Orthogonal"
+],
+"answer": 0,
+"explanation": "It has no inverse.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "For a 3×3 matrix A with ∣A∣ = 4, what is ∣2A∣?",
+"options": [
+"32",
+"8",
+"16",
+"64"
+],
+"answer": 0,
+"explanation": "∣kA∣ = kⁿ∣A∣.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If A is invertible, what is (AB)⁻¹?",
+"options": [
+"B⁻¹A⁻¹",
+"A⁻¹B⁻¹",
+"AB",
+"BA"
+],
+"answer": 0,
+"explanation": "The order reverses.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is ∣adj A∣ for a 3×3 matrix with ∣A∣ = 5?",
+"options": [
+"25",
+"5",
+"125",
+"15"
+],
+"answer": 0,
+"explanation": "∣adj A∣ = ∣A∣^(n−1).",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "For what value of k is [[1, 2], [3, k]] singular?",
+"options": [
+"6",
+"3",
+"2",
+"−6"
+],
+"answer": 0,
+"explanation": "k − 6 = 0.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "A matrix with Aᵀ = −A is called what?",
+"options": [
+"Skew-symmetric",
+"Symmetric",
+"Orthogonal",
+"Diagonal"
+],
+"answer": 0,
+"explanation": "Its diagonal entries are all zero.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the trace of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]?",
+"options": [
+"15",
+"45",
+"12",
+"0"
+],
+"answer": 0,
+"explanation": "1 + 5 + 9.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the determinant of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]?",
+"options": [
+"0",
+"1",
+"−3",
+"6"
+],
+"answer": 0,
+"explanation": "Rows are in arithmetic progression, so it is singular.",
+"topic": "maths:matrices"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the magnitude of the vector 3i + 4j?",
+"options": [
+"5",
+"7",
+"1",
+"25"
+],
+"answer": 0,
+"explanation": "√(9 + 16).",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "If a · b = 0 for non-zero vectors, what is the angle between them?",
+"options": [
+"90°",
+"0°",
+"180°",
+"45°"
+],
+"answer": 0,
+"explanation": "They are perpendicular.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is i × j?",
+"options": [
+"k",
+"−k",
+"0",
+"1"
+],
+"answer": 0,
+"explanation": "Right-handed system.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is (i + j) · (i − j)?",
+"options": [
+"0",
+"2",
+"1",
+"−1"
+],
+"answer": 0,
+"explanation": "1 − 1.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the area of the parallelogram formed by a = i and b = j?",
+"options": [
+"1",
+"2",
+"0",
+"√2"
+],
+"answer": 0,
+"explanation": "∣a × b∣ = ∣k∣ = 1.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the projection of a = 2i + 3j on b = i?",
+"options": [
+"2",
+"3",
+"√13",
+"1"
+],
+"answer": 0,
+"explanation": "(a · b)/∣b∣.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "When are three vectors coplanar?",
+"options": [
+"When their scalar triple product is zero",
+"When their dot products are zero",
+"When they are equal",
+"When their sum is zero"
+],
+"answer": 0,
+"explanation": "[a b c] = 0.",
+"topic": "maths:vectors"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the distance from the origin to the point (1, 2, 2)?",
+"options": [
+"3",
+"5",
+"9",
+"√5"
+],
+"answer": 0,
+"explanation": "√(1 + 4 + 4).",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What are the direction cosines of the line along the vector i + j + k?",
+"options": [
+"1/√3, 1/√3, 1/√3",
+"1, 1, 1",
+"1/3, 1/3, 1/3",
+"√3, √3, √3"
+],
+"answer": 0,
+"explanation": "Divide by the magnitude √3.",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the distance of the point (1, 1, 1) from the plane x + y + z = 0?",
+"options": [
+"√3",
+"3",
+"1",
+"1/√3"
+],
+"answer": 0,
+"explanation": "∣1 + 1 + 1∣/√3.",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "The planes 2x + y − z = 3 and x − y + z = 5 are perpendicular when the dot product of their normals is what?",
+"options": [
+"0",
+"1",
+"−1",
+"3"
+],
+"answer": 0,
+"explanation": "Here 2 − 1 − 1 = 0, so they are perpendicular.",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the angle between the planes x + y = 1 and x − y = 2?",
+"options": [
+"90°",
+"45°",
+"60°",
+"0°"
+],
+"answer": 0,
+"explanation": "Normals (1,1,0) and (1,−1,0) have dot product 0.",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the sum of the squares of the direction cosines of any line?",
+"options": [
+"1",
+"0",
+"3",
+"2"
+],
+"answer": 0,
+"explanation": "l² + m² + n² = 1.",
+"topic": "maths:3d"
+},
+{
+"subject": "jee",
+"difficulty": 1,
+"kind": "Maths",
+"prompt": "What is the probability of getting a head when a fair coin is tossed?",
+"options": [
+"1/2",
+"1",
+"1/4",
+"0"
+],
+"answer": 0,
+"explanation": "Two equally likely outcomes.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "Two dice are thrown. What is the probability of a sum of 7?",
+"options": [
+"1/6",
+"1/12",
+"7/36",
+"1/36"
+],
+"answer": 0,
+"explanation": "Six of 36 outcomes.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "A card is drawn from a pack of 52. What is the probability it is a king?",
+"options": [
+"1/13",
+"1/52",
+"1/4",
+"4/13"
+],
+"answer": 0,
+"explanation": "4 kings out of 52.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "Two coins are tossed. What is the probability of at least one head?",
+"options": [
+"3/4",
+"1/2",
+"1/4",
+"1"
+],
+"answer": 0,
+"explanation": "1 − P(no heads) = 1 − 1/4.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If P(A) = 0.5, P(B) = 0.4 and A, B are independent, what is P(A ∩ B)?",
+"options": [
+"0.2",
+"0.9",
+"0.1",
+"0.45"
+],
+"answer": 0,
+"explanation": "Multiply for independent events.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If P(A) = 0.6, P(B) = 0.5 and P(A ∩ B) = 0.3, what is P(A ∪ B)?",
+"options": [
+"0.8",
+"1.1",
+"0.3",
+"0.9"
+],
+"answer": 0,
+"explanation": "0.6 + 0.5 − 0.3.",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is P(A ∣ B) if P(A ∩ B) = 0.2 and P(B) = 0.5?",
+"options": [
+"0.4",
+"0.1",
+"0.7",
+"0.25"
+],
+"answer": 0,
+"explanation": "P(A ∩ B)/P(B).",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "A bag has 3 red and 2 blue balls. Two are drawn without replacement. What is the probability both are red?",
+"options": [
+"3/10",
+"9/25",
+"3/5",
+"1/5"
+],
+"answer": 0,
+"explanation": "(3/5) × (2/4).",
+"topic": "maths:probability"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the mean of 2, 4, 6, 8, 10?",
+"options": [
+"6",
+"5",
+"8",
+"30"
+],
+"answer": 0,
+"explanation": "Sum 30 ÷ 5.",
+"topic": "maths:statistics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is the median of 3, 7, 1, 9, 5?",
+"options": [
+"5",
+"7",
+"3",
+"9"
+],
+"answer": 0,
+"explanation": "Ordered: 1, 3, 5, 7, 9.",
+"topic": "maths:statistics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the variance of 2, 4, 6, 8, 10?",
+"options": [
+"8",
+"4",
+"6",
+"10"
+],
+"answer": 0,
+"explanation": "Mean 6; squared deviations 16, 4, 0, 4, 16; average 8.",
+"topic": "maths:statistics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If every observation is increased by 5, what happens to the variance?",
+"options": [
+"It stays the same",
+"It increases by 5",
+"It increases by 25",
+"It doubles"
+],
+"answer": 0,
+"explanation": "Adding a constant doesn't change spread.",
+"topic": "maths:statistics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "If every observation is multiplied by 3, the standard deviation becomes what?",
+"options": [
+"3 times",
+"9 times",
+"The same",
+"1/3 of it"
+],
+"answer": 0,
+"explanation": "SD scales with ∣k∣.",
+"topic": "maths:statistics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is log₁₀ 1000?",
+"options": [
+"3",
+"2",
+"10",
+"100"
+],
+"answer": 0,
+"explanation": "10³ = 1000.",
+"topic": "maths:misc"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Maths",
+"prompt": "What is log₂ 32?",
+"options": [
+"5",
+"4",
+"6",
+"16"
+],
+"answer": 0,
+"explanation": "2⁵ = 32.",
+"topic": "maths:misc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the value of logₐ a?",
+"options": [
+"1",
+"0",
+"a",
+"Undefined"
+],
+"answer": 0,
+"explanation": "Any base to the power 1.",
+"topic": "maths:misc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "How many real solutions does ∣x − 2∣ = 5 have?",
+"options": [
+"2",
+"1",
+"0",
+"Infinitely many"
+],
+"answer": 0,
+"explanation": "x = 7 or x = −3.",
+"topic": "maths:misc"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Maths",
+"prompt": "What is the remainder when 2^10 is divided by 7?",
+"options": [
+"2",
+"1",
+"4",
+"3"
+],
+"answer": 0,
+"explanation": "2³ = 8 ≡ 1, so 2^10 = 2^9 × 2 ≡ 2.",
+"topic": "maths:misc"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the dimensional formula of Planck's constant?",
+"options": [
+"[M L² T⁻¹]",
+"[M L² T⁻²]",
+"[M L T⁻¹]",
+"[M L⁻¹ T⁻²]"
+],
+"answer": 0,
+"explanation": "h = E/ν: energy × time.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the dimensional formula of the gravitational constant G?",
+"options": [
+"[M⁻¹ L³ T⁻²]",
+"[M L³ T⁻²]",
+"[M⁻¹ L² T⁻²]",
+"[M L² T⁻²]"
+],
+"answer": 0,
+"explanation": "G = Fr²/m².",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which quantity has the same dimensions as the product of pressure and volume?",
+"options": [
+"Energy",
+"Power",
+"Force",
+"Momentum"
+],
+"answer": 0,
+"explanation": "PV has units of N m = J.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "The time period of a pendulum depends on l and g. Dimensional analysis gives T ∝ what?",
+"options": [
+"√(l/g)",
+"l/g",
+"√(g/l)",
+"lg"
+],
+"answer": 0,
+"explanation": "[T] = [L]^a [L T⁻²]^b gives a = ½, b = −½.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the dimensional formula of the coefficient of viscosity?",
+"options": [
+"[M L⁻¹ T⁻¹]",
+"[M L T⁻¹]",
+"[M L⁻¹ T⁻²]",
+"[M L² T⁻¹]"
+],
+"answer": 0,
+"explanation": "From F = ηA dv/dx.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A screw gauge has pitch 0.5 mm and 50 circular divisions. What is its least count?",
+"options": [
+"0.01 mm",
+"0.05 mm",
+"0.1 mm",
+"0.001 mm"
+],
+"answer": 0,
+"explanation": "Pitch ÷ divisions.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If the error in measuring a sphere's radius is 1%, what is the error in its volume?",
+"options": [
+"3%",
+"1%",
+"2%",
+"4%"
+],
+"answer": 0,
+"explanation": "V ∝ r³.",
+"topic": "physics:units"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "The position of a particle is x = 3t² + 2t. What is its velocity at t = 2 s?",
+"options": [
+"14 m/s",
+"16 m/s",
+"12 m/s",
+"8 m/s"
+],
+"answer": 0,
+"explanation": "v = 6t + 2.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "With x = 3t² + 2t, what is the acceleration?",
+"options": [
+"6 m/s²",
+"3 m/s²",
+"2 m/s²",
+"12 m/s²"
+],
+"answer": 0,
+"explanation": "a = d²x/dt².",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A body covers half a distance at 20 km/h and the other half at 30 km/h. What is its average speed?",
+"options": [
+"24 km/h",
+"25 km/h",
+"26 km/h",
+"22 km/h"
+],
+"answer": 0,
+"explanation": "Harmonic mean: 2 × 20 × 30 / 50.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A projectile is fired at 20 m/s at 30°. What is its time of flight? (g = 10 m/s²)",
+"options": [
+"2 s",
+"4 s",
+"1 s",
+"√3 s"
+],
+"answer": 0,
+"explanation": "T = 2u sin θ / g.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the maximum height of a projectile fired at 20 m/s at 30°? (g = 10)",
+"options": [
+"5 m",
+"10 m",
+"20 m",
+"2.5 m"
+],
+"answer": 0,
+"explanation": "H = u² sin²θ / 2g = 400 × 0.25 / 20.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A body falls freely from rest. What is the ratio of distances covered in the 1st, 2nd and 3rd seconds?",
+"options": [
+"1 : 3 : 5",
+"1 : 2 : 3",
+"1 : 4 : 9",
+"1 : 1 : 1"
+],
+"answer": 0,
+"explanation": "Galileo's odd-number rule.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Rain falls vertically at 4 m/s; a person walks at 3 m/s. At what speed does rain appear to fall to the person?",
+"options": [
+"5 m/s",
+"7 m/s",
+"1 m/s",
+"3.5 m/s"
+],
+"answer": 0,
+"explanation": "Relative velocity √(16 + 9).",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A particle moves in a circle of radius 2 m at a constant 4 m/s. What is its acceleration?",
+"options": [
+"8 m/s² towards the centre",
+"0",
+"2 m/s²",
+"16 m/s² tangential"
+],
+"answer": 0,
+"explanation": "a = v²/r.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the trajectory of a projectile (ignoring air resistance)?",
+"options": [
+"A parabola",
+"A circle",
+"A straight line",
+"An ellipse"
+],
+"answer": 0,
+"explanation": "y = x tan θ − gx²/(2u² cos²θ).",
+"topic": "physics:kinematics"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Two blocks of 2 kg and 3 kg on a smooth floor are pushed by 10 N on the 2 kg block. What is their acceleration?",
+"options": [
+"2 m/s²",
+"5 m/s²",
+"3.33 m/s²",
+"1 m/s²"
+],
+"answer": 0,
+"explanation": "a = F/(m1 + m2).",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In the previous system, what force does the 2 kg block exert on the 3 kg block?",
+"options": [
+"6 N",
+"4 N",
+"10 N",
+"2 N"
+],
+"answer": 0,
+"explanation": "3 kg × 2 m/s².",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In an Atwood machine with 3 kg and 5 kg masses, what is the acceleration? (g = 10)",
+"options": [
+"2.5 m/s²",
+"5 m/s²",
+"1.25 m/s²",
+"10 m/s²"
+],
+"answer": 0,
+"explanation": "a = (5 − 3)g/8.",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A block on a rough incline at angle θ just starts to slide. What is μ?",
+"options": [
+"tan θ",
+"sin θ",
+"cos θ",
+"cot θ"
+],
+"answer": 0,
+"explanation": "mg sin θ = μ mg cos θ.",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "For a banked road without friction, what is the ideal speed?",
+"options": [
+"√(rg tan θ)",
+"√(rg)",
+"rg tan θ",
+"√(rg sin θ)"
+],
+"answer": 0,
+"explanation": "tan θ = v²/rg.",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A gun of mass 5 kg fires a 50 g bullet at 400 m/s. What is the gun's recoil speed?",
+"options": [
+"4 m/s",
+"40 m/s",
+"0.4 m/s",
+"8 m/s"
+],
+"answer": 0,
+"explanation": "Momentum conservation: 0.05 × 400 / 5.",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the tension at the bottom of a vertical circle for mass m moving at speed v on a string of length r?",
+"options": [
+"mg + mv²/r",
+"mv²/r − mg",
+"mg",
+"mv²/r"
+],
+"answer": 0,
+"explanation": "Tension supplies centripetal force plus balances weight.",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the minimum speed at the lowest point for a string-held object to complete a vertical circle?",
+"options": [
+"√(5gr)",
+"√(2gr)",
+"√(gr)",
+"√(3gr)"
+],
+"answer": 0,
+"explanation": "So that speed at top is √(gr).",
+"topic": "physics:laws"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A force F = 3i + 4j N moves a body by d = 2i m. What is the work done?",
+"options": [
+"6 J",
+"8 J",
+"14 J",
+"10 J"
+],
+"answer": 0,
+"explanation": "W = F · d.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A body of mass 2 kg is dropped from 20 m. What is its speed just before hitting the ground? (g = 10)",
+"options": [
+"20 m/s",
+"10 m/s",
+"40 m/s",
+"14 m/s"
+],
+"answer": 0,
+"explanation": "v = √(2gh).",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In a perfectly inelastic collision, a 2 kg body at 6 m/s sticks to a 4 kg body at rest. What is the common velocity?",
+"options": [
+"2 m/s",
+"3 m/s",
+"4 m/s",
+"6 m/s"
+],
+"answer": 0,
+"explanation": "12 / 6.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What fraction of kinetic energy is lost in the previous collision?",
+"options": [
+"2/3",
+"1/2",
+"1/3",
+"0"
+],
+"answer": 0,
+"explanation": "KE before 36 J, after 12 J.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the coefficient of restitution for a perfectly elastic collision?",
+"options": [
+"1",
+"0",
+"0.5",
+"Infinity"
+],
+"answer": 0,
+"explanation": "Relative speed of separation equals approach.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the power needed to lift 100 kg by 10 m in 20 s? (g = 10)",
+"options": [
+"500 W",
+"5000 W",
+"50 W",
+"1000 W"
+],
+"answer": 0,
+"explanation": "P = mgh/t.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "For a conservative force, what is the work done around a closed path?",
+"options": [
+"Zero",
+"Positive",
+"Negative",
+"Infinite"
+],
+"answer": 0,
+"explanation": "Gravity and spring forces are conservative.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A ball dropped from height h bounces with e = 0.5. To what height does it rise?",
+"options": [
+"h/4",
+"h/2",
+"h",
+"h/8"
+],
+"answer": 0,
+"explanation": "Speed is halved, so height is quartered.",
+"topic": "physics:work"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the moment of inertia of a disc about a diameter?",
+"options": [
+"MR²/4",
+"MR²/2",
+"MR²",
+"2MR²/5"
+],
+"answer": 0,
+"explanation": "By the perpendicular axis theorem.",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What does the parallel axis theorem state?",
+"options": [
+"I = Icm + Md²",
+"I = Icm − Md²",
+"I = Ix + Iy",
+"I = Md²"
+],
+"answer": 0,
+"explanation": "d is the distance between the axes.",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the kinetic energy of a disc of mass M rolling without slipping at speed v?",
+"options": [
+"(3/4)Mv²",
+"½Mv²",
+"Mv²",
+"(7/10)Mv²"
+],
+"answer": 0,
+"explanation": "½Mv² + ½(½MR²)(v/R)².",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A solid sphere rolls down an incline of height h without slipping. What is its speed at the bottom?",
+"options": [
+"√(10gh/7)",
+"√(2gh)",
+"√(4gh/3)",
+"√(gh)"
+],
+"answer": 0,
+"explanation": "(7/10)Mv² = Mgh.",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the radius of gyration of a ring about its axis?",
+"options": [
+"R",
+"R/√2",
+"R/2",
+"√(2/5) R"
+],
+"answer": 0,
+"explanation": "I = MR² = Mk².",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the relation between torque and angular momentum?",
+"options": [
+"τ = dL/dt",
+"τ = L × ω",
+"τ = Lω",
+"τ = L/t only for constant L"
+],
+"answer": 0,
+"explanation": "Like F = dp/dt.",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If Earth's radius shrank to half with mass unchanged, the length of day would become what?",
+"options": [
+"6 hours",
+"12 hours",
+"48 hours",
+"24 hours"
+],
+"answer": 0,
+"explanation": "I falls to a quarter, so ω quadruples.",
+"topic": "physics:rotation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "At what height above Earth's surface is g one-fourth of its surface value?",
+"options": [
+"R (Earth's radius)",
+"2R",
+"R/2",
+"4R"
+],
+"answer": 0,
+"explanation": "g ∝ 1/(R + h)².",
+"topic": "physics:gravitation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the gravitational potential energy of mass m at Earth's surface?",
+"options": [
+"−GMm/R",
+"GMm/R",
+"−GMm/R²",
+"Zero"
+],
+"answer": 0,
+"explanation": "Taking zero at infinity.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the total energy of a satellite in a circular orbit?",
+"options": [
+"−GMm/2r",
+"GMm/2r",
+"−GMm/r",
+"Zero"
+],
+"answer": 0,
+"explanation": "Kinetic energy is half the magnitude of potential energy.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "By Kepler's third law, if the orbit radius becomes 4 times, the period becomes what?",
+"options": [
+"8 times",
+"4 times",
+"16 times",
+"2 times"
+],
+"answer": 0,
+"explanation": "T² ∝ r³.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Does escape velocity depend on the mass of the object escaping?",
+"options": [
+"No",
+"Yes, directly",
+"Yes, inversely",
+"Only for small masses"
+],
+"answer": 0,
+"explanation": "ve = √(2GM/R).",
+"topic": "physics:gravitation"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A wire of length 2 m and area 1 mm² stretches 1 mm under 100 N. What is Young's modulus?",
+"options": [
+"2 × 10^11 N/m²",
+"1 × 10^11 N/m²",
+"2 × 10^9 N/m²",
+"1 × 10^8 N/m²"
+],
+"answer": 0,
+"explanation": "Y = FL/(AΔL) = 100 × 2 / (10⁻⁶ × 10⁻³).",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the excess pressure inside a soap bubble of radius r and surface tension T?",
+"options": [
+"4T/r",
+"2T/r",
+"T/r",
+"8T/r"
+],
+"answer": 0,
+"explanation": "A bubble has two surfaces.",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the excess pressure inside a liquid drop of radius r?",
+"options": [
+"2T/r",
+"4T/r",
+"T/r",
+"T/2r"
+],
+"answer": 0,
+"explanation": "A drop has one surface.",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Water flows through a pipe that narrows from area 4 cm² to 1 cm². If speed is 2 m/s in the wide part, what is it in the narrow part?",
+"options": [
+"8 m/s",
+"0.5 m/s",
+"4 m/s",
+"2 m/s"
+],
+"answer": 0,
+"explanation": "A1v1 = A2v2.",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "By Torricelli's law, what is the speed of efflux from a hole at depth h?",
+"options": [
+"√(2gh)",
+"√(gh)",
+"2gh",
+"gh"
+],
+"answer": 0,
+"explanation": "Like free fall from height h.",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A body weighs 10 N in air and 8 N in water. What is its relative density?",
+"options": [
+"5",
+"1.25",
+"2",
+"0.8"
+],
+"answer": 0,
+"explanation": "Weight / loss of weight = 10/2.",
+"topic": "physics:matter"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the change in internal energy of an ideal gas in an isothermal process?",
+"options": [
+"Zero",
+"Positive",
+"Negative",
+"Equal to work done"
+],
+"answer": 0,
+"explanation": "U depends only on temperature.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the work done by an ideal gas expanding isothermally from V1 to V2?",
+"options": [
+"nRT ln(V2/V1)",
+"nR(T2 − T1)",
+"P(V2 − V1) always",
+"Zero"
+],
+"answer": 0,
+"explanation": "Integrate P dV with P = nRT/V.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the relation for an adiabatic process?",
+"options": [
+"PV^γ = constant",
+"PV = constant",
+"P/T = constant",
+"V/T = constant"
+],
+"answer": 0,
+"explanation": "γ = Cp/Cv.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is Cp − Cv for an ideal gas (per mole)?",
+"options": [
+"R",
+"γ",
+"R/2",
+"Zero"
+],
+"answer": 0,
+"explanation": "Mayer's relation.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the degree of freedom of a diatomic gas molecule at room temperature?",
+"options": [
+"5",
+"3",
+"6",
+"7"
+],
+"answer": 0,
+"explanation": "3 translational + 2 rotational.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the coefficient of performance of a refrigerator working between 250 K and 300 K (Carnot)?",
+"options": [
+"5",
+"6",
+"0.2",
+"1.2"
+],
+"answer": 0,
+"explanation": "COP = Tc/(Th − Tc) = 250/50.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Two rods of equal length and area, with conductivities K and 2K, are joined in series. What is the effective conductivity?",
+"options": [
+"4K/3",
+"3K/2",
+"3K",
+"K/2"
+],
+"answer": 0,
+"explanation": "Harmonic mean for series.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the relation between linear (α) and volume (γ) coefficients of expansion?",
+"options": [
+"γ = 3α",
+"γ = 2α",
+"γ = α",
+"γ = α/3"
+],
+"answer": 0,
+"explanation": "For isotropic solids.",
+"topic": "physics:thermal"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A particle in SHM has amplitude A. At what displacement is KE equal to PE?",
+"options": [
+"A/√2",
+"A/2",
+"A",
+"A/4"
+],
+"answer": 0,
+"explanation": "½k(A² − x²) = ½kx².",
+"topic": "physics:oscillations"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Two springs of constant k each are joined in series. What is the effective spring constant?",
+"options": [
+"k/2",
+"2k",
+"k",
+"4k"
+],
+"answer": 0,
+"explanation": "1/keff = 1/k + 1/k.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In SHM, what is the phase difference between displacement and acceleration?",
+"options": [
+"π",
+"π/2",
+"0",
+"2π"
+],
+"answer": 0,
+"explanation": "a = −ω²x.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the maximum speed in SHM with amplitude A and angular frequency ω?",
+"options": [
+"Aω",
+"Aω²",
+"A/ω",
+"ω/A"
+],
+"answer": 0,
+"explanation": "At the mean position.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the fundamental frequency of a string of length L, tension T and mass per unit length μ?",
+"options": [
+"(1/2L)√(T/μ)",
+"(1/L)√(T/μ)",
+"(2/L)√(T/μ)",
+"(1/4L)√(T/μ)"
+],
+"answer": 0,
+"explanation": "Wave speed √(T/μ), wavelength 2L.",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If the tension in a string is made 4 times, its frequency becomes what?",
+"options": [
+"Twice",
+"4 times",
+"Half",
+"The same"
+],
+"answer": 0,
+"explanation": "f ∝ √T.",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the fundamental frequency of a closed pipe of length L (speed of sound v)?",
+"options": [
+"v/4L",
+"v/2L",
+"v/L",
+"2v/L"
+],
+"answer": 0,
+"explanation": "Node at the closed end, antinode at the open end.",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Two tuning forks of 256 Hz and 260 Hz sound together. What is the beat frequency?",
+"options": [
+"4 Hz",
+"516 Hz",
+"258 Hz",
+"2 Hz"
+],
+"answer": 0,
+"explanation": "Difference of frequencies.",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the distance between two consecutive nodes of a standing wave?",
+"options": [
+"λ/2",
+"λ",
+"λ/4",
+"2λ"
+],
+"answer": 0,
+"explanation": "Node to antinode is λ/4.",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "How does the speed of sound in a gas depend on temperature?",
+"options": [
+"∝ √T",
+"∝ T",
+"∝ 1/T",
+"Independent"
+],
+"answer": 0,
+"explanation": "v = √(γRT/M).",
+"topic": "physics:waves"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the electric field at a distance r from an infinite line of charge density λ?",
+"options": [
+"λ/(2πε₀r)",
+"λ/(4πε₀r²)",
+"λ/(ε₀r)",
+"λ/(2ε₀)"
+],
+"answer": 0,
+"explanation": "By Gauss's law.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the electric field near an infinite plane sheet of charge density σ?",
+"options": [
+"σ/2ε₀",
+"σ/ε₀",
+"σ/4πε₀",
+"2σ/ε₀"
+],
+"answer": 0,
+"explanation": "It does not depend on distance.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What does Gauss's law state?",
+"options": [
+"Total flux through a closed surface equals enclosed charge divided by ε₀",
+"Field is zero inside all bodies",
+"Force varies as 1/r²",
+"Charge is quantised"
+],
+"answer": 0,
+"explanation": "Φ = q/ε₀.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the potential energy of two charges q1 and q2 separated by r?",
+"options": [
+"kq1q2/r",
+"kq1q2/r²",
+"kq1q2 r",
+"q1q2/r²"
+],
+"answer": 0,
+"explanation": "k = 1/(4πε₀).",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the torque on an electric dipole p in a uniform field E?",
+"options": [
+"p × E",
+"p · E",
+"pE²",
+"Zero always"
+],
+"answer": 0,
+"explanation": "Maximum when perpendicular.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the energy stored in a capacitor C charged to voltage V?",
+"options": [
+"½CV²",
+"CV²",
+"½CV",
+"CV/2"
+],
+"answer": 0,
+"explanation": "Also Q²/2C.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Three 3 μF capacitors are in parallel. What is the total capacitance?",
+"options": [
+"9 μF",
+"1 μF",
+"3 μF",
+"6 μF"
+],
+"answer": 0,
+"explanation": "Capacitances add in parallel.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the electric potential at the centre of a charged conducting sphere of radius R with charge Q?",
+"options": [
+"kQ/R",
+"Zero",
+"kQ/R²",
+"2kQ/R"
+],
+"answer": 0,
+"explanation": "The potential inside equals the surface potential.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What happens to the electric field between parallel plates if the separation is doubled at constant charge?",
+"options": [
+"It stays the same",
+"It halves",
+"It doubles",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "E = σ/ε₀ depends only on charge density.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the equivalent resistance of three 3 Ω resistors in parallel?",
+"options": [
+"1 Ω",
+"9 Ω",
+"3 Ω",
+"6 Ω"
+],
+"answer": 0,
+"explanation": "R/n.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A cell of emf 2 V and internal resistance 0.5 Ω drives a 1.5 Ω resistor. What is the current?",
+"options": [
+"1 A",
+"2 A",
+"4 A",
+"1.33 A"
+],
+"answer": 0,
+"explanation": "I = E/(R + r).",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the terminal voltage in the previous case?",
+"options": [
+"1.5 V",
+"2 V",
+"0.5 V",
+"1 V"
+],
+"answer": 0,
+"explanation": "V = E − Ir.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "When is maximum power delivered to an external resistor from a cell?",
+"options": [
+"When R equals the internal resistance",
+"When R is zero",
+"When R is infinite",
+"When R is twice r"
+],
+"answer": 0,
+"explanation": "Maximum power transfer theorem.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the drift velocity relation for current?",
+"options": [
+"I = neAvd",
+"I = nevd",
+"I = neA/vd",
+"I = nAvd"
+],
+"answer": 0,
+"explanation": "n is electron density.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "How does the resistance of a metal change with temperature?",
+"options": [
+"It increases",
+"It decreases",
+"It stays constant",
+"It becomes zero above 0 °C"
+],
+"answer": 0,
+"explanation": "Lattice vibrations scatter electrons more.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In a meter bridge, the balance point is at 40 cm with a known 6 Ω resistor in the right gap. What is the unknown resistance in the left gap?",
+"options": [
+"4 Ω",
+"9 Ω",
+"6 Ω",
+"2.4 Ω"
+],
+"answer": 0,
+"explanation": "X/6 = 40/60.",
+"topic": "physics:current"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the magnetic field at a distance r from a long straight wire carrying current I?",
+"options": [
+"μ₀I/(2πr)",
+"μ₀I/(4πr)",
+"μ₀I/2r",
+"μ₀Ir"
+],
+"answer": 0,
+"explanation": "By Ampère's law.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the magnetic field inside a long solenoid with n turns per unit length?",
+"options": [
+"μ₀nI",
+"μ₀nI/2",
+"μ₀I/n",
+"Zero"
+],
+"answer": 0,
+"explanation": "Uniform inside, nearly zero outside.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the force between two parallel wires carrying currents in the same direction?",
+"options": [
+"Attractive",
+"Repulsive",
+"Zero",
+"Depends on length only"
+],
+"answer": 0,
+"explanation": "Opposite currents repel.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the radius of a charged particle's circular path in a magnetic field?",
+"options": [
+"mv/qB",
+"qB/mv",
+"mvqB",
+"qv/mB"
+],
+"answer": 0,
+"explanation": "From qvB = mv²/r.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Does the time period of a charged particle in a uniform magnetic field depend on its speed?",
+"options": [
+"No",
+"Yes, directly",
+"Yes, inversely",
+"Only at high speed"
+],
+"answer": 0,
+"explanation": "T = 2πm/qB; this is why cyclotrons work.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the magnetic moment of a current loop of area A carrying current I?",
+"options": [
+"IA",
+"I/A",
+"IA²",
+"μ₀IA"
+],
+"answer": 0,
+"explanation": "Direction by the right-hand rule.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which materials have negative susceptibility?",
+"options": [
+"Diamagnetic",
+"Paramagnetic",
+"Ferromagnetic",
+"All metals"
+],
+"answer": 0,
+"explanation": "They are weakly repelled by magnets.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What does Curie's law state for paramagnetic materials?",
+"options": [
+"Susceptibility is inversely proportional to temperature",
+"Susceptibility rises with temperature",
+"Susceptibility is constant",
+"Magnetism vanishes at 0 K"
+],
+"answer": 0,
+"explanation": "χ = C/T.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the emf induced in a rod of length l moving at speed v perpendicular to field B?",
+"options": [
+"Blv",
+"Bl/v",
+"Bv/l",
+"B²lv"
+],
+"answer": 0,
+"explanation": "Motional emf.",
+"topic": "physics:emi"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the energy stored in an inductor L carrying current I?",
+"options": [
+"½LI²",
+"LI²",
+"½LI",
+"LI/2"
+],
+"answer": 0,
+"explanation": "Stored in the magnetic field.",
+"topic": "physics:emi"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the time constant of an LR circuit?",
+"options": [
+"L/R",
+"LR",
+"R/L",
+"√(LR)"
+],
+"answer": 0,
+"explanation": "Current reaches 63% of its maximum in this time.",
+"topic": "physics:emi"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the time constant of an RC circuit?",
+"options": [
+"RC",
+"R/C",
+"C/R",
+"√(RC)"
+],
+"answer": 0,
+"explanation": "The capacitor charges to 63% in this time.",
+"topic": "physics:emi"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What are eddy currents?",
+"options": [
+"Loops of current induced in a bulk conductor by changing flux",
+"Currents in superconductors",
+"Currents in semiconductors",
+"Static charges"
+],
+"answer": 0,
+"explanation": "Laminated cores reduce them in transformers.",
+"topic": "physics:emi"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the impedance of a series LCR circuit?",
+"options": [
+"√(R² + (XL − XC)²)",
+"R + XL + XC",
+"√(R² + XL² + XC²)",
+"R"
+],
+"answer": 0,
+"explanation": "At resonance, Z = R.",
+"topic": "physics:ac"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the power factor of a purely resistive AC circuit?",
+"options": [
+"1",
+"0",
+"0.5",
+"−1"
+],
+"answer": 0,
+"explanation": "Current and voltage are in phase.",
+"topic": "physics:ac"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the average power in a purely inductive AC circuit?",
+"options": [
+"Zero",
+"VrmsIrms",
+"V0I0",
+"Maximum"
+],
+"answer": 0,
+"explanation": "The phase difference is 90°.",
+"topic": "physics:ac"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the inductive reactance of a 0.1 H coil at 50 Hz?",
+"options": [
+"10π Ω",
+"5 Ω",
+"50 Ω",
+"0.1 Ω"
+],
+"answer": 0,
+"explanation": "XL = 2πfL = 2π × 50 × 0.1.",
+"topic": "physics:ac"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Who predicted electromagnetic waves theoretically?",
+"options": [
+"James Clerk Maxwell",
+"Heinrich Hertz",
+"Faraday",
+"Marconi"
+],
+"answer": 0,
+"explanation": "Hertz later produced them.",
+"topic": "physics:em"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the displacement current?",
+"options": [
+"ε₀ dΦE/dt",
+"μ₀I",
+"dΦB/dt",
+"ε₀E"
+],
+"answer": 0,
+"explanation": "Maxwell added it to Ampère's law.",
+"topic": "physics:em"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the lens maker's formula?",
+"options": [
+"1/f = (n − 1)(1/R1 − 1/R2)",
+"1/f = 1/v − 1/u",
+"f = R/2",
+"n = c/v"
+],
+"answer": 0,
+"explanation": "Relates focal length to refractive index and curvature.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A convex lens of f = 20 cm and a concave lens of f = −20 cm are in contact. What is the combined power?",
+"options": [
+"0 D",
+"10 D",
+"−10 D",
+"5 D"
+],
+"answer": 0,
+"explanation": "Powers add: 5 − 5.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "An object is 30 cm in front of a convex lens of f = 20 cm. Where is the image?",
+"options": [
+"60 cm on the other side",
+"12 cm on the other side",
+"60 cm on the same side",
+"20 cm on the other side"
+],
+"answer": 0,
+"explanation": "1/v = 1/20 − 1/30 = 1/60.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the critical angle for glass of refractive index √2?",
+"options": [
+"45°",
+"30°",
+"60°",
+"90°"
+],
+"answer": 0,
+"explanation": "sin C = 1/n.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the minimum deviation relation for a prism?",
+"options": [
+"n = sin((A + Dm)/2) / sin(A/2)",
+"n = sin A / sin Dm",
+"n = A/Dm",
+"n = Dm/A"
+],
+"answer": 0,
+"explanation": "At minimum deviation, the ray passes symmetrically.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the fringe width in YDSE with λ = 600 nm, D = 1 m and d = 1 mm?",
+"options": [
+"0.6 mm",
+"6 mm",
+"0.06 mm",
+"1.2 mm"
+],
+"answer": 0,
+"explanation": "β = λD/d = 600 × 10⁻⁹ × 1 / 10⁻³.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What happens to fringe width in YDSE if the whole setup is put in water (n = 4/3)?",
+"options": [
+"It decreases to 3/4",
+"It increases to 4/3",
+"It stays the same",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "Wavelength falls in water.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the condition for the first minimum in single-slit diffraction?",
+"options": [
+"a sin θ = λ",
+"a sin θ = λ/2",
+"d sin θ = nλ",
+"a cos θ = λ"
+],
+"answer": 0,
+"explanation": "a is the slit width.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What does Malus's law state?",
+"options": [
+"I = I₀ cos²θ",
+"I = I₀ cos θ",
+"I = I₀ sin²θ",
+"I = I₀/2"
+],
+"answer": 0,
+"explanation": "For light through two polarisers.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Unpolarised light passes through a polariser. What fraction of intensity passes?",
+"options": [
+"1/2",
+"1/4",
+"1",
+"0"
+],
+"answer": 0,
+"explanation": "The average of cos² is ½.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the magnification of a plane mirror?",
+"options": [
+"+1",
+"−1",
+"0",
+"Infinite"
+],
+"answer": 0,
+"explanation": "The image is upright and the same size.",
+"topic": "physics:optics"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the de Broglie wavelength of an electron accelerated through 100 V?",
+"options": [
+"About 1.23 Å",
+"About 12.3 Å",
+"About 0.123 Å",
+"About 123 Å"
+],
+"answer": 0,
+"explanation": "λ = 12.27/√V Å.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Light of energy 5 eV falls on a metal with work function 3 eV. What is the maximum kinetic energy of photoelectrons?",
+"options": [
+"2 eV",
+"8 eV",
+"3 eV",
+"5 eV"
+],
+"answer": 0,
+"explanation": "KE = hν − φ.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If the frequency of incident light is increased (above threshold), what happens to the stopping potential?",
+"options": [
+"It increases",
+"It decreases",
+"It stays the same",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "eV0 = hν − φ.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the radius of the nth Bohr orbit proportional to?",
+"options": [
+"n²",
+"n",
+"1/n",
+"1/n²"
+],
+"answer": 0,
+"explanation": "rn = 0.529 n² Å.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the speed of an electron in the nth Bohr orbit proportional to?",
+"options": [
+"1/n",
+"n",
+"n²",
+"1/n²"
+],
+"answer": 0,
+"explanation": "v ∝ Z/n.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the wavelength of the first line of the Lyman series in terms of Rydberg constant R?",
+"options": [
+"4/(3R)",
+"1/R",
+"36/(5R)",
+"3/(4R)"
+],
+"answer": 0,
+"explanation": "1/λ = R(1 − 1/4).",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the ionisation energy of He+ (Z = 2)?",
+"options": [
+"54.4 eV",
+"13.6 eV",
+"27.2 eV",
+"40.8 eV"
+],
+"answer": 0,
+"explanation": "13.6 Z².",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Nuclear radius is proportional to what power of mass number A?",
+"options": [
+"A^(1/3)",
+"A",
+"A²",
+"A^(1/2)"
+],
+"answer": 0,
+"explanation": "R = R₀ A^(1/3).",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which nuclei have the highest binding energy per nucleon?",
+"options": [
+"Around iron (A ≈ 56)",
+"Hydrogen",
+"Uranium",
+"Helium"
+],
+"answer": 0,
+"explanation": "That's why fusion and fission both release energy.",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is 1 atomic mass unit equivalent to in energy?",
+"options": [
+"931.5 MeV",
+"1 MeV",
+"9.31 MeV",
+"0.511 MeV"
+],
+"answer": 0,
+"explanation": "From E = mc².",
+"topic": "physics:modern"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the output of a NOR gate when both inputs are 0?",
+"options": [
+"1",
+"0",
+"Undefined",
+"Same as input"
+],
+"answer": 0,
+"explanation": "NOR is the inverse of OR.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the output of an XOR gate for inputs 1 and 1?",
+"options": [
+"0",
+"1",
+"Undefined",
+"2"
+],
+"answer": 0,
+"explanation": "XOR is 1 only when inputs differ.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In a full-wave rectifier with 50 Hz input, what is the ripple frequency?",
+"options": [
+"100 Hz",
+"50 Hz",
+"25 Hz",
+"200 Hz"
+],
+"answer": 0,
+"explanation": "Both halves are used.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A Zener diode is mainly used as what?",
+"options": [
+"A voltage regulator",
+"A rectifier",
+"An amplifier",
+"An oscillator"
+],
+"answer": 0,
+"explanation": "It works in reverse breakdown.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the main charge carrier in a p-type semiconductor?",
+"options": [
+"Holes",
+"Electrons",
+"Protons",
+"Ions"
+],
+"answer": 0,
+"explanation": "Trivalent dopants create holes.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "How does the conductivity of an intrinsic semiconductor change with temperature?",
+"options": [
+"It increases",
+"It decreases",
+"It stays the same",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "More electron–hole pairs form.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the band gap of silicon at room temperature, approximately?",
+"options": [
+"About 1.1 eV",
+"About 0.7 eV",
+"About 3 eV",
+"About 5 eV"
+],
+"answer": 0,
+"explanation": "Germanium is about 0.7 eV.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "An LED emits light due to what?",
+"options": [
+"Recombination of electrons and holes",
+"Heating of the junction",
+"Reverse breakdown",
+"Photoelectric effect"
+],
+"answer": 0,
+"explanation": "Energy is released as photons.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which device converts light into electricity?",
+"options": [
+"Solar cell",
+"LED",
+"Zener diode",
+"Rectifier"
+],
+"answer": 0,
+"explanation": "A p–n junction under light.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the zero error of a screw gauge if the zero of the circular scale is 3 divisions below the reference line (LC 0.01 mm)?",
+"options": [
+"+0.03 mm",
+"−0.03 mm",
+"0",
+"0.3 mm"
+],
+"answer": 0,
+"explanation": "Below the line means positive zero error.",
+"topic": "physics:experimental"
+},
+{
+"subject": "jee",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In a vernier callipers, if the vernier zero is to the right of the main zero when jaws are closed, the error is what?",
+"options": [
+"Positive",
+"Negative",
+"Zero",
+"Cannot say"
+],
+"answer": 0,
+"explanation": "Subtract it from readings.",
+"topic": "physics:experimental"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In the simple pendulum experiment, what does the slope of the T² vs l graph give?",
+"options": [
+"4π²/g",
+"g/4π²",
+"2π/g",
+"g"
+],
+"answer": 0,
+"explanation": "T² = (4π²/g)l.",
+"topic": "physics:experimental"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In Ohm's law experiment, how is the ammeter connected?",
+"options": [
+"In series",
+"In parallel",
+"Across the resistor",
+"To the ground"
+],
+"answer": 0,
+"explanation": "The voltmeter goes in parallel.",
+"topic": "physics:experimental"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In the experiment to find the focal length of a concave mirror by u–v method, the graph of 1/v vs 1/u is what?",
+"options": [
+"A straight line",
+"A parabola",
+"A hyperbola",
+"A circle"
+],
+"answer": 0,
+"explanation": "1/v + 1/u = 1/f.",
+"topic": "physics:experimental"
+},
+{
+"subject": "jee",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the resolving power of a microscope increased by?",
+"options": [
+"Using a smaller wavelength",
+"Using a larger wavelength",
+"Using a smaller lens",
+"Dimming the light"
+],
+"answer": 0,
+"explanation": "RP ∝ 1/λ.",
+"topic": "physics:experimental"
+}
+]

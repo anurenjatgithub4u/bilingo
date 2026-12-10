@@ -37,17 +37,19 @@ String readingTopic(String heading) => switch (heading) {
 
 /// Coding concept a snippet is mainly about.
 String codeTopic(String code) {
-  if (RegExp(r'\bclass\b').hasMatch(code)) return 'code:classes';
-  if (RegExp(r'\b(async|await|Promise|setTimeout)\b').hasMatch(code)) {
-    return 'code:async';
-  }
-  if (RegExp(r'\b(def|function|lambda)\b|=>').hasMatch(code)) {
-    return 'code:functions';
-  }
-  if (RegExp(r'\b(for|while)\b').hasMatch(code)) return 'code:loops';
+  if (_classes.hasMatch(code)) return 'code:classes';
+  if (_async.hasMatch(code)) return 'code:async';
+  if (_functions.hasMatch(code)) return 'code:functions';
+  if (_loops.hasMatch(code)) return 'code:loops';
   if (code.contains('[') || code.contains('{')) return 'code:collections';
   return 'code:basics';
 }
+
+// Made once: a feed asks for thousands of topics.
+final _classes = RegExp(r'\bclass\b');
+final _async = RegExp(r'\b(async|await|Promise|setTimeout)\b');
+final _functions = RegExp(r'\b(def|function|lambda)\b|=>');
+final _loops = RegExp(r'\b(for|while)\b');
 
 const _wordTopics = {
   'travel': [

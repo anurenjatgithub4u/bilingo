@@ -139,7 +139,9 @@ class CloudSync {
                 'onScreenOn': words.onScreenOn,
                 'onUnlock': words.onUnlock,
                 'languages': words.languages.toList(),
-                'trackedApps': words.trackedApps.toList(),
+                // Which apps someone limits is sensitive usage data: only
+                // the count leaves the phone.
+                'trackedAppCount': words.trackedApps.length,
                 'limitMinutes': words.limitMinutes,
                 'shownToday': words.shownToday,
                 'totalShown': words.totalShown,

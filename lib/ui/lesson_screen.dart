@@ -5,12 +5,15 @@ import 'package:flutter/services.dart';
 
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
+import '../services/streak.dart';
 import '../services/vocab.dart';
 import '../services/word_service.dart';
+import '../services/ad_service.dart';
 import 'app_theme.dart';
+import 'lesson_celebration.dart';
 import 'mascot.dart';
 
-const _good = Color(0xFF2EB67D);
+const _good = Color(0xFF2F80FF);
 const _bad = Color(0xFFE5484D);
 
 /// One screen of a lesson: meet a new word, or answer a multiple-choice question.
@@ -43,6 +46,7 @@ class LessonScreen extends StatefulWidget {
     required this.pool,
     required this.color,
     this.test = false,
+    this.day,
   });
 
   final List<ShownWord> words;
@@ -51,6 +55,9 @@ class LessonScreen extends StatefulWidget {
   final List<ShownWord> pool;
   final Color color;
   final bool test;
+
+  /// The path day this lesson belongs to, for the celebration's title.
+  final int? day;
 
   @override
   State<LessonScreen> createState() => _LessonScreenState();
@@ -97,17 +104,31 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   _Question _question(ShownWord word, {required bool reverse}) {
-    // Wrong answers from the same level first, so the choices feel fair.
-    final others =
-        widget.pool
-            .where((w) => w.key != word.key && w.meaning != word.meaning)
-            .toList()
-          ..shuffle(_random);
-    others.sort(
-      (a, b) => (a.level == word.level ? 0 : 1).compareTo(
-        b.level == word.level ? 0 : 1,
-      ),
-    );
+    bool fits(ShownWord w) => w.key != word.key && w.meaning != word.meaning;
+    final pool = widget.pool;
+    var others = <ShownWord>[];
+    if (pool.length > 200) {
+      // A few random picks from a long list, rather than shuffling and
+      // sorting thousands of words for every question.
+      final same = <ShownWord>[], other = <ShownWord>[];
+      final keys = <String>{};
+      for (var tries = 0; tries < 60 && same.length < 3; tries++) {
+        final w = pool[_random.nextInt(pool.length)];
+        if (fits(w) && keys.add(w.key)) {
+          (w.level == word.level ? same : other).add(w);
+        }
+      }
+      others = [...same, ...other];
+    }
+    if (others.length < 3) {
+      // Wrong answers from the same level first, so the choices feel fair.
+      others = pool.where(fits).toList()..shuffle(_random);
+      others.sort(
+        (a, b) => (a.level == word.level ? 0 : 1).compareTo(
+          b.level == word.level ? 0 : 1,
+        ),
+      );
+    }
     final options = [word, ...others.take(3)]..shuffle(_random);
     return _Question(word, options, reverse: reverse);
   }
@@ -141,8 +162,12 @@ class _LessonScreenState extends State<LessonScreen> {
       return;
     }
     final passed = !widget.test || _correct >= (_steps.length * 0.75).ceil();
+    final profile = ProfileStore.instance;
+    // The day's first finished lesson or test grows the streak: show that
+    // at the end.
+    final firstToday = passed && countLearningDay();
     if (passed && !widget.test) {
-      await ProfileStore.instance.markLearned(widget.words.map((w) => w.key));
+      await profile.markLearned(widget.words.map((w) => w.key));
       // Capped, in case the lesson sat open for a while.
       ProgressStore.instance.addLearning(
         math.min(_started.elapsedMilliseconds, 20 * 60000),
@@ -153,6 +178,48 @@ class _LessonScreenState extends State<LessonScreen> {
       _finished = true;
       _passed = passed;
     });
+    if (passed) await _celebrate(streakGrew: firstToday);
+  }
+
+  /// XP for a finished lesson: a little per right answer, plus a bonus for finishing.
+  int get _lessonXp => _correct * 5 + (widget.test ? 30 : 15);
+
+  Future<void> _celebrate({required bool streakGrew}) async {
+    _started.stop();
+    final accuracy = _answered == 0 ? 0 : (_correct * 100 / _answered).round();
+    final lang = widget.words.isEmpty
+        ? ProfileStore.instance.language
+        : widget.words.first.lang;
+    final xp = _lessonXp;
+    final streak = currentStreak();
+    await Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: true,
+        transitionDuration: const Duration(milliseconds: 350),
+        pageBuilder: (_, _, _) => LessonCelebration(
+          title: widget.test
+              ? 'Level test passed!'
+              : widget.day != null
+              ? 'Day ${widget.day} lesson done!'
+              : 'Lesson complete!',
+          subtitle: widget.test
+              ? 'You unlocked the next part of your path.'
+              : 'You learned ${widget.words.length} new words. Nice work!',
+          xp: xp,
+          accuracy: accuracy,
+          elapsed: _started.elapsed,
+          streak: streak,
+          streakGrew: streakGrew,
+          onClaim: (amount) => ProgressStore.instance.addBonusXp(lang, amount),
+          onDoubleXp: AdService.instance.showRewarded,
+        ),
+        transitionsBuilder: (_, a, _, child) =>
+            FadeTransition(opacity: a, child: child),
+      ),
+    );
+    // A natural break: the lesson and its celebration are done.
+    await AdService.instance.showAt(AdMoment.lessonDone);
+    if (mounted) Navigator.pop(context, true);
   }
 
   void _restart() => setState(() {
@@ -268,7 +335,11 @@ class _LessonScreenState extends State<LessonScreen> {
             children: [
               Row(
                 children: [
-                  const Mascot(size: 96, talking: true, mood: GhostMood.surprised),
+                  const Mascot(
+                    size: 96,
+                    talking: true,
+                    mood: GhostMood.surprised,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: _Bubble(
@@ -351,7 +422,9 @@ class _LessonScreenState extends State<LessonScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _Bubble(
-                      text: step.reverse ? step.word.meaning : step.word.headword,
+                      text: step.reverse
+                          ? step.word.meaning
+                          : step.word.headword,
                       large: !step.reverse,
                     ),
                   ),

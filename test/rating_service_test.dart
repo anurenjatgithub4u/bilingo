@@ -76,7 +76,10 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      // The stars keep twinkling, so the sheet never settles.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
 
       expect(find.text('Daily Goal Smashed! 🎉'), findsOneWidget);
       expect(find.byIcon(Icons.star_rounded), findsNWidgets(6)); // 5 stars + 1 button icon
@@ -94,7 +97,10 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      // The stars keep twinkling, so the sheet never settles.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
 
       expect(find.text('10 Reels Completed! 🚀'), findsOneWidget);
       expect(find.text('Maybe later'), findsOneWidget);

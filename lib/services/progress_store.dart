@@ -4,9 +4,19 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ad_service.dart' show AdRewards;
+
 /// XP for answering a reel, right or wrong.
 const kXpCorrect = 10;
 const kXpTried = 3;
+
+/// Reels a learner can see in a day, across every subject. Content is
+/// planned for this pace (100 days of new reels at 30 a day).
+const kDailyReelCap = 30;
+
+/// Correct answers needed for each milestone celebration in turn: 5, then
+/// 10, then 20, then 30 every time after.
+const kMilestoneGoals = [5, 10, 20, 30];
 
 /// What content difficulty 1, 2 and 3 are called on reels and in the picker.
 const kDifficultyNames = {1: 'Easy', 2: 'Medium', 3: 'Hard'};
@@ -84,7 +94,20 @@ class _Subject {
   int correct = 0;
   final recent = <bool>[];
 
+  /// Days in a row with a finished revision or lesson in this subject.
+  int streak = 0;
+
+  /// The last day (days since 1970) that counted for [streak].
+  int streakDay = -10;
+
+  /// The day the learner switched away from this subject while its streak
+  /// was alive; -1 while it is selected. A paused streak waits, unbroken.
+  int pausedAt = -1;
+
   Map<String, Object> toJson() => {
+    'streak': streak,
+    'streakDay': streakDay,
+    'pausedAt': pausedAt,
     'xp': xp,
     'stage': stage,
     'answered': answered,
@@ -100,6 +123,9 @@ class _Subject {
         ..answered = (j['answered'] as num?)?.toInt() ?? 0
         ..judged = (j['judged'] as num?)?.toInt() ?? 0
         ..correct = (j['correct'] as num?)?.toInt() ?? 0
+        ..streak = (j['streak'] as num?)?.toInt() ?? 0
+        ..streakDay = (j['streakDay'] as num?)?.toInt() ?? -10
+        ..pausedAt = (j['pausedAt'] as num?)?.toInt() ?? -1
         ..recent.addAll(((j['recent'] as List?) ?? const []).cast<bool>())
         ..choice = switch ((j['choice'] as num?)?.toInt()) {
           final int c when c >= 1 && c <= 3 => c,
@@ -122,8 +148,12 @@ class ProgressStore extends ChangeNotifier {
   static const _masteryKey = 'word_mastery';
   static const _streakKey = 'practice_streak';
   static const _learningKey = 'learning_time';
+  static const _learningLogKey = 'learning_log';
+  static const _learningSinceKey = 'learning_log_since';
   static const _answeredKey = 'answered_today';
   static const _hardKey = 'hard_today';
+  static const _seenTodayKey = 'reels_seen_today';
+  static const _milestoneKey = 'milestone';
 
   /// Credit per step, so a reel left open doesn't count as study.
   static const _maxStepMs = 60000;
@@ -150,11 +180,26 @@ class ProgressStore extends ChangeNotifier {
   int _learningMs = 0;
   int _learningDay = -1;
   DateTime? _lastActive;
+
+  /// Earlier days: day → (learning milliseconds, reels answered), and the
+  /// first day that was kept this way.
+  final _learningLog = <int, (int, int)>{};
+  int _learningSince = 0;
   int _lastPracticeDay = -10;
 
   /// Reels answered today, any subject, and which day that count is for.
   int _answeredToday = 0;
   int _answeredDay = -1;
+
+  /// Reels shown today, any subject, for the daily cap.
+  int _seenToday = 0;
+  int _seenDay = -1;
+
+  /// Milestone progress: which goal is next (index into [kMilestoneGoals]),
+  /// correct answers and XP since the last celebration.
+  int _milestoneStep = 0;
+  int _milestoneCorrect = 0;
+  int _milestoneXp = 0;
 
   /// Reels answered today while playing at a picked Hard difficulty.
   int _hardToday = 0;
@@ -176,12 +221,26 @@ class ProgressStore extends ChangeNotifier {
     _learningDay = int.tryParse(learning?.first ?? '') ?? -1;
     _learningMs = int.tryParse(learning?.last ?? '') ?? 0;
     _lastActive = null;
+    _learningLog.clear();
+    _learningSince = _prefs!.getInt(_learningSinceKey) ?? -1;
+    if (_learningSince < 0) {
+      _learningSince = _today;
+      await _prefs!.setInt(_learningSinceKey, _learningSince);
+    }
     final hard = _prefs!.getStringList(_hardKey);
     _hardDay = int.tryParse(hard?.first ?? '') ?? -1;
     _hardToday = int.tryParse(hard?.last ?? '') ?? 0;
+    final seen = _prefs!.getStringList(_seenTodayKey);
+    _seenDay = int.tryParse(seen?.first ?? '') ?? -1;
+    _seenToday = int.tryParse(seen?.last ?? '') ?? 0;
+    final milestone = _prefs!.getStringList(_milestoneKey);
+    _milestoneStep = int.tryParse(milestone?.elementAtOrNull(0) ?? '') ?? 0;
+    _milestoneCorrect = int.tryParse(milestone?.elementAtOrNull(1) ?? '') ?? 0;
+    _milestoneXp = int.tryParse(milestone?.elementAtOrNull(2) ?? '') ?? 0;
     final answered = _prefs!.getStringList(_answeredKey);
     _answeredDay = int.tryParse(answered?.first ?? '') ?? -1;
     _answeredToday = int.tryParse(answered?.last ?? '') ?? 0;
+    _streakSubject = _prefs!.getString(_streakSubjectKey);
     final streak = _prefs!.getStringList(_streakKey);
     _practiceStreak = int.tryParse(streak?.first ?? '') ?? 0;
     _lastPracticeDay = int.tryParse(streak?.last ?? '') ?? -10;
@@ -190,6 +249,13 @@ class ProgressStore extends ChangeNotifier {
       if (raw != null) {
         (jsonDecode(raw) as Map).cast<String, dynamic>().forEach((k, v) {
           _subjects[k] = _Subject.fromJson((v as Map).cast<String, dynamic>());
+        });
+      }
+      final log = _prefs!.getString(_learningLogKey);
+      if (log != null) {
+        (jsonDecode(log) as Map).cast<String, dynamic>().forEach((k, v) {
+          final pair = (v as List).cast<num>();
+          _learningLog[int.parse(k)] = (pair[0].toInt(), pair[1].toInt());
         });
       }
       final words = _prefs!.getString(_masteryKey);
@@ -253,6 +319,53 @@ class ProgressStore extends ChangeNotifier {
     await _save();
   }
 
+  /// Reels shown today in any subject, for [kDailyReelCap].
+  int get reelsSeenToday => _seenDay == _today ? _seenToday : 0;
+
+  /// Today's reels are used up; more come tomorrow.
+  bool get dailyCapReached =>
+      reelsSeenToday >= kDailyReelCap + AdRewards.instance.extraReels;
+
+  /// Counts one reel shown (answered or skipped) towards today's cap.
+  void markReelSeen() {
+    _seenToday = reelsSeenToday + 1;
+    _seenDay = _today;
+    _prefs?.setStringList(_seenTodayKey, ['$_seenDay', '$_seenToday']);
+    notifyListeners();
+  }
+
+  /// Correct answers the next milestone needs.
+  int get milestoneGoal =>
+      kMilestoneGoals[_milestoneStep.clamp(0, kMilestoneGoals.length - 1)];
+
+  /// The goal after the next one.
+  int get nextMilestoneGoal =>
+      kMilestoneGoals[(_milestoneStep + 1).clamp(
+        0,
+        kMilestoneGoals.length - 1,
+      )];
+
+  /// Correct answers and XP since the last milestone.
+  int get milestoneCorrect => _milestoneCorrect;
+  int get milestoneXp => _milestoneXp;
+
+  /// Enough correct answers for the milestone celebration.
+  bool get milestoneReady => _milestoneCorrect >= milestoneGoal;
+
+  /// The celebration was shown: on to the next, bigger goal.
+  void completeMilestone() {
+    if (_milestoneStep < kMilestoneGoals.length - 1) _milestoneStep++;
+    _milestoneCorrect = 0;
+    _milestoneXp = 0;
+    _saveMilestone();
+  }
+
+  void _saveMilestone() => _prefs?.setStringList(_milestoneKey, [
+    '$_milestoneStep',
+    '$_milestoneCorrect',
+    '$_milestoneXp',
+  ]);
+
   /// Reels answered today in any subject, for the daily goal.
   int get answeredToday => _answeredDay == _today ? _answeredToday : 0;
 
@@ -261,6 +374,41 @@ class ProgressStore extends ChangeNotifier {
 
   /// Milliseconds of active learning today.
   int get learningTodayMs => _learningDay == _today ? _learningMs : 0;
+
+  /// First day learning was kept by day.
+  int get learningSince => _learningSince;
+
+  /// Day → (learning milliseconds, reels answered), today included.
+  Map<int, (int, int)> get learningByDay {
+    final log = {..._learningLog};
+    if (_learningMs > 0) {
+      log[_learningDay] = (_learningMs, log[_learningDay]?.$2 ?? 0);
+    }
+    if (_answeredToday > 0) {
+      log[_answeredDay] = (log[_answeredDay]?.$1 ?? 0, _answeredToday);
+    }
+    return log;
+  }
+
+  /// Keeps the day in hand before the first activity of a new one.
+  void _keepPastLearning() {
+    final today = _today;
+    final stale =
+        (_learningMs > 0 && _learningDay != today) ||
+        (_answeredToday > 0 && _answeredDay != today);
+    if (!stale) return;
+    final log = learningByDay
+      ..removeWhere((day, _) => day >= today || day <= today - 400);
+    _learningLog
+      ..clear()
+      ..addAll(log);
+    _prefs?.setString(
+      _learningLogKey,
+      jsonEncode({
+        for (final e in log.entries) '${e.key}': [e.value.$1, e.value.$2],
+      }),
+    );
+  }
 
   /// Marks a moment of real activity: a swipe, an answer. The time since the
   /// last one counts as learning, up to a limit.
@@ -276,6 +424,7 @@ class ProgressStore extends ChangeNotifier {
 
   /// Adds measured learning, such as a timed lesson or reading.
   void addLearning(int ms) {
+    _keepPastLearning();
     final today = _today;
     if (_learningDay != today) {
       _learningDay = today;
@@ -294,8 +443,95 @@ class ProgressStore extends ChangeNotifier {
     return s.judged == 0 ? null : (s.correct * 100 / s.judged).round();
   }
 
+  // ── The streak ────────────────────────────────────────────────────────
+  //
+  // Each language or exam has its own streak, and only the selected one
+  // runs. A day counts when the learner finishes a revision, a lesson or a
+  // mistakes round in it: seeing words on unlock, or swiping reels, doesn't.
+  // Switching away pauses a live streak; switching back carries it on.
+
+  static const _streakSubjectKey = 'streak_subject';
+  String? _streakSubject;
+
+  /// Called after a streak changes, to tell the phone's reminders.
+  static void Function(String code)? onStreakChanged;
+
+  bool _alive(_Subject s, int day) => day - s.streakDay <= 1;
+
+  /// Makes [code] the subject whose streak runs; the one before pauses.
+  /// [legacy] is an older streak (days, last day) to carry over on the
+  /// first run after the update, when it is longer than the reels one.
+  void selectStreak(String code, {(int, int)? legacy}) {
+    if (_streakSubject == code) return;
+    final today = _today;
+    final before = _streakSubject;
+    if (before == null) {
+      // First run after the update: the old any-subject streak carries over
+      // to the selected subject, so nobody loses theirs.
+      final s = _subject(code);
+      var (days, day) = (practiceStreak, _lastPracticeDay);
+      if (legacy != null && legacy.$1 > days && _today - legacy.$2 <= 1) {
+        (days, day) = legacy;
+      }
+      if (s.streakDay < 0 && days > 0) {
+        s
+          ..streak = days
+          ..streakDay = day;
+      }
+    } else {
+      final old = _subject(before);
+      if (old.pausedAt < 0 && _alive(old, today) && old.streak > 0) {
+        old.pausedAt = today;
+      }
+    }
+    final s = _subject(code);
+    if (s.pausedAt >= 0) {
+      // Alive when paused: it picks up as if no day was missed.
+      if (s.pausedAt - s.streakDay <= 1) {
+        s.streakDay = math.max(s.streakDay, today - 1);
+      }
+      s.pausedAt = -1;
+    }
+    _streakSubject = code;
+    _prefs?.setString(_streakSubjectKey, code);
+    _save();
+    onStreakChanged?.call(code);
+  }
+
+  /// [code]'s streak: days in a row, counting today or yesterday. A paused
+  /// streak shows what it was when paused.
+  int streakOf(String code) {
+    final s = _subjects[code];
+    if (s == null) return 0;
+    if (s.pausedAt >= 0) return s.pausedAt - s.streakDay <= 1 ? s.streak : 0;
+    return _alive(s, _today) ? s.streak : 0;
+  }
+
+  /// Whether today already counts for [code]'s streak.
+  bool streakDoneToday(String code) => _subjects[code]?.streakDay == _today;
+
+  /// The last day that counted for [code], as a date.
+  DateTime? streakDate(String code) {
+    final day = _subjects[code]?.streakDay ?? -10;
+    return day < 0 ? null : DateTime(1970, 1, 1 + day);
+  }
+
+  /// A finished revision, lesson or mistakes round in [code]: today counts.
+  /// True when this grew the streak (the day's first).
+  bool countStreakDay(String code) {
+    selectStreak(code);
+    final s = _subject(code);
+    final today = _today;
+    if (s.streakDay == today) return false;
+    s.streak = today - s.streakDay == 1 ? s.streak + 1 : 1;
+    s.streakDay = today;
+    _save();
+    onStreakChanged?.call(code);
+    return true;
+  }
+
   /// Days in a row with at least one reel answered, counting today or
-  /// yesterday; any subject counts.
+  /// yesterday; any subject counts. Kept only to carry old streaks over.
   int get practiceStreak =>
       _today - _lastPracticeDay <= 1 ? _practiceStreak : 0;
 
@@ -304,6 +540,15 @@ class ProgressStore extends ChangeNotifier {
     if (_lastPracticeDay == today) return;
     _practiceStreak = today - _lastPracticeDay == 1 ? _practiceStreak + 1 : 1;
     _lastPracticeDay = today;
+  }
+
+  /// XP earned outside the reels (a finished path lesson, a day's chest),
+  /// added to [code]'s level. Counts as practice for the streak.
+  void addBonusXp(String code, int xp) {
+    if (xp <= 0) return;
+    _subject(code).xp += xp;
+    _touchStreak();
+    _save();
   }
 
   /// Records one answered reel of [difficulty] (1–3), which sets the XP.
@@ -324,6 +569,11 @@ class ProgressStore extends ChangeNotifier {
       ..judged += 1
       ..correct += correct ? 1 : 0;
     _touchStreak();
+    // Towards the next milestone: right answers count, all answers add XP.
+    if (correct) _milestoneCorrect++;
+    _milestoneXp += xp;
+    _saveMilestone();
+    _keepPastLearning();
     _answeredToday = answeredToday + 1;
     _answeredDay = _today;
     if (s.choice == 3) {

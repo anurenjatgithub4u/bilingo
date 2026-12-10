@@ -1,0 +1,107 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1026; font-family: "Baloo ML", sans-serif; }
+    .hk-shot { position: absolute; inset: 0; }
+    .hk-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-main" class="clip hk-shot" data-start="0.0" data-duration="4.9" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="hk-sky" x1="0" y1="0" x2="0" y2="1"><stop id="hk-sky0" offset="0" stop-color="#6FB6FF" /><stop id="hk-sky1" offset="1" stop-color="#CFE8FF" /></linearGradient>
+          <radialGradient id="hk-sunglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE27A" stop-opacity="0.8" /><stop offset="1" stop-color="#FFE27A" stop-opacity="0" /></radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#hk-sky)" />
+        <g id="hk-orb"><circle r="150" fill="url(#hk-sunglow)" /><circle id="hk-orbc" r="62" fill="#FFD43B" /></g>
+        <rect id="hk-night" width="1080" height="1920" fill="#000000" opacity="0" />
+        <g id="hk-camw"><g id="hk-cam">
+          <text id="hk-ask" x="540" y="330" text-anchor="middle" font-size="58" font-weight="800" fill="#FFFFFF" opacity="0">നിങ്ങളും ഇങ്ങനെയാണോ?</text>
+          <text id="hk-label" x="540" y="330" text-anchor="middle" font-size="78" font-weight="800" fill="#FFC24A" opacity="0">ശരാശരി</text>
+          <g id="hk-numw">
+            <text id="hk-num" x="540" y="560" text-anchor="middle" font-size="230" font-weight="900" fill="#FFFFFF" font-family="Nunito Local, sans-serif">1</text>
+            <text id="hk-sub" x="540" y="650" text-anchor="middle" font-size="54" font-weight="800" fill="#FFFFFF">അൺലോക്ക് / ദിവസം</text>
+          </g>
+          <g id="hk-phw"><g id="hk-phone" transform="translate(540 1200) scale(0.72)"></g></g>
+          <g id="hk-thumbw"><g id="hk-thumb" transform="translate(540 1700) scale(0.85)"></g></g>
+        </g></g>
+        <rect id="hk-flash" width="1080" height="1920" fill="#FFF3C4" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ph = Phone.mount(document.getElementById("hk-phone"), { id: "hkp", time: "7:00" });
+      Phone.thumb(document.getElementById("hk-thumb"));
+      const LAND = 3.35;
+
+      // When each unlock starts: three slow ones you can follow, then 47 that
+      // blur together, faster and faster, until the 50th.
+      const starts = [0.25, 0.95, 1.55];
+      for (let j = 0; j < 47; j++) starts.push(2.05 + 1.25 * Math.sqrt(j / 46));
+      const durOf = (i) => (i < 3 ? 0.6 : Math.max(0.03, Math.min(0.14, (starts[i + 1] ?? LAND) - starts[i])));
+
+      // The sky goes from morning to midnight over the 50 unlocks.
+      const skyTop = gsap.utils.interpolate(["#6FB6FF", "#3A8DFF", "#FF8A3D", "#2B1E5E", "#0B1026"]);
+      const skyBot = gsap.utils.interpolate(["#CFE8FF", "#9BD0FF", "#FFC27A", "#6B3FA0", "#1E2A6B"]);
+
+      tl.fromTo("#hk-ask", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 0.05);
+      tl.to("#hk-ask", { opacity: 0, duration: 0.25 }, 1.9);
+      gsap.set("#hk-numw", { svgOrigin: "540 560" });
+      tl.fromTo("#hk-numw", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.3);
+      // 50: the screen goes black, the number turns gold, everything punches.
+      tl.to("#hk-num", { fill: "#FFC24A", duration: 0.05 }, LAND);
+      tl.fromTo("#hk-numw", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, LAND);
+      tl.fromTo("#hk-label", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, LAND + 0.05);
+      gsap.set("#hk-cam", { svgOrigin: "540 960" });
+      tl.fromTo("#hk-cam", { scale: 1.1 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      gsap.set("#hk-phw", { svgOrigin: "540 1200" });
+      tl.fromTo("#hk-phw", { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "expo.out", immediateRender: false }, LAND);
+      FX.flash(tl, "#hk-flash", LAND, 0.5, 0.25);
+      FX.shake(tl, "#hk-camw", LAND, 0.3, 18, 4);
+      tl.to("#hk-thumbw", { y: 300, duration: 0.35, ease: "power2.in" }, LAND);
+
+      let shownN = 0;
+      function draw() {
+        const t = tl.time();
+        let i = -1;
+        for (let k = 0; k < starts.length && starts[k] <= t; k++) i = k;
+        const n = t >= LAND ? 50 : Math.max(1, i + 1);
+        if (n !== shownN) { document.getElementById("hk-num").textContent = String(n); shownN = n; }
+        // The unlock on screen: open, hold, snap back locked and dim.
+        let p = 0, dimmed = 0.45;
+        if (i >= 0 && t < LAND) {
+          const u = (t - starts[i]) / durOf(i);
+          if (i < 3) p = u < 0.55 ? u / 0.55 : u < 0.85 ? 1 : Math.max(0, 1 - (u - 0.85) / 0.15);
+          else p = u < 1 ? Math.sin(Math.min(1, u) * Math.PI) : 0;
+          dimmed = u < 1 ? 0 : 0.45;
+        }
+        if (t >= LAND) { p = 0; dimmed = 1; }
+        Phone.unlock(ph, p);
+        ph.dark.setAttribute("opacity", dimmed.toFixed(2));
+        ph.glow.setAttribute("opacity", ((1 - dimmed) * 0.35).toFixed(2));
+        // The thumb swipes with each unlock (and trembles once it's a blur).
+        const swipe = t < LAND ? Math.min(1, p * 1.6) : 0;
+        const jitter = i >= 3 && t < LAND ? Math.sin(t * 90) * 6 : 0;
+        document.getElementById("hk-thumbw").setAttribute("transform", `translate(${jitter.toFixed(1)} ${(-170 * swipe).toFixed(1)})`);
+        // The day passes: clock, sky, the sun and then the moon.
+        const f = Math.min(1, (n - 1) / 49);
+        const mins = 7 * 60 + Math.round(f * (16 * 60 + 45));
+        const hh = Math.floor(mins / 60) % 24, mm = mins % 60;
+        Phone.setClock(ph, `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")}`);
+        document.getElementById("hk-sky0").setAttribute("stop-color", skyTop(f));
+        document.getElementById("hk-sky1").setAttribute("stop-color", skyBot(f));
+        const ox = 150 + 780 * f, oy = 1080 - 330 * Math.sin(Math.PI * Math.min(1, f * 1.05));
+        document.getElementById("hk-orb").setAttribute("transform", `translate(${ox.toFixed(1)} ${oy.toFixed(1)})`);
+        document.getElementById("hk-orbc").setAttribute("fill", f > 0.7 ? "#EEF2FF" : "#FFD43B");
+        document.getElementById("hk-night").setAttribute("opacity", t >= LAND ? "0.35" : "0");
+      }
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      tl.set({}, {}, 4);
+      window.__timelines["hook"] = WARP.wrap(tl, "hook");
+    })();
+  </script>
+</template>

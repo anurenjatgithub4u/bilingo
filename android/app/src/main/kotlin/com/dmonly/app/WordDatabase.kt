@@ -1,10 +1,9 @@
 package com.dmonly.app
 
-import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import org.json.JSONArray
+import android.util.JsonReader
 
 data class Word(val id: Long, val lang: String, val word: String, val meaning: String)
 
@@ -13,6 +12,8 @@ data class Stats(
     val totalShown: Int,
     val learned: Map<String, Int>,
     val available: Map<String, Int>,
+    /** Words answered right at least once in a revision. */
+    val remembered: Map<String, Int> = emptyMap(),
 )
 
 /**
@@ -34,7 +35,11 @@ class WordDatabase private constructor(private val context: Context) :
                 "meaning TEXT NOT NULL, " +
                 "shown INTEGER NOT NULL DEFAULT 0, " +
                 "status INTEGER NOT NULL DEFAULT 0, " +
-                "level INTEGER NOT NULL DEFAULT 2)"
+                "level INTEGER NOT NULL DEFAULT 2, " +
+                "last_shown INTEGER NOT NULL DEFAULT 0, " +
+                "right_count INTEGER NOT NULL DEFAULT 0, " +
+                "wrong_count INTEGER NOT NULL DEFAULT 0, " +
+                "needs_review INTEGER NOT NULL DEFAULT 0)"
         )
         db.execSQL("CREATE INDEX idx_words_lang_shown ON words(lang, shown)")
         seed(db)
@@ -52,6 +57,26 @@ class WordDatabase private constructor(private val context: Context) :
         }
         // v5 added about 100 words per language; existing words keep their progress.
         if (oldVersion < 5) seedMissing(db)
+        // v6 records when each word was last shown, so a word never comes back
+        // before every other word has had its turn, and then oldest first.
+        if (oldVersion < 6) db.execSQL("ALTER TABLE words ADD COLUMN last_shown INTEGER NOT NULL DEFAULT 0")
+        // v7 added French, Spanish, Japanese, Korean and Arabic words.
+        if (oldVersion < 7) seedMissing(db)
+        // v8 grew every language to 5,000 words, graded Easy / Medium / Hard.
+        if (oldVersion < 8) seedMissing(db)
+        // v9 replaced a few crude or misleading English words from v8 with clean ones.
+        if (oldVersion < 9) {
+            val dropped = REMOVED_EN.toTypedArray()
+            db.delete("words", "lang = 'en' AND word IN (${dropped.joinToString(",") { "?" }})", dropped)
+            seedMissing(db)
+        }
+        // v10 records revision answers: right/wrong counts, and whether the
+        // last answer was wrong so the word comes back in the next revision.
+        if (oldVersion < 10) {
+            db.execSQL("ALTER TABLE words ADD COLUMN right_count INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE words ADD COLUMN wrong_count INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE words ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0")
+        }
     }
 
     /** Inserts seed words that are not in the table yet (matched by language and word). */
@@ -60,18 +85,55 @@ class WordDatabase private constructor(private val context: Context) :
         db.rawQuery("SELECT lang, word FROM words", null).use {
             while (it.moveToNext()) existing += it.getString(0) + "|" + it.getString(1)
         }
-        val array = seedArray()
+        insertSeed(db) { it.lang + "|" + it.word !in existing }
+    }
+
+    /** One word from assets/words.json. */
+    private class SeedWord(val lang: String, val word: String, val meaning: String, val level: Int)
+
+    /**
+     * Calls [each] for every seed word, read as a stream: the file is 5 MB,
+     * and holding it all as text and JSON objects at once is a lot for a
+     * phone with little memory.
+     */
+    private fun forEachSeed(each: (SeedWord) -> Unit) {
+        JsonReader(context.assets.open(SEED_ASSET).bufferedReader()).use { reader ->
+            reader.beginArray()
+            while (reader.hasNext()) {
+                var lang = ""
+                var word = ""
+                var meaning = ""
+                var level = 2
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    when (reader.nextName()) {
+                        "lang" -> lang = reader.nextString()
+                        "word" -> word = reader.nextString()
+                        "meaning" -> meaning = reader.nextString()
+                        "level" -> level = reader.nextInt()
+                        else -> reader.skipValue()
+                    }
+                }
+                reader.endObject()
+                each(SeedWord(lang, word, meaning, level))
+            }
+            reader.endArray()
+        }
+    }
+
+    /** Inserts the seed words that pass [keep], in one transaction with one prepared statement. */
+    private fun insertSeed(db: SQLiteDatabase, keep: (SeedWord) -> Boolean) {
         db.beginTransaction()
         try {
-            for (i in 0 until array.length()) {
-                val item = array.getJSONObject(i)
-                if (item.getString("lang") + "|" + item.getString("word") in existing) continue
-                db.insert("words", null, ContentValues().apply {
-                    put("lang", item.getString("lang"))
-                    put("word", item.getString("word"))
-                    put("meaning", item.getString("meaning"))
-                    put("level", item.optInt("level", 2))
-                })
+            db.compileStatement("INSERT INTO words (lang, word, meaning, level) VALUES (?, ?, ?, ?)").use { insert ->
+                forEachSeed { item ->
+                    if (!keep(item)) return@forEachSeed
+                    insert.bindString(1, item.lang)
+                    insert.bindString(2, item.word)
+                    insert.bindString(3, item.meaning)
+                    insert.bindLong(4, item.level.toLong())
+                    insert.executeInsert()
+                }
             }
             db.setTransactionSuccessful()
         } finally {
@@ -79,19 +141,16 @@ class WordDatabase private constructor(private val context: Context) :
         }
     }
 
-    private fun seedArray(): JSONArray =
-        JSONArray(context.assets.open(SEED_ASSET).bufferedReader().use { it.readText() })
-
     private fun applyLevels(db: SQLiteDatabase) {
-        val array = seedArray()
         db.beginTransaction()
         try {
-            for (i in 0 until array.length()) {
-                val item = array.getJSONObject(i)
-                db.execSQL(
-                    "UPDATE words SET level = ? WHERE lang = ? AND word = ?",
-                    arrayOf<Any>(item.optInt("level", 2), item.getString("lang"), item.getString("word")),
-                )
+            db.compileStatement("UPDATE words SET level = ? WHERE lang = ? AND word = ?").use { update ->
+                forEachSeed { item ->
+                    update.bindLong(1, item.level.toLong())
+                    update.bindString(2, item.lang)
+                    update.bindString(3, item.word)
+                    update.executeUpdateDelete()
+                }
             }
             db.setTransactionSuccessful()
         } finally {
@@ -100,23 +159,7 @@ class WordDatabase private constructor(private val context: Context) :
     }
 
     private fun seed(db: SQLiteDatabase, only: Set<String>? = null) {
-        val array = seedArray()
-        db.beginTransaction()
-        try {
-            for (i in 0 until array.length()) {
-                val item = array.getJSONObject(i)
-                if (only != null && item.getString("lang") !in only) continue
-                db.insert("words", null, ContentValues().apply {
-                    put("lang", item.getString("lang"))
-                    put("word", item.getString("word"))
-                    put("meaning", item.getString("meaning"))
-                put("level", item.optInt("level", 2))
-                })
-            }
-            db.setTransactionSuccessful()
-        } finally {
-            db.endTransaction()
-        }
+        insertSeed(db) { only == null || it.lang in only }
     }
 
     /** Words in [languages] that can still be shown. */
@@ -130,21 +173,25 @@ class WordDatabase private constructor(private val context: Context) :
     fun stats(): Stats {
         val learned = Languages.all.associate { it.code to 0 }.toMutableMap()
         val available = Languages.all.associate { it.code to 0 }.toMutableMap()
+        val remembered = Languages.all.associate { it.code to 0 }.toMutableMap()
         var total = 0
         readableDatabase.rawQuery(
             // Hidden words drop out of the totals; known words count as learned.
             "SELECT lang, SUM(CASE WHEN status != $STATUS_HIDDEN THEN 1 ELSE 0 END), " +
                 "SUM(CASE WHEN status != $STATUS_HIDDEN AND (shown > 0 OR status = $STATUS_KNOWN) " +
-                "THEN 1 ELSE 0 END), SUM(shown) FROM words GROUP BY lang",
+                "THEN 1 ELSE 0 END), SUM(shown), " +
+                "SUM(CASE WHEN status != $STATUS_HIDDEN AND right_count > 0 AND needs_review = 0 " +
+                "THEN 1 ELSE 0 END) FROM words GROUP BY lang",
             null,
         ).use {
             while (it.moveToNext()) {
                 available[it.getString(0)] = it.getInt(1)
                 learned[it.getString(0)] = it.getInt(2)
                 total += it.getInt(3)
+                remembered[it.getString(0)] = it.getInt(4)
             }
         }
-        return Stats(total, learned, available)
+        return Stats(total, learned, available, remembered)
     }
 
     /** Picks the next word and records that it was shown. Null if none match. */
@@ -157,9 +204,23 @@ class WordDatabase private constructor(private val context: Context) :
         val word = query(db, "$clause AND id != ?", args + excludeId.toString())
             ?: query(db, clause, args)
             ?: return null
-        db.execSQL("UPDATE words SET shown = shown + 1 WHERE id = ?", arrayOf<Any>(word.id))
+        db.execSQL(
+            "UPDATE words SET shown = shown + 1, last_shown = ? WHERE id = ?",
+            arrayOf<Any>(System.currentTimeMillis(), word.id),
+        )
         return word
     }
+
+    /** Words shown on or after [since] (epoch ms), newest first: what the user saw today. */
+    fun shownSince(since: Long, limit: Int = 50): List<Word> =
+        readableDatabase.rawQuery(
+            "SELECT id, lang, word, meaning FROM words WHERE last_shown >= ? ORDER BY last_shown DESC LIMIT ?",
+            arrayOf(since.toString(), limit.toString()),
+        ).use {
+            val words = mutableListOf<Word>()
+            while (it.moveToNext()) words += Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3))
+            words
+        }
 
     /**
      * Words in [languages] whose text matches [text], best match first: exact, prefix,
@@ -225,11 +286,14 @@ class WordDatabase private constructor(private val context: Context) :
             words
         }
 
-    /** Every word in [lang] except hidden ones, easiest first, as (word, level) for the learning path. */
-    fun pathWords(lang: String): List<Pair<Word, Int>> =
+    /**
+     * Every word in [lang] except hidden ones (or the first [limit]), easiest first, as
+     * (word, level) for the learning path.
+     */
+    fun pathWords(lang: String, limit: Int? = null): List<Pair<Word, Int>> =
         readableDatabase.rawQuery(
             "SELECT id, lang, word, meaning, level FROM words WHERE lang = ? AND status != $STATUS_HIDDEN " +
-                "ORDER BY level, id",
+                "ORDER BY level, id" + (if (limit != null) " LIMIT $limit" else ""),
             arrayOf(lang),
         ).use {
             val words = mutableListOf<Pair<Word, Int>>()
@@ -239,10 +303,93 @@ class WordDatabase private constructor(private val context: Context) :
             words
         }
 
+    /**
+     * The words for [keys] ("lang|word"), whatever their status, as (word, level).
+     * Keys that match no word are left out.
+     */
+    fun byKeys(keys: List<String>): List<Pair<Word, Int>> {
+        val pairs = keys.mapNotNull { key ->
+            val bar = key.indexOf('|')
+            if (bar > 0) key.substring(0, bar) to key.substring(bar + 1) else null
+        }.distinct()
+        val words = mutableListOf<Pair<Word, Int>>()
+        // SQLite allows at most 999 arguments in one query on older phones.
+        for (chunk in pairs.chunked(400)) {
+            readableDatabase.rawQuery(
+                "SELECT id, lang, word, meaning, level FROM words WHERE " +
+                    chunk.joinToString(" OR ") { "(lang = ? AND word = ?)" },
+                chunk.flatMap { listOf(it.first, it.second) }.toTypedArray(),
+            ).use {
+                while (it.moveToNext()) {
+                    words += Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3)) to it.getInt(4)
+                }
+            }
+        }
+        return words
+    }
+
+    /** The active words among [ids], in the order given. */
+    fun activeByIds(ids: List<Long>): List<Word> {
+        if (ids.isEmpty()) return emptyList()
+        val found = HashMap<Long, Word>()
+        readableDatabase.rawQuery(
+            "SELECT id, lang, word, meaning FROM words WHERE status = $STATUS_ACTIVE " +
+                "AND id IN (${ids.joinToString(",") { "?" }})",
+            ids.map { it.toString() }.toTypedArray(),
+        ).use {
+            while (it.moveToNext()) {
+                found[it.getLong(0)] = Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3))
+            }
+        }
+        return ids.mapNotNull { found[it] }
+    }
+
+    /** Words whose last revision answer was wrong, most recently shown first. */
+    fun mistakes(languages: Set<String>, limit: Int): List<Word> {
+        val (clause, args) = activeFilter(languages)
+        return readableDatabase.rawQuery(
+            "SELECT id, lang, word, meaning FROM words WHERE $clause AND needs_review = 1 " +
+                "ORDER BY last_shown DESC LIMIT ?",
+            args + limit.toString(),
+        ).use {
+            val words = mutableListOf<Word>()
+            while (it.moveToNext()) words += Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3))
+            words
+        }
+    }
+
+    /** [count] random other words in the same language, for wrong answers in a quiz. */
+    fun others(word: Word, count: Int): List<Word> =
+        readableDatabase.rawQuery(
+            "SELECT id, lang, word, meaning FROM words WHERE lang = ? AND id != ? AND meaning != ? " +
+                "AND status != $STATUS_HIDDEN ORDER BY RANDOM() LIMIT ?",
+            arrayOf(word.lang, word.id.toString(), word.meaning, (count * 3).toString()),
+        ).use {
+            val words = mutableListOf<Word>()
+            val meanings = HashSet<String>()
+            while (it.moveToNext() && words.size < count) {
+                val w = Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3))
+                // Two words that mean the same thing would make two right answers.
+                if (meanings.add(w.meaning.lowercase()) && w.word != word.word) words += w
+            }
+            words
+        }
+
+    /** A revision answer: right clears the word for now, wrong brings it back next time. */
+    fun recordAnswer(id: Long, correct: Boolean) {
+        writableDatabase.execSQL(
+            if (correct) "UPDATE words SET right_count = right_count + 1, needs_review = 0 WHERE id = ?"
+            else "UPDATE words SET wrong_count = wrong_count + 1, needs_review = 1 WHERE id = ?",
+            arrayOf<Any>(id),
+        )
+    }
+
     private fun query(db: SQLiteDatabase, where: String, args: Array<String>): Word? =
         db.rawQuery(
             "SELECT id, lang, word, meaning FROM words WHERE $where " +
-                "ORDER BY shown ASC, RANDOM() LIMIT 1",
+                // Unseen words first, easiest level first (Easy, then Medium, then
+                // Hard); once all are seen, the one seen longest ago.
+                "ORDER BY shown ASC, level ASC, last_shown ASC, RANDOM() LIMIT 1",
             args,
         ).use {
             if (it.moveToFirst()) Word(it.getLong(0), it.getString(1), it.getString(2), it.getString(3))
@@ -262,7 +409,13 @@ class WordDatabase private constructor(private val context: Context) :
 
     companion object {
         private const val DB_NAME = "words.db"
-        private const val DB_VERSION = 5
+        private const val DB_VERSION = 10
+
+        /** English words taken out in v9 (see EN_BLOCK in tool/gen/build_wordlists.py). */
+        private val REMOVED_EN = listOf(
+            "bullshit", "shitty", "goddamn", "cum", "pee", "anal", "randy", "dope",
+            "bunny", "mistress", "bra", "sperm", "urine", "max", "lynch",
+        )
         private const val SEED_ASSET = "words.json"
 
         const val STATUS_ACTIVE = 0

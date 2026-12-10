@@ -10,10 +10,12 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
+import java.util.Locale
 
 /** Flutter host plus the channel the home screen uses to control the word service. */
 class MainActivity : FlutterActivity() {
@@ -26,10 +28,40 @@ class MainActivity : FlutterActivity() {
     /** Arrest from a tapped Scroll Patrol notification, likewise. */
     private var launchArrest: Map<String, Any>? = null
 
+    /** Whether a tapped revision notification opened the app, likewise. */
+    private var launchRevision = false
+
+    /** Exam question from a tapped notification's Details, likewise. */
+    private var launchExam: Map<String, String>? = null
+
+    /** Says words aloud on the word screen; made on first use. */
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+    private var pendingSpeech: (() -> Unit)? = null
+
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        // Opens (and on first run or an update, fills) the word database while
+        // Flutter starts, instead of on the first call that needs it.
+        val app = applicationContext
+        Background.execute { WordDatabase.get(app).readableDatabase }
         super.onCreate(savedInstanceState)
         launchWord = wordFrom(intent)
         launchArrest = arrestFrom(intent)
+        launchRevision = revisionFrom(intent)
+        launchExam = examFrom(intent)
+    }
+
+    /**
+     * Replies to [result] with what [work] returns, worked out on the
+     * background thread: everything that reads or writes the word database.
+     */
+    private fun replyLater(result: MethodChannel.Result, work: () -> Any?) {
+        Background.execute(work) { reply ->
+            reply.fold(
+                { result.success(it) },
+                { result.error("failed", it.message, null) },
+            )
+        }
     }
 
     override fun onResume() {
@@ -40,10 +72,98 @@ class MainActivity : FlutterActivity() {
         if (prefs.enabled || prefs.getActiveBlockedApps().isNotEmpty()) WordService.start(this)
     }
 
+    override fun onDestroy() {
+        tts?.shutdown()
+        tts = null
+        super.onDestroy()
+    }
+
+    /**
+     * Speaks [text] in [lang] with the phone's own voice. Replies true once it
+     * is speaking, false when no voice for the language is installed.
+     */
+    private fun speak(text: String, lang: String, slow: Boolean, result: MethodChannel.Result) {
+        val say = say@{
+            val engine = tts ?: return@say result.success(false)
+            val locale = when (lang) {
+                "de" -> Locale.GERMANY
+                "hi" -> Locale("hi", "IN")
+                "fr" -> Locale.FRANCE
+                "es" -> Locale("es", "ES")
+                "ja" -> Locale.JAPAN
+                "ko" -> Locale.KOREA
+                "ar" -> Locale("ar")
+                else -> Locale.US
+            }
+            val ok = engine.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
+            if (!ok) return@say result.success(false)
+            engine.setSpeechRate(if (slow) 0.6f else 0.9f)
+            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word")
+            result.success(true)
+        }
+        when {
+            ttsReady -> say()
+            // Still starting from an earlier tap: that one will speak.
+            tts != null -> result.success(false)
+            else -> {
+                pendingSpeech = say
+                tts = TextToSpeech(this) { status ->
+                    ttsReady = status == TextToSpeech.SUCCESS
+                    val next = pendingSpeech
+                    pendingSpeech = null
+                    runOnUiThread {
+                        if (ttsReady) next?.invoke() else {
+                            tts = null
+                            result.success(false)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         wordFrom(intent)?.let { channel?.invokeMethod("openWord", it) }
         arrestFrom(intent)?.let { channel?.invokeMethod("openArrest", it) }
+        if (revisionFrom(intent)) channel?.invokeMethod("openRevision", mapOf("revision" to true))
+        examFrom(intent)?.let { channel?.invokeMethod("openExamQuestion", it) }
+    }
+
+    /** Reads (and clears) the exam question extras, like [wordFrom]. */
+    private fun examFrom(intent: Intent?): Map<String, String>? {
+        val exam = intent?.getStringExtra(EXTRA_EXAM_QUESTION) ?: return null
+        val out = mapOf(
+            "exam" to exam,
+            "prompt" to (intent.getStringExtra(EXTRA_EXAM_PROMPT) ?: ""),
+            "answer" to (intent.getStringExtra(EXTRA_EXAM_ANSWER) ?: ""),
+            "explanation" to (intent.getStringExtra(EXTRA_EXAM_EXPLANATION) ?: ""),
+            "kind" to (intent.getStringExtra(EXTRA_EXAM_KIND) ?: ""),
+        )
+        for (key in listOf(
+            EXTRA_EXAM_QUESTION, EXTRA_EXAM_PROMPT, EXTRA_EXAM_ANSWER, EXTRA_EXAM_EXPLANATION, EXTRA_EXAM_KIND,
+        )) intent.removeExtra(key)
+        return out
+    }
+
+    /** Reads (and clears) the revision extra, like [wordFrom]. */
+    private fun revisionFrom(intent: Intent?): Boolean {
+        if (intent?.getBooleanExtra(EXTRA_REVISION, false) != true) return false
+        intent.removeExtra(EXTRA_REVISION)
+        return true
+    }
+
+    /** A revision question: the word, its meaning, and wrong answers both ways. */
+    private fun revisionItem(word: Word): Map<String, Any> {
+        val others = WordDatabase.get(this).others(word, 3)
+        return mapOf(
+            "id" to word.id,
+            "lang" to word.lang,
+            "word" to WordNotifier.headword(this, word),
+            "meaning" to word.meaning,
+            "wrongMeanings" to others.map { it.meaning },
+            "wrongWords" to others.map { WordNotifier.headword(this, it) },
+        )
     }
 
     /** Reads (and clears) the arrest extras, like [wordFrom]. */
@@ -72,7 +192,7 @@ class MainActivity : FlutterActivity() {
         channel!!.setMethodCallHandler { call, result ->
             val prefs = WordPrefs(this)
             when (call.method) {
-                "getState" -> result.success(state(prefs))
+                "getState" -> replyLater(result) { state(prefs) }
                 "takeLaunchWord" -> {
                     result.success(launchWord)
                     launchWord = null
@@ -80,6 +200,43 @@ class MainActivity : FlutterActivity() {
                 "takeLaunchArrest" -> {
                     result.success(launchArrest)
                     launchArrest = null
+                }
+                "takeLaunchExam" -> {
+                    result.success(launchExam)
+                    launchExam = null
+                }
+                "setStreak" -> {
+                    prefs.streakDays = call.argument<Number>("days")?.toInt() ?: 0
+                    prefs.streakSubject = call.argument<String>("subject") ?: ""
+                    prefs.streakExam = call.argument<Boolean>("exam") == true
+                    val last = call.argument<String>("lastDay") ?: ""
+                    // Learning again ends the "we miss you" run.
+                    if (last != prefs.streakLastDay) prefs.comebacksSent = 0
+                    prefs.streakLastDay = last
+                    StreakReceiver.schedule(this)
+                    result.success(null)
+                }
+                "takeLaunchRevision" -> {
+                    result.success(launchRevision)
+                    launchRevision = false
+                }
+                "revisionWords" -> replyLater(result) {
+                    // Exam learners revise the questions they saw; others, words.
+                    if (prefs.unlockExams.isNotEmpty()) ExamNotifier.revisionItems(this).shuffled()
+                    else WordNotifier.revisionWords(this).shuffled().map { revisionItem(it) }
+                }
+                "revisionAnswer" -> {
+                    val id = (call.argument<Number>("id"))?.toLong() ?: -1L
+                    val correct = call.argument<Boolean>("correct") == true
+                    replyLater(result) {
+                        if (id >= 0) WordDatabase.get(this).recordAnswer(id, correct)
+                        else ExamNotifier.recordRevisionAnswer(this, id, correct)
+                        null
+                    }
+                }
+                "revisionDone" -> {
+                    WordNotifier.revisionDone(this)
+                    replyLater(result) { state(prefs) }
                 }
                 "takeArrests" -> result.success(prefs.takeArrests())
                 "patrolCounts" -> result.success(
@@ -128,44 +285,84 @@ class MainActivity : FlutterActivity() {
                         call.argument<List<String>>("trackedApps")?.let { prefs.trackedApps = it.toSet() }
                         call.argument<Int>("limitMinutes")?.let { prefs.limitMinutes = it }
                         call.argument<String>("mascot")?.let { prefs.mascot = it }
+                        call.argument<Boolean>("quietHours")?.let { prefs.quietHours = it }
+                        call.argument<Boolean>("eveningSummary")?.let { prefs.eveningSummary = it }
+                        call.argument<Boolean>("malayalam")?.let { prefs.malayalam = it }
+                        call.argument<Int>("unlockEvery")?.let { prefs.unlockEvery = it }
+                        call.argument<Int>("dailyWordCap")?.let { prefs.dailyWordCap = it }
+                        call.argument<List<String>>("unlockExams")?.let { prefs.unlockExams = it }
+                        call.argument<Boolean>("pscMalayalam")?.let { prefs.pscMalayalam = it }
                         if (prefs.enabled) WordService.start(this) else WordService.stop(this)
-                        result.success(state(prefs))
+                        replyLater(result) { state(prefs) }
                     }
                     "requestNotificationPermission" -> requestNotificationPermission(result)
-                    "showWordNow" -> {
-                        val word = WordNotifier.show(this)
-                        result.success(
-                            word?.let { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
-                        )
+                    "showWordNow" -> replyLater(result) {
+                        WordNotifier.show(this)
+                            ?.let { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
                     }
                     "lookup" -> {
-                        val words = WordDatabase.get(this).search(call.argument<String>("query") ?: "", prefs.languages)
-                        result.success(words.map { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) })
+                        val query = call.argument<String>("query") ?: ""
+                        replyLater(result) {
+                            WordDatabase.get(this).search(query, prefs.languages)
+                                .map { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
+                        }
                     }
                     "setWordStatus" -> {
-                        WordDatabase.get(this).setStatus(
-                            call.argument<String>("lang") ?: "",
-                            call.argument<String>("word") ?: "",
-                            call.argument<Int>("status") ?: WordDatabase.STATUS_ACTIVE,
-                        )
-                        result.success(state(prefs))
+                        val lang = call.argument<String>("lang") ?: ""
+                        val word = call.argument<String>("word") ?: ""
+                        val status = call.argument<Int>("status") ?: WordDatabase.STATUS_ACTIVE
+                        replyLater(result) {
+                            WordDatabase.get(this).setStatus(lang, word, status)
+                            state(prefs)
+                        }
                     }
                     "wordsWithStatus" -> {
-                        val words = WordDatabase.get(this).wordsWithStatus(call.argument<Int>("status") ?: 0)
-                        result.success(words.map { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) })
+                        val status = call.argument<Int>("status") ?: 0
+                        replyLater(result) {
+                            WordDatabase.get(this).wordsWithStatus(status)
+                                .map { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
+                        }
+                    }
+                    "todayWords" -> replyLater(result) {
+                        val midnight = java.time.LocalDate.now()
+                            .atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+                        WordDatabase.get(this).shownSince(midnight)
+                            .map { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
                     }
                     "pathWords" -> {
-                        val words = WordDatabase.get(this).pathWords(call.argument<String>("lang") ?: "en")
-                        result.success(
-                            words.map { (w, level) ->
+                        val lang = call.argument<String>("lang") ?: "en"
+                        val limit = call.argument<Int>("limit")
+                        replyLater(result) {
+                            val words = WordDatabase.get(this).pathWords(lang, limit)
+                            // Flat lists rather than a map per word: 5,000 maps were
+                            // slow to pass to Flutter and to unpack there.
+                            val texts = ArrayList<String>(words.size * 2)
+                            val levels = IntArray(words.size)
+                            words.forEachIndexed { i, (w, level) ->
+                                texts += w.word
+                                texts += w.meaning
+                                levels[i] = level
+                            }
+                            mapOf("lang" to lang, "words" to texts, "levels" to levels)
+                        }
+                    }
+                    "wordsByKeys" -> {
+                        val keys = call.argument<List<String>>("keys") ?: emptyList()
+                        replyLater(result) {
+                            WordDatabase.get(this).byKeys(keys).map { (w, level) ->
                                 mapOf("word" to w.word, "meaning" to w.meaning, "lang" to w.lang, "level" to level)
                             }
-                        )
+                        }
                     }
-                    "randomWord" -> {
-                        val word = WordDatabase.get(this).peekWord(prefs.languages)
+                    "randomWord" -> replyLater(result) {
+                        WordDatabase.get(this).peekWord(prefs.languages)
+                            ?.let { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
+                    }
+                    "deviceMemory" -> {
+                        val am = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
+                        val info = android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
                         result.success(
-                            word?.let { mapOf("word" to it.word, "meaning" to it.meaning, "lang" to it.lang) }
+                            mapOf("lowRam" to am.isLowRamDevice, "totalMb" to (info.totalMem / (1024 * 1024)).toInt()),
                         )
                     }
                     "requestIgnoreBatteryOptimizations" -> {
@@ -220,6 +417,7 @@ class MainActivity : FlutterActivity() {
                             result.error("share_failed", e.message, null)
                         }
                     }
+                    "pickPhoto" -> pickPhoto(result)
                     "openNotificationSettings" -> {
                         openNotificationSettings()
                         result.success(null)
@@ -242,6 +440,12 @@ class MainActivity : FlutterActivity() {
                             runOnUiThread { result.success(summary) }
                         }.start()
                     }
+                    "speak" -> speak(
+                        call.argument<String>("text") ?: "",
+                        call.argument<String>("lang") ?: "en",
+                        call.argument<Boolean>("slow") ?: false,
+                        result,
+                    )
                     "openUsageAccessSettings" -> {
                         openUsageAccessSettings()
                         result.success(null)
@@ -264,12 +468,20 @@ class MainActivity : FlutterActivity() {
             "usageAccessGranted" to AppUsageTracker.hasUsageAccess(this),
             "trackedApps" to prefs.trackedApps.toList(),
             "limitMinutes" to prefs.limitMinutes,
+            "quietHours" to prefs.quietHours,
+            "eveningSummary" to prefs.eveningSummary,
+            "malayalam" to prefs.malayalam,
             "wordCount" to db.count(prefs.languages),
             "shownToday" to prefs.shownToday,
             "totalShown" to stats.totalShown,
             "streak" to prefs.streak,
             "learned" to stats.learned,
             "available" to stats.available,
+            "remembered" to stats.remembered,
+            "unlockEvery" to prefs.unlockEvery,
+            "dailyWordCap" to prefs.dailyWordCap,
+            "revisionPending" to prefs.revisionPending,
+            "todayWordCount" to prefs.todayWordIds.size,
         )
     }
 
@@ -294,6 +506,83 @@ class MainActivity : FlutterActivity() {
     }
 
     /** Every app with a launcher icon (except this one), A to Z, with a small PNG icon. */
+    /** Waiting for the photo the user is picking for a mugshot. */
+    private var photoResult: MethodChannel.Result? = null
+
+    /** The system picker: one photo, so no storage permission is needed. */
+    private fun pickPhoto(result: MethodChannel.Result) {
+        photoResult?.success(null)
+        photoResult = result
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(
+                Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE),
+                PICK_PHOTO,
+            )
+        } catch (e: android.content.ActivityNotFoundException) {
+            photoResult = null
+            result.error("no_picker", e.message, null)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != PICK_PHOTO) {
+            @Suppress("DEPRECATION")
+            super.onActivityResult(requestCode, resultCode, data)
+            return
+        }
+        val result = photoResult ?: return
+        photoResult = null
+        val uri = data?.data
+        if (resultCode != RESULT_OK || uri == null) {
+            result.success(null)
+            return
+        }
+        Thread {
+            val jpeg = try {
+                photoJpeg(uri)
+            } catch (e: Exception) {
+                null
+            } catch (e: OutOfMemoryError) {
+                null
+            }
+            runOnUiThread {
+                if (jpeg == null) result.error("bad_photo", "unreadable", null) else result.success(jpeg)
+            }
+        }.start()
+    }
+
+    /** The photo at [uri], upright and at most [PHOTO_PX] on its longer side. */
+    private fun photoJpeg(uri: Uri): ByteArray {
+        val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val source = android.graphics.ImageDecoder.createSource(contentResolver, uri)
+            android.graphics.ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+                val longest = maxOf(info.size.width, info.size.height)
+                if (longest > PHOTO_PX) {
+                    decoder.setTargetSize(
+                        maxOf(1, info.size.width * PHOTO_PX / longest),
+                        maxOf(1, info.size.height * PHOTO_PX / longest),
+                    )
+                }
+            }
+        } else {
+            val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            contentResolver.openInputStream(uri).use { android.graphics.BitmapFactory.decodeStream(it, null, options) }
+            options.inSampleSize = maxOf(1, maxOf(options.outWidth, options.outHeight) / PHOTO_PX)
+            options.inJustDecodeBounds = false
+            contentResolver.openInputStream(uri).use {
+                android.graphics.BitmapFactory.decodeStream(it, null, options)
+            } ?: throw java.io.IOException("unreadable photo")
+        }
+        return ByteArrayOutputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it)
+            bitmap.recycle()
+            it.toByteArray()
+        }
+    }
+
     private fun installedApps(): List<Map<String, Any>> {
         val pm = packageManager
         val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
@@ -362,8 +651,16 @@ class MainActivity : FlutterActivity() {
         const val EXTRA_WORD = "word"
         const val EXTRA_MEANING = "meaning"
         const val EXTRA_LANG = "lang"
+        private const val PICK_PHOTO = 7301
+        private const val PHOTO_PX = 1200
         const val EXTRA_ARREST_APP = "arrest_app"
         const val EXTRA_ARREST_MINUTES = "arrest_minutes"
+        const val EXTRA_REVISION = "revision"
+        const val EXTRA_EXAM_QUESTION = "exam_question"
+        const val EXTRA_EXAM_PROMPT = "exam_prompt"
+        const val EXTRA_EXAM_ANSWER = "exam_answer"
+        const val EXTRA_EXAM_EXPLANATION = "exam_explanation"
+        const val EXTRA_EXAM_KIND = "exam_kind"
         private const val CHANNEL = "com.dmonly.app/words"
         private const val REQUEST_NOTIFICATIONS = 4101
     }

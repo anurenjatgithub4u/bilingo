@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.4.2+8
+version: 1.11.0+18
 
 environment:
   sdk: ^3.13.2
@@ -42,6 +42,8 @@ dependencies:
   speech_to_text: ^7.5.0
   cloud_firestore: ^6.10.2
   in_app_purchase: 3.3.1
+  in_app_purchase_android: ^0.5.5
+  google_fonts: ^8.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -80,12 +82,12 @@ flutter_native_splash:
 flutter_launcher_icons:
   android: true
   ios: false # no ios/ folder in this project
-  # The full logo fills the adaptive layer; its baked-in square edge stays
-  # outside what launchers show.
-  image_path: "assets/bilingologo.png"
-  adaptive_icon_background: "#7E6CA3"
-  adaptive_icon_foreground: "assets/bilingologo.png"
-  adaptive_icon_foreground_inset: 8
+  # Red and blue police X behind the ghost; the ghost alone on the
+  # foreground layer stays inside the shape every launcher cuts.
+  image_path: "assets/launcher/icon.png"
+  adaptive_icon_background: "assets/launcher/background.png"
+  adaptive_icon_foreground: "assets/launcher/foreground.png"
+  adaptive_icon_foreground_inset: 0
   remove_alpha_ios: true
 
 # For information on the generic Dart part of this file, see the
@@ -101,6 +103,20 @@ flutter:
 
   assets:
     - assets/code_bank.json
+    - assets/meanings_ml.json
+    - assets/exams/
+    - assets/generated/
+    - assets/bilingologo.png
+
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Nunito-Black.ttf
+          weight: 900
 
   # To add assets to your application, add an assets section, like this:
   # assets:

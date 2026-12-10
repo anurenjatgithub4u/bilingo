@@ -22,7 +22,7 @@ class SavedWordsScreen extends StatefulWidget {
 class _SavedWordsScreenState extends State<SavedWordsScreen> {
   final _interactions = WordInteractions.instance;
 
-  /// Every word of the languages that have a saved or liked word, by id.
+  /// The saved and liked words, by id.
   Map<String, VocabWord> _byId = const {};
   bool _loading = true;
 
@@ -38,20 +38,18 @@ class _SavedWordsScreenState extends State<SavedWordsScreen> {
       ...(cloud['savedWords'] as List<String>),
       ...(cloud['likedWords'] as List<String>),
     ];
-    final langs = {
+    final wordIds = {
       for (final id in ids)
-        if (parseMathsId(id) == null && !id.startsWith('read|'))
-          id.split('|').first,
+        if (parseMathsId(id) == null && !id.startsWith('read|')) id,
     };
     final byId = <String, VocabWord>{};
-    for (final lang in langs) {
-      try {
-        for (final w in await widget.service.pathWords(lang)) {
-          byId[w.key] = VocabWord(w);
-        }
-      } catch (_) {
-        // Native side unavailable: those words show without a meaning.
+    try {
+      // Only these words, not every word of their languages.
+      for (final w in await widget.service.wordsByKeys(wordIds.toList())) {
+        byId[w.key] = VocabWord(w);
       }
+    } catch (_) {
+      // Native side unavailable: those words show without a meaning.
     }
     if (mounted) {
       setState(() {

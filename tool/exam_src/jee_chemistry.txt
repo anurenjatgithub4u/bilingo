@@ -1,0 +1,158 @@
+chemistry:basic|2|What is the mass percentage of oxygen in water?|About 88.9%|About 11.1%|50%|About 66.7%|16/18 × 100.
+chemistry:basic|2|What is the molarity of pure water?|About 55.5 M|1 M|18 M|100 M|1000 g/L ÷ 18 g/mol.
+chemistry:basic|3|How many grams of oxygen are needed to burn 16 g of methane completely?|64 g|32 g|16 g|48 g|CH4 + 2O2 → CO2 + 2H2O: 1 mol CH4 needs 2 mol O2.
+chemistry:basic|3|What is the limiting reagent when 2 mol H2 react with 2 mol O2 to form water?|H2|O2|Neither|Both|2H2 + O2: 2 mol H2 needs only 1 mol O2.
+chemistry:basic|3|The equivalent weight of H2SO4 (M = 98) in a reaction where both H+ are replaced is what?|49|98|196|32.7|M / basicity.
+chemistry:basic|3|What volume of 0.1 M HCl neutralises 20 mL of 0.2 M NaOH?|40 mL|20 mL|10 mL|80 mL|M1V1 = M2V2.
+chemistry:basic|3|What is the mole fraction of solute in a solution of 1 mol urea in 9 mol water?|0.1|0.9|0.11|1|1/(1 + 9).
+chemistry:atomic|2|How many orbitals are in the subshell with l = 2?|5|3|7|1|2l + 1.
+chemistry:atomic|3|What is the energy ratio of the first and second Bohr orbits of hydrogen (E1 : E2)?|4 : 1|1 : 4|2 : 1|1 : 2|En ∝ −1/n², so E1 = 4 × E2 in magnitude.
+chemistry:atomic|3|How many spectral lines appear when an electron falls from n = 4 to n = 1 (all transitions)?|6|3|4|10|n(n − 1)/2.
+chemistry:atomic|3|What is the spin-only magnetic moment of Mn2+ (Z = 25)?|About 5.92 BM|About 4.90 BM|About 3.87 BM|0 BM|Five unpaired electrons: √(5 × 7).
+chemistry:atomic|3|What is the spin-only magnetic moment of a species with 3 unpaired electrons?|√15 BM ≈ 3.87 BM|√3 BM|√8 BM|√24 BM|√(n(n + 2)).
+chemistry:atomic|3|Which orbital is filled after 4s according to the Aufbau principle?|3d|4p|4d|5s|The n + l rule.
+chemistry:atomic|3|What does Heisenberg's uncertainty principle state?|Position and momentum cannot both be known exactly at once|Electrons have fixed orbits|Energy is quantised|Two electrons differ in spin|Δx Δp ≥ h/4π.
+chemistry:periodic|2|Which period of the periodic table contains the lanthanoids?|6|5|7|4|They follow lanthanum.
+chemistry:periodic|3|Which has the larger ionic radius: Na+ or Mg2+?|Na+|Mg2+|Both equal|Cannot say|Isoelectronic; Mg2+ has higher nuclear charge.
+chemistry:periodic|3|Which oxide is amphoteric?|Al2O3|Na2O|SO3|CaO|It reacts with both acids and bases.
+chemistry:periodic|3|Why does the second ionisation enthalpy of sodium jump sharply?|The second electron comes from a stable noble-gas core|Sodium is a metal|Sodium has low density|Nuclear charge decreases|Na+ has a neon configuration.
+chemistry:periodic|3|What is the diagonal relationship?|Similar properties between some diagonal elements like Li and Mg|Elements in the same group|Elements in the same period|Isotopes|Similar charge-to-size ratio.
+chemistry:bonding|3|What is the hybridisation of carbon in CO2?|sp|sp2|sp3|dsp2|Linear molecule.
+chemistry:bonding|3|What is the shape of ClF3?|T-shaped|Trigonal planar|Pyramidal|See-saw|sp3d with two lone pairs.
+chemistry:bonding|3|What is the shape of SF4?|See-saw|Tetrahedral|Square planar|Octahedral|sp3d with one lone pair.
+chemistry:bonding|3|What is the shape of I3-?|Linear|Bent|Trigonal planar|T-shaped|sp3d with three lone pairs on central iodine.
+chemistry:bonding|3|Which species is diamagnetic?|N2|O2|O2-|B2|N2 has all electrons paired in MO theory.
+chemistry:bonding|3|What is the bond order of N2?|3|2|2.5|1|(10 − 4)/2.
+chemistry:bonding|3|Which has the highest bond angle?|BeCl2|BF3|CH4|H2O|Linear: 180°.
+chemistry:bonding|3|Arrange in increasing bond angle: H2O, NH3, CH4.|H2O < NH3 < CH4|CH4 < NH3 < H2O|NH3 < H2O < CH4|All equal|More lone pairs compress angles.
+chemistry:bonding|3|Which compound has intramolecular hydrogen bonding?|o-Nitrophenol|p-Nitrophenol|Water|Ethanol|Groups are close in the ortho position.
+chemistry:bonding|3|What is the formal charge on the central oxygen in O3?|+1|0|−1|+2|It forms three bonds and has one lone pair.
+chemistry:thermo|3|For which reaction is ΔH = ΔU?|H2(g) + Cl2(g) → 2HCl(g)|N2 + 3H2 → 2NH3|PCl5 → PCl3 + Cl2|2H2 + O2 → 2H2O(l)|Δn(gas) = 0.
+chemistry:thermo|3|A reaction has ΔH = −ve and ΔS = −ve. When is it spontaneous?|At low temperatures|At high temperatures|At all temperatures|Never|ΔG = ΔH − TΔS is negative only when T is small.
+chemistry:thermo|3|A reaction has ΔH = +ve and ΔS = +ve. When is it spontaneous?|At high temperatures|At low temperatures|Always|Never|TΔS must exceed ΔH.
+chemistry:thermo|3|What is the standard enthalpy of formation of an element in its standard state?|Zero|Positive|Negative|Depends on the element|By definition.
+chemistry:thermo|3|What is the relation between ΔH and ΔU for gases?|ΔH = ΔU + ΔnRT|ΔH = ΔU − ΔnRT|ΔH = ΔU|ΔH = ΔnRT|Δn is the change in gas moles.
+chemistry:thermo|3|What is the entropy change in a reversible adiabatic process?|Zero|Positive|Negative|Infinite|It is isentropic.
+chemistry:equilibrium|3|For the reaction N2 + 3H2 ⇌ 2NH3, what is Δn?|−2|2|−1|4|2 − 4.
+chemistry:equilibrium|3|What is the pH of 0.001 M NaOH?|11|3|10|12|pOH = 3, so pH = 14 − 3.
+chemistry:equilibrium|3|What is the pH of a buffer when [salt] = [acid] and pKa = 4.76?|4.76|7|9.24|2.38|Henderson equation: pH = pKa + log(salt/acid).
+chemistry:equilibrium|3|The solubility product of AgCl is 1 × 10^-10. What is its solubility in mol/L?|1 × 10^-5|1 × 10^-10|1 × 10^-20|2 × 10^-5|s = √Ksp.
+chemistry:equilibrium|3|What is the relation between Ksp and solubility s for CaF2?|Ksp = 4s³|Ksp = s²|Ksp = 2s³|Ksp = 27s⁴|[Ca2+] = s, [F-] = 2s.
+chemistry:equilibrium|3|Adding NaCl to a saturated AgCl solution lowers AgCl's solubility. This is called what?|Common ion effect|Salt hydrolysis|Buffer action|Le Chatelier's failure|Extra Cl- pushes equilibrium back.
+chemistry:equilibrium|3|Which salt gives an acidic solution in water?|NH4Cl|NaCl|CH3COONa|Na2CO3|Salt of a strong acid and weak base.
+chemistry:equilibrium|3|What is the pKa + pKb of a conjugate acid–base pair at 25 °C?|14|7|1|0|Ka × Kb = Kw.
+chemistry:redox|3|What is the n-factor of KMnO4 in acidic medium?|5|3|1|7|Mn goes from +7 to +2.
+chemistry:redox|3|What is the n-factor of KMnO4 in neutral or weakly basic medium?|3|5|1|2|Mn goes from +7 to +4 (MnO2).
+chemistry:redox|3|In which compound does oxygen have a positive oxidation state?|OF2|H2O2|H2O|Na2O|F is more electronegative: O is +2.
+chemistry:redox|3|What is the oxidation number of oxygen in H2O2?|−1|−2|0|+1|Peroxides have O–O bonds.
+chemistry:redox|3|What is a disproportionation reaction?|One species is both oxidised and reduced|Two species exchange electrons|A reaction with oxygen|A decomposition with heat only|E.g. 2H2O2 → 2H2O + O2.
+chemistry:pblock|3|Which boron compound has three-centre two-electron bonds?|Diborane (B2H6)|Boric acid|Borax|BF3|Banana bonds bridge the two borons.
+chemistry:pblock|3|Why is boric acid a weak monobasic acid?|It accepts OH- from water rather than donating H+|It donates three protons|It is a strong acid|It is a base|B(OH)3 + H2O → [B(OH)4]- + H+.
+chemistry:pblock|3|Which allotrope of phosphorus is most reactive?|White phosphorus|Red phosphorus|Black phosphorus|All equally|It has strained P4 tetrahedra.
+chemistry:pblock|3|What is the basicity of H3PO3 (phosphorous acid)?|2|3|1|0|One H is bonded directly to P.
+chemistry:pblock|3|What is the basicity of H3PO2 (hypophosphorous acid)?|1|2|3|0|Two H atoms are bonded to P.
+chemistry:pblock|3|What is the order of acidic strength of hydrogen halides?|HF < HCl < HBr < HI|HI < HBr < HCl < HF|HCl < HF < HBr < HI|All equal|Bond strength decreases down the group.
+chemistry:pblock|3|What is the order of thermal stability of group 15 hydrides?|NH3 > PH3 > AsH3 > SbH3|SbH3 > AsH3 > PH3 > NH3|PH3 > NH3 > AsH3|All equal|Bond strength falls down the group.
+chemistry:pblock|3|Which noble gas forms the most compounds?|Xenon|Helium|Neon|Argon|Its low ionisation energy allows bonding with F and O.
+chemistry:pblock|3|What is the oxidation state of sulphur in H2S2O8 (peroxodisulphuric acid)?|+6|+7|+8|+5|The peroxide O atoms are −1.
+chemistry:pblock|3|What does the brown ring test detect?|Nitrate ions|Sulphate ions|Chloride ions|Carbonate ions|A brown [Fe(H2O)5NO]2+ complex forms.
+chemistry:pblock|3|What is the structure of solid PCl5?|[PCl4]+ [PCl6]-|PCl5 molecules only|P2Cl10|[PCl3]2+ [Cl]2-|Ionic in the solid state.
+chemistry:dblock|3|Which oxidation state of manganese is most common and stable in water?|+2|+7|+4|+6|Mn2+ has a half-filled d subshell.
+chemistry:dblock|3|What is the colour of K2Cr2O7 solution?|Orange|Yellow|Green|Purple|Chromate is yellow; they interconvert with pH.
+chemistry:dblock|3|In basic solution, dichromate changes to which ion?|Chromate (CrO4 2-)|Cr3+|CrO3|Cr2+|Cr2O7 2- + 2OH- → 2CrO4 2- + H2O.
+chemistry:dblock|3|Which ion is colourless in water?|Sc3+|Ti3+|Cu2+|Ni2+|Sc3+ has no d electrons.
+chemistry:dblock|3|Which ion is colourless: Cu+ or Cu2+?|Cu+|Cu2+|Both coloured|Both colourless|Cu+ is d10.
+chemistry:dblock|3|What is the common oxidation state of lanthanoids?|+3|+2|+4|+1|Some show +2 and +4 as well.
+chemistry:dblock|3|Why do transition metals have high melting points?|Strong metallic bonding involving d electrons|They are light|They have filled shells|They are covalent networks|More unpaired d electrons strengthen bonding.
+chemistry:dblock|3|Why are transition metals good catalysts?|Variable oxidation states and ability to form complexes|They are cheap|They are inert|They are soft|E.g. Fe in Haber, V2O5 in Contact process.
+chemistry:coord|3|What is the hybridisation of Ni in [Ni(CN)4]2-?|dsp2|sp3|d2sp3|sp3d2|Square planar; CN- is a strong-field ligand.
+chemistry:coord|3|What is the hybridisation of Ni in [NiCl4]2-?|sp3|dsp2|d2sp3|sp3d2|Tetrahedral and paramagnetic.
+chemistry:coord|3|What is the geometry of [Ni(CO)4]?|Tetrahedral|Square planar|Octahedral|Linear|Ni(0), sp3.
+chemistry:coord|3|Which is the correct order in the spectrochemical series?|I- < Cl- < H2O < NH3 < CN-|CN- < NH3 < H2O < Cl- < I-|H2O < I- < CN-|NH3 < I- < Cl-|Ligands that split d orbitals more come later.
+chemistry:coord|3|How many geometrical isomers does [Pt(NH3)2Cl2] have?|2|1|3|4|Cis and trans forms.
+chemistry:coord|3|What is the EAN (effective atomic number) of iron in K4[Fe(CN)6]?|36|26|24|30|Fe2+ has 24 electrons + 12 from six CN-.
+chemistry:coord|3|Which complex is low-spin?|[Fe(CN)6]4-|[FeF6]3-|[CoF6]3-|[Fe(H2O)6]2+|CN- is a strong-field ligand.
+chemistry:coord|3|What is the CFSE of a d6 low-spin octahedral complex (in Δo)?|−2.4 Δo|−0.4 Δo|0|−1.2 Δo|Six electrons in t2g: 6 × (−0.4).
+chemistry:coord|3|Which type of isomerism is shown by [Co(NH3)5Br]SO4 and [Co(NH3)5SO4]Br?|Ionisation isomerism|Linkage isomerism|Geometrical isomerism|Optical isomerism|They give different ions in solution.
+chemistry:goc|3|What is the order of stability of carbanions?|CH3- > 1° > 2° > 3°|3° > 2° > 1° > CH3-|All equal|2° > 1° > 3°|Alkyl groups destabilise negative charge.
+chemistry:goc|3|Which effect explains why chloroacetic acid is stronger than acetic acid?|The −I effect of chlorine|The +I effect of chlorine|Resonance|Hyperconjugation|It stabilises the carboxylate ion.
+chemistry:goc|3|Which is the strongest acid?|Trifluoroacetic acid|Acetic acid|Chloroacetic acid|Formic acid|Three F atoms have strong −I effect.
+chemistry:goc|3|Which is more acidic: phenol or ethanol?|Phenol|Ethanol|Equal|Neither is acidic|The phenoxide ion is resonance-stabilised.
+chemistry:goc|3|Which is the most acidic among these phenols?|p-Nitrophenol|Phenol|p-Cresol|p-Methoxyphenol|-NO2 withdraws electrons by −R and −I.
+chemistry:goc|3|What is the electrophile in the nitration of benzene?|NO2+|NO3-|HNO3|NO2-|Made from HNO3 with H2SO4.
+chemistry:goc|3|Which group is ortho/para directing and activating?|-OH|-NO2|-COOH|-CHO|It donates electrons by resonance.
+chemistry:goc|3|Halogens on benzene are what kind of groups?|Deactivating but ortho/para directing|Activating and meta directing|Activating and ortho/para directing|Deactivating and meta directing|−I outweighs +R, but +R sets direction.
+chemistry:goc|3|What is the IUPAC name of CH3CH(CH3)CH2CH3?|2-Methylbutane|3-Methylbutane|Pentane|Isopentane only|Number from the end nearer the branch.
+chemistry:goc|3|How many structural isomers does C5H12 have?|3|2|4|5|Pentane, isopentane and neopentane.
+chemistry:goc|3|Which is aromatic by Hückel's rule?|Cyclopentadienyl anion|Cyclobutadiene|Cyclooctatetraene (planar)|Cyclopentadiene|It has 6 π electrons (4n + 2, n = 1).
+chemistry:goc|3|How many stereoisomers does 2,3-dihydroxybutanedioic acid (tartaric acid) have?|3|4|2|1|Two enantiomers and one meso form.
+chemistry:goc|3|What is a meso compound?|One with chiral centres but an internal plane of symmetry|One with no chiral centres|An enantiomer|A racemic mixture|It is optically inactive.
+chemistry:hydrocarbons|3|Which reaction converts an alkyne to a cis-alkene?|H2 with Lindlar's catalyst|Na in liquid NH3|H2 with Ni|HBr|Na/NH3 gives the trans alkene.
+chemistry:hydrocarbons|3|Ozonolysis of 2-butene gives what?|Two molecules of ethanal|Acetone|Formaldehyde and propanal|Butanal|The double bond splits into two C=O groups.
+chemistry:hydrocarbons|3|Which alkyne is acidic enough to react with sodamide?|Terminal alkynes|Internal alkynes|All alkynes|None|The sp C–H is acidic.
+chemistry:hydrocarbons|3|What is the product of Kolbe's electrolysis of sodium acetate?|Ethane|Methane|Propane|Ethene|2CH3COO- → C2H6 + 2CO2.
+chemistry:hydrocarbons|3|Which conformation of ethane is most stable?|Staggered|Eclipsed|Skew|All equal|Torsional strain is least.
+chemistry:hydrocarbons|3|Which conformation of cyclohexane is most stable?|Chair|Boat|Twist-boat|Half-chair|It has no angle or torsional strain.
+chemistry:haloalkanes|3|Which alkyl halide reacts fastest by SN1?|Tertiary butyl bromide|Methyl bromide|Ethyl bromide|n-Propyl bromide|It forms the most stable carbocation.
+chemistry:haloalkanes|3|Which alkyl halide reacts fastest by SN2?|Methyl bromide|tert-Butyl bromide|Isopropyl bromide|Neopentyl bromide|Least steric hindrance.
+chemistry:haloalkanes|3|Which is the best leaving group?|I-|F-|Cl-|OH-|Weak bases leave best.
+chemistry:haloalkanes|3|What does Saytzeff's rule predict in dehydrohalogenation?|The more substituted alkene is the major product|The less substituted alkene is major|Only one product forms|An alkyne forms|More substituted alkenes are more stable.
+chemistry:haloalkanes|3|Which reaction makes alkyl iodides from alkyl chlorides using NaI in acetone?|Finkelstein reaction|Swarts reaction|Wurtz reaction|Sandmeyer reaction|NaCl precipitates in acetone.
+chemistry:haloalkanes|3|Which reaction converts a benzenediazonium salt to chlorobenzene using CuCl?|Sandmeyer reaction|Gattermann–Koch reaction|Wurtz–Fittig reaction|Reimer–Tiemann reaction|Cu(I) salts are used.
+chemistry:haloalkanes|3|Why is chlorobenzene less reactive than chloromethane to nucleophilic substitution?|The C–Cl bond has partial double-bond character from resonance|Chlorobenzene is a gas|Benzene is a nucleophile|Chlorine is absent|The sp2 carbon also holds the bond tighter.
+chemistry:alcohols|3|What is the product of oxidising a secondary alcohol with PCC?|A ketone|An aldehyde|A carboxylic acid|An ether|Primary alcohols give aldehydes with PCC.
+chemistry:alcohols|3|Which reaction makes salicylaldehyde from phenol and chloroform in base?|Reimer–Tiemann reaction|Kolbe reaction|Williamson synthesis|Cannizzaro reaction|Dichlorocarbene is the electrophile.
+chemistry:alcohols|3|Which reaction makes salicylic acid from sodium phenoxide and CO2?|Kolbe's reaction|Reimer–Tiemann reaction|Friedel–Crafts reaction|Etard reaction|Done under pressure.
+chemistry:alcohols|3|The Williamson synthesis prepares what?|Ethers|Esters|Aldehydes|Amines|An alkoxide reacts with a primary alkyl halide.
+chemistry:alcohols|3|Phenol with bromine water gives what?|2,4,6-Tribromophenol (white precipitate)|Bromobenzene|o-Bromophenol only|No reaction|-OH strongly activates the ring.
+chemistry:alcohols|3|Which alcohol gives an immediate turbidity in the Lucas test?|2-Methylpropan-2-ol|Ethanol|Propan-1-ol|Methanol|Tertiary alcohols form carbocations fast.
+chemistry:carbonyl|3|Which reagent converts a carbonyl group directly to CH2 in basic medium?|Hydrazine and KOH (Wolff–Kishner)|Zn-Hg and HCl|LiAlH4|NaBH4|Clemmensen uses acid.
+chemistry:carbonyl|3|What is formed when acetone reacts with HCN?|Acetone cyanohydrin|Acetic acid|Acetonitrile|Propanal|Nucleophilic addition.
+chemistry:carbonyl|3|Which is more reactive towards nucleophilic addition: formaldehyde or acetone?|Formaldehyde|Acetone|Equal|Neither reacts|Fewer alkyl groups and less hindrance.
+chemistry:carbonyl|3|Which reaction makes benzaldehyde from toluene using CrO2Cl2?|Etard reaction|Rosenmund reduction|Stephen reaction|Gattermann reaction|Chromyl chloride oxidises the methyl group.
+chemistry:carbonyl|3|Which reaction reduces an acid chloride to an aldehyde with H2/Pd-BaSO4?|Rosenmund reduction|Stephen reduction|Clemmensen reduction|Birch reduction|The poisoned catalyst stops at the aldehyde.
+chemistry:carbonyl|3|What does the Hell–Volhard–Zelinsky reaction do?|Halogenates the alpha-carbon of carboxylic acids|Reduces acids to alcohols|Decarboxylates acids|Makes esters|Uses X2 with red phosphorus.
+chemistry:carbonyl|3|Which carboxylic acid is strongest among these?|Formic acid|Acetic acid|Propanoic acid|Butanoic acid|No electron-donating alkyl group.
+chemistry:carbonyl|3|Esterification of a carboxylic acid with an alcohol needs what?|An acid catalyst such as conc. H2SO4|A base catalyst|Light|No catalyst|Fischer esterification is reversible.
+chemistry:amines|3|Which amine gives a foul-smelling isocyanide in the carbylamine test?|Primary amines|Secondary amines|Tertiary amines|All amines|With CHCl3 and alcoholic KOH.
+chemistry:amines|3|The Hinsberg reagent is what?|Benzenesulphonyl chloride|Acetyl chloride|Nitrous acid|Chloroform|It distinguishes 1°, 2° and 3° amines.
+chemistry:amines|3|Which method makes pure primary amines from alkyl halides via phthalimide?|Gabriel phthalimide synthesis|Hofmann degradation|Carbylamine reaction|Sandmeyer reaction|It does not work for aryl amines.
+chemistry:amines|3|Aniline with NaNO2 and HCl at 0–5 °C gives what?|Benzenediazonium chloride|Phenol|Nitrobenzene|Benzylamine|Diazotisation.
+chemistry:amines|3|Diazonium salts couple with phenol to give what?|Azo dyes|Esters|Ethers|Amides|E.g. p-hydroxyazobenzene, orange.
+chemistry:amines|3|Why is direct nitration of aniline a problem?|The amino group gets oxidised and protonated, giving mixtures including meta products|Aniline does not react|It explodes|It gives only ortho product|Acetylation protects it first.
+chemistry:biomolecules|3|Which test detects proteins?|Biuret test|Molisch test|Iodine test|Benedict's test|A violet colour forms.
+chemistry:biomolecules|3|Which is a non-reducing sugar?|Sucrose|Glucose|Maltose|Lactose|No free anomeric carbon.
+chemistry:biomolecules|3|What is the linkage in maltose?|α-1,4 glycosidic|β-1,4 glycosidic|α-1,6 glycosidic|β-1,2 glycosidic|Two α-glucose units.
+chemistry:biomolecules|3|Glucose pentaacetate does not react with hydroxylamine. What does this show?|Glucose exists mostly in a cyclic form|Glucose has no -OH groups|Glucose is a ketone|Glucose has six -OH groups|No free -CHO in the ring form.
+chemistry:biomolecules|3|Which amino acid is not optically active?|Glycine|Alanine|Valine|Leucine|Its alpha-carbon has two H atoms.
+chemistry:biomolecules|3|What are zwitterions?|Molecules with both a positive and negative charge|Ions with two positive charges|Neutral molecules|Free radicals|Amino acids exist as zwitterions at their isoelectric point.
+chemistry:solutions|3|What is the relative lowering of vapour pressure equal to?|Mole fraction of the solute|Molality|Molarity|Mole fraction of solvent|Raoult's law for a non-volatile solute.
+chemistry:solutions|3|What is the elevation in boiling point of a 1 molal non-electrolyte aqueous solution (Kb = 0.52 K kg/mol)?|0.52 K|1.86 K|1 K|0.26 K|ΔTb = Kb × m.
+chemistry:solutions|3|Which solution has the highest boiling point?|0.1 M Al2(SO4)3|0.1 M NaCl|0.1 M glucose|0.1 M urea|It gives 5 ions (i = 5).
+chemistry:solutions|3|A solution showing positive deviation from Raoult's law has what?|Weaker solute–solvent interactions and a minimum-boiling azeotrope|Stronger interactions|No deviation|A maximum-boiling azeotrope|E.g. ethanol + water.
+chemistry:solutions|3|What is osmotic pressure given by?|π = iCRT|π = CR/T|π = iC/RT|π = RT/C|van 't Hoff equation.
+chemistry:solutions|3|What happens in reverse osmosis?|Solvent is forced from concentrated to dilute side by pressure|Solute moves to dilute side|Solvent moves from dilute to concentrated freely|Nothing moves|Used in water purification.
+chemistry:electro|3|What is E°cell for the Daniell cell (Zn/Cu)? Given E°(Zn2+/Zn) = −0.76 V, E°(Cu2+/Cu) = +0.34 V.|1.10 V|0.42 V|−1.10 V|0.76 V|E°cathode − E°anode.
+chemistry:electro|3|How much charge deposits 1 mol of Cu from Cu2+?|2 F|1 F|0.5 F|4 F|Each Cu2+ needs 2 electrons.
+chemistry:electro|3|How does the molar conductivity of a strong electrolyte change on dilution?|It increases slightly|It decreases|It stays constant|It becomes zero|Interionic attraction falls.
+chemistry:electro|3|What does Kohlrausch's law help find?|Limiting molar conductivity of weak electrolytes|Cell emf|Rate constants|Osmotic pressure|From individual ion conductivities.
+chemistry:electro|3|In the electrolysis of aqueous NaCl, what forms at the cathode?|Hydrogen gas|Sodium metal|Chlorine gas|Oxygen gas|Water is reduced more easily than Na+.
+chemistry:electro|3|Which is used in a lead–acid battery as electrolyte?|Dilute sulphuric acid|Hydrochloric acid|KOH|NaCl|About 38% H2SO4.
+chemistry:electro|3|Rusting of iron is what kind of process?|Electrochemical|Purely chemical without electrons|Physical|Nuclear|Iron acts as an anode, oxygen is reduced.
+chemistry:kinetics|3|For a zero-order reaction, how does half-life depend on initial concentration?|Directly proportional|Inversely proportional|Independent|Proportional to the square|t½ = [A]₀/2k.
+chemistry:kinetics|3|What is the order of a reaction whose rate constant has units mol⁻¹ L s⁻¹?|Second order|First order|Zero order|Third order|(mol/L)^(1−n) s⁻¹.
+chemistry:kinetics|3|By the rule of thumb, how much does rate increase for a 10 °C rise?|About 2 to 3 times|About 10 times|No change|About 100 times|Temperature coefficient.
+chemistry:kinetics|3|What is a pseudo-first-order reaction?|A higher-order reaction behaving as first order because one reactant is in large excess|A reaction with no order|A zero-order reaction|A reversible reaction|E.g. acid hydrolysis of an ester in water.
+chemistry:kinetics|3|What is the molecularity of an elementary reaction?|The number of species colliding in that step|The sum of exponents in the rate law always|Always 1|A fraction|It must be a whole number.
+chemistry:kinetics|3|A first-order reaction is 75% complete in 30 min. What is its half-life?|15 min|30 min|7.5 min|60 min|75% means two half-lives.
+chemistry:practical|3|Which cation gives a blue-green flame?|Copper|Calcium|Barium|Strontium|Barium gives apple-green.
+chemistry:practical|3|Which reagent identifies Fe3+ with a blood-red colour?|Potassium thiocyanate|Potassium ferrocyanide only|Nessler's reagent|Dimethylglyoxime|Forms [Fe(SCN)]2+.
+chemistry:practical|3|Dimethylglyoxime gives a red precipitate with which ion?|Ni2+|Co2+|Fe2+|Cu2+|A standard test for nickel.
+chemistry:practical|3|Nessler's reagent is used to detect what?|Ammonium ions|Chloride ions|Sulphate ions|Nitrate ions|A brown precipitate forms.
+chemistry:practical|3|Which indicator is suitable for titrating a strong acid with a weak base?|Methyl orange|Phenolphthalein|Litmus only|None|The end point is acidic.
+chemistry:practical|3|Which indicator is used for titrating a weak acid with a strong base?|Phenolphthalein|Methyl orange|Methyl red only|Starch|The end point is basic.
+chemistry:practical|3|In iodometric titration, which indicator is used?|Starch|Phenolphthalein|Methyl orange|Litmus|It turns blue-black with iodine.
+chemistry:practical|3|In KMnO4 titrations, why is no indicator needed?|KMnO4 acts as a self-indicator|It is colourless|An indicator would explode|The solution is acidic|The first excess drop turns the solution pink.
+chemistry:practical|3|Which group reagent precipitates group II cations in salt analysis?|H2S in acidic medium|HCl|NH4OH with NH4Cl|(NH4)2CO3|E.g. Cu2+, Pb2+ as sulphides.
+chemistry:practical|3|Lassaigne's test detects which elements in organic compounds?|Nitrogen, sulphur and halogens|Carbon and hydrogen|Oxygen only|Metals|By fusing with sodium.
+chemistry:practical|3|In Lassaigne's test, a Prussian blue colour shows what?|Nitrogen|Sulphur|Chlorine|Phosphorus|From sodium cyanide formed during fusion.

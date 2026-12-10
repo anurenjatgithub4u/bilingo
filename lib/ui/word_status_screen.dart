@@ -27,12 +27,14 @@ class WordStatusScreen extends StatelessWidget {
             children: [
               _WordList(
                 status: WordStatus.known,
-                empty: 'Tap “I know it” on a word notification and it '
+                empty:
+                    'Tap “Known” on a word notification and it '
                     'will move here instead of coming back.',
               ),
               _WordList(
                 status: WordStatus.hidden,
-                empty: 'Tap “Hide” on a word you don’t want to see and '
+                empty:
+                    'Tap “Hide” on a word you don’t want to see and '
                     'it will move here.',
               ),
             ],

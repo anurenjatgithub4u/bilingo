@@ -26,10 +26,14 @@ class WordService : Service() {
         override fun onReceive(context: Context, intent: Intent) {
             Log.d("BiLingo", "received ${intent.action}")
             val prefs = WordPrefs(context)
-            if (!prefs.enabled) return
+            // Blocked apps are enforced even with word reminders off.
+            if (!prefs.enabled && prefs.getActiveBlockedApps().isEmpty()) return
             when (intent.action) {
                 Intent.ACTION_SCREEN_ON -> {
-                    if (prefs.onScreenOn) WordNotifier.onScreenOn(context)
+                    // Picking a word reads the database: off the main thread.
+                    if (prefs.enabled && prefs.onScreenOn) {
+                        Background.execute { WordNotifier.onScreenOn(context) }
+                    }
                     watchForUnlock()
                 }
                 Intent.ACTION_USER_PRESENT -> watchForUnlock()
@@ -82,7 +86,8 @@ class WordService : Service() {
         val prefs = WordPrefs(this)
         if (prefs.enabled && prefs.onUnlock && isInteractive() && !isLocked()) {
             Log.d("BiLingo", "unlock detected")
-            WordNotifier.onUnlock(this)
+            val context = applicationContext
+            Background.execute { WordNotifier.onUnlock(context) }
         }
     }
 
@@ -92,6 +97,12 @@ class WordService : Service() {
     private var registered = false
 
     private fun isLocked() = getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+
+    /** Word reminders or an active block still need this service running. */
+    private fun needed(): Boolean {
+        val prefs = WordPrefs(this)
+        return prefs.enabled || prefs.getActiveBlockedApps().isNotEmpty()
+    }
 
     private fun isInteractive() = getSystemService(PowerManager::class.java)?.isInteractive == true
 
@@ -110,11 +121,13 @@ class WordService : Service() {
         registered = true
         running = true
         WatchdogReceiver.schedule(this)
+        SummaryReceiver.schedule(this)
+        StreakReceiver.schedule(this)
     }
 
     /** Swiping the app from Recents kills the service on some OEMs; ask to be restarted. */
     override fun onTaskRemoved(rootIntent: Intent?) {
-        if (WordPrefs(this).enabled) WatchdogReceiver.scheduleSoon(this)
+        if (needed()) WatchdogReceiver.scheduleSoon(this)
         super.onTaskRemoved(rootIntent)
     }
 
@@ -138,11 +151,11 @@ class WordService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
-        tracker.stop()
+        tracker.release()
         if (registered) unregisterReceiver(receiver)
         registered = false
         running = false
-        if (WordPrefs(this).enabled) WatchdogReceiver.scheduleSoon(this)
+        if (needed()) WatchdogReceiver.scheduleSoon(this)
         super.onDestroy()
     }
 

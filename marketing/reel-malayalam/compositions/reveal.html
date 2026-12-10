@@ -1,0 +1,171 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04050A; font-family: "Baloo ML", sans-serif; }
+    .rv-shot { position: absolute; inset: 0; }
+    .rv-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <!-- A: the hourglass flips, gold turns BiLingo blue -->
+    <div id="rv-flip" class="clip rv-shot" data-start="0" data-duration="2.4" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="rv-bg" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#2F80FF" /><stop offset="1" stop-color="#0A1A44" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="#04050A" />
+        <rect id="rv-blue" width="1080" height="1920" fill="url(#rv-bg)" opacity="0" />
+        <g id="rv-rays" opacity="0"></g>
+        <g id="rv-hgs"><g id="rv-hgr">
+          <g id="rv-gold"><g id="rv-hg1" transform="translate(540 960)"></g></g>
+          <g id="rv-bl" opacity="0"><g id="rv-hg2" transform="translate(540 960)"></g></g>
+        </g>
+        <g id="rv-bl2" opacity="0"><g id="rv-hg3" transform="translate(540 960)"></g></g></g>
+        <rect id="rv-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: BiLingo -->
+    <div id="rv-logo" class="clip rv-shot" data-start="2.4" data-duration="0.95" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><clipPath id="rv-ic"><rect x="380" y="600" width="320" height="320" rx="74" /></clipPath><radialGradient id="rv-bg2" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#5CA0FF" /><stop offset="1" stop-color="#1F5FD0" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#rv-bg2)" />
+        <g id="rv-rays2" opacity="0.35"></g>
+        <g id="rv-brand">
+          <image href="assets/img/icon.png" x="380" y="600" width="320" height="320" clip-path="url(#rv-ic)" />
+          <text x="540" y="1080" text-anchor="middle" font-size="120" font-weight="800" fill="#FFFFFF">BiLingo</text>
+        </g>
+        <rect id="rv-flash2" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- C: the real Life Clock -->
+    <div id="rv-life" class="clip rv-shot" data-start="3.35" data-duration="5.4" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="rv-bg3" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#5CA0FF" /><stop offset="1" stop-color="#1F5FD0" /></radialGradient>
+          <clipPath id="rv-scr"><rect x="180" y="300" width="720" height="1200" rx="62" /></clipPath>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#rv-bg3)" />
+        <g transform="translate(75.6 9.2) scale(0.86)"><g id="rv-ph">
+          <rect x="160" y="280" width="760" height="1240" rx="82" fill="#16131F" />
+          <g clip-path="url(#rv-scr)">
+            <rect x="180" y="300" width="720" height="1200" fill="#D9E9FF" />
+            <g id="rv-z2"><g id="rv-z1"><g id="rv-pan">
+              <image href="assets/img/life_full.png" x="180" y="300" width="720" height="1558" />
+              <rect id="rv-ul" x="318" y="492" width="444" height="9" rx="4" fill="#FFB020" />
+            </g></g></g>
+          </g>
+        </g></g>
+        <rect id="rv-flash3" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- D: and it locks the apps that waste your time -->
+    <div id="rv-lock" class="clip rv-shot" data-start="8.75" data-duration="2.1" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="rv-home" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A6E" /><stop offset="1" stop-color="#E0565B" /></linearGradient>
+          <clipPath id="rv-scr2"><rect x="180" y="300" width="720" height="1200" rx="62" /></clipPath>
+        </defs>
+        <rect width="1080" height="1920" fill="#1F5FD0" />
+        <g transform="translate(75.6 9.2) scale(0.86)"><g id="rv-ph2">
+          <rect x="160" y="280" width="760" height="1240" rx="82" fill="#16131F" />
+          <g clip-path="url(#rv-scr2)">
+            <rect x="180" y="300" width="720" height="1200" fill="url(#rv-home)" />
+            <g id="rv-icons" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle"></g>
+          </g>
+        </g></g>
+        <rect id="rv-flash4" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const el = HG.el;
+      const tl = gsap.timeline({ paused: true });
+
+      // rays used behind the flip and the logo
+      function rays(id, n, col) {
+        const g = document.getElementById(id);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * 360;
+          el("path", { d: "M540,960 L500,-400 L580,-400 Z", fill: col, opacity: 0.5, transform: `rotate(${a} 540 960)` }, g);
+        }
+      }
+      rays("rv-rays", 14, "#9CC4FF");
+      rays("rv-rays2", 14, "#FFFFFF");
+
+      // A
+      const h1 = HG.mount(document.getElementById("rv-hg1"), { id: "rva" });
+      const h2 = HG.mount(document.getElementById("rv-hg2"), { id: "rvb", sand: "#7FB2FF", sand2: "#2F80FF", frame: "#FFFFFF", glass: "#FFFFFF" });
+      const h3 = HG.mount(document.getElementById("rv-hg3"), { id: "rvc", sand: "#7FB2FF", sand2: "#2F80FF", frame: "#FFFFFF", glass: "#FFFFFF" });
+      const s1 = { top: 0.1, bot: 0.82, flow: 0.4, t: 0 }, s2 = { top: 0.1, bot: 0.82, flow: 0, t: 0 }, s3 = { top: 0.82, bot: 0.1, flow: 1, t: 0 };
+      gsap.set("#rv-hgr", { svgOrigin: "540 960" });
+      gsap.set("#rv-hgs", { svgOrigin: "540 960" });
+      gsap.set("#rv-rays", { svgOrigin: "540 960" });
+      tl.fromTo("#rv-hgs", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#rv-hgr", { rotation: 0 }, { rotation: 180, duration: 0.55, ease: "back.inOut(1.5)" }, 0.22);
+      tl.to("#rv-gold", { opacity: 0, duration: 0.3, ease: "none" }, 0.45);
+      tl.to("#rv-bl", { opacity: 1, duration: 0.3, ease: "none" }, 0.45);
+      tl.set("#rv-bl", { opacity: 0 }, 0.78);
+      tl.set("#rv-bl2", { opacity: 1 }, 0.78);
+      tl.to("#rv-blue", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.55);
+      FX.flash(tl, "#rv-flash", 0.75, 0.6, 0.3);
+      tl.fromTo("#rv-rays", { opacity: 0, rotation: 0 }, { opacity: 0.35, rotation: 40, duration: 1.6, ease: "none" }, 0.75);
+      tl.to("#rv-hgs", { scale: 0.45, duration: 0.5, ease: "power3.in" }, 1.9);
+
+      // B
+      gsap.set("#rv-brand", { svgOrigin: "540 840" });
+      gsap.set("#rv-rays2", { svgOrigin: "540 960" });
+      tl.fromTo("#rv-brand", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 2.42);
+      FX.flash(tl, "#rv-flash2", 2.42, 0.7, 0.25);
+      tl.fromTo("#rv-rays2", { rotation: 0 }, { rotation: 30, duration: 0.95, ease: "none" }, 2.4);
+      tl.to("#rv-brand", { scale: 1.06, duration: 0.55, ease: "sine.inOut" }, 2.77);
+
+      // C: phone rises, underline "years you have left", punch into 8.4, then glide down to the hourglass
+      gsap.set("#rv-ph", { svgOrigin: "540 900" });
+      gsap.set("#rv-z1", { svgOrigin: "426 577" });
+      gsap.set("#rv-z2", { svgOrigin: "450 760" });
+      gsap.set("#rv-ul", { svgOrigin: "318 496" });
+      tl.fromTo("#rv-ph", { y: 1500, rotation: 10 }, { y: 0, rotation: 0, duration: 0.45, ease: "expo.out" }, 3.35);
+      tl.fromTo("#rv-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 4.05);
+      tl.fromTo("#rv-z1", { scale: 1 }, { scale: 1.75, duration: 0.35, ease: "expo.out" }, 4.59);
+      FX.flash(tl, "#rv-flash3", 4.59, 0.4, 0.15);
+      tl.to("#rv-z1", { scale: 1, duration: 0.5, ease: "power3.inOut" }, 5.4);
+      tl.fromTo("#rv-pan", { y: 0 }, { y: -358, duration: 1.2, ease: "power2.inOut" }, 6.0);
+      tl.fromTo("#rv-z2", { scale: 1 }, { scale: 1.3, duration: 0.5, ease: "expo.out" }, 7.25);
+      tl.to("#rv-ph", { scale: 1.04, duration: 5.0, ease: "none" }, 3.8);
+
+      // D: app grid, four padlocks slam on
+      const icons = document.getElementById("rv-icons");
+      const apps = [["Reels", "#E1306C"], ["Shorts", "#FF3B30"], ["Feed", "#4C6EF5"], ["Chat", "#25D366"], ["Games", "#9B5CFF"], ["Clips", "#16131F"], ["News", "#FF9500"], ["Music", "#1DB954"], ["Photos", "#FFB020"], ["Maps", "#34A0A4"], ["Mail", "#5AC8FA"], ["Notes", "#FFD60A"]];
+      const lockAt = { 0: 9.82, 1: 9.98, 2: 10.14, 5: 10.3 };
+      const locks = [];
+      apps.forEach(([name, col], i) => {
+        const cx = 290 + (i % 3) * 250, cy = 470 + Math.floor(i / 3) * 250;
+        const g = el("g", {}, icons);
+        g.innerHTML = `<rect x="${cx - 80}" y="${cy - 80}" width="160" height="160" rx="40" fill="${col}"/><circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="#FFFFFF" stroke-width="12"/><text x="${cx}" y="${cy + 125}">${name}</text>`;
+        if (lockAt[i] != null) {
+          const l = el("g", { opacity: 0 }, icons);
+          l.innerHTML = `<rect x="${cx - 80}" y="${cy - 80}" width="160" height="160" rx="40" fill="#16131F" opacity="0.72"/><rect x="${cx - 36}" y="${cy - 6}" width="72" height="58" rx="12" fill="#FFFFFF"/><path d="M${cx - 22},${cy - 6} L${cx - 22},${cy - 24} C${cx - 22},${cy - 56} ${cx + 22},${cy - 56} ${cx + 22},${cy - 24} L${cx + 22},${cy - 6}" fill="none" stroke="#FFFFFF" stroke-width="11"/>`;
+          gsap.set(l, { svgOrigin: `${cx} ${cy}` });
+          locks.push([l, lockAt[i]]);
+        }
+      });
+      gsap.set("#rv-ph2", { svgOrigin: "540 900" });
+      tl.fromTo("#rv-ph2", { scale: 1.1 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 8.75);
+      FX.flash(tl, "#rv-flash4", 8.75, 0.5, 0.12);
+      locks.forEach(([l, at], k) => {
+        tl.fromTo(l, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power4.in" }, at - 0.14);
+        FX.shake(tl, "#rv-ph2", at, 0.14, 12, 40 + k);
+      });
+
+      function draw() {
+        const t = tl.time();
+        if (t < 2.4) { s1.t = t; s3.t = t; s3.top = 0.82 - 0.04 * t; s3.bot = 0.1 + 0.04 * t; h1.set(s1); h2.set(s2); h3.set(s3); }
+      }
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      tl.set({}, {}, 10.85);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

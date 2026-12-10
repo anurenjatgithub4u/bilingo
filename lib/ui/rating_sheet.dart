@@ -3,23 +3,17 @@ import 'package:flutter/material.dart';
 import '../services/rating_service.dart';
 import 'mascot.dart';
 
-enum RatingTrigger {
-  firstTenReels,
-  dailyGoal,
-  levelUp,
-  bailPaid,
-}
+enum RatingTrigger { firstTenReels, dailyGoal, levelUp, bailPaid }
 
 Future<void> showRatingSheet(
   BuildContext context, {
   required RatingTrigger trigger,
-}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => RatingSheet(trigger: trigger),
-    );
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => RatingSheet(trigger: trigger),
+);
 
 class RatingSheet extends StatelessWidget {
   const RatingSheet({super.key, required this.trigger});
@@ -28,31 +22,32 @@ class RatingSheet extends StatelessWidget {
 
   static const _gold = Color(0xFFFFB627);
 
-  (String title, String subtitle, GhostMood mood) get _content => switch (trigger) {
+  (String title, String subtitle, GhostMood mood) get _content =>
+      switch (trigger) {
         RatingTrigger.firstTenReels => (
-            '10 Reels Completed! 🚀',
-            'You’re off to a fantastic start! If you’re enjoying learning with '
-                'BiLingo, a quick 5-star rating on Google Play helps us a lot.',
-            GhostMood.love,
-          ),
+          '10 Reels Completed! 🚀',
+          'You’re off to a fantastic start! If you’re enjoying learning with '
+              'BiLingo, a quick 5-star rating on Google Play helps us a lot.',
+          GhostMood.love,
+        ),
         RatingTrigger.dailyGoal => (
-            'Daily Goal Smashed! 🎉',
-            'Consistency is key, and you’re crushing it today! Would you take '
-                'a moment to leave a review on Google Play?',
-            GhostMood.happy,
-          ),
+          'Daily Goal Smashed! 🎉',
+          'Consistency is key, and you’re crushing it today! Would you take '
+              'a moment to leave a review on Google Play?',
+          GhostMood.happy,
+        ),
         RatingTrigger.levelUp => (
-            'Level Up! You’re on fire! 🔥',
-            'Your dedication is paying off. If BiLingo is helping you learn, '
-                'we’d love your 5-star support on Google Play!',
-            GhostMood.wink,
-          ),
+          'Level Up! You’re on fire! 🔥',
+          'Your dedication is paying off. If BiLingo is helping you learn, '
+              'we’d love your 5-star support on Google Play!',
+          GhostMood.wink,
+        ),
         RatingTrigger.bailPaid => (
-            'Freedom! Bail Paid! ✨',
-            'Back to scrolling freedom with a sharper mind! Enjoying BiLingo’s '
-                'fun approach? Please rate us on Google Play.',
-            GhostMood.happy,
-          ),
+          'Freedom! Bail Paid! ✨',
+          'Back to scrolling freedom with a sharper mind! Enjoying BiLingo’s '
+              'fun approach? Please rate us on Google Play.',
+          GhostMood.happy,
+        ),
       };
 
   @override

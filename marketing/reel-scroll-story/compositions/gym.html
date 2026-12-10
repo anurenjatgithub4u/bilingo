@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0F7A64; font-family: "Nunito Local", sans-serif; }
+    .gy-shot { position: absolute; inset: 0; }
+    .gy-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="gym" data-width="1080" data-height="1920">
+    <div id="gy-main" class="clip gy-shot" data-start="0" data-duration="4.08" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="gy-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C59B" /><stop offset="1" stop-color="#0B5E4D" /></linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#gy-bg)" />
+        <!-- gym wall: a rack of plates -->
+        <g opacity="0.25" fill="#05372D">
+          <rect x="60" y="760" width="960" height="18" rx="9" />
+          <circle cx="150" cy="700" r="70" /><circle cx="300" cy="710" r="58" /><circle cx="800" cy="700" r="70" /><circle cx="940" cy="712" r="56" />
+        </g>
+        <g id="gy-cam">
+          <!-- the maths -->
+          <g id="gy-chip">
+            <rect x="140" y="200" width="800" height="120" rx="60" fill="#16131F" />
+            <text x="540" y="282" text-anchor="middle" font-size="62" font-weight="900" fill="#FFFFFF">1 HR × 7 DAYS = <tspan fill="#FFE066">420 MIN</tspan></text>
+          </g>
+          <g id="gy-chart">
+            <rect x="90" y="370" width="900" height="400" rx="40" fill="#FFFFFF" />
+            <text x="140" y="440" font-size="34" font-weight="900" fill="#16131F">Minutes of exercise a week</text>
+            <!-- axis: 0..450 min over 140..940 px -->
+            <text x="140" y="530" font-size="30" font-weight="800" fill="#5B6478">WHO goal</text>
+            <rect x="140" y="550" width="800" height="54" rx="27" fill="#EEF1F6" />
+            <rect id="gy-who" x="407" y="550" width="266" height="54" rx="12" fill="#A9B3C6" />
+            <text x="540" y="588" text-anchor="middle" font-size="28" font-weight="900" fill="#16131F">150–300</text>
+            <text x="140" y="660" font-size="30" font-weight="800" fill="#5B6478">You, 1 hr a day</text>
+            <rect x="140" y="680" width="800" height="54" rx="27" fill="#EEF1F6" />
+            <rect id="gy-you" x="140" y="680" width="10" height="54" rx="27" fill="#22C59B" />
+            <text id="gy-youv" x="160" y="719" font-size="30" font-weight="900" fill="#FFFFFF">0</text>
+          </g>
+          <g id="gy-rig" transform="translate(240 760) scale(1.0)"></g>
+          <g id="gy-stamp" opacity="0">
+            <rect x="560" y="820" width="430" height="140" rx="30" fill="#FFE066" stroke="#16131F" stroke-width="8" />
+            <text x="775" y="912" text-anchor="middle" font-size="58" font-weight="900" fill="#16131F">BEATEN ✓</text>
+          </g>
+        </g>
+        <rect id="gy-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const tl = gsap.timeline({ paused: true });
+      const rigG = document.getElementById("gy-rig");
+      const rig = Rig.mount(rigG, { id: "gya" });
+      // the dumbbell rides on his right hand
+      const db = document.createElementNS(NS, "g");
+      db.innerHTML = '<rect x="-70" y="-9" width="140" height="18" rx="9" fill="#2A2F42"/><rect x="-86" y="-38" width="30" height="76" rx="10" fill="#16131F"/><rect x="56" y="-38" width="30" height="76" rx="10" fill="#16131F"/><rect x="-110" y="-28" width="26" height="56" rx="9" fill="#16131F"/><rect x="84" y="-28" width="26" height="56" rx="9" fill="#16131F"/>';
+      rigG.appendChild(db);
+      const sweat = document.createElementNS(NS, "g");
+      sweat.innerHTML = '<path d="M430,200 c-10,18 -10,30 0,30 c10,0 10,-12 0,-30 Z" fill="#BFE8FF"/><path d="M168,230 c-8,14 -8,24 0,24 c8,0 8,-10 0,-24 Z" fill="#BFE8FF"/>';
+      rigG.appendChild(sweat);
+
+      const s = { age: 0, smile: 0.5, open: 0, sad: 0, eye: 1, warm: 0.3, glow: 0, ly: 0, lx: 0, tilt: 0, breath: 0, phone: 0.55, phoneVis: 0, armR: 0, shirt: "#E0304A" };
+      tl.fromTo("#gy-cam", { x: 1080 }, { x: 0, duration: 0.35, ease: "expo.out" }, 0);
+      FX.flash(tl, "#gy-flash", 0, 0.6, 0.15);
+      tl.fromTo("#gy-chip", { scale: 0, svgOrigin: "540 260" }, { scale: 1, svgOrigin: "540 260", duration: 0.35, ease: "back.out(2)" }, 0.6);
+      tl.fromTo("#gy-chart", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.05);
+      tl.fromTo("#gy-who", { scaleX: 0, svgOrigin: "407 577" }, { scaleX: 1, svgOrigin: "407 577", duration: 0.35, ease: "power3.out" }, 1.25);
+      const you = { v: 0 };
+      tl.fromTo(you, { v: 0 }, { v: 420, duration: 0.8, ease: "power2.out" }, 1.75);
+      tl.fromTo("#gy-stamp", { scale: 2.4, opacity: 0, rotation: 12, svgOrigin: "775 890" }, { scale: 1, opacity: 1, rotation: -4, svgOrigin: "775 890", duration: 0.2, ease: "power4.in" }, 3.14);
+      FX.shake(tl, "#gy-cam", 3.34, 0.35, 22, 14);
+      FX.punch(tl, "#gy-chart", 2.55, 0.06, "540px 570px");
+
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        const curl = (1 - Math.cos(t * 7.5)) / 2; // a rep every 0.84 s
+        s.armR = curl;
+        s.open = curl * 0.25;
+        s.smile = 0.6 - curl * 0.3;
+        s.eye = Rig.blink(t, 17) * (1 - curl * 0.25);
+        s.breath = curl;
+        rig.apply(s);
+        const ry2 = (980 + (600 - 980) * s.phone) - curl * 120;
+        db.setAttribute("transform", `translate(342 ${(ry2 + 14).toFixed(1)})`);
+        sweat.setAttribute("opacity", (curl * 0.9).toFixed(3));
+        const w = Math.max(10, (you.v / 450) * 800);
+        document.getElementById("gy-you").setAttribute("width", w.toFixed(1));
+        const v = document.getElementById("gy-youv");
+        v.textContent = Math.round(you.v);
+        v.setAttribute("x", (140 + Math.max(w - 90, 10)).toFixed(1));
+      });
+      rig.apply(s);
+      tl.set({}, {}, 4.08);
+      window.__timelines["gym"] = tl;
+    })();
+  </script>
+</template>

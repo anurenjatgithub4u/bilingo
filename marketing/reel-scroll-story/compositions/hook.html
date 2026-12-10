@@ -1,0 +1,184 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070b18; font-family: "Nunito Local", sans-serif; }
+    .hk-shot { position: absolute; inset: 0; }
+    .hk-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- A: the phone drinks the years out of his face -->
+    <div id="hk-face" class="clip hk-shot" data-start="0" data-duration="2.11" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="hk-bg" cx="0.5" cy="0.85" r="0.9">
+            <stop offset="0" stop-color="#2D4B8C" /><stop offset="0.5" stop-color="#121D3E" /><stop offset="1" stop-color="#05080F" />
+          </radialGradient>
+          <radialGradient id="hk-vig" cx="0.5" cy="0.5" r="0.75">
+            <stop offset="0.55" stop-color="#FF1E3C" stop-opacity="0" /><stop offset="1" stop-color="#FF1E3C" stop-opacity="0.75" />
+          </radialGradient>
+          <linearGradient id="hk-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0FF" /><stop offset="1" stop-color="#4F8DFF" /></linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#hk-bg)" />
+        <g id="hk-cam">
+          <g id="hk-rig" transform="translate(-330 -60) scale(2.9)"></g>
+          <g id="hk-sand"></g>
+          <!-- the phone, coming up into frame from below -->
+          <g id="hk-phone">
+            <g transform="rotate(-8 540 1800)">
+              <rect x="250" y="1560" width="580" height="900" rx="70" fill="#0B0C10" />
+              <rect x="272" y="1582" width="536" height="860" rx="54" fill="url(#hk-scr)" />
+              <ellipse cx="540" cy="1640" rx="180" ry="40" fill="#FFFFFF" opacity="0.5" />
+            </g>
+          </g>
+        </g>
+        <rect id="hk-red" width="1080" height="1920" fill="url(#hk-vig)" opacity="0" />
+        <rect id="hk-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: five hours spin past on the wall clock -->
+    <div id="hk-room" class="clip hk-shot" data-start="2.11" data-duration="2.93" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="hk-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2F57" /><stop offset="1" stop-color="#101833" /></linearGradient>
+          <radialGradient id="hk-light" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7FB2FF" stop-opacity="0.45" /><stop offset="1" stop-color="#7FB2FF" stop-opacity="0" /></radialGradient>
+          <linearGradient id="hk-blanket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40639A" /><stop offset="1" stop-color="#22385F" /></linearGradient>
+        </defs>
+        <g id="hk-rcam">
+          <rect x="-200" y="-200" width="1480" height="2320" fill="url(#hk-wall)" />
+          <!-- the wall clock -->
+          <g id="hk-clock">
+            <circle cx="540" cy="330" r="168" fill="#0C1020" />
+            <circle cx="540" cy="330" r="150" fill="#E9EEF8" />
+            <g id="hk-ticks" stroke="#2A3352" stroke-width="8" stroke-linecap="round"></g>
+            <rect id="hk-hr" x="533" y="240" width="14" height="96" rx="7" fill="#1E2540" />
+            <rect id="hk-min" x="535" y="196" width="10" height="140" rx="5" fill="#E0465B" />
+            <circle cx="540" cy="330" r="14" fill="#1E2540" />
+          </g>
+          <rect x="80" y="930" width="920" height="480" rx="40" fill="#2E2540" />
+          <rect x="110" y="960" width="860" height="420" rx="30" fill="#372D4D" />
+          <path d="M150,1210 C150,1110 260,1080 400,1090 C520,1098 560,1140 560,1210 C560,1290 470,1320 360,1320 C240,1320 150,1300 150,1210 Z" fill="#C9D4EE" />
+          <path d="M520,1210 C520,1120 640,1090 760,1096 C880,1102 930,1150 930,1216 C930,1292 840,1320 730,1320 C610,1320 520,1292 520,1210 Z" fill="#B7C4E4" />
+          <ellipse cx="540" cy="1190" rx="520" ry="520" fill="url(#hk-light)" />
+          <g id="hk-rig2" transform="translate(225 730) scale(1.05)"></g>
+          <path d="M-40,1530 C120,1450 300,1430 540,1450 C780,1430 960,1450 1120,1530 L1120,2000 L-40,2000 Z" fill="url(#hk-blanket)" />
+        </g>
+        <!-- the stamp -->
+        <g id="hk-stamp" opacity="0">
+          <rect x="150" y="560" width="780" height="230" rx="40" fill="#E0304A" stroke="#FFFFFF" stroke-width="10" />
+          <text x="540" y="712" text-anchor="middle" font-size="112" font-weight="900" fill="#FFFFFF" letter-spacing="-2">5 HRS/DAY</text>
+          <rect x="330" y="764" width="420" height="58" rx="29" fill="#0C1020" />
+          <text x="540" y="804" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">Source: EY report, 2025</text>
+        </g>
+        <rect id="hk-flash2" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- C: a year of days, and how many the phone takes -->
+    <div id="hk-cal" class="clip hk-shot" data-start="5.04" data-duration="1.91" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#0E1324" />
+        <g id="hk-ccam">
+          <rect x="110" y="230" width="860" height="1090" rx="44" fill="#F4F6FA" />
+          <text x="540" y="330" text-anchor="middle" font-size="46" font-weight="900" fill="#1E2028">ONE YEAR = 365 DAYS</text>
+          <g id="hk-days"></g>
+        </g>
+        <rect id="hk-flash3" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- A: smash in, he ages while the sand of his years pours into the screen ----
+      const a = Rig.mount(document.getElementById("hk-rig"), { id: "hka" });
+      const sa = { age: 0, smile: 0, open: 0, sad: 0, eye: 1, glow: 1, ly: 1, lx: 0, tilt: 0, breath: 0, phone: 0, phoneVis: 0 };
+      tl.fromTo("#hk-cam", { scale: 1.55, transformOrigin: "540px 760px" }, { scale: 1, duration: 0.42, ease: "expo.out" }, 0);
+      tl.to("#hk-cam", { scale: 1.08, duration: 1.65, ease: "none" }, 0.44);
+      tl.fromTo("#hk-phone", { y: 260 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.to(sa, { age: 0.85, sad: 0.6, duration: 1.7, ease: "power1.in" }, 0.35);
+      FX.flash(tl, "#hk-flash", 0.0, 1, 0.18);
+      tl.fromTo("#hk-red", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.3);
+      tl.to("#hk-red", { opacity: 0.35, duration: 0.6, ease: "power2.out" }, 0.42);
+      FX.shake(tl, "#hk-rig", 0.3, 0.3, 18, 4);
+      tl.to("#hk-red", { opacity: 0.9, duration: 0.1 }, 1.9);
+      const sand = document.getElementById("hk-sand"), grains = [];
+      const r = FX.rnd(11);
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("r", (5 + r() * 7).toFixed(1));
+        c.setAttribute("fill", r() < 0.5 ? "#FFC85A" : "#FF9A3C");
+        c.setAttribute("opacity", 0);
+        sand.appendChild(c);
+        grains.push({ c, ph: r(), sx: 380 + r() * 320, sy: 520 + r() * 420, w: r() * 2 - 1 });
+      }
+
+      // ---- B: five hours spin round the clock, the stamp slams ----
+      const ticks = document.getElementById("hk-ticks");
+      for (let i = 0; i < 12; i++) {
+        const an = (i / 12) * Math.PI * 2;
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", 540 + Math.sin(an) * 122); l.setAttribute("y1", 330 - Math.cos(an) * 122);
+        l.setAttribute("x2", 540 + Math.sin(an) * 140); l.setAttribute("y2", 330 - Math.cos(an) * 140);
+        ticks.appendChild(l);
+      }
+      const b = Rig.mount(document.getElementById("hk-rig2"), { id: "hkb" });
+      const sb = { age: 0.2, smile: 0.3, eye: 1, glow: 0.95, ly: 1, lx: 0.1, tilt: 2, breath: 0, phone: 1, armR: 0 };
+      tl.fromTo("#hk-min", { rotation: 0, svgOrigin: "540 330" }, { rotation: 1800, svgOrigin: "540 330", duration: 2.8, ease: "power1.inOut" }, 2.11);
+      tl.fromTo("#hk-hr", { rotation: 0, svgOrigin: "540 330" }, { rotation: 150, svgOrigin: "540 330", duration: 2.8, ease: "power1.inOut" }, 2.11);
+      tl.fromTo("#hk-rcam", { scale: 1.12, transformOrigin: "540px 700px" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 2.11);
+      FX.flash(tl, "#hk-flash2", 2.11, 0.7, 0.16);
+      tl.fromTo("#hk-stamp", { scale: 2.6, opacity: 0, rotation: -14, svgOrigin: "540 680" }, { scale: 1, opacity: 1, rotation: -5, svgOrigin: "540 680", duration: 0.22, ease: "power4.in" }, 3.5);
+      FX.shake(tl, "#hk-rcam", 3.72, 0.4, 26, 8);
+      tl.to("#hk-stamp", { scale: 1.05, svgOrigin: "540 680", duration: 1.2, ease: "none" }, 3.75);
+
+      // ---- C: 76 of 365 days turn red ----
+      const days = document.getElementById("hk-days"), cells = [];
+      for (let i = 0; i < 365; i++) {
+        const q = document.createElementNS(NS, "rect");
+        const cx = i % 19, cy = Math.floor(i / 19);
+        q.setAttribute("x", 145 + cx * 42); q.setAttribute("y", 380 + cy * 46);
+        q.setAttribute("width", 36); q.setAttribute("height", 38); q.setAttribute("rx", 8);
+        q.setAttribute("fill", "#D5DBE8");
+        days.appendChild(q); cells.push(q);
+      }
+      const fill = { n: 0 };
+      tl.fromTo("#hk-ccam", { y: 500, rotation: 6, transformOrigin: "540px 800px" }, { y: 0, rotation: 0, duration: 0.4, ease: "expo.out" }, 5.04);
+      tl.fromTo(fill, { n: 0 }, { n: 76, duration: 0.75, ease: "power1.in" }, 5.55);
+      FX.shake(tl, "#hk-ccam", 6.28, 0.3, 16, 9);
+      FX.flash(tl, "#hk-flash3", 6.28, 0.35, 0.18);
+      tl.to("#hk-ccam", { scale: 1.06, transformOrigin: "540px 600px", duration: 0.6, ease: "none" }, 6.35);
+
+      let last = -1;
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        if (t < 2.11) {
+          sa.eye = Rig.blink(t, 2);
+          sa.breath = (Math.sin(t * 2.2) + 1) / 2;
+          a.apply(sa);
+          for (const g of grains) {
+            const p = (t * 1.1 + g.ph) % 1;
+            const x = g.sx + (540 - g.sx) * p * p + Math.sin(p * 9 + g.w * 4) * 26 * g.w;
+            const y = g.sy + (1680 - g.sy) * p;
+            g.c.setAttribute("cx", x.toFixed(1)); g.c.setAttribute("cy", y.toFixed(1));
+            g.c.setAttribute("opacity", t > 0.3 ? (Math.sin(p * Math.PI) * Math.min(1, (t - 0.3) * 3)).toFixed(3) : 0);
+          }
+        } else if (t < 5.04) {
+          sb.eye = Rig.blink(t, 5);
+          sb.armR = Math.max(0, Math.sin(t * 9)) * 0.35;
+          sb.breath = (Math.sin(t * 1.8) + 1) / 2;
+          b.apply(sb);
+        } else {
+          const n = Math.round(fill.n);
+          if (n !== last) { cells.forEach((q, i) => q.setAttribute("fill", i < n ? "#E0304A" : "#D5DBE8")); last = n; }
+        }
+      });
+      a.apply(sa); b.apply(sb);
+      tl.set({}, {}, 6.95);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

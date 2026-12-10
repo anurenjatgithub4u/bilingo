@@ -1,0 +1,183 @@
+chemistry:basic|1|How many particles are in one mole of a substance?|6.022 × 10^23|6.022 × 10^22|3.011 × 10^23|1.6 × 10^-19|Avogadro's number.
+chemistry:basic|2|What is the molar mass of water (H2O)?|18 g/mol|16 g/mol|20 g/mol|10 g/mol|2 × 1 + 16 = 18.
+chemistry:basic|2|How many moles are in 44 g of CO2?|1|2|0.5|44|Molar mass of CO2 is 44 g/mol.
+chemistry:basic|2|What volume does one mole of an ideal gas occupy at STP (273 K, 1 atm)?|22.4 L|11.2 L|24.8 L|1 L|At 1 bar and 273 K it is 22.7 L.
+chemistry:basic|2|Molarity is defined as what?|Moles of solute per litre of solution|Moles of solute per kg of solvent|Grams of solute per litre|Moles of solvent per litre|Molality uses kg of solvent.
+chemistry:basic|3|What is the molarity of a solution with 4 g NaOH in 500 mL of solution?|0.2 M|0.1 M|0.4 M|2 M|4 g = 0.1 mol; 0.1/0.5 L = 0.2 M.
+chemistry:basic|2|Which quantity does not change with temperature?|Molality|Molarity|Normality|Volume percentage|Molality depends on mass, not volume.
+chemistry:atomic|2|Who discovered the neutron?|James Chadwick|J. J. Thomson|Rutherford|Bohr|In 1932.
+chemistry:atomic|2|Rutherford's gold foil experiment showed what?|Most of the atom is empty space with a small dense nucleus|Electrons are in fixed orbits|Atoms are indivisible|Protons and neutrons are equal|Most alpha particles passed straight through.
+chemistry:atomic|2|The maximum number of electrons in a shell is given by what formula?|2n²|n²|2n|n + 1|For n = 3, 18 electrons.
+chemistry:atomic|2|What are the possible values of the azimuthal quantum number l for n = 3?|0, 1, 2|1, 2, 3|0, 1, 2, 3|0 only|l goes from 0 to n − 1.
+chemistry:atomic|2|What is the electronic configuration of chromium (Z = 24)?|[Ar] 3d5 4s1|[Ar] 3d4 4s2|[Ar] 3d6|[Ar] 4s2 4p4|A half-filled d subshell is extra stable.
+chemistry:atomic|2|What is the electronic configuration of copper (Z = 29)?|[Ar] 3d10 4s1|[Ar] 3d9 4s2|[Ar] 3d10 4s2|[Ar] 4s1|A full d subshell is more stable.
+chemistry:atomic|2|Which principle says no two electrons can have the same four quantum numbers?|Pauli exclusion principle|Hund's rule|Aufbau principle|Heisenberg principle|So an orbital holds at most two electrons.
+chemistry:atomic|3|How many unpaired electrons does Fe2+ (Z = 26) have?|4|2|6|0|Fe2+ is 3d6: four unpaired.
+chemistry:atomic|3|What is the de Broglie wavelength relation?|λ = h/mv|λ = mv/h|λ = hv/m|λ = h/m|Matter waves.
+chemistry:periodic|2|Across a period from left to right, atomic radius generally does what?|Decreases|Increases|Stays the same|First increases then decreases|Nuclear charge increases.
+chemistry:periodic|2|Which element has the highest electronegativity?|Fluorine|Oxygen|Chlorine|Nitrogen|About 4.0 on the Pauling scale.
+chemistry:periodic|2|Which element has the highest electron gain enthalpy (most negative)?|Chlorine|Fluorine|Oxygen|Bromine|Fluorine's small size causes electron repulsion.
+chemistry:periodic|2|Which group are the noble gases in?|Group 18|Group 1|Group 17|Group 16|They have filled valence shells.
+chemistry:periodic|3|Which has the highest first ionisation enthalpy?|Nitrogen|Oxygen|Carbon|Boron|N has a stable half-filled 2p subshell.
+chemistry:periodic|3|Which of these ions is the smallest?|Al3+|Mg2+|Na+|F-|Isoelectronic ions shrink as nuclear charge rises.
+chemistry:bonding|2|What is the shape of a methane molecule?|Tetrahedral|Square planar|Trigonal planar|Linear|sp3 hybridised carbon; bond angle 109.5°.
+chemistry:bonding|2|What is the shape of a water molecule?|Bent (V-shaped)|Linear|Tetrahedral|Trigonal planar|Two lone pairs; bond angle about 104.5°.
+chemistry:bonding|2|What is the hybridisation of carbon in ethene?|sp2|sp3|sp|dsp2|Each carbon forms one pi bond.
+chemistry:bonding|2|What is the shape of the BF3 molecule?|Trigonal planar|Pyramidal|Tetrahedral|T-shaped|sp2 boron with no lone pair.
+chemistry:bonding|2|What is the shape of NH3?|Trigonal pyramidal|Trigonal planar|Tetrahedral|Linear|One lone pair on nitrogen.
+chemistry:bonding|3|What is the shape of SF6?|Octahedral|Trigonal bipyramidal|Square pyramidal|Tetrahedral|sp3d2 hybridisation.
+chemistry:bonding|3|What is the shape of XeF4?|Square planar|Tetrahedral|Octahedral|See-saw|Two lone pairs on xenon.
+chemistry:bonding|3|What is the bond order of the O2 molecule?|2|1|3|2.5|By molecular orbital theory; O2 is paramagnetic.
+chemistry:bonding|3|Which molecule has zero dipole moment?|CO2|H2O|NH3|SO2|Its linear shape cancels the bond dipoles.
+chemistry:bonding|2|Why does ice float on water?|Hydrogen bonding gives ice an open structure with lower density|Ice has trapped air|Ice is heavier|Water has more hydrogen|Ice is less dense than liquid water.
+chemistry:thermo|2|For a spontaneous process at constant temperature and pressure, what must be true?|ΔG < 0|ΔG > 0|ΔH > 0|ΔS < 0|Gibbs energy decreases.
+chemistry:thermo|2|What is the relation between ΔG, ΔH and ΔS?|ΔG = ΔH − TΔS|ΔG = ΔH + TΔS|ΔG = TΔS − ΔH|ΔG = ΔH × ΔS|Gibbs–Helmholtz.
+chemistry:thermo|2|An exothermic reaction has what sign of ΔH?|Negative|Positive|Zero|Depends on pressure|Heat is released.
+chemistry:thermo|2|What does Hess's law state?|The total enthalpy change is the same regardless of the route|Energy cannot be created|Entropy always increases|Heat flows from hot to cold|Enthalpy is a state function.
+chemistry:thermo|3|Which of these is an extensive property?|Enthalpy|Temperature|Pressure|Density|Extensive properties depend on amount.
+chemistry:equilibrium|2|What does Le Chatelier's principle predict when pressure increases in N2 + 3H2 ⇌ 2NH3?|Equilibrium shifts towards ammonia|Shifts towards N2 and H2|No change|Reaction stops|Towards fewer gas moles.
+chemistry:equilibrium|2|What is the pH of a neutral solution at 25 °C?|7|0|14|1|[H+] = 10^-7 M.
+chemistry:equilibrium|2|What is the pH of a 0.01 M HCl solution?|2|1|12|0.01|pH = −log(0.01) = 2.
+chemistry:equilibrium|2|At 25 °C, what is the ionic product of water (Kw)?|1 × 10^-14|1 × 10^-7|1 × 10^7|14|pH + pOH = 14.
+chemistry:equilibrium|2|A buffer solution resists what?|Changes in pH|Changes in temperature|Changes in volume|Precipitation|E.g. acetic acid with sodium acetate.
+chemistry:equilibrium|3|What is the relation between Kp and Kc?|Kp = Kc(RT)^Δn|Kp = Kc/RT|Kp = Kc + RT|Kp = Kc × Δn|Δn is the change in moles of gas.
+chemistry:equilibrium|3|According to Lewis, an acid is what?|An electron-pair acceptor|A proton donor|A hydroxide donor|An electron-pair donor|BF3 is a Lewis acid.
+chemistry:redox|2|What is the oxidation number of manganese in KMnO4?|+7|+6|+4|+2|K is +1, each O is −2.
+chemistry:redox|2|What is the oxidation number of chromium in K2Cr2O7?|+6|+7|+3|+12|2(+1) + 2x + 7(−2) = 0, so x = 6.
+chemistry:redox|2|Oxidation is defined as what?|Loss of electrons|Gain of electrons|Gain of hydrogen|Loss of oxygen|OIL RIG.
+chemistry:pblock|2|Which allotrope of carbon is a good conductor of electricity?|Graphite|Diamond|Fullerene C60 as a solid|Charcoal only|Graphite has delocalised electrons.
+chemistry:pblock|2|Which noble gas is used in neon signs, giving a red glow?|Neon|Argon|Helium|Xenon|Argon is used in bulbs.
+chemistry:pblock|2|Which gas is known as laughing gas?|Nitrous oxide (N2O)|Nitric oxide (NO)|Nitrogen dioxide|Ammonia|Used as an anaesthetic.
+chemistry:pblock|3|Ammonia is manufactured by which process?|Haber process|Contact process|Ostwald process|Solvay process|With an iron catalyst.
+chemistry:pblock|3|Sulphuric acid is manufactured by which process?|Contact process|Haber process|Ostwald process|Deacon process|V2O5 is the catalyst.
+chemistry:pblock|3|Which halogen is a liquid at room temperature?|Bromine|Chlorine|Iodine|Fluorine|A reddish-brown liquid.
+chemistry:pblock|3|Which is the strongest hydrogen halide acid in water?|HI|HF|HCl|HBr|The H–I bond is weakest.
+chemistry:dblock|2|Why are most transition metal compounds coloured?|d–d electron transitions|They contain oxygen|They are ionic|They have filled shells|Partly filled d orbitals absorb visible light.
+chemistry:dblock|2|Which element is called a 'lanthanoid'?|Cerium|Iron|Copper|Uranium|Lanthanoids are elements 57–71.
+chemistry:dblock|3|What is 'lanthanoid contraction'?|Steady decrease in size of atoms across the lanthanoids|Increase in size of lanthanoids|Loss of electrons by lanthanoids|Radioactivity|Poor shielding by 4f electrons.
+chemistry:dblock|3|Why is Zn not considered a typical transition element?|It has a completely filled d subshell in its common ion|It is not a metal|It is radioactive|It has no d electrons at all|Zn2+ is 3d10.
+chemistry:coord|2|What is the coordination number of the metal in [Co(NH3)6]3+?|6|3|4|9|Six ammonia ligands.
+chemistry:coord|2|What is the oxidation state of iron in K4[Fe(CN)6]?|+2|+3|+4|+6|4(+1) + x + 6(−1) = 0, so x = 2.
+chemistry:coord|3|EDTA is what kind of ligand?|Hexadentate|Bidentate|Monodentate|Tridentate|It binds through six donor atoms.
+chemistry:coord|3|What is the IUPAC name of [Cu(NH3)4]SO4?|Tetraamminecopper(II) sulphate|Copper tetraammine sulphate|Tetraamminecopper(I) sulphate|Copper(II) ammonia sulphate|Ligands come first, then the metal with its oxidation state.
+chemistry:coord|3|Which ligand is called an ambidentate ligand?|NO2-|NH3|H2O|Cl-|It can bind through N or O.
+chemistry:organic|2|What is the IUPAC name of CH3CH2OH?|Ethanol|Methanol|Ethanal|Ethanoic acid|A two-carbon alcohol.
+chemistry:organic|2|What is the functional group in aldehydes?|-CHO|-COOH|-OH|-CO-|Ketones have C=O between two carbons.
+chemistry:organic|2|Which effect explains the stability of tertiary carbocations?|Hyperconjugation and inductive effect|Resonance only|Steric hindrance|Hydrogen bonding|More alkyl groups stabilise the positive charge.
+chemistry:organic|2|Which is the most stable carbocation?|Tertiary|Secondary|Primary|Methyl|Order: 3° > 2° > 1° > methyl.
+chemistry:organic|3|Which reagent converts an alkene into an alcohol by hydroboration–oxidation?|BH3 followed by H2O2/NaOH|KMnO4|Br2 water|HBr|Gives anti-Markovnikov alcohol.
+chemistry:organic|2|What does Markovnikov's rule describe?|Hydrogen adds to the carbon that already has more hydrogens|Halogen adds to the carbon with more hydrogens|Addition happens randomly|Only to alkynes|In addition of HX to alkenes.
+chemistry:organic|3|In the presence of peroxide, HBr adds to propene by what pattern?|Anti-Markovnikov (Kharasch effect)|Markovnikov|No reaction|Substitution|Through a free-radical mechanism.
+chemistry:organic|2|Benzene shows which type of reactions mainly?|Electrophilic substitution|Electrophilic addition|Nucleophilic substitution|Elimination|To keep its aromatic stability.
+chemistry:organic|2|Which test distinguishes aldehydes from ketones?|Tollens' test|Lucas test|Iodoform test only|Bromine water test|Aldehydes give a silver mirror.
+chemistry:organic|3|Which compounds give a positive iodoform test?|Compounds with a CH3CO- group or CH3CH(OH)- group|All aldehydes|All alcohols|Phenols only|E.g. ethanol, acetone.
+chemistry:organic|3|An SN2 reaction proceeds with what?|Inversion of configuration|Retention of configuration|Racemisation|No change|The nucleophile attacks from the back.
+chemistry:organic|3|An SN1 reaction usually gives what product at a chiral centre?|A racemic mixture (mostly)|Pure inversion|Pure retention|No product|The carbocation intermediate is planar.
+chemistry:organic|2|Which test distinguishes 1°, 2° and 3° alcohols?|Lucas test|Tollens' test|Fehling's test|Biuret test|3° alcohols give turbidity at once.
+chemistry:organic|3|Which reaction converts an amide into an amine with one carbon less?|Hofmann bromamide degradation|Gabriel synthesis|Cannizzaro reaction|Aldol condensation|Uses Br2 and NaOH.
+chemistry:organic|3|Which reaction occurs with aldehydes lacking an alpha-hydrogen in strong base?|Cannizzaro reaction|Aldol condensation|Clemmensen reduction|Wurtz reaction|E.g. HCHO and benzaldehyde.
+chemistry:organic|3|Aldol condensation needs aldehydes or ketones with what?|At least one alpha-hydrogen|No alpha-hydrogen|A benzene ring|A carboxyl group|Dilute base forms a beta-hydroxy carbonyl.
+chemistry:organic|2|Which amine is most basic in aqueous solution among these?|Dimethylamine|Aniline|Ammonia|Trimethylamine|In water, (CH3)2NH is most basic due to inductive effect and solvation.
+chemistry:organic|3|Why is aniline less basic than ammonia?|The lone pair on N is delocalised into the benzene ring|It has more hydrogens|It is a gas|It forms hydrogen bonds|Resonance reduces availability of the lone pair.
+chemistry:organic|2|Which reagent is used in the Clemmensen reduction?|Zinc amalgam and concentrated HCl|LiAlH4|NaBH4|Hydrazine and KOH|It reduces C=O to CH2.
+chemistry:biomolecules|2|Glucose is what type of sugar?|Aldohexose|Ketohexose|Aldopentose|Disaccharide|Fructose is a ketohexose.
+chemistry:biomolecules|2|Sucrose is made of which two monosaccharides?|Glucose and fructose|Glucose and galactose|Two glucose units|Fructose and galactose|It is a non-reducing sugar.
+chemistry:biomolecules|2|Which vitamin is water-soluble?|Vitamin C|Vitamin A|Vitamin D|Vitamin K|B-complex and C are water-soluble.
+chemistry:biomolecules|3|The alpha-helix structure of proteins is held by what?|Hydrogen bonds|Peptide bonds|Disulphide bonds only|Ionic bonds|It is a secondary structure.
+chemistry:solutions|2|What does Raoult's law relate?|Vapour pressure of a solution to the mole fraction of its components|Solubility of gas to pressure|Osmotic pressure to temperature|Boiling point to pressure|For ideal solutions.
+chemistry:solutions|2|Henry's law is about what?|Solubility of a gas in a liquid depending on its partial pressure|Vapour pressure of solutions|Freezing point of solutions|Osmosis|Used in soda bottles.
+chemistry:solutions|2|Which is a colligative property?|Osmotic pressure|Density|Viscosity|Colour|It depends on the number of solute particles.
+chemistry:solutions|3|What is the van 't Hoff factor (i) for NaCl assuming full dissociation?|2|1|3|0.5|NaCl gives Na+ and Cl-.
+chemistry:solutions|3|Why do people add salt to icy roads?|It lowers the freezing point of water|It raises the freezing point|It heats the road|It absorbs water|Depression of freezing point.
+chemistry:electro|2|In an electrochemical cell, oxidation occurs at which electrode?|Anode|Cathode|Salt bridge|Both|An Ox, Red Cat.
+chemistry:electro|2|What is the standard hydrogen electrode potential?|0 V|1 V|−1 V|0.76 V|It is the reference.
+chemistry:electro|3|What does the Nernst equation relate?|Electrode potential to concentration|Current to time|Mass to charge|Resistance to length|E = E° − (RT/nF) ln Q.
+chemistry:electro|3|What is the relation between ΔG° and E°cell?|ΔG° = −nFE°cell|ΔG° = nFE°cell|ΔG° = E°/nF|ΔG° = −E°/nF|A positive E° means spontaneous.
+chemistry:electro|2|Faraday's constant is approximately what?|96,500 C/mol|6.022 × 10^23 C|1.6 × 10^-19 C|8.314 C/mol|The charge of one mole of electrons.
+chemistry:kinetics|2|What is the unit of the rate constant for a first-order reaction?|s^-1|mol L^-1 s^-1|L mol^-1 s^-1|No unit|It depends only on time.
+chemistry:kinetics|2|What is the half-life of a first-order reaction?|0.693/k|1/k|k/0.693|0.5k|It does not depend on initial concentration.
+chemistry:kinetics|3|A first-order reaction has a half-life of 10 minutes. How much remains after 30 minutes?|12.5%|25%|33%|50%|Three half-lives: 100 → 50 → 25 → 12.5.
+chemistry:kinetics|2|What does a catalyst do?|Lowers the activation energy|Raises the equilibrium constant|Is used up|Changes ΔH|It speeds up both directions equally.
+chemistry:kinetics|3|What does the Arrhenius equation describe?|How the rate constant depends on temperature|How pressure affects equilibrium|How concentration changes with time|How gases mix|k = A e^(−Ea/RT).
+chemistry:practical|2|Which cation gives a brick-red flame colour?|Calcium|Sodium|Potassium|Copper|Sodium gives golden yellow.
+chemistry:practical|2|Which gas turns lime water milky?|Carbon dioxide|Oxygen|Hydrogen|Ammonia|CaCO3 forms.
+chemistry:practical|3|Which reagent is used to test for unsaturation in an organic compound?|Bromine water (decolourised)|Tollens' reagent|Fehling's solution|Lucas reagent|Alkenes and alkynes decolourise it.
+physics:units|1|What is the SI unit of work?|Joule|Watt|Newton|Pascal|1 J = 1 N m.
+physics:units|2|What is the dimensional formula of force?|[M L T^-2]|[M L^2 T^-2]|[M L T^-1]|[M L^-1 T^-2]|F = ma.
+physics:units|2|Which pair has the same dimensions?|Work and torque|Force and power|Momentum and energy|Pressure and force|Both are [M L^2 T^-2].
+physics:units|2|Which instrument measures small lengths to 0.01 mm accuracy?|Screw gauge|Metre scale|Vernier callipers|Measuring tape|A screw gauge reads to 0.01 mm; vernier to 0.1 mm.
+physics:kinematics|2|The slope of a velocity–time graph gives what?|Acceleration|Displacement|Speed|Jerk|The area under it gives displacement.
+physics:kinematics|2|A body starts from rest with acceleration 2 m/s². How far does it go in 5 s?|25 m|10 m|50 m|5 m|s = ½at² = ½ × 2 × 25.
+physics:kinematics|2|A ball is thrown up at 20 m/s. What height does it reach? (g = 10 m/s²)|20 m|40 m|10 m|2 m|h = u²/2g = 400/20.
+physics:kinematics|2|For maximum range on level ground, at what angle should a projectile be launched?|45°|30°|60°|90°|Range = u² sin 2θ / g.
+physics:kinematics|3|Two projectiles are thrown at the same speed at 30° and 60°. How do their ranges compare?|Equal|The 30° one goes twice as far|The 60° one goes twice as far|Depends on mass|Complementary angles give equal range.
+physics:kinematics|2|At the highest point of a projectile's path, what is its vertical velocity?|Zero|Maximum|Equal to horizontal velocity|Equal to u|Only horizontal velocity remains.
+physics:laws|1|Newton's first law is also called what?|The law of inertia|The law of acceleration|The law of action and reaction|The law of gravitation|A body stays at rest or in uniform motion unless acted on.
+physics:laws|2|A 2 kg body accelerates at 3 m/s². What is the net force?|6 N|1.5 N|5 N|9 N|F = ma.
+physics:laws|2|What is impulse equal to?|Change in momentum|Force × distance|Mass × acceleration|Energy × time|J = FΔt = Δp.
+physics:laws|2|Rocket propulsion is based on which law?|Newton's third law|Newton's first law|Law of gravitation|Hooke's law|Gases pushed back push the rocket forward.
+physics:laws|3|What is the minimum speed at the top of a vertical circle of radius r for a string-held object?|√(gr)|√(2gr)|√(5gr)|gr|Tension is zero there.
+physics:laws|2|What provides the centripetal force for a car turning on a level road?|Friction between tyres and road|Gravity|Normal force|Air resistance|Banking roads reduce reliance on friction.
+physics:work|2|What is the kinetic energy of a 2 kg body moving at 3 m/s?|9 J|6 J|18 J|3 J|KE = ½mv².
+physics:work|2|If speed doubles, kinetic energy becomes how many times?|4 times|2 times|8 times|Half|KE ∝ v².
+physics:work|2|What is the SI unit of power?|Watt|Joule|Newton|Horsepower|1 W = 1 J/s.
+physics:work|3|In a perfectly elastic collision, what is conserved?|Both momentum and kinetic energy|Only momentum|Only kinetic energy|Neither|In inelastic collisions only momentum is conserved.
+physics:rotation|2|What is the moment of inertia of a ring of mass M and radius R about its axis?|MR²|½MR²|⅔MR²|⅖MR²|All mass is at distance R.
+physics:rotation|2|What is the moment of inertia of a solid sphere about its diameter?|⅖MR²|MR²|½MR²|⅔MR²|A hollow sphere is ⅔MR².
+physics:rotation|2|Torque is the rotational equivalent of what?|Force|Mass|Velocity|Energy|τ = r × F.
+physics:rotation|3|A spinning ice skater pulls in her arms. What happens?|She spins faster|She spins slower|Her angular momentum increases|Nothing changes|Angular momentum is conserved; I falls so ω rises.
+physics:gravitation|2|What is the acceleration due to gravity at Earth's surface, approximately?|9.8 m/s²|9.8 km/s²|6.67 m/s²|1.6 m/s²|It is slightly more at the poles than at the equator.
+physics:gravitation|2|What is the escape velocity from Earth, approximately?|11.2 km/s|7.9 km/s|3 km/s|25 km/s|v = √(2gR).
+physics:gravitation|2|The orbital speed close to Earth's surface is about what?|7.9 km/s|11.2 km/s|1 km/s|30 km/s|v = √(gR).
+physics:gravitation|3|How is escape velocity related to orbital velocity near the surface?|ve = √2 × vo|ve = vo|ve = 2vo|ve = vo/√2|11.2 ≈ 1.414 × 7.9.
+physics:gravitation|2|Kepler's second law describes what?|A planet sweeps equal areas in equal times|Orbits are circles|T² ∝ r³|Planets move at constant speed|It follows from conservation of angular momentum.
+physics:matter|2|What does Pascal's law help explain?|Hydraulic lifts and brakes|Floating of ships|Flight of birds|Surface tension|Pressure is passed equally in all directions.
+physics:matter|2|What does Bernoulli's principle say about faster-moving fluid?|It has lower pressure|It has higher pressure|It has higher density|It stops flowing|Used to explain lift on aeroplane wings.
+physics:matter|2|Why are water drops spherical?|Surface tension|Viscosity|Gravity|Air pressure|A sphere has the least surface area.
+physics:matter|2|What is Young's modulus a measure of?|The stiffness of a material under tension|Its density|Its hardness only|Its melting point|Stress divided by strain.
+physics:thermal|2|What is 0 K on the Celsius scale?|−273.15 °C|0 °C|−100 °C|273 °C|Absolute zero.
+physics:thermal|2|Which mode of heat transfer does not need a medium?|Radiation|Conduction|Convection|Diffusion|Sunlight reaches Earth by radiation.
+physics:thermal|3|In an isothermal process for an ideal gas, what stays constant?|Temperature|Pressure|Volume|Heat|ΔU = 0, so Q = W.
+physics:thermal|3|In an adiabatic process, what is zero?|Heat exchange|Work done|Change in temperature|Change in pressure|Q = 0.
+physics:thermal|3|What is the efficiency of a Carnot engine working between 500 K and 300 K?|40%|60%|100%|20%|η = 1 − 300/500 = 0.4.
+physics:oscillations|2|What is the time period of a simple pendulum?|T = 2π√(l/g)|T = 2π√(g/l)|T = 2πlg|T = √(l/g)|It does not depend on mass for small swings.
+physics:oscillations|2|In SHM, where is the speed maximum?|At the mean position|At the extreme positions|Halfway to the extreme|It is constant|Acceleration is zero at the mean position.
+physics:waves|2|What is the speed of sound in air at room temperature, approximately?|About 340 m/s|About 3 × 10^8 m/s|About 1500 m/s|About 34 m/s|It is faster in water and steel.
+physics:waves|2|Sound waves in air are what kind of waves?|Longitudinal|Transverse|Electromagnetic|Standing only|Particles vibrate along the direction of travel.
+physics:electrostatics|2|What is the SI unit of electric charge?|Coulomb|Ampere|Volt|Farad|1 C = 1 A s.
+physics:electrostatics|2|Coulomb's law says force between charges varies how with distance?|As 1/r²|As 1/r|As r|As r²|Inverse-square law.
+physics:electrostatics|2|What is the electric field inside a charged hollow conducting sphere?|Zero|Maximum|Equal to the surface field|Infinite|Charges stay on the outer surface.
+physics:electrostatics|2|What is the capacitance of a capacitor that stores 10 μC at 5 V?|2 μF|50 μF|0.5 μF|15 μF|C = Q/V.
+physics:electrostatics|3|What happens to the capacitance when a dielectric of constant K fills a parallel-plate capacitor?|It becomes K times|It becomes 1/K times|It stays the same|It becomes zero|C = Kε0A/d.
+physics:current|2|What does Ohm's law state?|V = IR|V = I/R|V = R/I|P = VI|At constant temperature.
+physics:current|2|Two 6 Ω resistors in parallel give what resistance?|3 Ω|12 Ω|6 Ω|1.5 Ω|For equal resistors, R/2.
+physics:current|2|What is the power used by a 220 V bulb drawing 0.5 A?|110 W|440 W|220 W|0.5 W|P = VI.
+physics:current|3|Kirchhoff's junction rule is based on conservation of what?|Charge|Energy|Momentum|Mass|The voltage (loop) rule is based on energy.
+physics:current|3|A Wheatstone bridge is balanced when what holds?|P/Q = R/S|P + Q = R + S|PQ = RS + 1|P = Q only|No current flows through the galvanometer.
+physics:magnetism|2|What is the SI unit of magnetic field?|Tesla|Weber|Henry|Gauss|1 T = 1 N A^-1 m^-1.
+physics:magnetism|2|What is the force on a charge moving parallel to a magnetic field?|Zero|Maximum|qvB|Infinite|F = qvB sin θ, and θ = 0.
+physics:magnetism|2|Which rule gives the direction of force on a current in a magnetic field?|Fleming's left-hand rule|Fleming's right-hand rule|Lenz's law|Right-hand thumb rule only|Used for motors.
+physics:magnetism|2|Which materials are strongly attracted by magnets?|Ferromagnetic materials|Diamagnetic materials|Paramagnetic materials|Non-magnetic materials|E.g. iron, cobalt, nickel.
+physics:emi|2|What does Faraday's law of induction say?|Induced emf equals the rate of change of magnetic flux|Current is proportional to voltage|Flux is always constant|Charges attract|Lenz's law gives its direction.
+physics:emi|2|Lenz's law is a consequence of conservation of what?|Energy|Charge|Momentum|Mass|The induced current opposes the change.
+physics:emi|2|A transformer works on which principle?|Mutual induction|Self-induction only|Electrostatic induction|Joule heating|It works only with AC.
+physics:emi|3|A step-up transformer has 100 primary and 500 secondary turns. With 220 V input, what is the output?|1100 V|44 V|220 V|550 V|Vs/Vp = Ns/Np = 5.
+physics:ac|3|What is the rms value of an AC voltage with peak value 311 V?|About 220 V|311 V|About 440 V|About 155 V|Vrms = V0/√2.
+physics:em|2|Which electromagnetic waves have the shortest wavelength?|Gamma rays|X-rays|Ultraviolet|Radio waves|They have the highest frequency.
+physics:em|2|What is the speed of light in vacuum?|3 × 10^8 m/s|3 × 10^6 m/s|3 × 10^10 m/s|340 m/s|All EM waves travel at this speed in vacuum.
+physics:optics|2|What is the focal length of a concave mirror with radius of curvature 20 cm?|10 cm|20 cm|40 cm|5 cm|f = R/2.
+physics:optics|2|What is the power of a lens of focal length 0.5 m?|+2 D|+0.5 D|−2 D|+5 D|P = 1/f in metres.
+physics:optics|2|What causes the twinkling of stars?|Atmospheric refraction|Reflection|Dispersion in space|Diffraction by the eye|Changing air layers bend starlight.
+physics:optics|2|Why do diamonds sparkle?|Total internal reflection|Diffraction|Polarisation|Interference|Diamond has a high refractive index and small critical angle.
+physics:optics|3|In Young's double-slit experiment, fringe width is given by what?|β = λD/d|β = λd/D|β = dD/λ|β = λ/dD|D is screen distance; d is slit separation.
+physics:optics|3|What is Brewster's law?|tan of the polarising angle equals the refractive index|sin i/sin r = constant|Light travels in straight lines|Intensity varies as cos²θ|Reflected light is fully polarised at this angle.
+physics:modern|2|Who explained the photoelectric effect?|Albert Einstein|Max Planck|Niels Bohr|J. J. Thomson|He won the Nobel Prize for it in 1921.
+physics:modern|2|In the photoelectric effect, the maximum kinetic energy of electrons depends on what?|The frequency of light|The intensity of light|The time of exposure|The area of metal|Intensity changes the number of electrons.
+physics:modern|3|What is the energy of the ground state of a hydrogen atom?|−13.6 eV|13.6 eV|−3.4 eV|0 eV|En = −13.6/n² eV.
+physics:modern|2|What is an alpha particle?|A helium nucleus|An electron|A photon|A neutron|Two protons and two neutrons.
+physics:modern|3|What is the mass–energy relation?|E = mc²|E = mv²|E = hν only|E = ½mv²|Used to explain binding energy.
+physics:semiconductors|2|Doping silicon with phosphorus makes what kind of semiconductor?|n-type|p-type|Intrinsic|Insulator|Phosphorus has five valence electrons.
+physics:semiconductors|2|In a forward-biased p–n junction, what happens to the depletion layer?|It becomes narrower|It becomes wider|It disappears completely in all cases|It stays the same|Current flows easily.
+physics:semiconductors|2|What does a rectifier do?|Converts AC to DC|Converts DC to AC|Amplifies signals|Stores charge|Diodes are used as rectifiers.
+physics:semiconductors|3|Which logic gate gives output 1 only when all inputs are 1?|AND|OR|NAND|XOR|NAND gives 0 in that case.
+physics:semiconductors|3|Which gate is called a 'universal gate'?|NAND|AND|OR|XOR|Any gate can be built from NAND alone; NOR is also universal.

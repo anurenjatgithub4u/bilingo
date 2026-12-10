@@ -1,0 +1,128 @@
+botany:living|1|Who proposed the binomial system of nomenclature?|Carolus Linnaeus|Charles Darwin|R. H. Whittaker|Aristotle|Each organism gets a genus and a species name.
+botany:living|1|In a scientific name, which part is written with a capital letter?|The genus|The species epithet|Both parts|Neither part|E.g. Mangifera indica.
+botany:living|2|What is the basic unit of classification?|Species|Genus|Family|Order|Species is the lowest taxonomic category.
+botany:living|2|Which is the correct order of taxonomic categories from lowest to highest?|Species, genus, family, order, class, division|Genus, species, order, family, class|Species, family, genus, class, order|Class, order, family, genus, species|Categories ascend from species to kingdom.
+botany:living|2|What is a herbarium?|A store of dried, pressed and preserved plant specimens on sheets|A garden of living plants|A museum of animals|A zoo for plants|Specimens are labelled and arranged by classification.
+botany:kingdoms|1|Who proposed the five-kingdom classification?|R. H. Whittaker|Linnaeus|Haeckel|Copeland|In 1969.
+botany:kingdoms|2|In the five-kingdom system, bacteria belong to which kingdom?|Monera|Protista|Fungi|Plantae|Monera includes all prokaryotes.
+botany:kingdoms|2|Cell walls of fungi are made of what?|Chitin|Cellulose|Peptidoglycan|Pectin only|Plant walls are mainly cellulose.
+botany:kingdoms|2|Which organisms cause 'red tides'?|Dinoflagellates|Diatoms|Euglenoids|Slime moulds|Red dinoflagellates such as Gonyaulax.
+botany:kingdoms|2|Diatoms have cell walls rich in what?|Silica|Chitin|Cellulose only|Calcium carbonate|Their deposits form diatomaceous earth.
+botany:kingdoms|2|Which group of organisms has no cell wall and is the smallest living cell known?|Mycoplasma|Cyanobacteria|Archaebacteria|Actinomycetes|Mycoplasma can survive without oxygen.
+botany:kingdoms|2|Which bacteria live in extreme salty areas?|Halophiles|Thermoacidophiles|Methanogens|Cyanobacteria|A group of archaebacteria.
+botany:kingdoms|2|Methanogens are found in the gut of which animals, producing biogas?|Ruminants such as cows|Birds|Fish|Insects|They make methane from dung.
+botany:kingdoms|3|What causes the 'potato spindle tuber' disease?|A viroid|A virus|A prion|A bacterium|Viroids are free RNA without a protein coat.
+botany:kingdoms|2|Which fungus is used to make bread?|Saccharomyces (yeast)|Penicillium|Puccinia|Albugo|Yeast ferments sugar to CO2.
+botany:kingdoms|2|Lichens are good indicators of what?|Air pollution|Soil fertility|Water depth|Temperature only|They do not grow in polluted areas.
+botany:kingdoms|3|Which class of fungi includes mushrooms and rusts?|Basidiomycetes|Ascomycetes|Phycomycetes|Deuteromycetes|Basidiospores form on basidia.
+botany:plants|2|Which plant group is called the 'amphibians of the plant kingdom'?|Bryophytes|Pteridophytes|Gymnosperms|Algae|They need water for fertilisation.
+botany:plants|2|In bryophytes, the main plant body is which generation?|Gametophyte|Sporophyte|Both equally|Neither|The sporophyte depends on the gametophyte.
+botany:plants|2|Which were the first terrestrial plants to have vascular tissues?|Pteridophytes|Bryophytes|Gymnosperms|Angiosperms|Ferns and their relatives.
+botany:plants|2|In gymnosperms, the ovules are what?|Naked, not enclosed in an ovary|Inside an ovary|Absent|Inside a fruit|Gymnosperm means 'naked seed'.
+botany:plants|2|Which alga is used to make agar?|Gelidium and Gracilaria|Chlorella|Spirogyra|Volvox|Agar is a red-algal product.
+botany:plants|2|Which is the dominant phase in the life cycle of a fern?|Sporophyte|Gametophyte|Protonema|Prothallus only|The fern plant is the sporophyte.
+botany:plants|3|Which gymnosperm has coralloid roots associated with cyanobacteria?|Cycas|Pinus|Ginkgo|Gnetum|The cyanobacteria fix nitrogen.
+botany:plants|3|Which life-cycle pattern is shown by most algae like Chlamydomonas?|Haplontic|Diplontic|Haplo-diplontic|Polyploid|The zygote is the only diploid stage.
+botany:morphology|2|Tap roots develop from which part of the embryo?|Radicle|Plumule|Cotyledon|Hypocotyl|Dicots usually have a tap root.
+botany:morphology|2|Sweet potato is a modified what?|Root|Stem|Leaf|Fruit|Potato is a modified stem.
+botany:morphology|2|Potato is a modified stem because it has what?|Nodes with buds (eyes)|Root hairs|A root cap|Veins|Eyes are axillary buds.
+botany:morphology|2|Which plant has phylloclades, flattened green stems?|Opuntia|Potato|Ginger|Pea|Leaves are reduced to spines.
+botany:morphology|2|Tendrils in pea plants are modified what?|Leaflets|Stems|Roots|Flowers|In grapevines, tendrils are modified stems.
+botany:morphology|2|Pneumatophores are roots that help in what?|Breathing (gaseous exchange)|Storage of food|Support|Absorbing water from air|Found in mangroves like Rhizophora.
+botany:morphology|2|What type of placentation is found in pea?|Marginal|Axile|Parietal|Free central|Ovules are along one edge.
+botany:morphology|2|What is the fruit type of mango?|Drupe|Berry|Pome|Legume|A stony endocarp with fleshy mesocarp.
+botany:morphology|3|The edible part of coconut is what?|Endosperm|Mesocarp|Cotyledon|Pericarp|Coconut water is liquid endosperm.
+botany:morphology|2|Which family do pea, gram and soybean belong to?|Fabaceae|Solanaceae|Liliaceae|Poaceae|The legume family.
+botany:morphology|3|Which family has flowers with a fused tubular corolla and includes potato and tomato?|Solanaceae|Fabaceae|Liliaceae|Brassicaceae|Also brinjal and chilli.
+botany:morphology|3|Which family includes onion and aloe, usually with trimerous flowers?|Liliaceae|Solanaceae|Fabaceae|Asteraceae|A monocot family.
+botany:morphology|2|What is the arrangement of leaves when one leaf grows at each node alternately?|Alternate|Opposite|Whorled|Decussate|E.g. china rose, mustard.
+botany:morphology|2|A flower whose ovary sits above other floral parts is called what?|Hypogynous|Epigynous|Perigynous|Unisexual|E.g. mustard, brinjal.
+botany:anatomy|2|Which tissue helps plants grow in girth?|Lateral meristem (cambium)|Apical meristem|Intercalary meristem|Permanent tissue|Vascular and cork cambium.
+botany:anatomy|2|Which tissue transports water in plants?|Xylem|Phloem|Cambium|Cortex|Phloem carries food.
+botany:anatomy|2|Sieve tubes and companion cells are part of which tissue?|Phloem|Xylem|Sclerenchyma|Collenchyma|They carry sugars.
+botany:anatomy|2|In dicot stems, vascular bundles are arranged how?|In a ring|Scattered|Radially alternating only|In two rows|Monocot stems have scattered bundles.
+botany:anatomy|2|What are 'annual rings' formed by?|Different activity of cambium in spring and autumn|Yearly leaf fall|Bark layers|Root growth|Spring wood is lighter; autumn wood is darker.
+botany:anatomy|2|What is the function of stomata?|Gas exchange and transpiration|Water absorption|Food storage|Support|Guard cells open and close them.
+botany:anatomy|3|Which tissue has thick corners of cellulose and pectin, giving flexible support?|Collenchyma|Sclerenchyma|Parenchyma|Xylem|Found below the epidermis in dicot stems.
+botany:anatomy|3|What is heartwood?|The dark central wood that no longer conducts water|The living outer wood|The bark|The cambium layer|Sapwood conducts water.
+botany:cell|1|Who first saw and named the cell?|Robert Hooke|Leeuwenhoek|Schleiden|Schwann|In cork, in 1665.
+botany:cell|2|Who stated that all cells come from pre-existing cells?|Rudolf Virchow|Schleiden|Schwann|Hooke|'Omnis cellula e cellula'.
+botany:cell|2|Ribosomes in prokaryotes are of which type?|70S|80S|60S|90S|Eukaryotic cytoplasmic ribosomes are 80S.
+botany:cell|2|Which organelle is the site of protein synthesis?|Ribosome|Lysosome|Golgi body|Vacuole|They read mRNA.
+botany:cell|2|Which organelle is the site of photosynthesis?|Chloroplast|Mitochondrion|Ribosome|Nucleus|Contains chlorophyll in the thylakoids.
+botany:cell|2|Which organelles are called 'suicidal bags'?|Lysosomes|Ribosomes|Peroxisomes|Centrosomes|They contain hydrolytic enzymes.
+botany:cell|2|The fluid mosaic model of the cell membrane was proposed by whom?|Singer and Nicolson|Watson and Crick|Schleiden and Schwann|Robertson|In 1972.
+botany:cell|2|Which organelle packages and modifies proteins for secretion?|Golgi apparatus|Ribosome|Mitochondrion|Nucleolus|It forms secretory vesicles.
+botany:cell|3|Which organelles have their own DNA in a eukaryotic cell?|Mitochondria and chloroplasts|Golgi and ER|Lysosomes and vacuoles|Ribosomes and centrioles|They are semi-autonomous.
+botany:cell|2|What is the site of ribosomal RNA synthesis?|Nucleolus|Golgi body|Mitochondrion|Centrosome|The nucleolus is in the nucleus.
+botany:cellcycle|2|In which phase of the cell cycle does DNA replicate?|S phase|G1 phase|G2 phase|M phase|S stands for synthesis.
+botany:cellcycle|2|In which stage of mitosis do chromosomes line up at the equator?|Metaphase|Prophase|Anaphase|Telophase|They form the metaphase plate.
+botany:cellcycle|2|Crossing over occurs in which stage of meiosis?|Pachytene|Leptotene|Zygotene|Diakinesis|Of prophase I.
+botany:cellcycle|2|Synapsis of homologous chromosomes happens in which stage?|Zygotene|Pachytene|Diplotene|Leptotene|The synaptonemal complex forms.
+botany:cellcycle|3|Chiasmata become visible in which stage of prophase I?|Diplotene|Zygotene|Leptotene|Pachytene|Homologues begin to separate except at chiasmata.
+botany:cellcycle|2|Meiosis results in how many daughter cells from one cell?|Four haploid cells|Two diploid cells|Two haploid cells|Four diploid cells|Mitosis gives two identical diploid cells.
+botany:cellcycle|2|In anaphase of mitosis, what happens?|Sister chromatids separate and move to opposite poles|Chromosomes condense|Nuclear envelope forms|DNA replicates|Centromeres split.
+botany:photosynthesis|1|Where does the light reaction of photosynthesis occur?|Thylakoid membranes|Stroma|Cytoplasm|Mitochondria|The Calvin cycle runs in the stroma.
+botany:photosynthesis|2|Oxygen released in photosynthesis comes from what?|Water|Carbon dioxide|Glucose|Chlorophyll|Shown with isotope studies.
+botany:photosynthesis|2|What is the first stable product of the C3 cycle?|3-phosphoglyceric acid|Oxaloacetic acid|Malic acid|Glucose|PGA is a 3-carbon compound.
+botany:photosynthesis|2|What is the first stable product of the C4 pathway?|Oxaloacetic acid|3-PGA|RuBP|Pyruvate|A 4-carbon acid.
+botany:photosynthesis|2|Which enzyme fixes CO2 in the Calvin cycle?|RuBisCO|PEP carboxylase|ATP synthase|Hexokinase|The most abundant enzyme on Earth.
+botany:photosynthesis|2|In C4 plants, what is the primary CO2 acceptor in mesophyll cells?|Phosphoenolpyruvate (PEP)|RuBP|PGA|Oxaloacetate|PEP carboxylase fixes CO2.
+botany:photosynthesis|2|'Kranz anatomy' is a feature of which plants?|C4 plants|C3 plants|CAM plants only|Algae|Bundle sheath cells are large and rich in chloroplasts.
+botany:photosynthesis|2|Which wavelengths are most used in photosynthesis?|Blue and red|Green|Yellow|Infrared|Chlorophyll reflects green.
+botany:photosynthesis|3|Photorespiration is a wasteful process mainly in which plants?|C3 plants|C4 plants|CAM plants|All equally|RuBisCO binds O2 instead of CO2.
+botany:photosynthesis|3|How many ATP and NADPH are used to fix one CO2 in the Calvin cycle?|3 ATP and 2 NADPH|2 ATP and 3 NADPH|1 ATP and 1 NADPH|6 ATP and 6 NADPH|So 18 ATP and 12 NADPH for one glucose.
+botany:photosynthesis|3|Which photosystem has P680 as its reaction centre?|Photosystem II|Photosystem I|Both|Neither|PS I has P700.
+botany:photosynthesis|2|Who showed that plants restore air spoiled by a burning candle?|Joseph Priestley|Jan Ingenhousz|Julius von Sachs|Melvin Calvin|In 1770, using a bell jar and mint plant.
+botany:respiration|2|Where does glycolysis take place?|Cytoplasm|Mitochondrial matrix|Inner mitochondrial membrane|Chloroplast|It splits glucose into pyruvate.
+botany:respiration|2|How many net ATP are produced in glycolysis per glucose?|2|4|36|8|4 are made but 2 are used.
+botany:respiration|2|Where does the Krebs cycle take place?|Mitochondrial matrix|Cytoplasm|Outer membrane|Thylakoid|Also called the citric acid cycle.
+botany:respiration|2|What is the final electron acceptor in aerobic respiration?|Oxygen|NAD+|FAD|Water|Oxygen is reduced to water.
+botany:respiration|2|What is the respiratory quotient (RQ) for carbohydrates?|1|0.7|0.9|More than 1|CO2 released equals O2 used.
+botany:respiration|3|Approximately what is the RQ of fats?|About 0.7|1|About 1.3|Zero|Fats need more oxygen.
+botany:respiration|2|In yeast fermentation, pyruvate is converted to what?|Ethanol and CO2|Lactic acid|Acetyl CoA|Citric acid|Muscles make lactic acid instead.
+botany:respiration|3|Which complex of the electron transport chain is cytochrome c oxidase?|Complex IV|Complex I|Complex II|Complex III|It passes electrons to oxygen.
+botany:growth|2|Which plant hormone promotes cell elongation and apical dominance?|Auxin|Cytokinin|Abscisic acid|Ethylene|IAA is a natural auxin.
+botany:growth|2|Which plant hormone helps fruit ripening?|Ethylene|Auxin|Gibberellin|Cytokinin|A gaseous hormone.
+botany:growth|2|Which hormone is known as the 'stress hormone' and closes stomata?|Abscisic acid|Auxin|Gibberellin|Cytokinin|It also induces dormancy.
+botany:growth|2|Which hormone causes bolting in cabbage and increases stem length?|Gibberellin|Auxin|Cytokinin|Ethylene|Gibberellins also break seed dormancy.
+botany:growth|2|Which hormone delays leaf senescence and promotes cell division?|Cytokinin|Auxin|Abscisic acid|Ethylene|First found as kinetin.
+botany:growth|3|The 'foolish seedling' disease of rice led to the discovery of which hormone?|Gibberellin|Auxin|Cytokinin|Ethylene|Caused by the fungus Gibberella fujikuroi.
+botany:growth|3|The selective weedicide 2,4-D is which type of hormone?|A synthetic auxin|A gibberellin|A cytokinin|An ethylene source|It kills broad-leaved dicot weeds.
+botany:growth|2|What is 'photoperiodism'?|A plant's response to the relative lengths of day and night|Bending towards light|Photosynthesis rate|Leaf colour change|It controls flowering in many plants.
+botany:growth|2|What is 'vernalisation'?|Promoting flowering by exposure to low temperature|Breaking dormancy by light|Fruit ripening|Seed germination by water|Used for winter wheat varieties.
+botany:reproduction|2|In angiosperms, the male gametophyte is what?|Pollen grain|Ovule|Embryo sac|Anther wall|It forms two male gametes.
+botany:reproduction|2|How many cells and nuclei does a typical angiosperm embryo sac have?|7 cells and 8 nuclei|8 cells and 8 nuclei|7 cells and 7 nuclei|6 cells and 8 nuclei|The central cell has two polar nuclei.
+botany:reproduction|2|Double fertilisation is a feature of which plants?|Angiosperms|Gymnosperms|Pteridophytes|Bryophytes|One male gamete fuses with the egg, the other with the polar nuclei.
+botany:reproduction|2|The endosperm in angiosperms is usually what ploidy?|Triploid (3n)|Diploid|Haploid|Tetraploid|Formed by triple fusion.
+botany:reproduction|2|Which layer of the anther wall nourishes pollen grains?|Tapetum|Endothecium|Epidermis|Middle layer|Its cells are multinucleate.
+botany:reproduction|2|The outer wall of pollen is made of which highly resistant substance?|Sporopollenin|Cellulose|Lignin|Pectin|It survives acids and high temperatures.
+botany:reproduction|2|What is 'apomixis'?|Formation of seeds without fertilisation|Fertilisation without pollination|Self-pollination|Seedless fruit formation|It is a form of asexual reproduction.
+botany:reproduction|2|What is 'parthenocarpy'?|Development of fruit without fertilisation|Seed without fertilisation|Cross-pollination|Fruit with many seeds|Banana is an example.
+botany:reproduction|2|Pollination by water occurs in which plant?|Vallisneria|Maize|Rose|Sunflower|Zostera is another example.
+botany:reproduction|2|Which pollination happens between flowers of the same plant?|Geitonogamy|Autogamy|Xenogamy|Cleistogamy|It is genetically like self-pollination.
+botany:reproduction|3|Which is the female gametophyte formation pattern in most flowering plants?|Monosporic|Bisporic|Tetrasporic|Polysporic|Only one megaspore is functional.
+botany:reproduction|3|What is 'polyembryony'?|More than one embryo in a seed|Many seeds in a fruit|Many flowers on a stalk|Many ovaries|Common in citrus and mango.
+botany:reproduction|2|Which part of the seed stores food in dicots like pea?|Cotyledons|Endosperm|Radicle|Testa|Pea seeds are non-endospermic.
+botany:reproduction|2|Wind-pollinated flowers usually have what feature?|Light, dry pollen and feathery stigma|Bright petals and nectar|Strong scent|Sticky pollen|E.g. maize and grasses.
+botany:genetics|2|Mendel worked on which plant?|Garden pea|Sweet pea|Maize|Snapdragon|Pisum sativum.
+botany:genetics|2|The monohybrid F2 phenotypic ratio is what?|3:1|9:3:3:1|1:2:1|1:1|With complete dominance.
+botany:genetics|2|The dihybrid F2 phenotypic ratio is what?|9:3:3:1|3:1|1:2:1|1:1:1:1|For two independently assorting genes.
+botany:genetics|2|Incomplete dominance in snapdragon flower colour gives what F2 ratio?|1:2:1|3:1|9:3:3:1|1:1|Red, pink and white.
+botany:genetics|2|A test cross is a cross with which kind of parent?|Homozygous recessive|Homozygous dominant|Heterozygous|Any F1 plant|It reveals the unknown genotype.
+botany:genetics|2|ABO blood groups show which pattern of inheritance?|Multiple alleles and co-dominance|Incomplete dominance|Polygenic inheritance|Sex linkage|IA and IB are co-dominant.
+botany:genetics|3|Which law of Mendel is seen only with a dihybrid cross?|Law of independent assortment|Law of dominance|Law of segregation|Law of purity of gametes|Two traits sort independently.
+botany:genetics|3|Who coined the term 'linkage' after work on Drosophila?|Thomas Hunt Morgan|Gregor Mendel|Sutton|Bateson|Linked genes are inherited together.
+botany:genetics|3|What is 'pleiotropy'?|One gene affecting several traits|Many genes affecting one trait|Genes on sex chromosomes|Gene interaction|Phenylketonuria is an example.
+botany:ecology|2|What is a 'population'?|All the individuals of one species in an area|All species in an area|All life on Earth|A food chain|Studied by birth, death and migration rates.
+botany:ecology|2|Logistic growth gives which shape of curve?|Sigmoid (S-shaped)|J-shaped|Straight line|Bell-shaped|It levels off at carrying capacity.
+botany:ecology|2|What does 'K' mean in population growth models?|Carrying capacity|Growth rate|Birth rate|Death rate|The maximum population the habitat can support.
+botany:ecology|2|An interaction where one species benefits and the other is neither harmed nor helped is what?|Commensalism|Mutualism|Parasitism|Competition|E.g. an orchid on a mango branch.
+botany:ecology|2|An interaction where both species benefit is what?|Mutualism|Commensalism|Amensalism|Predation|E.g. lichens and mycorrhiza.
+botany:ecology|3|Gause's 'competitive exclusion principle' says what?|Two species competing for the same resource cannot coexist indefinitely|All species compete equally|Predators exclude prey|Species never compete|The weaker competitor is eliminated.
+botany:ecology|2|Who proposed the 'rivet popper' hypothesis on biodiversity?|Paul Ehrlich|David Tilman|Alexander von Humboldt|E. O. Wilson|Losing species weakens ecosystems like losing rivets weakens a plane.
+botany:ecology|2|Where is species diversity highest on Earth?|Tropical rainforests|Deserts|Temperate forests|Tundra|Diversity increases towards the equator.
+botany:ecology|2|What is the 'Evil Quartet' of biodiversity loss?|Habitat loss, over-exploitation, alien species invasion, co-extinctions|Floods, fires, droughts, storms|Hunting, fishing, farming, mining|Air, water, soil and noise pollution|Habitat loss is the main cause.
+botany:ecology|3|What is the decomposition step where water-soluble nutrients go down into the soil?|Leaching|Fragmentation|Catabolism|Humification|Fragmentation is done by detritivores like earthworms.
+botany:ecology|2|What is 'net primary productivity'?|Gross primary productivity minus respiration losses|Total sunlight received|Biomass of herbivores|Rate of decomposition|It is available to consumers.
+botany:ecology|2|Which ecological pyramid can be inverted in a tree ecosystem?|Pyramid of numbers|Pyramid of energy|Pyramid of biomass in all cases|None|One tree supports many insects.

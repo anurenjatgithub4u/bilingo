@@ -11,6 +11,14 @@ const kLevelNames = {1: 'Beginner', 2: 'Intermediate', 3: 'Advanced'};
 /// The app's character: the Scroll Patrol officer or the original ghost.
 enum MascotStyle { police, ghost }
 
+/// Life Clock's starting lifespan: about the average in India, where most
+/// learners are. Learners can change it in Profile.
+const kDefaultLifeExpectancy = 72;
+const kMinLifeExpectancy = 40;
+const kMaxLifeExpectancy = 110;
+const kMinAge = 8;
+const kMaxAge = 100;
+
 /// Daily word goals offered in onboarding and Profile.
 const kDailyGoals = [10, 20, 50];
 
@@ -21,6 +29,7 @@ class ProfileStore extends ChangeNotifier {
   static final ProfileStore instance = ProfileStore._();
 
   late SharedPreferences _prefs;
+  bool _pscMalayalam = true;
 
   String _name = '';
   Set<String> _topics = {};
@@ -30,6 +39,10 @@ class ProfileStore extends ChangeNotifier {
   bool _flowMaths = false;
   String? _flowCode;
   int? _scrollHours;
+  int? _age;
+  int _lifeExpectancy = kDefaultLifeExpectancy;
+  bool _lifeSeen = false;
+  bool _lifeView = true;
   Map<String, Object?> _setup = const {};
   int _answered = 0;
   int _correct = 0;
@@ -63,14 +76,47 @@ class ProfileStore extends ChangeNotifier {
   /// Not measured usage.
   int? get scrollHoursEstimate => _scrollHours;
 
+  /// For Life Clock; null until asked. Kept on the phone only.
+  int? get age => _age;
+
+  /// The lifespan Life Clock counts to; the learner can change it.
+  int get lifeExpectancy => _lifeExpectancy;
+
+  /// Whether Life Clock has been shown once (it opens first, the first time).
+  bool get lifeSeen => _lifeSeen;
+
+  /// Whether Your Time shows Life rather than Today: Life the first time,
+  /// then whichever the learner picked last.
+  bool get lifeView => _lifeView;
+
   /// What was switched on in onboarding's setup step (see [saveSetup]).
   Map<String, Object?> get onboardingSetup => _setup;
 
   /// WordFlow shows maths questions instead of [language] words.
   bool get flowMaths => _flowMaths;
 
-  /// WordFlow shows this coding language ('python' or 'javascript') instead.
+  /// WordFlow and the path show this exam ('psc', 'ssc', ...) instead of
+  /// [language] words.
   String? get flowCode => _flowCode;
+
+  /// Exams the learner picked, in [kExams] order.
+  List<String> get exams => [
+    for (final e in kExams)
+      if (_topics.contains(e.code)) e.code,
+  ];
+
+  /// Whether the learner is in language mode. A learner learns languages or
+  /// exams, never both: picking one clears the other.
+  bool get learnsLanguage => _topics.any(kWordLanguageCodes.contains);
+
+  /// Kerala PSC questions in Malayalam (true) or English.
+  bool get pscMalayalam => _pscMalayalam;
+
+  Future<void> setPscMalayalam(bool value) async {
+    _pscMalayalam = value;
+    await _prefs.setBool('psc_malayalam', value);
+    notifyListeners();
+  }
 
   /// Starting skill level, 1–3 (see [kLevelNames]).
   int get level => _level;
@@ -90,6 +136,9 @@ class ProfileStore extends ChangeNotifier {
     return _lastLearnDay == today || _lastLearnDay == yesterday ? _streak : 0;
   }
 
+  /// Whether a lesson today counted for the old lesson streak.
+  bool get learnedTodayForStreak => _lastLearnDay == _dayKey(DateTime.now());
+
   bool isLearned(String wordKey) => _learned.contains(wordKey);
 
   /// Words learned in [lang] through the path.
@@ -108,15 +157,33 @@ class ProfileStore extends ChangeNotifier {
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     _name = _prefs.getString('name') ?? '';
-    _topics = (_prefs.getStringList('topics') ?? const []).toSet();
+    // Languages and exams; retired maths and coding picks are dropped.
+    _topics = (_prefs.getStringList('topics') ?? const [])
+        .where((t) => kWordLanguageCodes.contains(t) || kExamCodes.contains(t))
+        .toSet();
     _onboarded = _prefs.getBool('onboarded') ?? false;
     _darkTheme = _prefs.getBool('dark_theme') ?? false;
     _mascot =
         MascotStyle.values.asNameMap()[_prefs.getString('mascot')] ??
         MascotStyle.police;
-    _flowMaths = _prefs.getBool('flow_maths') ?? false;
+    // A feed left on retired maths or coding goes back to the language;
+    // exams stay.
+    _flowMaths = false;
     _flowCode = _prefs.getString('flow_code');
+    if (_prefs.getBool('flow_maths') ?? false) {
+      await _prefs.setBool('flow_maths', false);
+    }
+    if (_flowCode != null && !kExamCodes.contains(_flowCode)) {
+      _flowCode = null;
+      await _prefs.remove('flow_code');
+    }
+    _pscMalayalam = _prefs.getBool('psc_malayalam') ?? true;
     _scrollHours = _prefs.getInt('scroll_hours_estimate');
+    _age = _prefs.getInt('life_age');
+    _lifeExpectancy =
+        _prefs.getInt('life_expectancy') ?? kDefaultLifeExpectancy;
+    _lifeSeen = _prefs.getBool('life_seen') ?? false;
+    _lifeView = _prefs.getBool('life_view') ?? true;
     try {
       final raw = _prefs.getString('onboarding_setup');
       _setup = raw == null
@@ -134,7 +201,21 @@ class ProfileStore extends ChangeNotifier {
     // Hindi was removed; its learners move to English.
     if (!kWordLanguageCodes.contains(_language)) {
       _language = 'en';
-      _topics = {'en'};
+      _topics = {
+        ..._topics.where(kExamCodes.contains),
+        if (_topics.any(kWordLanguageCodes.contains) || _topics.isEmpty) 'en',
+      };
+    }
+    // Learners now pick languages or exams, not both. Older profiles with
+    // both keep their language (what unlock already shows) and drop exams.
+    if (_topics.any(kWordLanguageCodes.contains) &&
+        _topics.any(kExamCodes.contains)) {
+      _topics = _topics.where(kWordLanguageCodes.contains).toSet();
+      await _prefs.setStringList('topics', _topics.toList());
+      if (_flowCode != null) {
+        _flowCode = null;
+        await _prefs.remove('flow_code');
+      }
     }
     _level = _prefs.getInt('level') ?? 1;
     _dailyGoal = _prefs.getInt('daily_goal') ?? 10;
@@ -158,17 +239,41 @@ class ProfileStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Picks the path language; topics follow so older screens stay in sync.
+  /// Picks the path language and switches to language mode: any exams are
+  /// dropped, since a learner follows languages or exams, not both.
   Future<void> setLanguage(String code) async {
     _language = code;
     await _prefs.setString('language', code);
-    await setTopics({code, if (_topics.contains(kMathsCode)) kMathsCode});
+    await setTopics({code});
   }
 
   Future<void> setScrollHoursEstimate(int hours) async {
     _scrollHours = hours.clamp(1, 8);
     await _prefs.setInt('scroll_hours_estimate', _scrollHours!);
     notifyListeners();
+  }
+
+  Future<void> setAge(int value) async {
+    _age = value.clamp(kMinAge, kMaxAge);
+    await _prefs.setInt('life_age', _age!);
+    notifyListeners();
+  }
+
+  Future<void> setLifeExpectancy(int value) async {
+    _lifeExpectancy = value.clamp(kMinLifeExpectancy, kMaxLifeExpectancy);
+    await _prefs.setInt('life_expectancy', _lifeExpectancy);
+    notifyListeners();
+  }
+
+  Future<void> setLifeView(bool value) async {
+    _lifeView = value;
+    await _prefs.setBool('life_view', value);
+  }
+
+  Future<void> markLifeSeen() async {
+    if (_lifeSeen) return;
+    _lifeSeen = true;
+    await _prefs.setBool('life_seen', true);
   }
 
   /// Records onboarding's setup choices and the permission states at the end.
@@ -200,6 +305,13 @@ class ProfileStore extends ChangeNotifier {
     _flowCode = code;
     await _prefs.setBool('flow_maths', false);
     await _prefs.setString('flow_code', code);
+    // An exam switches to exam mode: languages are dropped from the topics
+    // ([language] stays as the fallback for word screens).
+    if (kExamCodes.contains(code) &&
+        (!_topics.contains(code) || learnsLanguage)) {
+      await setTopics({..._topics.where(kExamCodes.contains), code});
+      return;
+    }
     notifyListeners();
   }
 
@@ -260,6 +372,17 @@ class ProfileStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whether the reward chest at the end of path day [day] in [lang] was opened.
+  /// Stored with the checkpoints, so it syncs the same way.
+  bool chestClaimed(String lang, int day) =>
+      _checkpoints.contains('$lang:chest$day');
+
+  Future<void> claimChest(String lang, int day) async {
+    _checkpoints.add('$lang:chest$day');
+    await _prefs.setStringList('checkpoints', _checkpoints.toList());
+    notifyListeners();
+  }
+
   Future<void> passCheckpoint(String lang, int level) async {
     _checkpoints.add('$lang:$level');
     await _prefs.setStringList('checkpoints', _checkpoints.toList());
@@ -285,7 +408,13 @@ class ProfileStore extends ChangeNotifier {
       'mascot': _mascot.name,
       'flowMaths': _flowMaths,
       'scrollHoursEstimate': _scrollHours,
-      'onboarding': _setup,
+      // The setup without the picked app names, which stay on the phone.
+      'onboarding': {
+        for (final e in _setup.entries)
+          if (e.key != 'trackedApps') e.key: e.value,
+        if (_setup['trackedApps'] is List)
+          'trackedAppCount': (_setup['trackedApps'] as List).length,
+      },
       'onboarded': _onboarded,
     },
     'progress': {

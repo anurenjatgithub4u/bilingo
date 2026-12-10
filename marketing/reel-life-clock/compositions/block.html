@@ -1,0 +1,143 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Nunito Local", sans-serif;
+      background: #f7f9fc;
+      color: #1e2028;
+    }
+    .block-head {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 300px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 80px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+    .block-head .w { display: inline-block; }
+    /* BlockActivity.kt's card, at about 1.2x its size on a 1080 px phone */
+    #block-card {
+      position: absolute;
+      left: 176px;
+      top: 520px;
+      width: 728px;
+      height: 690px;
+      background: #ffffff;
+      border-radius: 64px;
+      box-shadow: 0 24px 60px rgba(30, 32, 40, 0.10);
+    }
+    #block-card > * { position: absolute; left: 48px; right: 48px; text-align: center; }
+    #block-lock { top: 44px; font-size: 128px; line-height: 1; }
+    #block-title { top: 196px; font-size: 66px; font-weight: 900; }
+    #block-msg { top: 290px; font-size: 40px; font-weight: 700; color: #5a5d6b; line-height: 1.25; }
+    .block-btn {
+      height: 108px;
+      border-radius: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    #block-learn { top: 420px; background: #2f80ff; color: #ffffff; font-size: 36px; }
+    #block-home { top: 548px; height: 96px; background: #f1f3f8; color: #5a5d6b; font-size: 34px; }
+    /* WordNotifier.kt's word notification */
+    #block-note {
+      position: absolute;
+      left: 176px;
+      top: 640px;
+      width: 728px;
+      height: 420px;
+      background: #ffffff;
+      border-radius: 48px;
+      box-shadow: 0 24px 60px rgba(30, 32, 40, 0.12);
+      overflow: hidden;
+    }
+    #block-note-blue { position: absolute; inset: 0; background: #2f80ff; }
+    #block-note-meta {
+      position: absolute;
+      left: 48px;
+      top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #5a5d6b;
+    }
+    #block-note-meta img { width: 60px; height: 60px; border-radius: 16px; }
+    #block-note-word { position: absolute; left: 48px; top: 128px; font-size: 80px; font-weight: 900; letter-spacing: -0.01em; }
+    #block-note-meaning { position: absolute; left: 48px; top: 228px; font-size: 44px; font-weight: 700; color: #5a5d6b; }
+    #block-note-actions { position: absolute; left: 28px; top: 312px; display: flex; gap: 24px; }
+    .block-act { padding: 16px 24px; border-radius: 28px; font-size: 36px; font-weight: 800; color: #2f80ff; }
+  </style>
+  <div id="root" data-composition-id="block" data-width="1080" data-height="1920">
+    <h2 class="block-head" id="block-head-1">
+      <span class="w">Hit</span> <span class="w">your</span> <span class="w">limit?</span><br />
+      <span class="w">It</span> <span class="w">locks.</span>
+    </h2>
+    <h2 class="block-head" id="block-head-2">
+      <span class="w">Learn</span> <span class="w">a</span> <span class="w">word</span><br />
+      <span class="w">instead.</span>
+    </h2>
+
+    <div id="block-card">
+      <div id="block-lock">🔒</div>
+      <div id="block-title">App Blocked</div>
+      <div id="block-msg">Instagram is currently blocked to help you stay focused.</div>
+      <div id="block-learn" class="block-btn">⚡ Take a Quick Learning Break</div>
+      <div id="block-home" class="block-btn">Back to Home Screen</div>
+    </div>
+
+    <div id="block-note">
+      <div id="block-note-meta"><img src="assets/img/icon.png" alt="" />BiLingo · German · Word #31</div>
+      <div id="block-note-word">die Arbeit</div>
+      <div id="block-note-meaning">Work; job.</div>
+      <div id="block-note-actions">
+        <div class="block-act" id="block-details">Details</div>
+        <div class="block-act" id="block-known">Known</div>
+      </div>
+      <div id="block-note-blue"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // The lock card whips up from below, carrying on the clock's upward move.
+    tl.fromTo("#block-card", { y: 760, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#block-head-1 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.25);
+    tl.fromTo("#block-lock", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 0.6);
+
+    // Tap: "Take a Quick Learning Break".
+    tl.fromTo("#block-learn", { scale: 1 }, { scale: 0.95, duration: 0.08, ease: "power2.out" }, 3.4);
+    tl.to("#block-learn", { scale: 1, duration: 0.2, ease: "power2.out" }, 3.48);
+
+    // The button becomes the word notification.
+    tl.to("#block-head-1 .w", { opacity: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.03, ease: "power3.in" }, 3.7);
+    tl.to(["#block-lock", "#block-title", "#block-msg", "#block-home"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 3.7);
+    tl.to("#block-card", { backgroundColor: "rgba(255,255,255,0)", boxShadow: "0 24px 60px rgba(30,32,40,0)", duration: 0.2, ease: "power2.in" }, 3.72);
+    tl.to("#block-learn", { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.78);
+    tl.fromTo(
+      "#block-note",
+      { clipPath: "inset(300px 48px 12px 48px round 44px)", opacity: 0 },
+      { clipPath: "inset(0px 0px 0px 0px round 48px)", opacity: 1, duration: 0.45, ease: "power3.out" },
+      3.74,
+    );
+    tl.fromTo("#block-note-blue", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 3.86);
+    tl.fromTo("#block-head-2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 4.15);
+
+    // Tap: Known. The word is retired and the card swipes away.
+    tl.fromTo("#block-known", { backgroundColor: "rgba(47,128,255,0)" }, { backgroundColor: "rgba(47,128,255,0.14)", duration: 0.1, ease: "power2.out" }, 6.4);
+    tl.fromTo("#block-note", { x: 0 }, { x: 1100, rotation: 4, duration: 0.4, ease: "power3.in" }, 6.85);
+    tl.to("#block-head-2 .w", { opacity: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.03, ease: "power3.in" }, 7.2);
+
+    window.__timelines["block"] = tl;
+  </script>
+</template>

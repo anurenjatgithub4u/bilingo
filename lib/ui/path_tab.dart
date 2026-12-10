@@ -5,18 +5,22 @@ import 'package:flutter/services.dart';
 
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
-import '../services/reels.dart' show kCodeNames;
+import '../services/reels.dart' show kCodeNames, kExamNames;
+import '../services/streak.dart';
 import '../services/vocab.dart' show kLanguageNames;
 import '../services/word_service.dart';
 import 'app_theme.dart';
+import 'exam_path.dart';
 import 'lesson_screen.dart';
 import 'mascot.dart';
+import 'mistakes_review.dart';
+import 'word_reminders.dart';
 
 /// Each level is its own coloured section of the path.
 const _levelColors = {
-  1: Color(0xFF2EB67D),
+  1: Color(0xFF2F80FF),
   2: kBrandBlue,
-  3: Color(0xFF8E5CF7),
+  3: Color(0xFFE23A5C),
 };
 
 const _levelTitles = {
@@ -31,9 +35,21 @@ const _streakOrange = Color(0xFFFF9F1C);
 /// Target words per lesson; a level's words are split evenly around this.
 const _lessonSize = 5;
 
+/// Lessons in one path day; with five words each, a day matches the default
+/// daily goal of ten words. A reward chest closes every day.
+const _lessonsPerDay = 2;
+
+/// Stops drawn past the learner's current one; the rest appear as they go.
+const _aheadStops = 40;
+
+/// XP in a day's reward chest.
+const _chestXp = 20;
+
+const _chestColor = Color(0xFF8B5CF6);
+
 const _rowHeight = 104.0;
 const _checkpointHeight = 128.0;
-const _dividerHeight = 96.0;
+const _dividerHeight = 76.0;
 
 /// Sideways position of the k-th node in a section, as a fraction of the swing.
 const _snake = [0.0, 0.5, 0.85, 0.5, 0.0, -0.5, -0.85, -0.5];
@@ -41,17 +57,33 @@ const _snake = [0.0, 0.5, 0.85, 0.5, 0.0, -0.5, -0.85, -0.5];
 enum _Status { done, current, open, locked }
 
 class _Node {
-  _Node.lesson(this.level, this.words, this.number) : checkpoint = false;
-  _Node.checkpoint(this.level, this.words) : checkpoint = true, number = 0;
+  _Node.lesson(this.level, this.day, this.words, this.number)
+    : checkpoint = false,
+      chest = false;
+  _Node.checkpoint(this.level, this.day, this.words)
+    : checkpoint = true,
+      chest = false,
+      number = 0;
+  _Node.chest(this.level, this.day)
+    : checkpoint = false,
+      chest = true,
+      words = const [],
+      number = 0;
 
   final int level;
+
+  /// The path day (1-based, counting on across levels) this stop belongs to.
+  final int day;
   final List<ShownWord> words;
 
-  /// Lesson number within its level (1-based); 0 for the level test.
+  /// Lesson number within its day (1-based); 0 for a test or chest.
   final int number;
 
-  /// The level test at the end of each section; it covers the whole level.
+  /// The level test at the end of each level; it covers the whole level.
   final bool checkpoint;
+
+  /// The reward chest that closes each day.
+  final bool chest;
 }
 
 /// Home: a winding path of lessons for the chosen language, grouped into one
@@ -74,8 +106,8 @@ class _PathTabState extends State<PathTab> {
   final _scroll = ScrollController();
   final _store = ProfileStore.instance;
 
-  /// Level of the section under the top banner.
-  final _visibleLevel = ValueNotifier<int>(1);
+  /// Day of the section under the top banner.
+  final _visibleDay = ValueNotifier<int>(1);
 
   String? _lang;
   List<ShownWord> _words = const [];
@@ -94,7 +126,7 @@ class _PathTabState extends State<PathTab> {
   bool _learned(ShownWord w) =>
       _store.isLearned(w.key) || ProgressStore.instance.isKnown(w.key);
 
-  /// Section start offsets (y) by level, filled during layout.
+  /// Section start offsets (y) by day, filled during layout.
   final Map<int, double> _sectionTops = {};
 
   @override
@@ -111,7 +143,7 @@ class _PathTabState extends State<PathTab> {
     _store.removeListener(_onStore);
     ProgressStore.instance.removeListener(_onStore);
     _scroll.dispose();
-    _visibleLevel.dispose();
+    _visibleDay.dispose();
     super.dispose();
   }
 
@@ -144,6 +176,7 @@ class _PathTabState extends State<PathTab> {
 
   static List<_Node> _buildNodes(List<ShownWord> words) {
     final nodes = <_Node>[];
+    var day = 0;
     for (final level in const [1, 2, 3]) {
       final inLevel = [
         for (final w in words)
@@ -154,19 +187,31 @@ class _PathTabState extends State<PathTab> {
       final count = (inLevel.length / _lessonSize).ceil();
       var start = 0;
       for (var i = 0; i < count; i++) {
+        if (i % _lessonsPerDay == 0) day++;
         final size = ((inLevel.length - start) / (count - i)).ceil();
         nodes.add(
-          _Node.lesson(level, inLevel.sublist(start, start + size), i + 1),
+          _Node.lesson(
+            level,
+            day,
+            inLevel.sublist(start, start + size),
+            i % _lessonsPerDay + 1,
+          ),
         );
         start += size;
+        // Each day ends with its chest.
+        if (i % _lessonsPerDay == _lessonsPerDay - 1 || i == count - 1) {
+          nodes.add(_Node.chest(level, day));
+        }
       }
-      nodes.add(_Node.checkpoint(level, inLevel));
+      nodes.add(_Node.checkpoint(level, day, inLevel));
     }
     return nodes;
   }
 
   bool _isDone(_Node n) => n.checkpoint
       ? _store.checkpointPassed(_lang!, n.level)
+      : n.chest
+      ? _store.chestClaimed(_lang!, n.day)
       : n.words.every(_learned);
 
   /// Lessons below the chosen level stay open; from there on the path unlocks in order.
@@ -197,15 +242,15 @@ class _PathTabState extends State<PathTab> {
     final y = _scroll.hasClients
         ? _scroll.offset + _scroll.position.viewportDimension * 0.35
         : 40.0;
-    var level = _visibleLevel.value;
+    var day = _visibleDay.value;
     for (final e in _sectionTops.entries) {
-      if (e.value <= y) level = e.key;
+      if (e.value <= y) day = e.key;
     }
     // Before the first divider we are always in the first section.
     if (_sectionTops.isNotEmpty && y < _sectionTops.values.reduce(math.min)) {
-      level = _sectionTops.keys.reduce(math.min);
+      day = _sectionTops.keys.reduce(math.min);
     }
-    _visibleLevel.value = level;
+    _visibleDay.value = day;
   }
 
   void _scrollTo(double y, {bool animate = true}) {
@@ -228,6 +273,7 @@ class _PathTabState extends State<PathTab> {
 
   Future<void> _start(int index) async {
     final node = _nodes[index];
+    if (node.chest) return _claimChest(index);
     final color = _levelColors[node.level]!;
     final finished = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -236,6 +282,7 @@ class _PathTabState extends State<PathTab> {
           pool: _words,
           color: color,
           test: node.checkpoint,
+          day: node.day,
         ),
       ),
     );
@@ -250,23 +297,54 @@ class _PathTabState extends State<PathTab> {
     });
   }
 
+  /// Opens a day's chest: its XP, then a short reveal.
+  Future<void> _claimChest(int index) async {
+    final node = _nodes[index];
+    HapticFeedback.heavyImpact();
+    ProgressStore.instance.addBonusXp(_lang!, _chestXp);
+    await _store.claimChest(_lang!, node.day);
+    if (!mounted) return;
+    setState(() {
+      _popIndex = index;
+      _popToken++;
+      _scrolledToCurrent = false;
+    });
+    await showDialog<void>(
+      context: context,
+      builder: (context) => _ChestDialog(day: node.day, xp: _chestXp),
+    );
+  }
+
   void _openNode(int index, _Status status) {
     HapticFeedback.selectionClick();
     final node = _nodes[index];
+    if (node.chest && status == _Status.current) {
+      _claimChest(index);
+      return;
+    }
     final color = status == _Status.locked
         ? Colors.blueGrey
+        : node.chest
+        ? _chestColor
         : _levelColors[node.level]!;
     final title = node.checkpoint
         ? '${kLevelNames[node.level]} level test'
-        : 'Lesson ${node.number}';
+        : node.chest
+        ? 'Day ${node.day} reward'
+        : 'Day ${node.day} · Lesson ${node.number}';
+    final xp = node.checkpoint ? 70 : node.words.length * 10 + 15;
     final subtitle = switch (status) {
       _Status.locked =>
         node.checkpoint
             ? 'Finish every lesson in this level to unlock the test.'
+            : node.chest
+            ? 'Finish Day ${node.day} to open this chest.'
             : 'Finish the lessons above to unlock this one.',
       _Status.done =>
         node.checkpoint
             ? 'Passed! Take it again any time to stay sharp.'
+            : node.chest
+            ? 'Claimed: +$_chestXp XP. On to Day ${node.day + 1}!'
             : 'Done. Practise these ${node.words.length} words again.',
       _ =>
         node.checkpoint
@@ -328,7 +406,7 @@ class _PathTabState extends State<PathTab> {
                   ],
                 ),
               ],
-              if (status != _Status.locked) ...[
+              if (status != _Status.locked && !node.chest) ...[
                 const SizedBox(height: 16),
                 FilledButton(
                   style: FilledButton.styleFrom(
@@ -343,8 +421,8 @@ class _PathTabState extends State<PathTab> {
                     status == _Status.done
                         ? 'PRACTISE'
                         : node.checkpoint
-                        ? 'START TEST'
-                        : 'START',
+                        ? 'START TEST +$xp XP'
+                        : 'START +$xp XP',
                     style: const TextStyle(letterSpacing: 1),
                   ),
                 ),
@@ -359,7 +437,7 @@ class _PathTabState extends State<PathTab> {
   void _openGuide(int level) {
     final words = [
       for (final n in _nodes)
-        if (n.level == level && !n.checkpoint) ...n.words,
+        if (n.level == level && !n.checkpoint && !n.chest) ...n.words,
     ];
     final color = _levelColors[level]!;
     showModalBottomSheet<void>(
@@ -398,16 +476,28 @@ class _PathTabState extends State<PathTab> {
   @override
   Widget build(BuildContext context) {
     final code = _store.flowCode ?? (_store.flowMaths ? 'math' : null);
+    if (code != null && kExamNames.containsKey(code)) {
+      return ExamPath(exam: code, onPractise: widget.onPractise);
+    }
     if (code != null) {
       return _LevelRoad(subject: code, onPractise: widget.onPractise);
     }
     return Column(
       children: [
         _statsBar(context),
+        const WordReminderCard(),
+        if (_lang case final lang?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: MistakesButton(subject: lang),
+            ),
+          ),
         if (_nodes.isNotEmpty)
           ValueListenableBuilder<int>(
-            valueListenable: _visibleLevel,
-            builder: (context, level, _) => _banner(context, level),
+            valueListenable: _visibleDay,
+            builder: (context, day, _) => _banner(context, day),
           ),
         Expanded(
           child: _loading
@@ -522,11 +612,14 @@ class _PathTabState extends State<PathTab> {
     ),
   );
 
-  Widget _banner(BuildContext context, int level) {
+  Widget _banner(BuildContext context, int day) {
+    final level = _nodes
+        .firstWhere((n) => n.day == day, orElse: () => _nodes.first)
+        .level;
     final color = _levelColors[level]!;
     final words = [
       for (final n in _nodes)
-        if (n.level == level && !n.checkpoint) ...n.words,
+        if (n.day == day && !n.checkpoint && !n.chest) ...n.words,
     ];
     final learned = words.where(_learned).length;
     final dark = HSLColor.fromColor(color)
@@ -552,11 +645,11 @@ class _PathTabState extends State<PathTab> {
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Column(
-                      key: ValueKey(level),
+                      key: ValueKey(day),
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'LEVEL $level · ${kLevelNames[level]!.toUpperCase()}',
+                          'DAY $day · LEVEL $level · ${kLevelNames[level]!.toUpperCase()}',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.8),
                             fontWeight: FontWeight.w800,
@@ -593,7 +686,9 @@ class _PathTabState extends State<PathTab> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '$learned of ${words.length} words learned',
+                          learned == words.length
+                              ? 'Day $day done: all ${words.length} words learned'
+                              : '$learned of ${words.length} words learned',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 12,
@@ -633,36 +728,56 @@ class _PathTabState extends State<PathTab> {
     final center = width / 2;
     final swing = math.min(84.0, width * 0.21);
 
+    // With thousands of words the path runs for hundreds of days: draw the
+    // stops done so far and the next [_aheadStops], and more as they unlock.
+    final reachedAt = statuses.indexOf(_Status.current);
+    final shown = reachedAt < 0
+        ? _nodes.length
+        : math.min(_nodes.length, reachedAt + _aheadStops);
+
     // Lay out every node top to bottom: centre point, plus where dividers sit.
     final centers = <Offset>[];
-    final dividers = <(int, double)>[];
+    // Divider label and its top; one before every day after the first.
+    final dividers = <(String, int, double)>[];
     final mascots = <Offset>[];
     _sectionTops.clear();
-    var y = 28.0;
+    // Room at the top for the START bubble over the first stop.
+    var y = 56.0;
     var k = 0;
-    for (var i = 0; i < _nodes.length; i++) {
+    for (var i = 0; i < shown; i++) {
       final node = _nodes[i];
-      if (i == 0 || node.level != _nodes[i - 1].level) {
+      if (i == 0 || node.day != _nodes[i - 1].day) {
         if (i > 0) {
-          dividers.add((node.level, y));
+          final newLevel = node.level != _nodes[i - 1].level;
+          dividers.add((
+            newLevel
+                ? 'LEVEL ${node.level} · ${kLevelNames[node.level]!.toUpperCase()} · DAY ${node.day}'
+                : 'DAY ${node.day}',
+            node.level,
+            y,
+          ));
           y += _dividerHeight;
         }
-        _sectionTops[node.level] = i == 0 ? 0 : y - _dividerHeight;
-        k = 0;
+        _sectionTops[node.day] = i == 0 ? 0 : y - _dividerHeight;
       }
       final h = node.checkpoint ? _checkpointHeight : _rowHeight;
+      // The path keeps winding across days; level tests sit in the middle.
       final dx = node.checkpoint ? 0.0 : _snake[k % _snake.length] * swing;
       centers.add(Offset(center + dx, y + h / 2));
-      // The mascot keeps each section company, opposite the bend of the path.
-      if (k == 2 && dx != 0) {
+      // The mascot keeps the path company now and then, opposite the bend.
+      // Not by the first stops, where the streak badge already stands.
+      if (i >= 3 && k % 6 == 2 && dx.abs() > swing * 0.6) {
         mascots.add(Offset(center - dx.sign * swing * 1.45, y + h / 2));
       }
       y += h;
-      k++;
+      if (!node.checkpoint) k++;
     }
-    final total = y + 140; // clears the floating nav bar
+    final more = _nodes.length - shown;
+    final footerTop = y;
+    // Clears the floating nav bar (and the "more to come" line).
+    final total = y + 140 + (more > 0 ? 60 : 0);
 
-    final current = statuses.indexOf(_Status.current);
+    final current = reachedAt;
     if (!_scrolledToCurrent && current >= 0) {
       _scrolledToCurrent = true;
       // First open jumps straight there; after a lesson it glides.
@@ -683,8 +798,9 @@ class _PathTabState extends State<PathTab> {
               child: CustomPaint(
                 painter: _TrailPainter(
                   centers: centers,
-                  levels: [for (final n in _nodes) n.level],
-                  reached: current < 0 ? _nodes.length : current,
+                  levels: [for (final n in _nodes.take(shown)) n.level],
+                  days: [for (final n in _nodes.take(shown)) n.day],
+                  reached: current < 0 ? shown : current,
                   colors: _levelColors,
                   idle: theme.colorScheme.onSurfaceVariant.withValues(
                     alpha: 0.18,
@@ -692,15 +808,12 @@ class _PathTabState extends State<PathTab> {
                 ),
               ),
             ),
-            for (final (level, top) in dividers)
+            for (final (text, level, top) in dividers)
               Positioned(
                 left: 24,
                 right: 24,
-                top: top + 24,
-                child: _Divider(
-                  text: kLevelNames[level]!.toUpperCase(),
-                  color: _levelColors[level]!,
-                ),
+                top: top + 14,
+                child: _Divider(text: text, color: _levelColors[level]!),
               ),
             for (final m in mascots)
               Positioned(
@@ -708,7 +821,28 @@ class _PathTabState extends State<PathTab> {
                 top: m.dy - 52,
                 child: const IgnorePointer(child: Mascot(size: 96)),
               ),
-            for (var i = 0; i < _nodes.length; i++)
+            // The ghost holding up the streak, by the first stop.
+            if (sharedStreak(_wordStreak) > 0 && centers.isNotEmpty)
+              Positioned(
+                left: 12,
+                top: math.max(0, centers.first.dy - 70),
+                child: _StreakBadge(days: sharedStreak(_wordStreak)),
+              ),
+            if (more > 0)
+              Positioned(
+                left: 24,
+                right: 24,
+                top: footerTop + 10,
+                child: Text(
+                  'More days unlock as you go · ${_nodes.last.day} days in all',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            for (var i = 0; i < shown; i++)
               Positioned(
                 left: centers[i].dx - 60,
                 top: centers[i].dy - 60,
@@ -718,7 +852,10 @@ class _PathTabState extends State<PathTab> {
                   key: ValueKey('node$i'),
                   status: statuses[i],
                   checkpoint: _nodes[i].checkpoint,
-                  color: _levelColors[_nodes[i].level]!,
+                  chest: _nodes[i].chest,
+                  color: _nodes[i].chest
+                      ? _chestColor
+                      : _levelColors[_nodes[i].level]!,
                   pop: _popIndex == i ? _popToken : 0,
                   onTap: () => _openNode(i, statuses[i]),
                 ),
@@ -735,6 +872,7 @@ class _TrailPainter extends CustomPainter {
   _TrailPainter({
     required this.centers,
     required this.levels,
+    required this.days,
     required this.reached,
     required this.colors,
     required this.idle,
@@ -742,6 +880,7 @@ class _TrailPainter extends CustomPainter {
 
   final List<Offset> centers;
   final List<int> levels;
+  final List<int> days;
   final int reached;
   final Map<int, Color> colors;
   final Color idle;
@@ -750,8 +889,8 @@ class _TrailPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
     for (var i = 1; i < centers.length; i++) {
-      // No trail across a section divider.
-      if (levels[i] != levels[i - 1]) continue;
+      // No trail across a day divider.
+      if (days[i] != days[i - 1]) continue;
       paint.color = i <= reached
           ? colors[levels[i]]!.withValues(alpha: 0.45)
           : idle;
@@ -815,6 +954,7 @@ class _PathNode extends StatefulWidget {
     super.key,
     required this.status,
     required this.checkpoint,
+    this.chest = false,
     required this.color,
     required this.pop,
     required this.onTap,
@@ -822,6 +962,9 @@ class _PathNode extends StatefulWidget {
 
   final _Status status;
   final bool checkpoint;
+
+  /// A day's reward chest: square like a test, purple, says CLAIM.
+  final bool chest;
   final Color color;
 
   /// Changes when this node was just completed, to play the pop.
@@ -882,7 +1025,7 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final status = widget.status;
     final Color face = switch (status) {
-      _Status.done => _gold,
+      _Status.done => widget.chest ? _chestColor : _gold,
       _Status.locked =>
         dark ? const Color(0xFF2B3753) : const Color(0xFFD3DCE8),
       _ => widget.color,
@@ -891,7 +1034,12 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
     final iconColor = status == _Status.locked
         ? (dark ? const Color(0xFF55627F) : const Color(0xFF9AA8BC))
         : Colors.white;
-    final IconData icon = widget.checkpoint
+    final IconData icon = widget.chest
+        ? switch (status) {
+            _Status.done => Icons.celebration_rounded,
+            _ => Icons.card_giftcard_rounded,
+          }
+        : widget.checkpoint
         ? (status == _Status.done
               ? Icons.emoji_events_rounded
               : status == _Status.locked
@@ -902,9 +1050,10 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
             _Status.locked => Icons.lock_rounded,
             _ => Icons.star_rounded,
           };
-    final w = widget.checkpoint ? 84.0 : 72.0;
+    final square = widget.checkpoint || widget.chest;
+    final w = square ? 84.0 : 72.0;
     const h = 66.0;
-    final radius = BorderRadius.circular(widget.checkpoint ? 22 : h);
+    final radius = BorderRadius.circular(square ? 22 : h);
     final press = _down ? 5.0 : 0.0;
 
     final button = SizedBox(
@@ -978,9 +1127,7 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
                   width: w + 22,
                   height: h + 26,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(
-                      widget.checkpoint ? 30 : 60,
-                    ),
+                    borderRadius: BorderRadius.circular(square ? 30 : 60),
                     border: Border.all(
                       color: widget.color.withValues(alpha: 0.3),
                       width: 7,
@@ -995,9 +1142,7 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
                       width: w + 22,
                       height: h + 26,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          widget.checkpoint ? 30 : 60,
-                        ),
+                        borderRadius: BorderRadius.circular(square ? 30 : 60),
                         border: Border.all(color: widget.color, width: 3),
                       ),
                     ),
@@ -1009,7 +1154,11 @@ class _PathNodeState extends State<_PathNode> with TickerProviderStateMixin {
                 Positioned(
                   top: -28 + math.sin(_pulse.value * 2 * math.pi) * 4,
                   child: _StartLabel(
-                    text: widget.checkpoint ? 'TEST' : 'START',
+                    text: widget.chest
+                        ? 'CLAIM'
+                        : widget.checkpoint
+                        ? 'TEST'
+                        : 'START',
                     color: widget.color,
                   ),
                 ),
@@ -1080,13 +1229,216 @@ class _StartLabel extends StatelessWidget {
   }
 }
 
-/// The streak every screen shows: a day counts if the learner answered a
-/// reel, finished a lesson or learned an unlock word.
-int sharedStreak(int wordStreak) => [
-  wordStreak,
-  ProgressStore.instance.practiceStreak,
-  ProfileStore.instance.streak,
-].reduce(math.max);
+/// The ghost holding a flame, with the streak in days, beside the path.
+class _StreakBadge extends StatelessWidget {
+  const _StreakBadge({required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$days day streak',
+      child: SizedBox(
+        width: 92,
+        height: 112,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.topCenter,
+          children: [
+            Positioned(
+              top: 14,
+              child: Container(
+                width: 88,
+                height: 92,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE23A5C),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0xFFA8203E), offset: Offset(0, 4)),
+                  ],
+                ),
+              ),
+            ),
+            const Positioned(
+              top: -8,
+              child: Mascot(size: 86, mood: GhostMood.love),
+            ),
+            Positioned(
+              bottom: 6,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.local_fire_department_rounded,
+                    color: Color(0xFFFFD43B),
+                    size: 18,
+                  ),
+                  const SizedBox(width: 2),
+                  Text(
+                    '$days ${days == 1 ? 'day' : 'days'}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 15,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The chest at the end of a day bursts open with its XP.
+class _ChestDialog extends StatefulWidget {
+  const _ChestDialog({required this.day, required this.xp});
+
+  final int day;
+  final int xp;
+
+  @override
+  State<_ChestDialog> createState() => _ChestDialogState();
+}
+
+class _ChestDialogState extends State<_ChestDialog>
+    with SingleTickerProviderStateMixin {
+  late final _t = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..forward();
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final open = CurvedAnimation(
+      parent: _t,
+      curve: const Interval(0, 0.55, curve: Curves.elasticOut),
+    );
+    final burst = CurvedAnimation(
+      parent: _t,
+      curve: const Interval(0.35, 1, curve: Curves.easeOutCubic),
+    );
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 150,
+              child: AnimatedBuilder(
+                animation: _t,
+                builder: (context, _) => Stack(
+                  alignment: Alignment.center,
+                  clipBehavior: Clip.none,
+                  children: [
+                    // Sparks flying out of the chest.
+                    for (var i = 0; i < 10; i++)
+                      Transform.translate(
+                        offset: Offset.fromDirection(
+                          i * math.pi / 5 - math.pi / 2,
+                          90 * burst.value,
+                        ),
+                        child: Opacity(
+                          opacity: (1 - burst.value).clamp(0.0, 1.0),
+                          child: Icon(
+                            Icons.star_rounded,
+                            size: 18,
+                            color: i.isEven ? _gold : _chestColor,
+                          ),
+                        ),
+                      ),
+                    Transform.scale(
+                      scale: open.value.clamp(0.0, 1.3),
+                      child: Container(
+                        width: 112,
+                        height: 96,
+                        decoration: BoxDecoration(
+                          color: _chestColor,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0xFF6D3FD6),
+                              offset: Offset(0, 6),
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.card_giftcard_rounded,
+                          color: Colors.white,
+                          size: 60,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0 - 20 * burst.value,
+                      child: Opacity(
+                        opacity: burst.value,
+                        child: Text(
+                          '+${widget.xp} XP',
+                          style: const TextStyle(
+                            color: _gold,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Day ${widget.day} complete!',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Your reward for showing up today. Day ${widget.day + 1} is unlocked.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: _chestColor),
+                onPressed: () => Navigator.pop(context),
+                child: const Text(
+                  'NICE!',
+                  style: TextStyle(
+                    letterSpacing: 1,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The streak every screen shows: the selected language's or exam's, grown
+/// by a finished revision or lesson (not by words seen on unlock).
+int sharedStreak(int wordStreak) => currentStreak();
 
 /// The name a subject goes by on screen.
 String subjectName(String code) => code == 'math'
@@ -1498,6 +1850,7 @@ class _LevelRoadState extends State<_LevelRoad> {
                 painter: _TrailPainter(
                   centers: centers,
                   levels: [for (final sec in sections) sec % 3 + 1],
+                  days: sections,
                   reached: now.level - 1,
                   colors: _levelColors,
                   idle: theme.colorScheme.onSurfaceVariant.withValues(
