@@ -408,7 +408,10 @@ class _ProfileTabState extends State<ProfileTab> {
           children: [
             stat('$streak', 'day streak'),
             stat('$count', isLanguage ? 'words' : 'solved'),
-            stat(accuracy == null ? '–' : '$accuracy%', 'correct'),
+            stat(
+              accuracy == null ? '–' : '$accuracy%',
+              isLanguage ? 'correct' : 'accuracy',
+            ),
           ],
         ),
         const SizedBox(height: 22),
@@ -516,23 +519,25 @@ class _ProfileTabState extends State<ProfileTab> {
         _group('Learning', c),
         _Row(
           icon: Icons.bookmark_outline_rounded,
-          label: 'Saved words',
+          label: isLanguage ? 'Saved words' : 'Saved questions',
           value: '$saved',
           onTap: () => _open(const SavedWordsScreen()),
         ),
-        _Row(
-          icon: Icons.visibility_off_outlined,
-          label: 'Known and hidden words',
-          onTap: () => _open(const WordStatusScreen()),
-        ),
+        // Marking known or hidden is for words only.
+        if (isLanguage)
+          _Row(
+            icon: Icons.visibility_off_outlined,
+            label: 'Known and hidden words',
+            onTap: () => _open(const WordStatusScreen()),
+          ),
         _Row(
           icon: Icons.notifications_none_rounded,
-          label: 'Word notifications',
+          label: isLanguage ? 'Word notifications' : 'Question notifications',
           onTap: _openNotificationSettings,
         ),
         _Row(
           icon: Icons.lock_open_rounded,
-          label: 'Words on unlock',
+          label: isLanguage ? 'Words on unlock' : 'Questions on unlock',
           value: _stats == null
               ? ''
               : kUnlockChoices[_stats!.unlockEvery] ?? '',
@@ -543,23 +548,37 @@ class _ProfileTabState extends State<ProfileTab> {
         ),
         _Row(
           icon: Icons.replay_rounded,
-          label: 'Revise today’s words',
+          label: isLanguage
+              ? 'Revise today’s words'
+              : 'Revise today’s questions',
           value: (_stats?.revisionPending ?? 0) > 0 ? 'Ready' : '',
           onTap: () async {
             await showRevision(context, service: _words);
             _loadWordState();
           },
         ),
-        _Row(
-          icon: Icons.translate_rounded,
-          label: 'Meanings in Malayalam',
-          on: MalayalamMeanings.instance.enabled.value,
-          onTap: () async {
-            final ml = MalayalamMeanings.instance;
-            await ml.setEnabled(!ml.enabled.value, service: _words);
-            if (mounted) setState(() {});
-          },
-        ),
+        if (isLanguage)
+          _Row(
+            icon: Icons.translate_rounded,
+            label: 'Meanings in Malayalam',
+            on: MalayalamMeanings.instance.enabled.value,
+            onTap: () async {
+              final ml = MalayalamMeanings.instance;
+              await ml.setEnabled(!ml.enabled.value, service: _words);
+              if (mounted) setState(() {});
+            },
+          )
+        else if (subject == 'psc')
+          _Row(
+            icon: Icons.translate_rounded,
+            label: 'Questions in Malayalam',
+            on: ProfileStore.instance.pscMalayalam,
+            onTap: () async {
+              final p = ProfileStore.instance;
+              await p.setPscMalayalam(!p.pscMalayalam);
+              if (mounted) setState(() {});
+            },
+          ),
         _group('App', c),
         _Row(
           icon: Icons.apps_rounded,

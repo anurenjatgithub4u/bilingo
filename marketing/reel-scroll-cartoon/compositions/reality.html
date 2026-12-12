@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    @font-face { font-family: "Nunito XB"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 400 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; }
+    .scene-svg { position: absolute; left: 0; top: 0; }
+    .full { position: absolute; inset: 0; }
+
+    #rl-time { position: absolute; left: 330px; top: 572px; width: 420px; text-align: center; font-family: "Nunito Local", sans-serif; }
+    #rl-time .lb { font-size: 28px; color: #CFC6E8; letter-spacing: 1px; }
+    #rl-time .v { display: inline-block; margin-top: 2px; padding: 4px 24px; border-radius: 30px; background: #2B2745; color: #FFFFFF; font-size: 44px; }
+    #rl-app { position: absolute; left: 330px; top: 676px; width: 420px; height: 58px; }
+    .rl-tab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: "Nunito Local", sans-serif; font-size: 34px; color: #FFFFFF; }
+    .rl-ico { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+
+  </style>
+  <div id="root" data-composition-id="reality" data-width="1080" data-height="1920">
+    <div id="reality-main" class="clip full" data-start="0" data-duration="7.0" data-track-index="0">
+
+      <svg class="scene-svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <defs><radialGradient id="rl-bg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#2D2A5A"/><stop offset="1" stop-color="#0E0C22"/></radialGradient>
+        <clipPath id="rl-clip"><rect x="310" y="744" width="460" height="716" rx="20"/></clipPath></defs>
+        <rect width="1080" height="1920" fill="url(#rl-bg)"/>
+        <g opacity=".5"><circle class="rl-bok" cx="120" cy="500" r="60" fill="#7FB4FF" opacity=".35"/><circle class="rl-bok" cx="960" cy="760" r="80" fill="#FF8FB1" opacity=".35"/><circle class="rl-bok" cx="160" cy="1300" r="90" fill="#FFD166" opacity=".35"/><circle class="rl-bok" cx="940" cy="1500" r="70" fill="#7FB4FF" opacity=".35"/><circle class="rl-bok" cx="100" cy="1700" r="50" fill="#FF8FB1" opacity=".35"/><circle class="rl-bok" cx="980" cy="420" r="40" fill="#FFD166" opacity=".35"/></g>
+        <!-- small clock and window that race through the hours -->
+        <g id="rl-clock" transform="translate(150 1640)"><circle r="70" fill="#F4EFE6" stroke="#3B2F52" stroke-width="10"/><rect id="rl-min" x="-3" y="-58" width="6" height="60" rx="3" fill="#C0392B"/><rect id="rl-hr" x="-5" y="-38" width="10" height="40" rx="5" fill="#1B1414"/></g>
+        <g transform="translate(930 1640)"><rect x="-90" y="-90" width="180" height="180" rx="16" fill="#3B2F52"/><rect id="rl-sky" x="-76" y="-76" width="152" height="152" rx="8" fill="#101640"/><circle id="rl-sun" cx="0" cy="60" r="30" fill="#FFD166" opacity="0"/><circle id="rl-moon" cx="-20" cy="-30" r="26" fill="#FFF2C4"/></g>
+        <!-- the phone, held close -->
+        <rect x="290" y="540" width="500" height="960" rx="64" fill="#16131C"/>
+        <rect x="310" y="560" width="460" height="920" rx="46" fill="#0F0D18"/>
+        <g clip-path="url(#rl-clip)"><g id="rl-feed" transform="translate(310 744)"><g transform="translate(0 0)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#FF6F91"/><g transform="translate(0 10)"><circle cx="230" cy="110" r="34" fill="#FFE0B2"/><path d="M230,144 L230,220 M230,170 L180,140 M230,170 L285,200 M230,220 L190,270 M230,220 L270,265" stroke="#1B1414" stroke-width="12" stroke-linecap="round"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 330)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#6EC6FF"/><g transform="translate(0 10)"><ellipse cx="230" cy="190" rx="90" ry="70" fill="#F5A623"/><circle cx="230" cy="110" r="56" fill="#F5A623"/><path d="M186,72 L196,30 L220,64Z M274,72 L264,30 L240,64Z" fill="#F5A623"/><circle cx="210" cy="106" r="8" fill="#1B1414"/><circle cx="250" cy="106" r="8" fill="#1B1414"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 660)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#FFD166"/><g transform="translate(0 10)"><ellipse cx="230" cy="200" rx="130" ry="48" fill="#FFFFFF"/><ellipse cx="230" cy="180" rx="110" ry="40" fill="#E76F51"/><circle cx="200" cy="170" r="14" fill="#2A9D8F"/><circle cx="250" cy="182" r="12" fill="#2A9D8F"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 990)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#9B5DE5"/><g transform="translate(0 10)"><circle cx="230" cy="160" r="90" fill="#FFD23F"/><path d="M180,140 Q195,120 210,140 M250,140 Q265,120 280,140" stroke="#1B1414" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M175,180 Q230,250 285,180Z" fill="#7A2E2E"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 1320)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#06D6A0"/><g transform="translate(0 10)"><rect x="120" y="150" width="220" height="80" rx="30" fill="#E63946"/><rect x="160" y="110" width="130" height="60" rx="20" fill="#E63946"/><circle cx="170" cy="232" r="26" fill="#1B1414"/><circle cx="292" cy="232" r="26" fill="#1B1414"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 1650)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#FF6F91"/><g transform="translate(0 10)"><circle cx="230" cy="110" r="34" fill="#FFE0B2"/><path d="M230,144 L230,220 M230,170 L180,140 M230,170 L285,200 M230,220 L190,270 M230,220 L270,265" stroke="#1B1414" stroke-width="12" stroke-linecap="round"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 1980)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#6EC6FF"/><g transform="translate(0 10)"><ellipse cx="230" cy="190" rx="90" ry="70" fill="#F5A623"/><circle cx="230" cy="110" r="56" fill="#F5A623"/><path d="M186,72 L196,30 L220,64Z M274,72 L264,30 L240,64Z" fill="#F5A623"/><circle cx="210" cy="106" r="8" fill="#1B1414"/><circle cx="250" cy="106" r="8" fill="#1B1414"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 2310)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#FFD166"/><g transform="translate(0 10)"><ellipse cx="230" cy="200" rx="130" ry="48" fill="#FFFFFF"/><ellipse cx="230" cy="180" rx="110" ry="40" fill="#E76F51"/><circle cx="200" cy="170" r="14" fill="#2A9D8F"/><circle cx="250" cy="182" r="12" fill="#2A9D8F"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 2640)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#9B5DE5"/><g transform="translate(0 10)"><circle cx="230" cy="160" r="90" fill="#FFD23F"/><path d="M180,140 Q195,120 210,140 M250,140 Q265,120 280,140" stroke="#1B1414" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M175,180 Q230,250 285,180Z" fill="#7A2E2E"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g><g transform="translate(0 2970)"><rect x="10" y="0" width="440" height="310" rx="26" fill="#06D6A0"/><g transform="translate(0 10)"><rect x="120" y="150" width="220" height="80" rx="30" fill="#E63946"/><rect x="160" y="110" width="130" height="60" rx="20" fill="#E63946"/><circle cx="170" cy="232" r="26" fill="#1B1414"/><circle cx="292" cy="232" r="26" fill="#1B1414"/></g><circle cx="400" cy="60" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="400" cy="110" r="14" fill="#FFFFFF" opacity=".8"/></g></g>
+          <g id="rl-game" opacity="0">
+            <rect x="310" y="744" width="460" height="716" fill="#1D3557"/>
+            <rect class="rl-blk" x="330" y="740" width="78" height="50" rx="8" fill="#E63946"/><rect class="rl-blk" x="416" y="740" width="78" height="50" rx="8" fill="#F4A261"/><rect class="rl-blk" x="502" y="740" width="78" height="50" rx="8" fill="#2A9D8F"/><rect class="rl-blk" x="588" y="740" width="78" height="50" rx="8" fill="#E9C46A"/><rect class="rl-blk" x="674" y="740" width="78" height="50" rx="8" fill="#A8DADC"/><rect class="rl-blk" x="330" y="800" width="78" height="50" rx="8" fill="#E63946"/><rect class="rl-blk" x="416" y="800" width="78" height="50" rx="8" fill="#F4A261"/><rect class="rl-blk" x="502" y="800" width="78" height="50" rx="8" fill="#2A9D8F"/><rect class="rl-blk" x="588" y="800" width="78" height="50" rx="8" fill="#E9C46A"/><rect class="rl-blk" x="674" y="800" width="78" height="50" rx="8" fill="#A8DADC"/><rect class="rl-blk" x="330" y="860" width="78" height="50" rx="8" fill="#E63946"/><rect class="rl-blk" x="416" y="860" width="78" height="50" rx="8" fill="#F4A261"/><rect class="rl-blk" x="502" y="860" width="78" height="50" rx="8" fill="#2A9D8F"/><rect class="rl-blk" x="588" y="860" width="78" height="50" rx="8" fill="#E9C46A"/><rect class="rl-blk" x="674" y="860" width="78" height="50" rx="8" fill="#A8DADC"/>
+            <rect id="rl-paddle" x="480" y="1290" width="130" height="22" rx="11" fill="#FFFFFF"/>
+            <circle id="rl-ball" cx="545" cy="1200" r="16" fill="#FFD166"/>
+          </g>
+        </g>
+        <!-- hands -->
+        <path d="M250,1380 C230,1280 260,1200 320,1180 L340,1420 C320,1470 270,1460 250,1380Z" fill="#C68863"/>
+        <path d="M830,1400 C860,1300 840,1220 780,1200 L760,1440 C790,1480 820,1460 830,1400Z" fill="#C68863"/>
+        <g id="rl-thumb"><path d="M790,1230 C730,1200 680,1180 660,1150 C650,1130 670,1110 690,1120 C730,1140 770,1170 800,1190Z" fill="#C68863"/><ellipse cx="672" cy="1132" rx="14" ry="12" fill="#E2A989"/></g>
+      </svg>
+      <div id="rl-time"><div class="lb">SCREEN TIME TODAY</div><div class="v" id="rl-v">1h 12m</div></div>
+      <div id="rl-app">
+        <div class="rl-tab" id="rl-t1"><span class="rl-ico" style="background:linear-gradient(135deg,#FF5F6D,#A855F7)">▶</span>Reels</div>
+        <div class="rl-tab" id="rl-t2" style="opacity:0"><span class="rl-ico" style="background:#E53935">▶</span>Videos</div>
+        <div class="rl-tab" id="rl-t3" style="opacity:0"><span class="rl-ico" style="background:#2A9D8F">✚</span>Games</div>
+      </div>
+
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#reality-main", { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+      // flick, flick, flick: each reel slides up
+      for (let i = 0; i < 7; i++) {
+        const t = 0.3 + i * 0.62;
+        tl.to("#rl-thumb", { y: -60, x: 10, duration: 0.16, ease: "power2.in" }, t);
+        tl.to("#rl-thumb", { y: 0, x: 0, duration: 0.2, ease: "power2.out" }, t + 0.16);
+        tl.to("#rl-feed", { y: `-=330`, duration: 0.34, ease: "power3.out" }, t + 0.08);
+      }
+      tl.to(".rl-bok", { y: -30, duration: 3.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.2 }, 0);
+      // app switches: reels -> videos -> games
+      tl.to("#rl-t1", { opacity: 0, y: -20, duration: 0.2 }, 2.2);
+      tl.fromTo("#rl-t2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 2.25);
+      tl.to("#rl-feed", { filter: "hue-rotate(140deg)", duration: 0.3 }, 2.2);
+      tl.to("#rl-t2", { opacity: 0, y: -20, duration: 0.2 }, 4.3);
+      tl.fromTo("#rl-t3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 4.35);
+      tl.to("#rl-game", { opacity: 1, duration: 0.25 }, 4.3);
+      tl.to("#rl-ball", { keyframes: [{ x: 140, y: -300, duration: 0.5 }, { x: -60, y: -420, duration: 0.45 }, { x: -170, y: -120, duration: 0.45 }, { x: -40, y: 70, duration: 0.4 }, { x: 60, y: -200, duration: 0.5 }], ease: "none" }, 4.4);
+      tl.to("#rl-paddle", { keyframes: [{ x: -90, duration: 0.8 }, { x: -150, duration: 0.6 }, { x: 20, duration: 0.8 }], ease: "sine.inOut" }, 4.4);
+      tl.to(".rl-blk", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%", duration: 0.2, stagger: { each: 0.12, from: "random" } }, 4.9);
+      // screen time climbs, and turns red
+      [["2h 40m", 1.6], ["4h 05m", 3.2], ["5h 47m", 4.8], ["6h 32m", 6.0]].forEach(([v, t]) => {
+        tl.set("#rl-v", { textContent: v }, t);
+        tl.fromTo("#rl-v", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+      });
+      tl.to("#rl-v", { backgroundColor: "#C0392B", duration: 0.4 }, 4.8);
+      tl.to("#rl-min", { rotation: 2160, duration: 6.6, ease: "none", svgOrigin: "0 0" }, 0.2);
+      tl.to("#rl-hr", { rotation: 180, duration: 6.6, ease: "none", svgOrigin: "0 0" }, 0.2);
+      tl.to("#rl-sky", { keyframes: [{ fill: "#4FA3E0", duration: 2.2 }, { fill: "#F28C5B", duration: 2.0 }, { fill: "#101640", duration: 2.0 }], ease: "sine.inOut" }, 0.4);
+      tl.to("#rl-moon", { keyframes: [{ opacity: 0, duration: 0.6 }, { opacity: 0, duration: 4.4 }, { opacity: 1, duration: 0.8 }] }, 0.4);
+      tl.to("#rl-sun", { keyframes: [{ opacity: 1, cy: -20, duration: 2.2 }, { cy: 70, duration: 2.4 }, { opacity: 0, duration: 0.4 }], ease: "sine.inOut" }, 0.6);
+
+      tl.set({}, {}, 7.0);
+      window.__timelines["reality"] = tl;
+    })();
+  </script>
+</template>

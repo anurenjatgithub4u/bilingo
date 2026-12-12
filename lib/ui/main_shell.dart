@@ -17,8 +17,8 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
-  /// Opens on Your Time, the app's home.
-  int _index = 1;
+  /// Opens on the learning tab (Levels), the app's home.
+  int _index = 0;
 
   @override
   void initState() {

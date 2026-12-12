@@ -1,0 +1,82 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    @font-face { font-family: "Nunito XB"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 400 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; }
+    .scene-svg { position: absolute; left: 0; top: 0; }
+    .full { position: absolute; inset: 0; }
+
+    #in-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    #in-rays { position: absolute; left: 540px; top: 900px; width: 0; height: 0; }
+    #in-rays i { position: absolute; left: -12px; top: -900px; width: 24px; height: 900px; background: linear-gradient(#FFCE0000, #FFCE0033); transform-origin: 12px 900px; }
+    #in-logo { position: absolute; left: 340px; top: 620px; width: 400px; text-align: center; }
+    #in-logo img.ic { width: 300px; height: 300px; border-radius: 70px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    #in-logo .nm { margin-top: 18px; font-family: "Nunito Local", sans-serif; font-size: 96px; color: #FFF4EE; }
+    #in-phone { position: absolute; left: 290px; top: 560px; width: 500px; height: 980px; border-radius: 66px; background: #15101A; box-shadow: 0 40px 100px rgba(0,0,0,.55); }
+    #in-screen { position: absolute; left: 18px; top: 18px; right: 18px; bottom: 18px; border-radius: 50px; overflow: hidden; background: #F6F9FF; }
+    #in-screen img { position: absolute; left: 0; top: 0; width: 100%; }
+    #in-ghost { position: absolute; left: 700px; top: 1240px; width: 230px; }
+    .in-pill { position: absolute; padding: 12px 30px; border-radius: 40px; font-family: "Nunito Local", sans-serif; font-size: 42px; color: #FFFFFF; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="intro-main" class="clip full" data-start="0" data-duration="23.0" data-track-index="0">
+
+      <div id="in-bg"></div>
+      <div id="in-rays"><i style="rotate:0deg"></i><i style="rotate:20deg"></i><i style="rotate:40deg"></i><i style="rotate:60deg"></i><i style="rotate:80deg"></i><i style="rotate:100deg"></i><i style="rotate:120deg"></i><i style="rotate:140deg"></i><i style="rotate:160deg"></i><i style="rotate:180deg"></i><i style="rotate:200deg"></i><i style="rotate:220deg"></i><i style="rotate:240deg"></i><i style="rotate:260deg"></i><i style="rotate:280deg"></i><i style="rotate:300deg"></i><i style="rotate:320deg"></i><i style="rotate:340deg"></i></div>
+      <div id="in-logo"><img class="ic" src="assets/img/icon.png" alt="BiLingo icon" /><div class="nm">BiLingo</div></div>
+      <div id="in-phone"><div id="in-screen"><img id="in-app_08" src="assets/img/app_08.png" alt="" /><img id="in-app_11" src="assets/img/app_11.png" alt="" /><img id="in-app_06" src="assets/img/app_06.png" alt="" /><img id="in-app_04" src="assets/img/app_04.png" alt="" /><img id="in-app_03" src="assets/img/app_03.png" alt="" /></div></div>
+      <img id="in-ghost" src="assets/img/ghost.png" alt="BiLingo ghost" />
+      <div class="in-pill" id="in-p0" style="left:170px;top:640px;background:#2F80FF;color:#FFFFFF">English</div><div class="in-pill" id="in-p1" style="left:680px;top:700px;background:#FFCE00;color:#2B1C00">German</div><div class="in-pill" id="in-p2" style="left:190px;top:960px;background:#E0365A;color:#FFFFFF">PSC</div><div class="in-pill" id="in-p3" style="left:690px;top:1000px;background:#06D6A0;color:#05342A">UPSC</div><div class="in-pill" id="in-p4" style="left:420px;top:1110px;background:#7B3FD6;color:#FFFFFF">JEE</div>
+
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#in-bg", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#in-rays", { rotation: 0, scale: 0.4, opacity: 0 }, { rotation: 60, scale: 1, opacity: 1, duration: 2.4, ease: "power2.out" }, 0.1);
+      tl.fromTo("#in-logo img", { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 0.2);
+      tl.from("#in-logo .nm", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.65);
+      tl.to("#in-logo", { scale: 1.06, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.0);
+      tl.to("#in-logo", { y: -260, scale: 0.4, opacity: 0, duration: 0.5, ease: "power3.in" }, 2.52);
+      tl.to("#in-rays", { opacity: 0.35, duration: 0.6 }, 2.9699999999999998);
+      tl.fromTo("#in-phone", { y: 900, rotation: 8 }, { y: 0, rotation: 0, duration: 0.7, ease: "back.out(1.2)" }, 2.57);
+      tl.fromTo("#in-ghost", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 3.2699999999999996);
+      tl.to("#in-ghost", { y: -24, duration: 0.8, yoyo: true, repeat: 22, ease: "sine.inOut" }, 3.7699999999999996);
+      
+      tl.set("#in-app_08", { opacity: 1 }, 0);
+      tl.set("#in-app_11", { opacity: 0 }, 0);
+      tl.set("#in-app_06", { opacity: 0 }, 0);
+      tl.set("#in-app_04", { opacity: 0 }, 0);
+      tl.set("#in-app_03", { opacity: 0 }, 0);
+      
+      tl.fromTo("#in-app_11", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 7.58);
+      tl.to("#in-phone", { keyframes: [{ scale: 0.97, duration: 0.05 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }] }, 7.58);
+      tl.fromTo("#in-app_06", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 13.85);
+      tl.to("#in-phone", { keyframes: [{ scale: 0.97, duration: 0.05 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }] }, 13.85);
+      tl.fromTo("#in-app_04", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 16.06);
+      tl.to("#in-phone", { keyframes: [{ scale: 0.97, duration: 0.05 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }] }, 16.06);
+      tl.fromTo("#in-app_03", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 18.54);
+      tl.to("#in-phone", { keyframes: [{ scale: 0.97, duration: 0.05 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }] }, 18.54);
+      tl.to("#in-app_11", { y: -40, duration: 3.4, ease: "sine.inOut" }, 8.08);
+      
+      tl.fromTo("#in-p0", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 13.95);
+      tl.to("#in-p0", { y: 18, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 14.399999999999999);
+      tl.fromTo("#in-p1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 14.69);
+      tl.to("#in-p1", { y: -18, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 15.139999999999999);
+      tl.fromTo("#in-p2", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 16.16);
+      tl.to("#in-p2", { y: 18, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 16.61);
+      tl.fromTo("#in-p3", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 16.88);
+      tl.to("#in-p3", { y: -18, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 17.33);
+      tl.fromTo("#in-p4", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 17.71);
+      tl.to("#in-p4", { y: 18, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 18.16);
+
+      tl.set({}, {}, 23.0);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>
