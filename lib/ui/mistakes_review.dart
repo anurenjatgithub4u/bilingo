@@ -39,18 +39,13 @@ Future<List<ChoiceReel>> mistakesFor(
   final reels = <ChoiceReel>[];
   try {
     await ContentPacks.instance.ensureLoaded(subject);
-    final malayalam =
-        subject == 'psc' && ProfileStore.instance.pscMalayalam;
+    final malayalam = subject == 'psc' && ProfileStore.instance.pscMalayalam;
     reels.addAll(
-      missed.missedAmong(
-        [
-          for (final i in ContentPacks.instance.itemsFor(subject))
-            if (reelFromItem(i, r, malayalam: malayalam)
-                case final ChoiceReel q)
-              q,
-        ],
-        mistakeKey,
-      ),
+      missed.missedAmong([
+        for (final i in ContentPacks.instance.itemsFor(subject))
+          if (reelFromItem(i, r, malayalam: malayalam) case final ChoiceReel q)
+            q,
+      ], mistakeKey),
     );
   } catch (_) {
     // No question bank for this subject.
@@ -93,9 +88,20 @@ Future<void> openMistakes(BuildContext context, String subject) async {
 
 /// "Review mistakes (N)": a lock for free learners, the count for Premium.
 class MistakesButton extends StatefulWidget {
-  const MistakesButton({super.key, required this.subject});
+  const MistakesButton({
+    super.key,
+    required this.subject,
+    this.compact = false,
+    this.color = Colors.white,
+  });
 
   final String subject;
+
+  /// A white icon with a count badge, sized to sit inside a coloured card.
+  final bool compact;
+
+  /// The compact icon's colour: white on a coloured card.
+  final Color color;
 
   @override
   State<MistakesButton> createState() => _MistakesButtonState();
@@ -139,11 +145,46 @@ class _MistakesButtonState extends State<MistakesButton> {
   Widget build(BuildContext context) {
     final premium = premiumLearning;
     final count = _count;
+    Future<void> open() async {
+      await openMistakes(context, widget.subject);
+      _refresh();
+    }
+
+    if (widget.compact) {
+      final label = count == null || count == 0
+          ? 'Review mistakes'
+          : 'Review mistakes ($count)';
+      return Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: Tooltip(
+          message: label,
+          child: InkWell(
+            onTap: open,
+            child: Center(
+              child: Badge(
+                isLabelVisible: count != null && count > 0,
+                label: Text('$count'),
+                backgroundColor: widget.color == Colors.white
+                    ? Colors.white
+                    : const Color(0xFFE23A5C),
+                textColor: widget.color == Colors.white
+                    ? const Color(0xFFE23A5C)
+                    : Colors.white,
+                child: Icon(
+                  premium ? Icons.replay_rounded : Icons.lock_rounded,
+                  color: widget.color,
+                  size: 24,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return OutlinedButton.icon(
-      onPressed: () async {
-        await openMistakes(context, widget.subject);
-        _refresh();
-      },
+      onPressed: open,
       icon: Icon(premium ? Icons.replay_rounded : Icons.lock_rounded),
       label: Text(
         count == null || count == 0

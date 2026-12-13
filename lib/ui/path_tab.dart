@@ -14,6 +14,8 @@ import 'exam_path.dart';
 import 'lesson_screen.dart';
 import 'mascot.dart';
 import 'mistakes_review.dart';
+import 'notifications_card.dart';
+import 'revision_screen.dart';
 import 'word_reminders.dart';
 
 /// Each level is its own coloured section of the path.
@@ -49,7 +51,7 @@ const _chestColor = Color(0xFF8B5CF6);
 
 const _rowHeight = 104.0;
 const _checkpointHeight = 128.0;
-const _dividerHeight = 76.0;
+const _dividerHeight = 96.0;
 
 /// Sideways position of the k-th node in a section, as a fraction of the swing.
 const _snake = [0.0, 0.5, 0.85, 0.5, 0.0, -0.5, -0.85, -0.5];
@@ -440,6 +442,28 @@ class _PathTabState extends State<PathTab> {
         if (n.level == level && !n.checkpoint && !n.chest) ...n.words,
     ];
     final color = _levelColors[level]!;
+    final learned = words.where(_learned).length;
+    final allLearned = words.isNotEmpty && learned == words.length;
+    // The next lesson to play, if it belongs to this level.
+    final current = _statuses().indexOf(_Status.current);
+    final next = current >= 0 && _nodes[current].level == level
+        ? current
+        : null;
+    // Progress for one day reads better than a level of a thousand words:
+    // the day being played, or the first day of this level.
+    final day = next != null
+        ? _nodes[next].day
+        : _nodes.firstWhere((n) => n.level == level).day;
+    final dayWords = [
+      for (final n in _nodes)
+        if (n.day == day && !n.checkpoint && !n.chest) ...n.words,
+    ];
+    final dayLearned = dayWords.where(_learned).length;
+    final note = allLearned
+        ? 'You have learned every word in this level.'
+        : next != null
+        ? 'Words unlock here as you finish lessons.'
+        : 'This level opens once you finish the one before it.';
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -456,7 +480,60 @@ class _PathTabState extends State<PathTab> {
               style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
+            const SizedBox(height: 12),
+            // Progress first, so a list of locked rows never looks broken.
+            Row(
+              children: [
+                Text(
+                  allLearned
+                      ? 'All ${words.length} learned'
+                      : 'Day $day: $dayLearned of ${dayWords.length} learned',
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w700, color: color),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: allLearned
+                          ? 1
+                          : dayWords.isEmpty
+                          ? 0
+                          : dayLearned / dayWords.length,
+                      minHeight: 6,
+                      color: color,
+                      backgroundColor: color.withValues(alpha: 0.15),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 8),
+            Text(
+              note,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            if (next != null) ...[
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: color,
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  _start(next);
+                },
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text(
+                  dayLearned == 0 ? 'Start lesson' : 'Continue lesson',
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
             for (final w in words)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -486,18 +563,18 @@ class _PathTabState extends State<PathTab> {
       children: [
         _statsBar(context),
         const WordReminderCard(),
-        if (_lang case final lang?)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: MistakesButton(subject: lang),
-            ),
-          ),
         if (_nodes.isNotEmpty)
-          ValueListenableBuilder<int>(
-            valueListenable: _visibleDay,
-            builder: (context, day, _) => _banner(context, day),
+          // Notifications off: a card asking for them takes this place,
+          // with the day's progress and buttons kept in its footer.
+          NotificationsGate(
+            footer: ValueListenableBuilder<int>(
+              valueListenable: _visibleDay,
+              builder: (context, day, _) => _bannerFooter(context, day),
+            ),
+            child: ValueListenableBuilder<int>(
+              valueListenable: _visibleDay,
+              builder: (context, day, _) => _banner(context, day),
+            ),
           ),
         Expanded(
           child: _loading
@@ -612,6 +689,43 @@ class _PathTabState extends State<PathTab> {
     ),
   );
 
+  /// The level card's progress and buttons, in one line under the
+  /// notifications card.
+  Widget _bannerFooter(BuildContext context, int day) {
+    final level = _nodes
+        .firstWhere((n) => n.day == day, orElse: () => _nodes.first)
+        .level;
+    final color = _levelColors[level]!;
+    final words = [
+      for (final n in _nodes)
+        if (n.day == day && !n.checkpoint && !n.chest) ...n.words,
+    ];
+    final learned = words.where(_learned).length;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            'Day $day · ${_levelTitles[level]} · $learned of ${words.length}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: color, fontWeight: FontWeight.w700),
+          ),
+        ),
+        IconButton(
+          tooltip: 'Level words',
+          onPressed: () => _openGuide(level),
+          icon: Icon(Icons.menu_book_rounded, color: color),
+        ),
+        if (_lang case final lang?)
+          SizedBox(
+            width: 44,
+            height: 40,
+            child: MistakesButton(subject: lang, compact: true, color: color),
+          ),
+      ],
+    );
+  }
+
   Widget _banner(BuildContext context, int day) {
     final level = _nodes
         .firstWhere((n) => n.day == day, orElse: () => _nodes.first)
@@ -700,17 +814,41 @@ class _PathTabState extends State<PathTab> {
                 ),
               ),
               VerticalDivider(width: 2, thickness: 2, color: dark),
-              InkWell(
-                onTap: () => _openGuide(level),
-                borderRadius: const BorderRadius.horizontal(
-                  right: Radius.circular(20),
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 18),
-                  child: Icon(
-                    Icons.menu_book_rounded,
-                    color: Colors.white,
-                    size: 28,
+              // Level guide on top, mistakes review below: one card, no
+              // separate row for the review button.
+              SizedBox(
+                width: 62,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.horizontal(
+                    right: Radius.circular(20),
+                  ),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Tooltip(
+                            message: 'Level words',
+                            child: InkWell(
+                              onTap: () => _openGuide(level),
+                              child: const Center(
+                                child: Icon(
+                                  Icons.menu_book_rounded,
+                                  color: Colors.white,
+                                  size: 26,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (_lang case final lang?) ...[
+                          Divider(height: 2, thickness: 2, color: dark),
+                          Expanded(
+                            child: MistakesButton(subject: lang, compact: true),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -738,7 +876,7 @@ class _PathTabState extends State<PathTab> {
     // Lay out every node top to bottom: centre point, plus where dividers sit.
     final centers = <Offset>[];
     // Divider label and its top; one before every day after the first.
-    final dividers = <(String, int, double)>[];
+    final dividers = <(String, int, double, int)>[];
     final mascots = <Offset>[];
     _sectionTops.clear();
     // Room at the top for the START bubble over the first stop.
@@ -755,6 +893,7 @@ class _PathTabState extends State<PathTab> {
                 : 'DAY ${node.day}',
             node.level,
             y,
+            _nodes[i - 1].day,
           ));
           y += _dividerHeight;
         }
@@ -808,13 +947,26 @@ class _PathTabState extends State<PathTab> {
                 ),
               ),
             ),
-            for (final (text, level, top) in dividers)
+            for (final (text, level, top, before) in dividers) ...[
               Positioned(
                 left: 24,
                 right: 24,
                 top: top + 14,
                 child: _Divider(text: text, color: _levelColors[level]!),
               ),
+              // A revision stop between days, as a line of text: open once
+              // the day before is finished.
+              Positioned(
+                left: 24,
+                right: 24,
+                top: top + 44,
+                child: _RevisionLink(
+                  day: before,
+                  open: _nodes.where((n) => n.day == before).every(_isDone),
+                  color: _levelColors[level]!,
+                ),
+              ),
+            ],
             for (final m in mascots)
               Positioned(
                 left: m.dx - 48,
@@ -909,6 +1061,63 @@ class _TrailPainter extends CustomPainter {
       old.reached != reached ||
       old.centers.length != centers.length ||
       old.idle != idle;
+}
+
+/// "Revise Day N words" under a day divider. Opens the revision quiz once
+/// day [day] is finished; until then it says when it opens.
+class _RevisionLink extends StatelessWidget {
+  const _RevisionLink({
+    required this.day,
+    required this.open,
+    required this.color,
+  });
+
+  final int day;
+  final bool open;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final tint = open ? color : muted.withValues(alpha: 0.7);
+    return Center(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: open
+            ? () {
+                HapticFeedback.selectionClick();
+                showRevision(context);
+              }
+            : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                open ? Icons.replay_rounded : Icons.lock_outline_rounded,
+                size: 16,
+                color: tint,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                open
+                    ? 'Revise Day $day words'
+                    : 'Revision opens after Day $day',
+                style: TextStyle(
+                  color: tint,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  decoration: open ? TextDecoration.underline : null,
+                  decorationColor: tint,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Divider extends StatelessWidget {
@@ -1612,7 +1821,7 @@ class _LevelRoadState extends State<_LevelRoad> {
       return Column(
         children: [
           _stats(context, now),
-          _banner(context, now),
+          NotificationsGate(child: _banner(context, now)),
           Expanded(
             child: LayoutBuilder(
               builder: (context, box) => _road(context, box, now),

@@ -78,6 +78,31 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _finished = false;
   bool _passed = false;
 
+  final _voice = const WordService();
+
+  /// The intro step last read aloud, so each new word is said once on its own.
+  int _spoken = -1;
+
+  /// The phone has no voice for this language: say so once, not on every word.
+  bool _noVoice = false;
+
+  /// Says [text] in the lesson's language; [slow] for a clearer listen.
+  Future<void> _say(String text, String lang, {bool slow = false}) async {
+    final ok = await _voice.speak(text, lang, slow: slow);
+    if (ok || _noVoice || !mounted) return;
+    _noVoice = true;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text(
+            'No voice for this language on your phone. Add one in '
+            'Settings > Text-to-speech.',
+          ),
+        ),
+      );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -229,6 +254,7 @@ class _LessonScreenState extends State<LessonScreen> {
     _correct = 0;
     _picked = null;
     _finished = false;
+    _spoken = -1;
   });
 
   Future<void> _close() async {
@@ -327,6 +353,15 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _introView(BuildContext context, _Intro step) {
     final theme = Theme.of(context);
+    final vocab = VocabWord(step.word);
+    final lang = step.word.lang;
+    // A new word is heard the moment it appears, once.
+    if (_spoken != _index) {
+      _spoken = _index;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _say(vocab.headword, lang);
+      });
+    }
     return Column(
       children: [
         Expanded(
@@ -362,6 +397,25 @@ class _LessonScreenState extends State<LessonScreen> {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _SpeakButton(
+                          icon: Icons.volume_up_rounded,
+                          label: 'Listen',
+                          color: widget.color,
+                          onTap: () => _say(vocab.headword, lang),
+                        ),
+                        const SizedBox(width: 10),
+                        _SpeakButton(
+                          icon: Icons.slow_motion_video_rounded,
+                          label: 'Slow',
+                          color: widget.color,
+                          onTap: () => _say(vocab.headword, lang, slow: true),
+                        ),
+                      ],
+                    ),
                     if (step.word.pluralLine case final plural?)
                       Text(
                         plural,
@@ -383,6 +437,16 @@ class _LessonScreenState extends State<LessonScreen> {
                   ],
                 ),
               ),
+              if (vocab.example case final example?) ...[
+                const SizedBox(height: 14),
+                _ExampleCard(
+                  example: example,
+                  word: vocab.word,
+                  translation: vocab.translation,
+                  color: widget.color,
+                  onSpeak: () => _say(example, lang),
+                ),
+              ],
             ],
           ),
         ),
@@ -662,6 +726,129 @@ class _Bubble extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               )
             : theme.textTheme.bodyLarge,
+      ),
+    );
+  }
+}
+
+/// A small pill that says the word aloud.
+class _SpeakButton extends StatelessWidget {
+  const _SpeakButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: color.withValues(alpha: 0.14),
+    shape: const StadiumBorder(),
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 20, color: color),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(color: color, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// "In a sentence": the word used in real life, the word picked out in bold,
+/// with its translation when there is one, and a button to hear it.
+class _ExampleCard extends StatelessWidget {
+  const _ExampleCard({
+    required this.example,
+    required this.word,
+    required this.translation,
+    required this.color,
+    required this.onSpeak,
+  });
+
+  final String example;
+  final String word;
+  final String? translation;
+  final Color color;
+  final VoidCallback onSpeak;
+
+  /// The sentence with each use of [word] (any case, any ending) in bold.
+  List<TextSpan> _spans(TextStyle bold) {
+    final at = example.toLowerCase().indexOf(word.toLowerCase());
+    if (word.isEmpty || at < 0) return [TextSpan(text: example)];
+    // Take the whole word, so "empathy's" or "humbled" stays in one piece.
+    var end = at + word.length;
+    while (end < example.length && RegExp(r'\w').hasMatch(example[end])) {
+      end++;
+    }
+    return [
+      TextSpan(text: example.substring(0, at)),
+      TextSpan(text: example.substring(at, end), style: bold),
+      TextSpan(text: example.substring(end)),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final body = theme.textTheme.titleMedium?.copyWith(height: 1.45);
+    return GlassCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Tag(text: 'IN A SENTENCE', color: color),
+                const SizedBox(height: 10),
+                Text.rich(
+                  TextSpan(
+                    style: body,
+                    children: _spans(
+                      TextStyle(fontWeight: FontWeight.w800, color: color),
+                    ),
+                  ),
+                ),
+                if (translation case final t?) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    t,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Hear the sentence',
+            onPressed: () {
+              HapticFeedback.selectionClick();
+              onSpeak();
+            },
+            icon: Icon(Icons.volume_up_rounded, color: color),
+          ),
+        ],
       ),
     );
   }

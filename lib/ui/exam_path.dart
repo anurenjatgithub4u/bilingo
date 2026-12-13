@@ -15,6 +15,7 @@ import '../services/streak.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
 import 'mistakes_review.dart';
+import 'notifications_card.dart';
 import 'premium_screen.dart';
 import 'word_reminders.dart';
 
@@ -223,6 +224,11 @@ class _ExamPathState extends State<ExamPath> {
             children: [
               // Today's revision comes first: it's what keeps the streak.
               const WordReminderCard(),
+              // Exam questions on unlock need notifications too.
+              const NotificationsGate(
+                padding: EdgeInsets.only(bottom: 10),
+                child: SizedBox(width: double.infinity),
+              ),
               _header(theme, name, doneCount, lessons.length),
             ],
           );
@@ -242,8 +248,7 @@ class _ExamPathState extends State<ExamPath> {
                     ),
                   ),
                 ),
-                if (row == kHardTier && !premiumLearning)
-                  const _PremiumBadge(),
+                if (row == kHardTier && !premiumLearning) const _PremiumBadge(),
               ],
             ),
           );
