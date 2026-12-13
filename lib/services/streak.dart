@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import 'goals_store.dart';
 import 'profile_store.dart';
 import 'progress_store.dart';
 import 'reels.dart' show kExamNames;
@@ -34,7 +35,11 @@ bool countLearningDay([String? code]) =>
 void startStreaks({WordService service = const WordService()}) {
   final progress = ProgressStore.instance;
   final profile = ProfileStore.instance;
-  ProgressStore.onStreakChanged = (code) => unawaited(_tell(service, code));
+  ProgressStore.onStreakChanged = (code) {
+    unawaited(_tell(service, code));
+    // The streak badge goes by the best streak reached.
+    GoalsStore.instance.streakIs(progress.streakOf(code));
+  };
   void select() {
     final code = learningSubject();
     // The lesson streak from before the update, as (days, last day).

@@ -18,6 +18,7 @@ import 'notifications_card.dart';
 import 'revision_screen.dart';
 import 'streak_hearts.dart';
 import 'word_reminders.dart';
+import 'goals_ui.dart';
 
 /// Each level is its own coloured section of the path.
 const _levelColors = {
@@ -648,27 +649,31 @@ class _PathTabState extends State<PathTab> {
             ),
           ),
           const HeartsCounter(size: 28),
-          _stat(
-            context,
-            icon: SizedBox(
-              width: 28,
-              height: 28,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(end: (today / goal).clamp(0.0, 1.0)),
-                duration: const Duration(milliseconds: 700),
-                curve: Curves.easeOutCubic,
-                builder: (context, v, _) => CircularProgressIndicator(
-                  value: v,
-                  strokeWidth: 5,
-                  strokeCap: StrokeCap.round,
-                  backgroundColor: muted.withValues(alpha: 0.25),
-                  color: _gold,
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => showTodaySheet(context),
+            child: _stat(
+              context,
+              icon: SizedBox(
+                width: 28,
+                height: 28,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: (today / goal).clamp(0.0, 1.0)),
+                  duration: const Duration(milliseconds: 700),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, v, _) => CircularProgressIndicator(
+                    value: v,
+                    strokeWidth: 5,
+                    strokeCap: StrokeCap.round,
+                    backgroundColor: muted.withValues(alpha: 0.25),
+                    color: _gold,
+                  ),
                 ),
               ),
+              value: '$today/$goal',
+              color: _gold,
+              tooltip: 'Today\'s goal and quests',
             ),
-            value: '$today/$goal',
-            color: _gold,
-            tooltip: 'Today\'s goal',
           ),
         ],
       ),

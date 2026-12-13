@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/goals_store.dart';
 import '../services/hearts_store.dart';
 import '../services/ad_service.dart';
 import '../services/premium_store.dart';
@@ -231,6 +232,7 @@ class _RevisionScreenState extends State<RevisionScreen> {
     // A finished revision is what grows the streak, and earns a heart back.
     countLearningDay();
     HeartsStore.instance.gain();
+    GoalsStore.instance.revisionDone(xp: right * kRevisionXp);
     HapticFeedback.mediumImpact();
     setState(() {
       _phase = _Phase.result;

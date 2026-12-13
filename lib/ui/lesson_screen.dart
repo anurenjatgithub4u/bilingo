@@ -12,6 +12,7 @@ import '../services/vocab.dart';
 import '../services/word_service.dart';
 import '../services/ad_service.dart';
 import '../services/answer_check.dart';
+import '../services/goals_store.dart';
 import '../services/hearts_store.dart';
 import 'app_theme.dart';
 import 'lesson_celebration.dart';
@@ -124,6 +125,10 @@ class _LessonScreenState extends State<LessonScreen> {
   int _index = 0;
   int _answered = 0;
   int _correct = 0;
+
+  /// Right answers in a row now, and the most this lesson.
+  int _run = 0;
+  int _bestRun = 0;
 
   /// The option picked for the current question, or null while still choosing.
   ShownWord? _picked;
@@ -360,6 +365,8 @@ class _LessonScreenState extends State<LessonScreen> {
       _note = note;
       _answered++;
       if (right) _correct++;
+      _run = right ? _run + 1 : 0;
+      _bestRun = math.max(_bestRun, _run);
       if (!right && _usesHearts) HeartsStore.instance.lose();
       // In a lesson a missed word comes back later; a test counts it as lost.
       if (!right && !widget.test) {
@@ -425,6 +432,14 @@ class _LessonScreenState extends State<LessonScreen> {
         math.min(_started.elapsedMilliseconds, 20 * 60000),
       );
     }
+    if (passed) {
+      GoalsStore.instance.lessonDone(
+        xp: _lessonXp,
+        words: widget.test ? 0 : widget.words.length,
+        perfect: _correct == _answered,
+        bestRun: _bestRun,
+      );
+    }
     if (!mounted) return;
     setState(() {
       _finished = true;
@@ -479,6 +494,8 @@ class _LessonScreenState extends State<LessonScreen> {
     _index = 0;
     _answered = 0;
     _correct = 0;
+    _run = 0;
+    _bestRun = 0;
     _picked = null;
     _result = null;
     _note = null;
@@ -651,7 +668,10 @@ class _LessonScreenState extends State<LessonScreen> {
           locked: locked,
           onPlay: ({bool slow = false}) =>
               _say(VocabWord(word).headword, word.lang, slow: slow),
-          onResult: (right, heard) => _grade(right, note: 'I heard: "$heard"'),
+          onResult: (right, heard) {
+            if (right) GoalsStore.instance.spoke();
+            _grade(right, note: 'I heard: "$heard"');
+          },
           onSkip: _skipSpeaking,
         ),
         answer: VocabWord(word).headword,

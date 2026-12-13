@@ -7,6 +7,8 @@ import 'profile_tab.dart';
 import 'time_tab.dart';
 import 'word_flow_tab.dart';
 import 'word_links.dart';
+import '../services/goals_store.dart';
+import 'goals_ui.dart';
 
 /// Holds WordFlow (Reels), Your Time and Profile with a floating pill navigation bar.
 class MainShell extends StatefulWidget {
@@ -25,6 +27,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     shellTabRequest.addListener(_onTabRequest);
+    GoalsStore.instance.addListener(_onGoals);
     WordLinks.instance.shellReady();
     WidgetsBinding.instance.addPostFrameCallback((_) => _greet());
   }
@@ -41,6 +44,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     shellTabRequest.removeListener(_onTabRequest);
+    GoalsStore.instance.removeListener(_onGoals);
     WordLinks.instance.shellGone();
     super.dispose();
   }
@@ -50,6 +54,13 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final nav = navigatorKey.currentState;
     if (state == AppLifecycleState.resumed && nav != null) _greet();
+  }
+
+  /// A quest finished or a badge unlocked, on whatever screen is showing.
+  void _onGoals() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showGoalNotices(context);
+    });
   }
 
   /// Another screen asked for a tab, e.g. "Pay bail" goes to the feed.

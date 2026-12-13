@@ -292,6 +292,9 @@ class ProgressStore extends ChangeNotifier {
     () => _Subject(stage: (startTier - 1) * 10 + 1),
   );
 
+  /// XP earned in every subject together.
+  int get totalXp => _subjects.values.fold(0, (sum, s) => sum + s.xp);
+
   /// Subjects with at least one answer.
   List<String> get startedSubjects => [
     for (final e in _subjects.entries)

@@ -141,6 +141,9 @@ class ProfileStore extends ChangeNotifier {
 
   bool isLearned(String wordKey) => _learned.contains(wordKey);
 
+  /// Words learned through the path, every language.
+  int get learnedCount => _learned.length;
+
   /// Words learned in [lang] through the path.
   int learnedIn(String lang) =>
       _learned.where((k) => k.startsWith('$lang|')).length;

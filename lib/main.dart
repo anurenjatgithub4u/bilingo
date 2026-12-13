@@ -8,6 +8,7 @@ import 'services/ad_service.dart';
 import 'services/arrest_store.dart';
 import 'services/cloud_sync.dart';
 import 'services/content_packs.dart';
+import 'services/goals_store.dart';
 import 'services/hearts_store.dart';
 import 'services/like_counts.dart';
 import 'services/premium_store.dart';
@@ -40,6 +41,16 @@ Future<void> main() async {
   // Before ads start, so Premium learners never see one.
   await PremiumStore.instance.load();
   await HeartsStore.instance.load();
+  await GoalsStore.instance.load();
+  // Quest rewards go to the level of whatever is being learned.
+  GoalsStore.onBonusXp = (xp) =>
+      ProgressStore.instance.addBonusXp(learningSubject(), xp);
+  // Badges count what was learned before they existed.
+  GoalsStore.instance.seed(
+    words: ProfileStore.instance.learnedCount,
+    xp: ProgressStore.instance.totalXp,
+    streak: currentStreak(),
+  );
   // Going Premium means unlimited hearts at once.
   PremiumStore.instance.addListener(HeartsStore.instance.refresh);
   await RatingService.instance.load();
