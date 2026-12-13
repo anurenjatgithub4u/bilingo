@@ -37,7 +37,8 @@ class MainActivity : FlutterActivity() {
     /** Says words aloud on the word screen; made on first use. */
     private var tts: TextToSpeech? = null
     private var ttsReady = false
-    private var pendingSpeech: (() -> Unit)? = null
+    /** Requests made while the voice starts up, each with the reply it owes. */
+    private val pendingSpeech = mutableListOf<Pair<() -> Unit, MethodChannel.Result>>()
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         // Opens (and on first run or an update, fills) the word database while
@@ -82,7 +83,13 @@ class MainActivity : FlutterActivity() {
      * Speaks [text] in [lang] with the phone's own voice. Replies true once it
      * is speaking, false when no voice for the language is installed.
      */
-    private fun speak(text: String, lang: String, slow: Boolean, result: MethodChannel.Result) {
+    private fun speak(
+        text: String,
+        lang: String,
+        slow: Boolean,
+        result: MethodChannel.Result,
+        retried: Boolean = false,
+    ) {
         val say = say@{
             val engine = tts ?: return@say result.success(false)
             val locale = when (lang) {
@@ -96,25 +103,40 @@ class MainActivity : FlutterActivity() {
                 else -> Locale.US
             }
             val ok = engine.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
-            if (!ok) return@say result.success(false)
+            if (!ok) {
+                // The system restarts its speech service now and then, which
+                // leaves this connection dead and every call failing: connect
+                // afresh once before saying there is no voice.
+                if (!retried) {
+                    engine.shutdown()
+                    tts = null
+                    ttsReady = false
+                    return@say speak(text, lang, slow, result, retried = true)
+                }
+                return@say result.success(false)
+            }
             engine.setSpeechRate(if (slow) 0.6f else 0.9f)
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word")
             result.success(true)
         }
         when {
             ttsReady -> say()
-            // Still starting from an earlier tap: that one will speak.
-            tts != null -> result.success(false)
+            // Still starting from an earlier request: wait for it rather than
+            // reporting "no voice", which the app would believe for good.
+            tts != null -> pendingSpeech.add(say to result)
             else -> {
-                pendingSpeech = say
+                pendingSpeech.add(say to result)
                 tts = TextToSpeech(this) { status ->
                     ttsReady = status == TextToSpeech.SUCCESS
-                    val next = pendingSpeech
-                    pendingSpeech = null
                     runOnUiThread {
-                        if (ttsReady) next?.invoke() else {
+                        val waiting = pendingSpeech.toList()
+                        pendingSpeech.clear()
+                        if (ttsReady) {
+                            // QUEUE_FLUSH: the latest request is the one heard.
+                            waiting.forEach { (speakNow, _) -> speakNow() }
+                        } else {
                             tts = null
-                            result.success(false)
+                            waiting.forEach { (_, reply) -> reply.success(false) }
                         }
                     }
                 }

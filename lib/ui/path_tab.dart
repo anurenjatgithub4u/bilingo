@@ -1100,16 +1100,20 @@ class _RevisionLink extends StatelessWidget {
                 color: tint,
               ),
               const SizedBox(width: 6),
-              Text(
-                open
-                    ? 'Revise Day $day words'
-                    : 'Revision opens after Day $day',
-                style: TextStyle(
-                  color: tint,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                  decoration: open ? TextDecoration.underline : null,
-                  decorationColor: tint,
+              Flexible(
+                child: Text(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  open
+                      ? 'Revise Day $day words'
+                      : 'Revision opens after Day $day',
+                  style: TextStyle(
+                    color: tint,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    decoration: open ? TextDecoration.underline : null,
+                    decorationColor: tint,
+                  ),
                 ),
               ),
             ],
