@@ -1,10 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
+
 import 'profile_store.dart';
 import 'progress_store.dart';
 import 'reels.dart' show kExamNames;
 import 'vocab.dart' show kLanguageNames;
 import 'word_service.dart';
+
+AppLifecycleListener? _resume;
 
 /// The language or exam being learned now.
 String learningSubject() {
@@ -40,9 +44,11 @@ void startStreaks({WordService service = const WordService()}) {
         ? null
         : (
             days,
-            DateTime(today.year, today.month, today.day)
-                    .difference(DateTime(1970))
-                    .inDays -
+            DateTime(
+                  today.year,
+                  today.month,
+                  today.day,
+                ).difference(DateTime(1970)).inDays -
                 (profile.learnedTodayForStreak ? 0 : 1),
           );
     progress.selectStreak(code, legacy: legacy);
@@ -50,6 +56,10 @@ void startStreaks({WordService service = const WordService()}) {
 
   select();
   profile.addListener(select);
+  // Back after a day or more away: freezes cover the missed days.
+  _resume ??= AppLifecycleListener(
+    onResume: () => ProgressStore.instance.applyStreakFreezes(),
+  );
   unawaited(_tell(service, learningSubject()));
 }
 

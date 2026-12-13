@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/hearts_store.dart';
 import '../services/ad_service.dart';
 import '../services/premium_store.dart';
 import '../services/progress_store.dart';
@@ -227,8 +228,9 @@ class _RevisionScreenState extends State<RevisionScreen> {
       ProgressStore.instance.addXp(e.key, e.value * kRevisionXp);
     }
     _xpByLang = byLang;
-    // A finished revision is what grows the streak.
+    // A finished revision is what grows the streak, and earns a heart back.
     countLearningDay();
+    HeartsStore.instance.gain();
     HapticFeedback.mediumImpact();
     setState(() {
       _phase = _Phase.result;
@@ -500,7 +502,8 @@ class _RevisionScreenState extends State<RevisionScreen> {
                   _Pill(
                     icon: Icons.translate_rounded,
                     text: exam
-                        ? {for (final i in items) learningName(i.lang)}.join(' · ')
+                        ? {for (final i in items) learningName(i.lang)}
+                              .join(' · ')
                         : langs,
                     color: _violet,
                   ),

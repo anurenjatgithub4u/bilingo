@@ -12,9 +12,11 @@ import '../services/vocab.dart';
 import '../services/word_service.dart';
 import '../services/ad_service.dart';
 import '../services/answer_check.dart';
+import '../services/hearts_store.dart';
 import 'app_theme.dart';
 import 'lesson_celebration.dart';
 import 'mascot.dart';
+import 'streak_hearts.dart';
 
 part 'lesson_exercises.dart';
 
@@ -184,6 +186,20 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     _steps = _buildSteps();
+    // No hearts left: a lesson can't start until one is back.
+    if (_usesHearts && HeartsStore.instance.hearts == 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _outOfHearts());
+    }
+  }
+
+  /// Lessons cost a heart per mistake; level tests have their own pass mark.
+  bool get _usesHearts => !widget.test;
+
+  /// Offers ways to get a heart; without one the lesson ends here.
+  Future<bool> _outOfHearts() async {
+    final ok = await showHeartsSheet(context, outOfHearts: true);
+    if (!ok && mounted) Navigator.pop(context, false);
+    return ok;
   }
 
   List<_Step> _buildSteps() {
@@ -344,6 +360,7 @@ class _LessonScreenState extends State<LessonScreen> {
       _note = note;
       _answered++;
       if (right) _correct++;
+      if (!right && _usesHearts) HeartsStore.instance.lose();
       // In a lesson a missed word comes back later; a test counts it as lost.
       if (!right && !widget.test) {
         if (_again(step) case final again?) _steps.add(again);
@@ -380,6 +397,13 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Future<void> _next() async {
     HapticFeedback.selectionClick();
+    // The last heart went on that answer: stop until there is one again.
+    if (_usesHearts &&
+        _index + 1 < _steps.length &&
+        HeartsStore.instance.hearts == 0 &&
+        !await _outOfHearts()) {
+      return;
+    }
     if (_index + 1 < _steps.length) {
       setState(() {
         _index++;
@@ -517,6 +541,10 @@ class _LessonScreenState extends State<LessonScreen> {
                           color: widget.color,
                         ),
                       ),
+                      if (_usesHearts) ...[
+                        const SizedBox(width: 8),
+                        const HeartsCounter(size: 24),
+                      ],
                     ],
                   ),
                 ),

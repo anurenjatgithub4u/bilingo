@@ -104,8 +104,15 @@ class _Subject {
   /// was alive; -1 while it is selected. A paused streak waits, unbroken.
   int pausedAt = -1;
 
+  /// A streak of at least [ProgressStore.repairMin] days that broke on
+  /// [lostDay] with no freeze to cover it; it can be repaired for a day.
+  int lostStreak = 0;
+  int lostDay = -10;
+
   Map<String, Object> toJson() => {
     'streak': streak,
+    'lostStreak': lostStreak,
+    'lostDay': lostDay,
     'streakDay': streakDay,
     'pausedAt': pausedAt,
     'xp': xp,
@@ -126,6 +133,8 @@ class _Subject {
         ..streak = (j['streak'] as num?)?.toInt() ?? 0
         ..streakDay = (j['streakDay'] as num?)?.toInt() ?? -10
         ..pausedAt = (j['pausedAt'] as num?)?.toInt() ?? -1
+        ..lostStreak = (j['lostStreak'] as num?)?.toInt() ?? 0
+        ..lostDay = (j['lostDay'] as num?)?.toInt() ?? -10
         ..recent.addAll(((j['recent'] as List?) ?? const []).cast<bool>())
         ..choice = switch ((j['choice'] as num?)?.toInt()) {
           final int c when c >= 1 && c <= 3 => c,
@@ -241,6 +250,7 @@ class ProgressStore extends ChangeNotifier {
     _answeredDay = int.tryParse(answered?.first ?? '') ?? -1;
     _answeredToday = int.tryParse(answered?.last ?? '') ?? 0;
     _streakSubject = _prefs!.getString(_streakSubjectKey);
+    _freezes = (_prefs!.getInt(_freezesKey) ?? 0).clamp(0, maxFreezes);
     final streak = _prefs!.getStringList(_streakKey);
     _practiceStreak = int.tryParse(streak?.first ?? '') ?? 0;
     _lastPracticeDay = int.tryParse(streak?.last ?? '') ?? -10;
@@ -269,6 +279,7 @@ class ProgressStore extends ChangeNotifier {
       // Unreadable: start afresh rather than block the app.
     }
     _loaded = true;
+    applyStreakFreezes();
     notifyListeners();
   }
 
@@ -496,6 +507,7 @@ class ProgressStore extends ChangeNotifier {
     _prefs?.setString(_streakSubjectKey, code);
     _save();
     onStreakChanged?.call(code);
+    applyStreakFreezes(code);
   }
 
   /// [code]'s streak: days in a row, counting today or yesterday. A paused
@@ -525,9 +537,110 @@ class ProgressStore extends ChangeNotifier {
     if (s.streakDay == today) return false;
     s.streak = today - s.streakDay == 1 ? s.streak + 1 : 1;
     s.streakDay = today;
+    // Every week in a row earns a freeze, up to what can be held.
+    if (s.streak % freezeEvery == 0 && _freezes < maxFreezes) {
+      _freezes++;
+      _prefs?.setInt(_freezesKey, _freezes);
+      _notice =
+          '${s.streak} days in a row! You earned a streak freeze: it covers '
+          'a day you miss.';
+    }
     _save();
     onStreakChanged?.call(code);
     return true;
+  }
+
+  // ── Streak freezes and repair ───────────────────────────────────────────
+
+  static const _freezesKey = 'streak_freezes';
+
+  /// Freezes a learner can hold at once.
+  static const maxFreezes = 2;
+
+  /// Every this many days in a row earns a freeze.
+  static const freezeEvery = 7;
+
+  /// A broken streak at least this long can be repaired the next day.
+  static const repairMin = 3;
+
+  int _freezes = 0;
+
+  /// Streak freezes held: each covers one missed day, used automatically.
+  int get freezes => _freezes;
+
+  String? _notice;
+
+  /// Something to tell the learner once, such as a freeze used or earned.
+  String? takeStreakNotice() {
+    final n = _notice;
+    _notice = null;
+    return n;
+  }
+
+  /// One more freeze (a rewarded ad, a reward); false when already full.
+  bool addFreeze() {
+    if (_freezes >= maxFreezes) return false;
+    _freezes++;
+    _prefs?.setInt(_freezesKey, _freezes);
+    notifyListeners();
+    return true;
+  }
+
+  /// Covers the days the selected streak missed with freezes, one a day.
+  /// Without enough, the streak breaks; a long one stays repairable.
+  void applyStreakFreezes([String? code]) {
+    final c = code ?? _streakSubject;
+    if (c == null) return;
+    final s = _subjects[c];
+    if (s == null || s.pausedAt >= 0 || s.streak <= 0) return;
+    final today = _today;
+    final missed = today - s.streakDay - 1;
+    if (missed <= 0) return;
+    if (missed <= _freezes) {
+      _freezes -= missed;
+      _prefs?.setInt(_freezesKey, _freezes);
+      s.streakDay = today - 1;
+      _notice = missed == 1
+          ? 'A streak freeze kept your ${s.streak}-day streak alive.'
+          : '$missed streak freezes kept your ${s.streak}-day streak alive.';
+    } else {
+      if (s.streak >= repairMin) {
+        s
+          ..lostStreak = s.streak
+          ..lostDay = today;
+      }
+      s.streak = 0;
+    }
+    _save();
+    onStreakChanged?.call(c);
+  }
+
+  /// The streak that just broke, while it can still be repaired; 0 if none.
+  int repairableStreak([String? code]) {
+    final s = _subjects[code ?? _streakSubject ?? ''];
+    if (s == null || s.lostStreak < repairMin) return 0;
+    return _today - s.lostDay <= 1 ? s.lostStreak : 0;
+  }
+
+  /// Brings the broken streak back, as if no day had been missed.
+  void repairStreak([String? code]) {
+    final c = code ?? _streakSubject;
+    if (c == null) return;
+    final lost = repairableStreak(c);
+    if (lost == 0) return;
+    final s = _subject(c);
+    final today = _today;
+    if (s.streakDay == today) {
+      // Already learned today since it broke: that day counts on top.
+      s.streak = lost + 1;
+    } else {
+      s
+        ..streak = lost
+        ..streakDay = today - 1;
+    }
+    s.lostStreak = 0;
+    _save();
+    onStreakChanged?.call(c);
   }
 
   /// Days in a row with at least one reel answered, counting today or

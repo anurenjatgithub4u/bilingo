@@ -8,6 +8,7 @@ import 'services/ad_service.dart';
 import 'services/arrest_store.dart';
 import 'services/cloud_sync.dart';
 import 'services/content_packs.dart';
+import 'services/hearts_store.dart';
 import 'services/like_counts.dart';
 import 'services/premium_store.dart';
 import 'services/profile_store.dart';
@@ -38,6 +39,9 @@ Future<void> main() async {
   await ArrestStore.instance.load();
   // Before ads start, so Premium learners never see one.
   await PremiumStore.instance.load();
+  await HeartsStore.instance.load();
+  // Going Premium means unlimited hearts at once.
+  PremiumStore.instance.addListener(HeartsStore.instance.refresh);
   await RatingService.instance.load();
   await AdRewards.instance.load();
   await firebase;

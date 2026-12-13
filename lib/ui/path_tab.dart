@@ -16,6 +16,7 @@ import 'mascot.dart';
 import 'mistakes_review.dart';
 import 'notifications_card.dart';
 import 'revision_screen.dart';
+import 'streak_hearts.dart';
 import 'word_reminders.dart';
 
 /// Each level is its own coloured section of the path.
@@ -138,6 +139,10 @@ class _PathTabState extends State<PathTab> {
     ProgressStore.instance.addListener(_onStore);
     _scroll.addListener(_trackSection);
     _load();
+    // A freeze used while away, or a broken streak that can be repaired.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showStreakNotices(context);
+    });
   }
 
   @override
@@ -627,17 +632,22 @@ class _PathTabState extends State<PathTab> {
             color: langColor,
             tooltip: 'Words learned',
           ),
-          _stat(
-            context,
-            icon: Icon(
-              Icons.local_fire_department_rounded,
-              size: 30,
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => showStreakSheet(context),
+            child: _stat(
+              context,
+              icon: Icon(
+                Icons.local_fire_department_rounded,
+                size: 30,
+                color: streak > 0 ? _streakOrange : muted,
+              ),
+              value: '$streak',
               color: streak > 0 ? _streakOrange : muted,
+              tooltip: 'Day streak',
             ),
-            value: '$streak',
-            color: streak > 0 ? _streakOrange : muted,
-            tooltip: 'Day streak',
           ),
+          const HeartsCounter(size: 28),
           _stat(
             context,
             icon: SizedBox(
