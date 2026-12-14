@@ -202,3 +202,9 @@ exports.generateContentPacks = onSchedule(
 
 // Invite codes and the week of Premium for both sides.
 exports.onUserWritten = require('./referrals').onUserWritten;
+
+// Friends, public profiles and weekly leagues.
+const social = require('./social');
+exports.onUserLeague = social.onUserLeague;
+exports.onFriendRequest = social.onFriendRequest;
+exports.weeklyLeagues = social.weeklyLeagues;

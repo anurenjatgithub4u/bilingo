@@ -474,6 +474,9 @@ class ProgressStore extends ChangeNotifier {
   /// Called after a streak changes, to tell the phone's reminders.
   static void Function(String code)? onStreakChanged;
 
+  /// Called with every XP gain, for this week's league total.
+  static void Function(int xp)? onXp;
+
   bool _alive(_Subject s, int day) => day - s.streakDay <= 1;
 
   /// Makes [code] the subject whose streak runs; the one before pauses.
@@ -685,6 +688,7 @@ class ProgressStore extends ChangeNotifier {
   void addBonusXp(String code, int xp) {
     if (xp <= 0) return;
     _subject(code).xp += xp;
+    onXp?.call(xp);
     _touchStreak();
     _save();
   }
@@ -701,6 +705,7 @@ class ProgressStore extends ChangeNotifier {
     final s = _subject(code);
     final before = levelOf(code).level;
     final xp = xpFor(correct: correct, bonus: bonus, difficulty: difficulty);
+    if (xp > 0) onXp?.call(xp);
     s
       ..xp += xp
       ..answered += 1
@@ -789,6 +794,7 @@ class ProgressStore extends ChangeNotifier {
     final s = _subject(code);
     final before = levelOf(code).level;
     s.xp += xp;
+    if (xp > 0) onXp?.call(xp);
     final after = levelOf(code).level;
     _save();
     return Reward(

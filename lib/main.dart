@@ -17,6 +17,7 @@ import 'services/progress_store.dart';
 import 'services/streak.dart';
 import 'services/rating_service.dart';
 import 'services/referrals.dart';
+import 'services/social_store.dart';
 import 'services/taste_store.dart';
 import 'services/malayalam_meanings.dart';
 import 'services/word_interactions.dart';
@@ -56,6 +57,9 @@ Future<void> main() async {
   PremiumStore.instance.addListener(HeartsStore.instance.refresh);
   await RatingService.instance.load();
   await Referrals.instance.load();
+  await SocialStore.instance.load();
+  // Every XP gain counts towards this week's league.
+  ProgressStore.onXp = SocialStore.instance.addXp;
   await AdRewards.instance.load();
   await firebase;
   themeModeNotifier.value = ProfileStore.instance.darkTheme
@@ -75,6 +79,7 @@ Future<void> main() async {
   unawaited(PremiumStore.instance.start());
   CloudSync.instance.start();
   Referrals.instance.start();
+  SocialStore.instance.start();
   LikeCounts.instance.start(earlierLikes: WordInteractions.instance.likedIds);
   // In the background; the feed uses what it has until this finishes.
   ContentPacks.instance.sync();

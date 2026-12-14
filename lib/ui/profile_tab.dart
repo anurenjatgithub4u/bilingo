@@ -32,6 +32,8 @@ import '../services/vocab.dart' show kLanguageNames;
 import '../services/goals_store.dart';
 import 'goals_ui.dart';
 import 'invite_ui.dart';
+import '../services/social_store.dart';
+import 'social_ui.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key, this.onBack});
@@ -520,6 +522,20 @@ class _ProfileTabState extends State<ProfileTab> {
           ),
         ),
         _group('Learning', c),
+        _Row(
+          icon: Icons.shield_outlined,
+          label: 'Leagues',
+          value: SocialStore.instance.optIn
+              ? '${SocialStore.instance.tierName} League'
+              : 'Join',
+          onTap: () => _open(const LeaguesScreen()),
+        ),
+        _Row(
+          icon: Icons.people_outline_rounded,
+          label: 'Friends',
+          value: '${SocialStore.instance.friends.length}',
+          onTap: () => _open(const FriendsScreen()),
+        ),
         _Row(
           icon: Icons.card_giftcard_rounded,
           label: 'Invite friends',
