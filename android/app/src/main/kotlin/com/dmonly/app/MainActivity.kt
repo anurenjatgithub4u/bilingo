@@ -269,6 +269,7 @@ class MainActivity : FlutterActivity() {
                     // Learning again ends the "we miss you" run.
                     if (last != prefs.streakLastDay) prefs.comebacksSent = 0
                     prefs.streakLastDay = last
+                    prefs.habitHour = call.argument<Number>("habitHour")?.toInt() ?: -1
                     StreakReceiver.schedule(this)
                     result.success(null)
                 }

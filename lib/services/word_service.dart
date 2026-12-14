@@ -454,11 +454,13 @@ class WordService {
     required String subject,
     required bool exam,
     required String lastDay,
+    int habitHour = -1,
   }) => _channel.invokeMethod<void>('setStreak', {
     'days': days,
     'subject': subject,
     'exam': exam,
     'lastDay': lastDay,
+    'habitHour': habitHour,
   });
 
   /// The revision is finished: stops its reminders and quizzes.

@@ -251,6 +251,10 @@ class ProgressStore extends ChangeNotifier {
     _answeredToday = int.tryParse(answered?.last ?? '') ?? 0;
     _streakSubject = _prefs!.getString(_streakSubjectKey);
     _freezes = (_prefs!.getInt(_freezesKey) ?? 0).clamp(0, maxFreezes);
+    _learnHours = [
+      for (final h in _prefs!.getStringList(_learnHoursKey) ?? const <String>[])
+        ?int.tryParse(h),
+    ];
     final streak = _prefs!.getStringList(_streakKey);
     _practiceStreak = int.tryParse(streak?.first ?? '') ?? 0;
     _lastPracticeDay = int.tryParse(streak?.last ?? '') ?? -10;
@@ -540,6 +544,12 @@ class ProgressStore extends ChangeNotifier {
     if (s.streakDay == today) return false;
     s.streak = today - s.streakDay == 1 ? s.streak + 1 : 1;
     s.streakDay = today;
+    // The day's first learning: when reminders should come.
+    _learnHours = [..._learnHours, clock().hour];
+    if (_learnHours.length > 14) {
+      _learnHours = _learnHours.sublist(_learnHours.length - 14);
+    }
+    _prefs?.setStringList(_learnHoursKey, [for (final h in _learnHours) '$h']);
     // Every week in a row earns a freeze, up to what can be held.
     if (s.streak % freezeEvery == 0 && _freezes < maxFreezes) {
       _freezes++;
@@ -556,6 +566,18 @@ class ProgressStore extends ChangeNotifier {
   // ── Streak freezes and repair ───────────────────────────────────────────
 
   static const _freezesKey = 'streak_freezes';
+  static const _learnHoursKey = 'learn_hours';
+
+  /// The hour of each recent day's first lesson or revision, newest last.
+  List<int> _learnHours = [];
+
+  /// The hour this learner usually learns at (the median of the last two
+  /// weeks of first lessons); null until there are three days to go by.
+  int? get usualLearnHour {
+    if (_learnHours.length < 3) return null;
+    final sorted = List.of(_learnHours)..sort();
+    return sorted[sorted.length ~/ 2];
+  }
 
   /// Freezes a learner can hold at once.
   static const maxFreezes = 2;

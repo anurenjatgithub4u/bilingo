@@ -15,8 +15,9 @@ import java.util.Calendar
 
 /**
  * Streak reminders, at most one a day and only on a day with no learning
- * yet: at 8 PM when the streak would end at midnight, again at 10 PM, the
- * day after a streak ended, and twice at most after a few days away.
+ * yet: an hour after the learner's usual time when the app knows it, at
+ * 8 PM when the streak would end at midnight, again at 10 PM, the day after
+ * a streak ended, and twice at most after a few days away.
  *
  * The app tells WordPrefs the selected subject's streak whenever it changes
  * (only a finished revision or lesson counts, never a word on unlock); this
@@ -67,12 +68,17 @@ class StreakReceiver : BroadcastReceiver() {
             else -> "One short lesson saves it."
         }
         val (title, text) = when {
+            // Their usual time has passed with nothing learned yet.
+            slot == habitSlot(prefs) && gap == 1L && days > 0 ->
+                pick(today, HABIT_TITLES) to "Keep your $days-day $subject streak going. $waitingText"
+            slot == habitSlot(prefs) -> return
             // Alive, and today is the last chance.
             gap == 1L && days > 0 && slot == EVENING && (days + 1) in MILESTONES ->
                 "🏆 One more day to your ${days + 1}-day streak!" to
                     "Don't stop now. $waitingText"
             gap == 1L && days > 0 && slot == EVENING ->
-                "🔥 Your $days-day $subject streak ends at midnight" to waitingText
+                pick(today, EVENING_TITLES).replace("{days}", "$days")
+                    .replace("{subject}", subject) to waitingText
             gap == 1L && days > 0 && slot == LATE ->
                 "👻 The BiLingo ghost is getting worried…" to
                     "One quick revision keeps your $days-day $subject streak alive."
@@ -94,6 +100,10 @@ class StreakReceiver : BroadcastReceiver() {
         prefs.streakReminderSent = sentKey
         post(context, title, text, open = if (waiting > 0) WordNotifier.openRevisionIntent(context) else WordNotifier.openAppIntent(context))
     }
+
+    /** One of [options], the same all day and different from day to day. */
+    private fun pick(day: LocalDate, options: List<String>): String =
+        options[(day.dayOfYear % options.size)]
 
     private fun minutes(n: Int): String {
         val m = ((n + 9) / 10 * 2).coerceAtLeast(2)
@@ -153,6 +163,30 @@ class StreakReceiver : BroadcastReceiver() {
 
         private val MILESTONES = setOf(3, 7, 14, 30, 50, 100, 150, 200, 365)
 
+        private val HABIT_TITLES = listOf(
+            "⏰ It's about your usual learning time",
+            "👻 Boo! Your daily words are waiting",
+            "📚 Three minutes now, then back to your day",
+            "🎯 Same time as always?",
+        )
+
+        private val EVENING_TITLES = listOf(
+            "🔥 Your {days}-day {subject} streak ends at midnight",
+            "👻 The ghost is guarding your {days}-day streak… for now",
+            "⌛ A few hours left for your {days}-day streak",
+        )
+
+        /**
+         * The hour after the learner's usual time, when that comes before the
+         * evening reminder; -1 when there is no such slot.
+         */
+        fun habitSlot(prefs: WordPrefs): Int {
+            val hour = prefs.habitHour
+            if (hour < 0) return -1
+            val slot = hour + 1
+            return if (slot in 8 until EVENING) slot else -1
+        }
+
         /** Sets the next reminder: today's 8 PM or 10 PM, or tomorrow's 8 PM. */
         fun schedule(context: Context) {
             val alarms = context.getSystemService(AlarmManager::class.java) ?: return
@@ -167,13 +201,24 @@ class StreakReceiver : BroadcastReceiver() {
             }
             val evening = at(EVENING)
             val late = at(LATE)
+            val habitHour = habitSlot(WordPrefs(context))
+            val habit = if (habitHour >= 0) at(habitHour) else null
             when {
+                habit != null && habit.timeInMillis > now -> {
+                    next.timeInMillis = habit.timeInMillis
+                    slot = habitHour
+                }
                 evening.timeInMillis > now -> next.timeInMillis = evening.timeInMillis
                 late.timeInMillis > now -> {
                     next.timeInMillis = late.timeInMillis
                     slot = LATE
                 }
-                else -> next.timeInMillis = evening.apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
+                else -> {
+                    // Tomorrow's first slot.
+                    val first = habit ?: evening
+                    if (habit != null) slot = habitHour
+                    next.timeInMillis = first.apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
+                }
             }
             alarms.setWindow(
                 AlarmManager.RTC,

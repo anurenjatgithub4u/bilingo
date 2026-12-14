@@ -79,6 +79,7 @@ Future<void> _tell(WordService service, String code) async {
       lastDay: date == null
           ? ''
           : '${date.year}-${_two(date.month)}-${_two(date.day)}',
+      habitHour: progress.usualLearnHour ?? -1,
     );
   } catch (_) {
     // No native side (tests).

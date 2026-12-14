@@ -128,6 +128,11 @@ class WordPrefs(context: Context) {
         get() = prefs.getString("app_streak_last_day", "") ?: ""
         set(v) = prefs.edit().putString("app_streak_last_day", v).apply()
 
+    /** The hour the learner usually learns at, as the app worked it out; -1 unknown. */
+    var habitHour: Int
+        get() = prefs.getInt("app_habit_hour", -1)
+        set(v) = prefs.edit().putInt("app_habit_hour", v).apply()
+
     /** The last streak reminder sent, as "yyyy-MM-dd:slot". */
     var streakReminderSent: String
         get() = prefs.getString("streak_reminder_sent", "") ?: ""

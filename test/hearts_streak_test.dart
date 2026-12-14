@@ -148,4 +148,28 @@ void main() {
       },
     );
   });
+
+  group('usual learning time', () {
+    final p = ProgressStore.instance;
+
+    test(
+      'the median hour of the days\' first lessons, once there are three',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        await p.load();
+        p.selectStreak('en');
+        for (final (day, hour) in [(1, 19), (2, 8), (3, 20)]) {
+          now = DateTime(2026, 12, day, hour, 30);
+          expect(p.usualLearnHour, isNull);
+          p.countStreakDay('en');
+          // A second lesson the same day does not count again.
+          now = now.add(const Duration(hours: 2));
+          p.countStreakDay('en');
+        }
+        expect(p.usualLearnHour, 19);
+        await p.load();
+        expect(p.usualLearnHour, 19);
+      },
+    );
+  });
 }
