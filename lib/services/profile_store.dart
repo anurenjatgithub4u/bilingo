@@ -57,6 +57,9 @@ class ProfileStore extends ChangeNotifier {
   int _dailyGoal = 10;
   Set<String> _learned = {};
   Set<String> _checkpoints = {};
+
+  /// Units whose phrase lesson is done, as "lang:unit".
+  Set<String> _phrasesDone = {};
   int _learnedToday = 0;
   int _todayKey = 0;
   int _streak = 0;
@@ -256,6 +259,7 @@ class ProfileStore extends ChangeNotifier {
     _dailyGoal = _prefs.getInt('daily_goal') ?? 10;
     _learned = (_prefs.getStringList('learned_words') ?? const []).toSet();
     _checkpoints = (_prefs.getStringList('checkpoints') ?? const []).toSet();
+    _phrasesDone = (_prefs.getStringList('phrases_done') ?? const []).toSet();
     _learnedToday = _prefs.getInt('learned_today') ?? 0;
     _todayKey = _prefs.getInt('learned_today_key') ?? 0;
     _streak = _prefs.getInt('learn_streak') ?? 0;
@@ -421,6 +425,16 @@ class ProfileStore extends ChangeNotifier {
   Future<void> claimChest(String lang, int day) async {
     _checkpoints.add('$lang:chest$day');
     await _prefs.setStringList('checkpoints', _checkpoints.toList());
+    notifyListeners();
+  }
+
+  /// Whether unit [unit] of [lang] has had its phrases practised.
+  bool phrasesDone(String lang, int unit) =>
+      _phrasesDone.contains('$lang:$unit');
+
+  Future<void> markPhrasesDone(String lang, int unit) async {
+    _phrasesDone.add('$lang:$unit');
+    await _prefs.setStringList('phrases_done', _phrasesDone.toList());
     notifyListeners();
   }
 

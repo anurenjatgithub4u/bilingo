@@ -20,6 +20,8 @@ import 'streak_hearts.dart';
 import 'word_reminders.dart';
 import 'goals_ui.dart';
 import 'placement_screen.dart';
+import '../services/units.dart';
+import 'unit_ui.dart';
 
 /// Each level is its own coloured section of the path.
 const _levelColors = {
@@ -55,6 +57,9 @@ const _chestColor = Color(0xFF8B5CF6);
 const _rowHeight = 104.0;
 const _checkpointHeight = 128.0;
 const _dividerHeight = 96.0;
+
+/// Room for a unit's opening card on the path.
+const _unitHeight = 176.0;
 
 /// Sideways position of the k-th node in a section, as a fraction of the swing.
 const _snake = [0.0, 0.5, 0.85, 0.5, 0.0, -0.5, -0.85, -0.5];
@@ -708,6 +713,29 @@ class _PathTabState extends State<PathTab> {
     ),
   );
 
+  /// The unit's everyday phrases as a lesson; marked done when finished.
+  Future<void> _startPhrases(int unit) async {
+    final lang = _lang;
+    if (lang == null) return;
+    final units = unitsFor(lang);
+    ShownWord word(Phrase p) =>
+        ShownWord(word: p.text, meaning: p.meaning, lang: lang);
+    final finished = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => LessonScreen(
+          words: [for (final p in units[unit].phrases) word(p)],
+          pool: [
+            for (final u in units)
+              for (final p in u.phrases) word(p),
+          ],
+          color: kBrandBlue,
+          phrases: true,
+        ),
+      ),
+    );
+    if (finished == true) await _store.markPhrasesDone(lang, unit);
+  }
+
   /// A learner new to this language, with harder levels ahead: offer the
   /// placement test once, until taken or turned down.
   bool get _offerPlacement {
@@ -785,6 +813,14 @@ class _PathTabState extends State<PathTab> {
         ),
       ),
     );
+  }
+
+  /// "Unit 2: About you" while a unit is running, else the level's name.
+  String _bannerTitle(int level, int day) {
+    final lang = _lang;
+    final unit = lang == null ? null : unitIndexForDay(lang, day);
+    if (unit == null) return _levelTitles[level]!;
+    return 'Unit ${unit + 1}: ${unitsFor(lang!)[unit].title}';
   }
 
   /// The level card's progress and buttons, in one line under the
@@ -871,7 +907,7 @@ class _PathTabState extends State<PathTab> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          _levelTitles[level]!,
+                          _bannerTitle(level, day),
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
@@ -975,6 +1011,9 @@ class _PathTabState extends State<PathTab> {
     final centers = <Offset>[];
     // Divider label and its top; one before every day after the first.
     final dividers = <(String, int, double, int)>[];
+    // Unit cards: (unit index, top).
+    final units = <(int, double)>[];
+    final lang = _lang;
     final mascots = <Offset>[];
     _sectionTops.clear();
     // Room at the top for the START bubble over the first stop.
@@ -983,7 +1022,9 @@ class _PathTabState extends State<PathTab> {
     for (var i = 0; i < shown; i++) {
       final node = _nodes[i];
       if (i == 0 || node.day != _nodes[i - 1].day) {
+        var top = 0.0;
         if (i > 0) {
+          top = y;
           final newLevel = node.level != _nodes[i - 1].level;
           dividers.add((
             newLevel
@@ -995,7 +1036,19 @@ class _PathTabState extends State<PathTab> {
           ));
           y += _dividerHeight;
         }
-        _sectionTops[node.day] = i == 0 ? 0 : y - _dividerHeight;
+        _sectionTops[node.day] = top;
+        // A new unit opens with its card: theme, goal, tip and phrases.
+        if (lang != null && startsUnit(lang, node.day)) {
+          final unit = unitIndexForDay(lang, node.day)!;
+          if (i == 0) {
+            units.add((unit, 8));
+            // Then room for the START bubble over the first stop.
+            y = 8 + _unitHeight + 48;
+          } else {
+            units.add((unit, y));
+            y += _unitHeight;
+          }
+        }
       }
       final h = node.checkpoint ? _checkpointHeight : _rowHeight;
       // The path keeps winding across days; level tests sit in the middle.
@@ -1065,6 +1118,27 @@ class _PathTabState extends State<PathTab> {
                 ),
               ),
             ],
+            for (final (unit, top) in units)
+              Positioned(
+                left: 16,
+                right: 16,
+                top: top,
+                child: UnitHeader(
+                  number: unit + 1,
+                  unit: unitsFor(lang!)[unit],
+                  color:
+                      _levelColors[_nodes
+                          .firstWhere(
+                            (n) => unitIndexForDay(lang, n.day) == unit,
+                            orElse: () => _nodes.first,
+                          )
+                          .level]!,
+                  phrasesDone: _store.phrasesDone(lang, unit),
+                  onTips: () =>
+                      showUnitTips(context, unitsFor(lang)[unit], lang),
+                  onPhrases: () => _startPhrases(unit),
+                ),
+              ),
             for (final m in mascots)
               Positioned(
                 left: m.dx - 48,

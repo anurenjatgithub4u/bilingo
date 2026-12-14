@@ -101,6 +101,7 @@ class LessonScreen extends StatefulWidget {
     required this.color,
     this.test = false,
     this.day,
+    this.phrases = false,
   });
 
   final List<ShownWord> words;
@@ -112,6 +113,10 @@ class LessonScreen extends StatefulWidget {
 
   /// The path day this lesson belongs to, for the celebration's title.
   final int? day;
+
+  /// A unit's everyday phrases rather than path words: nothing is marked
+  /// learned, and only short phrases are typed.
+  final bool phrases;
 
   @override
   State<LessonScreen> createState() => _LessonScreenState();
@@ -238,7 +243,7 @@ class _LessonScreenState extends State<LessonScreen> {
   _Step _practice(ShownWord w, int i) {
     final kinds = <_Step Function()>[
       () => _listen(w),
-      if (kTypableLanguages.contains(w.lang)) () => _Typing(w),
+      if (_canType(w)) () => _Typing(w),
       if (_fill(w) case final fill?) () => fill,
       if (_canSpeak) () => _Speak(w),
       () => _question(w, reverse: true),
@@ -253,10 +258,16 @@ class _LessonScreenState extends State<LessonScreen> {
       () => _listen(w),
       () => _question(w, reverse: true),
       if (_fill(w) case final fill?) () => fill,
-      if (kTypableLanguages.contains(w.lang)) () => _Typing(w),
+      if (_canType(w)) () => _Typing(w),
     ];
     return kinds[i % kinds.length]();
   }
+
+  /// Typing is asked in Latin-script languages, and for phrases only when
+  /// they are short.
+  bool _canType(ShownWord w) =>
+      kTypableLanguages.contains(w.lang) &&
+      (!widget.phrases || w.word.split(' ').length <= 2);
 
   _Question _question(ShownWord word, {required bool reverse}) =>
       _Question(word, _optionsFor(word), reverse: reverse);
@@ -446,7 +457,9 @@ class _LessonScreenState extends State<LessonScreen> {
     // at the end.
     final firstToday = passed && countLearningDay();
     if (passed && !widget.test) {
-      await profile.markLearned(widget.words.map((w) => w.key));
+      if (!widget.phrases) {
+        await profile.markLearned(widget.words.map((w) => w.key));
+      }
       // Capped, in case the lesson sat open for a while.
       ProgressStore.instance.addLearning(
         math.min(_started.elapsedMilliseconds, 20 * 60000),
@@ -455,7 +468,7 @@ class _LessonScreenState extends State<LessonScreen> {
     if (passed) {
       GoalsStore.instance.lessonDone(
         xp: _lessonXp,
-        words: widget.test ? 0 : widget.words.length,
+        words: widget.test || widget.phrases ? 0 : widget.words.length,
         perfect: _correct == _answered,
         bestRun: _bestRun,
       );
@@ -494,6 +507,8 @@ class _LessonScreenState extends State<LessonScreen> {
               : 'Lesson complete!',
           subtitle: widget.test
               ? 'You unlocked the next part of your path.'
+              : widget.phrases
+              ? 'You practised ${widget.words.length} everyday phrases. Nice work!'
               : 'You learned ${widget.words.length} new words. Nice work!',
           xp: xp,
           accuracy: accuracy,
@@ -789,7 +804,10 @@ class _LessonScreenState extends State<LessonScreen> {
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    _Tag(text: 'NEW WORD', color: widget.color),
+                    _Tag(
+                      text: widget.phrases ? 'NEW PHRASE' : 'NEW WORD',
+                      color: widget.color,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       step.word.headword,
