@@ -19,6 +19,7 @@ import 'revision_screen.dart';
 import 'streak_hearts.dart';
 import 'word_reminders.dart';
 import 'goals_ui.dart';
+import 'placement_screen.dart';
 
 /// Each level is its own coloured section of the path.
 const _levelColors = {
@@ -224,7 +225,9 @@ class _PathTabState extends State<PathTab> {
 
   /// Lessons below the chosen level stay open; from there on the path unlocks in order.
   List<_Status> _statuses() {
-    var start = _nodes.indexWhere((n) => n.level >= _store.level);
+    var start = _nodes.indexWhere(
+      (n) => n.level >= _store.levelFor(_lang ?? _store.language),
+    );
     if (start < 0) start = 0;
     var current = -1;
     for (var i = start; i < _nodes.length; i++) {
@@ -569,6 +572,7 @@ class _PathTabState extends State<PathTab> {
       children: [
         _statsBar(context),
         const WordReminderCard(),
+        if (_offerPlacement) _placementCard(context),
         if (_nodes.isNotEmpty)
           // Notifications off: a card asking for them takes this place,
           // with the day's progress and buttons kept in its footer.
@@ -703,6 +707,85 @@ class _PathTabState extends State<PathTab> {
       ],
     ),
   );
+
+  /// A learner new to this language, with harder levels ahead: offer the
+  /// placement test once, until taken or turned down.
+  bool get _offerPlacement {
+    final lang = _lang;
+    if (lang == null || _loading) return false;
+    return !_store.placementDecided(lang) &&
+        _store.learnedIn(lang) == 0 &&
+        _words.any((w) => w.level >= 2);
+  }
+
+  Future<void> _takePlacement() async {
+    final lang = _lang;
+    if (lang == null) return;
+    final placed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => PlacementScreen(lang: lang, words: _words),
+      ),
+    );
+    // Glide to where the path now starts.
+    if (placed == true && mounted) setState(() => _scrolledToCurrent = false);
+  }
+
+  Widget _placementCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final lang = _lang!;
+    final name = kLanguageNames[lang] ?? lang;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: GlassCard(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.rocket_launch_rounded, color: kBrandBlue),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Already know some $name?',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Take a 2-minute test and skip what you know.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: kBrandBlue,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(0, 40),
+                  ),
+                  onPressed: _takePlacement,
+                  child: const Text('Take the test'),
+                ),
+                const SizedBox(width: 8),
+                TextButton(
+                  onPressed: () => _store.setPlacement(lang, 0),
+                  child: const Text("I'm new"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   /// The level card's progress and buttons, in one line under the
   /// notifications card.

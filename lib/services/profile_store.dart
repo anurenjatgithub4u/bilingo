@@ -50,6 +50,10 @@ class ProfileStore extends ChangeNotifier {
 
   String _language = 'en';
   int _level = 1;
+
+  /// Placement test results by language: the level to start at, or 0 when
+  /// the learner chose to start from the beginning.
+  Map<String, int> _placement = {};
   int _dailyGoal = 10;
   Set<String> _learned = {};
   Set<String> _checkpoints = {};
@@ -124,6 +128,23 @@ class ProfileStore extends ChangeNotifier {
 
   /// Starting skill level, 1–3 (see [kLevelNames]).
   int get level => _level;
+
+  /// The level [lang]'s path starts at: a placement result, else [level].
+  int levelFor(String lang) {
+    final placed = _placement[lang] ?? 0;
+    return placed > 0 ? placed : _level;
+  }
+
+  /// Whether the placement test was taken or turned down for [lang].
+  bool placementDecided(String lang) => _placement.containsKey(lang);
+
+  /// [level] from the placement test, or 0 for "start from the beginning".
+  Future<void> setPlacement(String lang, int level) async {
+    _placement = {..._placement, lang: level.clamp(0, 3)};
+    await _prefs.setString('placement', jsonEncode(_placement));
+    notifyListeners();
+  }
+
   String get levelName => kLevelNames[_level]!;
 
   /// Words to learn per day.
@@ -226,6 +247,12 @@ class ProfileStore extends ChangeNotifier {
       }
     }
     _level = _prefs.getInt('level') ?? 1;
+    try {
+      _placement = (jsonDecode(_prefs.getString('placement') ?? '{}') as Map)
+          .map((k, v) => MapEntry('$k', (v as num).toInt()));
+    } catch (_) {
+      _placement = {};
+    }
     _dailyGoal = _prefs.getInt('daily_goal') ?? 10;
     _learned = (_prefs.getStringList('learned_words') ?? const []).toSet();
     _checkpoints = (_prefs.getStringList('checkpoints') ?? const []).toSet();
