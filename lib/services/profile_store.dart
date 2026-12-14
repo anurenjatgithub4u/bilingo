@@ -35,6 +35,7 @@ class ProfileStore extends ChangeNotifier {
   Set<String> _topics = {};
   bool _onboarded = false;
   bool _darkTheme = false;
+  bool _soundEffects = true;
   MascotStyle _mascot = MascotStyle.police;
   bool _flowMaths = false;
   String? _flowCode;
@@ -63,6 +64,9 @@ class ProfileStore extends ChangeNotifier {
 
   /// Light is the default; the user's explicit choice is remembered.
   bool get darkTheme => _darkTheme;
+
+  /// Sounds for right and wrong answers in lessons.
+  bool get soundEffects => _soundEffects;
 
   /// Which character shows across the app.
   MascotStyle get mascot => _mascot;
@@ -166,6 +170,7 @@ class ProfileStore extends ChangeNotifier {
         .toSet();
     _onboarded = _prefs.getBool('onboarded') ?? false;
     _darkTheme = _prefs.getBool('dark_theme') ?? false;
+    _soundEffects = _prefs.getBool('sound_effects') ?? true;
     _mascot =
         MascotStyle.values.asNameMap()[_prefs.getString('mascot')] ??
         MascotStyle.police;
@@ -327,6 +332,12 @@ class ProfileStore extends ChangeNotifier {
   Future<void> setDailyGoal(int value) async {
     _dailyGoal = value;
     await _prefs.setInt('daily_goal', value);
+    notifyListeners();
+  }
+
+  Future<void> setSoundEffects(bool value) async {
+    _soundEffects = value;
+    await _prefs.setBool('sound_effects', value);
     notifyListeners();
   }
 

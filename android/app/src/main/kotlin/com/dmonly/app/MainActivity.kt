@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -76,7 +78,39 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         tts?.shutdown()
         tts = null
+        sounds?.release()
+        sounds = null
         super.onDestroy()
+    }
+
+    /** Lesson sound effects, loaded once; played by name. */
+    private var sounds: SoundPool? = null
+    private val soundIds = mutableMapOf<String, Int>()
+
+    private fun loadSounds(): SoundPool = sounds ?: SoundPool.Builder()
+        .setMaxStreams(2)
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build(),
+        )
+        .build()
+        .also { pool ->
+            sounds = pool
+            // Named here so resource shrinking keeps the files.
+            soundIds["correct"] = pool.load(this, R.raw.sfx_correct, 1)
+            soundIds["wrong"] = pool.load(this, R.raw.sfx_wrong, 1)
+            soundIds["combo"] = pool.load(this, R.raw.sfx_combo, 1)
+            soundIds["complete"] = pool.load(this, R.raw.sfx_complete, 1)
+        }
+
+    private fun playSound(name: String) {
+        val id = soundIds[name] ?: run {
+            loadSounds()
+            soundIds[name]
+        } ?: return
+        loadSounds().play(id, 0.8f, 0.8f, 1, 0, 1f)
     }
 
     /**
@@ -461,6 +495,14 @@ class MainActivity : FlutterActivity() {
                             }
                             runOnUiThread { result.success(summary) }
                         }.start()
+                    }
+                    "preloadSounds" -> {
+                        loadSounds()
+                        result.success(null)
+                    }
+                    "playSound" -> {
+                        playSound(call.argument<String>("name") ?: "")
+                        result.success(null)
                     }
                     "speak" -> speak(
                         call.argument<String>("text") ?: "",

@@ -14,6 +14,7 @@ import '../services/ad_service.dart';
 import '../services/answer_check.dart';
 import '../services/goals_store.dart';
 import '../services/hearts_store.dart';
+import '../services/sound_service.dart';
 import 'app_theme.dart';
 import 'lesson_celebration.dart';
 import 'mascot.dart';
@@ -191,6 +192,7 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     _steps = _buildSteps();
+    SoundService.preload();
     // No hearts left: a lesson can't start until one is back.
     if (_usesHearts && HeartsStore.instance.hearts == 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _outOfHearts());
@@ -374,7 +376,25 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     });
     ProfileStore.instance.recordAnswer(correct: right);
+    SoundService.play(
+      !right
+          ? Sfx.wrong
+          : _comboMilestone(_run)
+          ? Sfx.combo
+          : Sfx.correct,
+    );
   }
+
+  /// 3, 5, 10, then every 5 right in a row: worth a fanfare.
+  static bool _comboMilestone(int run) =>
+      run == 3 || (run >= 5 && run % 5 == 0);
+
+  /// Bonus XP for the lesson's longest run of right answers.
+  int get _comboXp => _bestRun >= 10
+      ? 10
+      : _bestRun >= 5
+      ? 5
+      : 0;
 
   /// A tap on one of the written choices.
   void _answer(ShownWord option) {
@@ -445,11 +465,14 @@ class _LessonScreenState extends State<LessonScreen> {
       _finished = true;
       _passed = passed;
     });
-    if (passed) await _celebrate(streakGrew: firstToday);
+    if (passed) {
+      SoundService.play(Sfx.complete);
+      await _celebrate(streakGrew: firstToday);
+    }
   }
 
   /// XP for a finished lesson: a little per right answer, plus a bonus for finishing.
-  int get _lessonXp => _correct * 5 + (widget.test ? 30 : 15);
+  int get _lessonXp => _correct * 5 + (widget.test ? 30 : 15) + _comboXp;
 
   Future<void> _celebrate({required bool streakGrew}) async {
     _started.stop();
@@ -699,6 +722,7 @@ class _LessonScreenState extends State<LessonScreen> {
                 right: _result!,
                 answer: answer,
                 note: _note,
+                run: _run,
                 onContinue: _next,
               )
             : const SizedBox(key: ValueKey('none'), width: double.infinity),
@@ -1419,6 +1443,14 @@ class _OptionTileState extends State<_OptionTile> {
 }
 
 /// Slides up under the options once an answer is picked.
+/// A little more praise the longer the run of right answers.
+String _praise(int run) => switch (run) {
+  >= 10 => 'Unstoppable!',
+  >= 5 => 'On fire!',
+  >= 3 => 'Great!',
+  _ => 'Nice one!',
+};
+
 class _Feedback extends StatelessWidget {
   const _Feedback({
     super.key,
@@ -1426,7 +1458,11 @@ class _Feedback extends StatelessWidget {
     required this.answer,
     required this.onContinue,
     this.note,
+    this.run = 0,
   });
+
+  /// Right answers in a row, counting this one: shown from 3.
+  final int run;
 
   final bool right;
   final String answer;
@@ -1455,7 +1491,7 @@ class _Feedback extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                right ? 'Nice one!' : 'Not quite',
+                right ? _praise(run) : 'Not quite',
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: color,
                   fontWeight: FontWeight.w800,
@@ -1463,6 +1499,39 @@ class _Feedback extends StatelessWidget {
               ),
             ],
           ),
+          if (right && run >= 3)
+            // The run so far: a small flame that grows with it.
+            TweenAnimationBuilder<double>(
+              key: ValueKey(run),
+              tween: Tween(begin: 0.6, end: 1),
+              duration: const Duration(milliseconds: 450),
+              curve: Curves.elasticOut,
+              builder: (context, s, child) => Transform.scale(
+                scale: s,
+                alignment: Alignment.centerLeft,
+                child: child,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 4, left: 38),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.local_fire_department_rounded,
+                      color: Color(0xFFFF9F1C),
+                      size: 22,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '$run in a row',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: const Color(0xFFFF9F1C),
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (!right && answer.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(

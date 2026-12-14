@@ -638,6 +638,12 @@ class _ProfileTabState extends State<ProfileTab> {
           onTap: () => _setWordsOn(!_wordsOn),
         ),
         _Row(
+          icon: Icons.volume_up_outlined,
+          label: 'Sound effects',
+          on: _store.soundEffects,
+          onTap: () => _store.setSoundEffects(!_store.soundEffects),
+        ),
+        _Row(
           icon: Icons.dark_mode_outlined,
           label: 'Dark theme',
           on: dark,
