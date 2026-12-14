@@ -107,6 +107,9 @@ class PremiumStore extends ChangeNotifier {
   String? _product;
   bool _test = false;
 
+  /// Premium earned by inviting friends lasts until then (server-granted).
+  DateTime? _bonusUntil;
+
   InAppPurchase? _iap;
   StreamSubscription<List<PurchaseDetails>>? _sub;
   bool _storeAvailable = false;
@@ -123,12 +126,32 @@ class PremiumStore extends ChangeNotifier {
     _active = _prefs!.getBool(_activeKey) ?? false;
     _product = _prefs!.getString(_productKey);
     _test = !kReleaseMode && (_prefs!.getBool(_testKey) ?? false);
+    final bonus = _prefs!.getInt(_bonusKey);
+    _bonusUntil = bonus == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(bonus);
     notifyListeners();
+  }
+
+  static const _bonusKey = 'premium_bonus_until';
+
+  /// Premium from invites runs until [until] (as the server granted it).
+  void setBonusUntil(DateTime until) {
+    if (_bonusUntil == until) return;
+    _bonusUntil = until;
+    _prefs?.setInt(_bonusKey, until.millisecondsSinceEpoch);
+    notifyListeners();
+  }
+
+  /// When invite Premium ends; null when there is none running.
+  DateTime? get bonusUntil {
+    final until = _bonusUntil;
+    return until != null && until.isAfter(DateTime.now()) ? until : null;
   }
 
   /// Has Premium, from Google Play or (in debug and profile builds only)
   /// the developer switch on the Premium screen.
-  bool get isPremium => _active || _test;
+  bool get isPremium => _active || _test || bonusUntil != null;
 
   /// The subscription that gives Premium, when bought.
   String? get product => _product;

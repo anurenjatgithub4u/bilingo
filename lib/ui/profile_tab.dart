@@ -31,6 +31,7 @@ import '../services/reels.dart' show kCodeNames;
 import '../services/vocab.dart' show kLanguageNames;
 import '../services/goals_store.dart';
 import 'goals_ui.dart';
+import 'invite_ui.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key, this.onBack});
@@ -519,6 +520,12 @@ class _ProfileTabState extends State<ProfileTab> {
           ),
         ),
         _group('Learning', c),
+        _Row(
+          icon: Icons.card_giftcard_rounded,
+          label: 'Invite friends',
+          value: 'Get Premium',
+          onTap: () => showInviteSheet(context),
+        ),
         _Row(
           icon: Icons.emoji_events_outlined,
           label: 'Badges',

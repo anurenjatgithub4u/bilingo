@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../services/goals_store.dart';
 import '../services/profile_store.dart';
 import 'app_theme.dart';
+import 'progress_share.dart';
 
 const _gold = Color(0xFFFFB627);
 
@@ -408,11 +409,39 @@ class _BadgeCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  '${total > next ? next : total}/$next',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      '${total > next ? next : total}/$next',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    if (earned)
+                      InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () =>
+                            shareProgress(context, Brag.badge(a, level)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.share_rounded, size: 16, color: color),
+                              const SizedBox(width: 4),
+                              Text(
+                                'Share',
+                                style: TextStyle(
+                                  color: color,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),

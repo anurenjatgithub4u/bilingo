@@ -11,6 +11,7 @@ import '../services/word_service.dart';
 import 'mascot.dart';
 import 'premium_screen.dart';
 import 'revision_screen.dart';
+import 'progress_share.dart';
 
 const kHeartRed = Color(0xFFFF4B5C);
 const kFreezeBlue = Color(0xFF4FC3F7);
@@ -392,6 +393,15 @@ class _StreakSheetState extends State<_StreakSheet> {
                   ),
                 ),
                 const SizedBox(height: 6),
+                if (streak > 0)
+                  TextButton.icon(
+                    onPressed: () => shareProgress(
+                      context,
+                      Brag.streak(streak, learningName(code)),
+                    ),
+                    icon: const Icon(Icons.share_rounded),
+                    label: const Text('Share my streak'),
+                  ),
                 Text(
                   doneToday
                       ? 'Today counts. Come back tomorrow to keep it going.'

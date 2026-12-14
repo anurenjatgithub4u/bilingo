@@ -16,6 +16,7 @@ import 'services/profile_store.dart';
 import 'services/progress_store.dart';
 import 'services/streak.dart';
 import 'services/rating_service.dart';
+import 'services/referrals.dart';
 import 'services/taste_store.dart';
 import 'services/malayalam_meanings.dart';
 import 'services/word_interactions.dart';
@@ -54,6 +55,7 @@ Future<void> main() async {
   // Going Premium means unlimited hearts at once.
   PremiumStore.instance.addListener(HeartsStore.instance.refresh);
   await RatingService.instance.load();
+  await Referrals.instance.load();
   await AdRewards.instance.load();
   await firebase;
   themeModeNotifier.value = ProfileStore.instance.darkTheme
@@ -72,6 +74,7 @@ Future<void> main() async {
   // Asks Google Play what is owned; a lapsed subscription ends Premium.
   unawaited(PremiumStore.instance.start());
   CloudSync.instance.start();
+  Referrals.instance.start();
   LikeCounts.instance.start(earlierLikes: WordInteractions.instance.likedIds);
   // In the background; the feed uses what it has until this finishes.
   ContentPacks.instance.sync();

@@ -199,3 +199,6 @@ exports.generateContentPacks = onSchedule(
   },
   generateAll,
 );
+
+// Invite codes and the week of Premium for both sides.
+exports.onUserWritten = require('./referrals').onUserWritten;

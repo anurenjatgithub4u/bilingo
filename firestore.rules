@@ -53,8 +53,30 @@ service cloud.firestore {
       }
     }
 
+    // Invite codes map to their owner. Only the server (Cloud Functions,
+    // functions/referrals.js) reads or writes them.
+    match /referralCodes/{code} {
+      allow read, write: if false;
+    }
+
+    // Fields only the server writes: the invite code, friends who joined and
+    // Premium weeks earned. A learner names the code they were invited with
+    // once (referredBy) and can't change it afterwards.
+    function serverFields() {
+      return ['inviteCode', 'referrals', 'bonusPremiumUntil',
+              'referralRewarded', 'referralResult'];
+    }
+
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny(serverFields());
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(serverFields())
+        && (!request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['referredBy'])
+            || !('referredBy' in resource.data));
 
       // readingSessions, daily and anything added later under the user.
       match /{subcollection=**} {
