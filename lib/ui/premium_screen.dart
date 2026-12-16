@@ -9,6 +9,7 @@ import '../services/seen_content.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
 import 'mascot.dart';
+import 'auth_screens.dart';
 
 /// Gold, only for the Premium badges.
 const kPremiumGold = Color(0xFFF4B740);
@@ -112,6 +113,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
     if (_store.isPremium && !_wasPremium) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Welcome to Premium! ✨')));
+      // Just bought: a good moment to make sure their progress lasts too.
+      if (_store.product != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) askToSignIn(context, SignInReason.premium);
+        });
+      }
     }
     _wasPremium = _store.isPremium;
     setState(() {});

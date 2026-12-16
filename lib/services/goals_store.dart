@@ -339,15 +339,41 @@ class GoalsStore extends ChangeNotifier {
 
   void _save() {
     notifyListeners();
-    _prefs?.setString(
-      _key,
-      jsonEncode({
-        'day': _day,
-        'today': {for (final e in _today.entries) e.key.name: e.value},
-        'paid': _paid.toList(),
-        'allPaid': _allPaid,
-        'totals': _totals,
-      }),
-    );
+    _prefs?.setString(_key, toCloud());
+  }
+
+  /// Everything as one string: as a map, Firestore would mix yesterday's
+  /// counts into today's when merging.
+  String toCloud() => jsonEncode({
+    'day': _day,
+    'today': {for (final e in _today.entries) e.key.name: e.value},
+    'paid': _paid.toList(),
+    'allPaid': _allPaid,
+    'totals': _totals,
+  });
+
+  /// Adds the account's progress from another phone: the higher count wins,
+  /// and a quest paid on either phone stays paid. Quiet, with no notices.
+  void mergeCloud(Object? data) {
+    if (data is! String) return;
+    try {
+      _rollDay();
+      final j = (jsonDecode(data) as Map).cast<String, dynamic>();
+      (j['totals'] as Map? ?? const {}).forEach((k, v) {
+        _totals['$k'] = math.max(_totals['$k'] ?? 0, (v as num).toInt());
+      });
+      if (j['day'] == _day) {
+        (j['today'] as Map? ?? const {}).forEach((k, v) {
+          final kind = QuestKind.values.asNameMap()[k];
+          if (kind == null) return;
+          _today[kind] = math.max(_today[kind] ?? 0, (v as num).toInt());
+        });
+        _paid.addAll(((j['paid'] as List?) ?? const []).cast<int>());
+        _allPaid = _allPaid || j['allPaid'] == true;
+      }
+      _save();
+    } catch (_) {
+      // Unreadable: this phone's own progress stands.
+    }
   }
 }

@@ -22,6 +22,7 @@ import 'goals_ui.dart';
 import 'placement_screen.dart';
 import '../services/units.dart';
 import 'unit_ui.dart';
+import 'auth_screens.dart';
 
 /// Each level is its own coloured section of the path.
 const _levelColors = {
@@ -311,6 +312,7 @@ class _PathTabState extends State<PathTab> {
       // Glide down to the newly unlocked node.
       _scrolledToCurrent = false;
     });
+    await askToSaveProgress(context);
   }
 
   /// Opens a day's chest: its XP, then a short reveal.
@@ -733,7 +735,9 @@ class _PathTabState extends State<PathTab> {
         ),
       ),
     );
-    if (finished == true) await _store.markPhrasesDone(lang, unit);
+    if (finished != true) return;
+    await _store.markPhrasesDone(lang, unit);
+    if (mounted) await askToSaveProgress(context);
   }
 
   /// A learner new to this language, with harder levels ahead: offer the

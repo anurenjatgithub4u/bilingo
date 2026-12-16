@@ -20,6 +20,7 @@ class HeartsStore extends ChangeNotifier {
 
   static const _countKey = 'hearts_count';
   static const _sinceKey = 'hearts_refill_since';
+  static const _changedKey = 'hearts_changed';
 
   @visibleForTesting
   static DateTime Function() clock = DateTime.now;
@@ -33,9 +34,14 @@ class HeartsStore extends ChangeNotifier {
   /// When the heart now refilling started to; meaningless while full.
   DateTime _since = DateTime.fromMillisecondsSinceEpoch(0);
 
+  /// When a heart was last lost or earned, so the newest count wins
+  /// between phones.
+  int _changed = 0;
+
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     _count = (_prefs!.getInt(_countKey) ?? max).clamp(0, max);
+    _changed = _prefs!.getInt(_changedKey) ?? 0;
     _since = DateTime.fromMillisecondsSinceEpoch(
       _prefs!.getInt(_sinceKey) ?? clock().millisecondsSinceEpoch,
     );
@@ -79,6 +85,7 @@ class HeartsStore extends ChangeNotifier {
     // The clock for the next heart starts when the first one is lost.
     if (_count == max) _since = clock();
     _count--;
+    _touch();
     _save();
     notifyListeners();
     return true;
@@ -90,12 +97,39 @@ class HeartsStore extends ChangeNotifier {
     _catchUp();
     _count = math.min(max, _count + n);
     if (_count >= max) _since = clock();
+    _touch();
     _save();
     notifyListeners();
   }
 
   /// Tells listeners something outside changed hearts, such as Premium.
   void refresh() => notifyListeners();
+
+  void _touch() {
+    _changed = clock().millisecondsSinceEpoch;
+    _prefs?.setInt(_changedKey, _changed);
+  }
+
+  Map<String, Object?> toCloud() => {
+    'count': _count,
+    'since': _since.millisecondsSinceEpoch,
+    'changed': _changed,
+  };
+
+  /// Takes the account's hearts when they changed later than this phone's.
+  void mergeCloud(Map<String, dynamic>? data) {
+    final changed = (data?['changed'] as num?)?.toInt() ?? 0;
+    if (data == null || changed <= _changed) return;
+    _changed = changed;
+    _count = ((data['count'] as num?)?.toInt() ?? max).clamp(0, max);
+    _since = DateTime.fromMillisecondsSinceEpoch(
+      (data['since'] as num?)?.toInt() ?? clock().millisecondsSinceEpoch,
+    );
+    _prefs?.setInt(_changedKey, _changed);
+    _save();
+    _catchUp();
+    notifyListeners();
+  }
 
   void _save() {
     _prefs?.setInt(_countKey, _count);

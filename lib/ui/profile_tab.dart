@@ -34,6 +34,7 @@ import 'goals_ui.dart';
 import 'invite_ui.dart';
 import '../services/social_store.dart';
 import 'social_ui.dart';
+import 'account_ui.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key, this.onBack});
@@ -137,11 +138,6 @@ class _ProfileTabState extends State<ProfileTab> {
         ),
       ),
     );
-  }
-
-  Future<void> _signOut() async {
-    await AuthService.instance.signOut();
-    if (mounted) setState(() {});
   }
 
   /// The signed-in user, or null (also when Firebase isn't running).
@@ -521,6 +517,13 @@ class _ProfileTabState extends State<ProfileTab> {
             ),
           ),
         ),
+        if (guest)
+          _Row(
+            icon: Icons.cloud_upload_outlined,
+            label: 'Sign in',
+            value: 'Save progress',
+            onTap: () => _open(const LoginScreen()),
+          ),
         _group('Learning', c),
         _Row(
           icon: Icons.shield_outlined,
@@ -676,19 +679,24 @@ class _ProfileTabState extends State<ProfileTab> {
           },
         ),
         // Guests have an anonymous Firebase user; they can still sign in.
-        if (guest)
-          _Row(
-            icon: Icons.login_rounded,
-            label: 'Sign in',
-            onTap: () => _open(const LoginScreen()),
-          )
-        else
+        if (!guest) ...[
           _Row(
             icon: Icons.logout_rounded,
             label: 'Sign out',
             value: user.email as String? ?? '',
-            onTap: _signOut,
+            onTap: () => confirmSignOut(context),
           ),
+          _Row(
+            icon: Icons.delete_outline_rounded,
+            label: 'Delete account',
+            onTap: () => _open(
+              DeleteAccountScreen(
+                email: user.email as String? ?? '',
+                needsPassword: AuthService.instance.confirmsWithPassword,
+              ),
+            ),
+          ),
+        ],
         _Row(
           icon: Icons.info_outline_rounded,
           label: 'About BiLingo',

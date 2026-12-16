@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'cloud_sync.dart';
 import 'profile_store.dart';
 import 'referrals.dart';
 import 'streak.dart';
@@ -187,7 +188,9 @@ class SocialStore extends ChangeNotifier {
 
   /// Sends this week's XP, the chosen name and the streak to the server.
   Future<void> pushNow() async {
-    if (Firebase.apps.isEmpty) return;
+    // Never before the account's own week is merged in: this phone's count
+    // could be lower.
+    if (!await CloudSync.instance.mergeOnline()) return;
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
     _roll();
@@ -237,6 +240,31 @@ class SocialStore extends ChangeNotifier {
     _friendDocs.clear();
     _friends.clear();
     _groupId = null;
+    _group = const [];
+    _tier = 0;
+    _result = null;
+  }
+
+  /// The account's league as another phone left it.
+  void mergeCloud(Map<String, dynamic>? data) {
+    if (data == null) return;
+    _roll();
+    if (data['week'] == _week) {
+      final xp = (data['xp'] as num?)?.toInt() ?? 0;
+      if (xp > _weekXp) {
+        _weekXp = xp;
+        _prefs?.setInt(_xpKey, xp);
+      }
+    }
+    if (!_optIn && data['optIn'] == true) {
+      _optIn = true;
+      _prefs?.setBool(_optInKey, true);
+      if (data['name'] case final String name when name.isNotEmpty) {
+        _name = name;
+        _prefs?.setString(_nameKey, name);
+      }
+    }
+    notifyListeners();
   }
 
   void _onUser(DocumentSnapshot<Map<String, dynamic>> snap, String uid) {

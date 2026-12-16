@@ -251,6 +251,7 @@ class ProgressStore extends ChangeNotifier {
     _answeredToday = int.tryParse(answered?.last ?? '') ?? 0;
     _streakSubject = _prefs!.getString(_streakSubjectKey);
     _freezes = (_prefs!.getInt(_freezesKey) ?? 0).clamp(0, maxFreezes);
+    _freezesAt = _prefs!.getInt(_freezesAtKey) ?? 0;
     _learnHours = [
       for (final h in _prefs!.getStringList(_learnHoursKey) ?? const <String>[])
         ?int.tryParse(h),
@@ -556,7 +557,7 @@ class ProgressStore extends ChangeNotifier {
     // Every week in a row earns a freeze, up to what can be held.
     if (s.streak % freezeEvery == 0 && _freezes < maxFreezes) {
       _freezes++;
-      _prefs?.setInt(_freezesKey, _freezes);
+      _saveFreezes();
       _notice =
           '${s.streak} days in a row! You earned a streak freeze: it covers '
           'a day you miss.';
@@ -569,6 +570,18 @@ class ProgressStore extends ChangeNotifier {
   // ── Streak freezes and repair ───────────────────────────────────────────
 
   static const _freezesKey = 'streak_freezes';
+  static const _freezesAtKey = 'streak_freezes_at';
+
+  /// When the number of freezes last changed, so the newest count wins
+  /// between phones.
+  int _freezesAt = 0;
+
+  void _saveFreezes() {
+    _freezesAt = clock().millisecondsSinceEpoch;
+    _prefs?.setInt(_freezesKey, _freezes);
+    _prefs?.setInt(_freezesAtKey, _freezesAt);
+  }
+
   static const _learnHoursKey = 'learn_hours';
 
   /// The hour of each recent day's first lesson or revision, newest last.
@@ -609,7 +622,7 @@ class ProgressStore extends ChangeNotifier {
   bool addFreeze() {
     if (_freezes >= maxFreezes) return false;
     _freezes++;
-    _prefs?.setInt(_freezesKey, _freezes);
+    _saveFreezes();
     notifyListeners();
     return true;
   }
@@ -626,7 +639,7 @@ class ProgressStore extends ChangeNotifier {
     if (missed <= 0) return;
     if (missed <= _freezes) {
       _freezes -= missed;
-      _prefs?.setInt(_freezesKey, _freezes);
+      _saveFreezes();
       s.streakDay = today - 1;
       _notice = missed == 1
           ? 'A streak freeze kept your ${s.streak}-day streak alive.'
@@ -828,6 +841,8 @@ class ProgressStore extends ChangeNotifier {
 
   Map<String, Object?> toCloud() => {
     'subjects': _subjects.map((k, v) => MapEntry(k, v.toJson())),
+    'freezes': _freezes,
+    'freezesAt': _freezesAt,
     // Firestore keys can't contain every word safely, so a list of triples.
     'mastery': [
       for (final e in _mastery.entries)
@@ -852,6 +867,15 @@ class ProgressStore extends ChangeNotifier {
         _mastery[id] = (box, (e['due'] as num).toInt());
       }
     }
+    final freezesAt = (data['freezesAt'] as num?)?.toInt() ?? 0;
+    if (freezesAt > _freezesAt) {
+      _freezes = ((data['freezes'] as num?)?.toInt() ?? 0).clamp(0, maxFreezes);
+      _freezesAt = freezesAt;
+      await _prefs?.setInt(_freezesKey, _freezes);
+      await _prefs?.setInt(_freezesAtKey, _freezesAt);
+    }
     await _save();
+    // A streak from another phone may have missed days to cover.
+    applyStreakFreezes();
   }
 }

@@ -51,6 +51,9 @@ class RatingService {
 
   int get totalReelsAnswered => _reels;
 
+  /// The store was asked to show its dialog since the app opened.
+  bool get askedThisSession => _askedThisSession;
+
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     _dontAskAgain = _prefs!.getBool(_dontAskKey) ?? false;

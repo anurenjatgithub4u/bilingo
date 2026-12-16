@@ -20,6 +20,7 @@ import 'mistakes_review.dart';
 import 'notifications_card.dart';
 import 'premium_screen.dart';
 import 'word_reminders.dart';
+import 'auth_screens.dart';
 
 /// Questions per exam lesson.
 const kExamLessonSize = 5;
@@ -177,8 +178,8 @@ class _ExamPathState extends State<ExamPath> {
       );
       return;
     }
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final finished = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
         builder: (_) => ExamLessonScreen(
           lesson: lesson,
           malayalam: widget.exam == 'psc' && _store.pscMalayalam,
@@ -186,6 +187,7 @@ class _ExamPathState extends State<ExamPath> {
         ),
       ),
     );
+    if (finished == true && mounted) await askToSaveProgress(context);
   }
 
   @override
@@ -521,7 +523,7 @@ class _ExamLessonScreenState extends State<ExamLessonScreen> {
     _leaving = true;
     final asked = _missed.isEmpty && await RatingService.instance.ask();
     if (!asked) await AdService.instance.showAt(AdMoment.lessonDone);
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   @override

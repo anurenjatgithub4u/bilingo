@@ -444,10 +444,48 @@ class ProfileStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Tells the screens everything may have changed (after signing out).
+  void refresh() => notifyListeners();
+
   Future<void> completeOnboarding() async {
     _onboarded = true;
     await _prefs.setBool('onboarded', true);
     notifyListeners();
+  }
+
+  /// What to learn and how much a day, from the account, so someone who
+  /// signs in on a new phone doesn't set everything up again.
+  Future<void> _restoreSettings(Map<String, dynamic> settings) async {
+    final language = settings['language'];
+    if (language is String && kWordLanguageCodes.contains(language)) {
+      _language = language;
+      await _prefs.setString('language', language);
+    }
+    final topics = {
+      for (final t in (settings['topics'] as List?) ?? const [])
+        if (kWordLanguageCodes.contains(t) || kExamCodes.contains(t)) '$t',
+    };
+    _topics = topics.isEmpty ? {_language} : topics;
+    await _prefs.setStringList('topics', _topics.toList());
+    final exams = _topics.where(kExamCodes.contains);
+    if (exams.isNotEmpty && !_topics.any(kWordLanguageCodes.contains)) {
+      _flowCode = exams.first;
+      await _prefs.setString('flow_code', exams.first);
+    }
+    if (settings['dailyGoal'] case final num goal when goal > 0) {
+      _dailyGoal = goal.toInt();
+      await _prefs.setInt('daily_goal', _dailyGoal);
+    }
+    if (settings['level'] case final num level) {
+      _level = level.toInt().clamp(1, 3);
+      await _prefs.setInt('level', _level);
+    }
+    if (settings['scrollHoursEstimate'] case final num hours) {
+      _scrollHours = hours.toInt().clamp(1, 8);
+      await _prefs.setInt('scroll_hours_estimate', _scrollHours!);
+    }
+    _onboarded = true;
+    await _prefs.setBool('onboarded', true);
   }
 
   /// The profile as stored in Firestore (see CloudSync).
@@ -476,6 +514,8 @@ class ProfileStore extends ChangeNotifier {
       'learnedWords': _learned.toList(),
       'learnedCount': _learned.length,
       'checkpoints': _checkpoints.toList(),
+      'phrasesDone': _phrasesDone.toList(),
+      'placement': _placement,
       'learnedToday': learnedToday,
       'learnedTodayKey': _todayKey,
       'streak': streak,
@@ -496,6 +536,13 @@ class ProfileStore extends ChangeNotifier {
     final cloudName = data['name'] as String?;
     var changed = false;
 
+    // Signed in before setting up this phone: the account's own setup.
+    final settings = (data['settings'] as Map?)?.cast<String, dynamic>();
+    if (!_onboarded && settings?['onboarded'] == true) {
+      await _restoreSettings(settings!);
+      changed = true;
+    }
+
     if (_name.isEmpty && cloudName != null && cloudName.isNotEmpty) {
       _name = cloudName;
       await _prefs.setString('name', _name);
@@ -514,6 +561,23 @@ class ProfileStore extends ChangeNotifier {
         _checkpoints.addAll(checkpoints);
         await _prefs.setStringList('learned_words', _learned.toList());
         await _prefs.setStringList('checkpoints', _checkpoints.toList());
+        changed = true;
+      }
+
+      final phrases = strings(progress['phrasesDone']);
+      if (!_phrasesDone.containsAll(phrases)) {
+        _phrasesDone.addAll(phrases);
+        await _prefs.setStringList('phrases_done', _phrasesDone.toList());
+        changed = true;
+      }
+      // A test taken on this phone stands; others come from the account.
+      final placed = {
+        for (final e in ((progress['placement'] as Map?) ?? const {}).entries)
+          if (e.value is num) '${e.key}': (e.value as num).toInt().clamp(0, 3),
+      };
+      if (placed.keys.any((k) => !_placement.containsKey(k))) {
+        _placement = {...placed, ..._placement};
+        await _prefs.setString('placement', jsonEncode(_placement));
         changed = true;
       }
 

@@ -79,6 +79,14 @@ class WordDatabase private constructor(private val context: Context) :
         }
     }
 
+    /** Every word as if never shown, marked or revised: a new learner. */
+    fun clearLearner() {
+        writableDatabase.execSQL(
+            "UPDATE words SET shown = 0, status = 0, last_shown = 0, " +
+                "right_count = 0, wrong_count = 0, needs_review = 0"
+        )
+    }
+
     /** Inserts seed words that are not in the table yet (matched by language and word). */
     private fun seedMissing(db: SQLiteDatabase) {
         val existing = HashSet<String>()

@@ -249,6 +249,12 @@ class MainActivity : FlutterActivity() {
             val prefs = WordPrefs(this)
             when (call.method) {
                 "getState" -> replyLater(result) { state(prefs) }
+                "resetLearner" -> replyLater(result) {
+                    WordDatabase.get(this).clearLearner()
+                    prefs.clearLearner()
+                    WordNotifier.cancelWord(this)
+                    null
+                }
                 "takeLaunchWord" -> {
                     result.success(launchWord)
                     launchWord = null

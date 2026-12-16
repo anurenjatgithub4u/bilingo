@@ -7,21 +7,23 @@ import '../services/referrals.dart';
 import '../services/streak.dart';
 import 'app_theme.dart';
 import 'progress_share.dart';
+import 'auth_screens.dart';
 
 /// Invite friends: the learner's code, friends who joined, Premium earned,
 /// and a place to enter a friend's code.
-Future<void> showInviteSheet(BuildContext context) =>
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (_) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: const _InviteSheet(),
-      ),
-    );
+Future<void> showInviteSheet(BuildContext context) async {
+  if (!await askToSignIn(context, SignInReason.invites)) return;
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (_) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: const _InviteSheet(),
+    ),
+  );
+}
 
 class _InviteSheet extends StatefulWidget {
   const _InviteSheet();

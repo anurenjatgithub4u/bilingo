@@ -12,6 +12,9 @@ import 'app_theme.dart';
 import 'main_shell.dart';
 import 'mascot.dart';
 import 'topics.dart';
+import '../services/auth_service.dart';
+import '../services/cloud_sync.dart';
+import 'auth_screens.dart';
 
 const _pageDuration = Duration(milliseconds: 480);
 const _pageCurve = Curves.easeInOutCubic;
@@ -404,7 +407,55 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     }
     // Last, so an interrupted setup runs onboarding again.
     await store.completeOnboarding();
+    if (mounted) _enterApp();
+  }
+
+  /// Signs in someone who already has an account. With their setup restored
+  /// they go straight in; a new account carries on with the steps here.
+  Future<void> _haveAccount() async {
+    final signedIn = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(returnWhenDone: true),
+      ),
+    );
+    if (signedIn != true || !mounted) return;
+    setState(() => _finishing = true);
+    final loaded = await CloudSync.instance.mergeOnline();
     if (!mounted) return;
+    final store = ProfileStore.instance;
+    if (!store.onboarded) {
+      setState(() => _finishing = false);
+      if (_name.text.isEmpty) {
+        _name.text = store.name.isNotEmpty
+            ? store.name
+            : AuthService.instance.currentUser?.displayName ?? '';
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            loaded
+                ? 'You’re signed in. Let’s set up this phone.'
+                : 'You’re signed in. Your progress will appear once it can '
+                      'be loaded.',
+          ),
+        ),
+      );
+      return;
+    }
+    final languages = store.topics.where(kWordLanguageCodes.contains).toSet();
+    try {
+      // Notifications are asked for by the card on the Levels screen.
+      await _service.update(
+        languages: languages.isEmpty ? {store.language} : languages,
+        unlockExams: languages.isEmpty ? store.topics.toList() : const [],
+      );
+    } catch (_) {
+      // Word notifications can be configured later from Profile.
+    }
+    if (mounted) _enterApp();
+  }
+
+  void _enterApp() {
     Navigator.of(context).pushAndRemoveUntil(
       PageRouteBuilder<void>(
         pageBuilder: (_, _, _) => const MainShell(),
@@ -600,6 +651,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         ),
                       ],
                     ),
+                    if (_page == _welcomeIndex)
+                      TextButton(
+                        onPressed: _finishing || _navigating
+                            ? null
+                            : _haveAccount,
+                        child: const Text('I already have an account'),
+                      ),
                   ],
                 ),
               ),

@@ -71,7 +71,7 @@ class Referrals extends ChangeNotifier {
   /// Premium weeks earned. Needs Firebase; does nothing without it.
   void start() {
     if (Firebase.apps.isEmpty) return;
-    _auth ??= FirebaseAuth.instance.authStateChanges().listen((user) {
+    _auth ??= FirebaseAuth.instance.userChanges().listen((user) {
       _doc?.cancel();
       if (user == null) return;
       final ref = FirebaseFirestore.instance.collection('users').doc(user.uid);
@@ -85,7 +85,7 @@ class Referrals extends ChangeNotifier {
     if (code is String && isInviteCode(code)) {
       _code = code;
       _prefs?.setString(_codeKey, code);
-    } else if (snap.exists && data['wantsInviteCode'] != true) {
+    } else if (snap.exists && !_guest && data['wantsInviteCode'] != true) {
       // Asks the server for a code (see functions/referrals.js).
       snap.reference.set({'wantsInviteCode': true}, SetOptions(merge: true));
     }
@@ -101,8 +101,15 @@ class Referrals extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// This learner's code, waiting briefly for the server on a first visit.
+  /// A guest has no code: it would be lost with the phone.
+  bool get _guest =>
+      Firebase.apps.isEmpty ||
+      (FirebaseAuth.instance.currentUser?.isAnonymous ?? true);
+
+  /// This learner's code, waiting briefly for the server on a first visit;
+  /// null for a guest.
   Future<String?> myCode() async {
+    if (_guest) return null;
     for (var i = 0; i < 10 && _code == null && Firebase.apps.isNotEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 300));
     }

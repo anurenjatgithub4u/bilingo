@@ -7,6 +7,16 @@ class WordPrefs(context: Context) {
     private val prefs = context.applicationContext
         .getSharedPreferences("word_prefs", Context.MODE_PRIVATE)
 
+    /**
+     * Removes what belongs to the learner (words shown, revision, streak,
+     * patrol record) and keeps the phone's settings. See Account in Flutter.
+     */
+    fun clearLearner() {
+        val edit = prefs.edit()
+        for (key in prefs.all.keys) if (key !in PHONE_SETTINGS) edit.remove(key)
+        edit.apply()
+    }
+
     var enabled: Boolean
         get() = prefs.getBoolean("enabled", false)
         set(v) = prefs.edit().putBoolean("enabled", v).apply()
@@ -378,6 +388,15 @@ class WordPrefs(context: Context) {
 
     companion object {
         private const val MAX_ARRESTS = 50
+
+        /** Settings of the phone rather than of whoever learns on it. */
+        private val PHONE_SETTINGS = setOf(
+            "enabled", "on_screen_on", "on_unlock", "languages", "tracked_apps",
+            "limit_minutes", "unlock_every", "daily_word_cap", "quiet_hours",
+            "snooze_until", "evening_summary", "blocked_apps", "meanings_ml",
+            "unlock_exams", "psc_malayalam", "mascot",
+            "last_usage_nudge_at", "daily_alert_date", "daily_alert_level", "summary_date",
+        )
         private const val MAX_TODAY_WORDS = 60
         const val QUIET_START = 22
         const val QUIET_END = 7

@@ -6,6 +6,11 @@ import '../services/auth_service.dart';
 import 'app_theme.dart';
 import 'main_shell.dart';
 import 'mascot.dart';
+import '../services/cloud_sync.dart';
+import '../services/rating_service.dart';
+import '../services/streak.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _errorRed = Color(0xFFE5484D);
 
@@ -244,9 +249,16 @@ mixin _AuthActions<T extends StatefulWidget> on State<T> {
 
 /// Log in / Sign up in one card with tabs, plus Google sign-in.
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.startOnSignUp = false});
+  const LoginScreen({
+    super.key,
+    this.startOnSignUp = false,
+    this.returnWhenDone = false,
+  });
 
   final bool startOnSignUp;
+
+  /// Pops with true once signed in, instead of opening the app afresh.
+  final bool returnWhenDone;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -298,13 +310,16 @@ class _LoginScreenState extends State<LoginScreen>
             )
           : AuthService.instance.signIn(_email.text, _password.text),
     );
-    if (ok && mounted) enterApp(context);
+    if (ok) _done();
   }
 
   Future<void> _google() async {
-    if (await run(AuthService.instance.signInWithGoogle) && mounted) {
-      enterApp(context);
-    }
+    if (await run(AuthService.instance.signInWithGoogle)) _done();
+  }
+
+  void _done() {
+    if (!mounted) return;
+    widget.returnWhenDone ? Navigator.pop(context, true) : enterApp(context);
   }
 
   Widget _emailField() => _Labeled(
@@ -416,6 +431,24 @@ class _LoginScreenState extends State<LoginScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const SizedBox(height: 12),
+            // First: one tap, and no password to forget.
+            GoogleButton(onPressed: busy ? null : _google),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                const Expanded(child: Divider()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  child: Text(
+                    'or use your email',
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+                const Expanded(child: Divider()),
+              ],
+            ),
+            const SizedBox(height: 4),
             TabBar(
               controller: _tabs,
               dividerColor: Colors.transparent,
@@ -454,53 +487,6 @@ class _LoginScreenState extends State<LoginScreen>
             ),
             const SizedBox(height: 8),
             submitButton(_signUp ? 'Create account' : 'Continue', _submit),
-            const SizedBox(height: 22),
-            Row(
-              children: [
-                const Expanded(child: Divider()),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  child: Text(
-                    'Or',
-                    style: TextStyle(color: scheme.onSurfaceVariant),
-                  ),
-                ),
-                const Expanded(child: Divider()),
-              ],
-            ),
-            const SizedBox(height: 22),
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                foregroundColor: scheme.onSurface,
-                side: BorderSide(
-                  color: theme.brightness == Brightness.dark
-                      ? const Color(0x33FFFFFF)
-                      : const Color(0xFFE3E8F0),
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              onPressed: busy ? null : _google,
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _GoogleLogo(size: 20),
-                  SizedBox(width: 12),
-                  Flexible(
-                    child: Text(
-                      'Continue with Google',
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -682,6 +668,209 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Back to log in'),
             ),
+    );
+  }
+}
+
+/// "Continue with Google", as Google's sign-in guidelines draw it.
+class GoogleButton extends StatelessWidget {
+  const GoogleButton({super.key, required this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        foregroundColor: theme.colorScheme.onSurface,
+        side: BorderSide(
+          color: theme.brightness == Brightness.dark
+              ? const Color(0x33FFFFFF)
+              : const Color(0xFFE3E8F0),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+      ),
+      onPressed: onPressed,
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _GoogleLogo(size: 20),
+          SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              'Continue with Google',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Why the learner is being asked to sign in.
+enum SignInReason {
+  progress(
+    'Save your progress',
+    'Sign in so your words and streak are safe if you change or lose your '
+        'phone.',
+  ),
+  leagues(
+    'Sign in to join leagues',
+    'Your league and weekly XP belong to your account, so you keep your place '
+        'on any phone.',
+  ),
+  friends(
+    'Sign in to add friends',
+    'Friends are linked to your account, so you never lose them.',
+  ),
+  invites(
+    'Sign in to invite friends',
+    'Your invite code and the Premium days you earn belong to your account.',
+  ),
+  premium(
+    'Keep your progress safe too',
+    'Premium is active through Google Play. Sign in so your words and streak '
+        'come with you to a new phone.',
+  );
+
+  const SignInReason(this.title, this.text);
+
+  final String title;
+  final String text;
+}
+
+/// Whether the learner is still a guest. False where there is no Firebase
+/// (tests), so nothing asks them to sign in there.
+@visibleForTesting
+bool Function() learnerIsGuest = () => CloudSync.instance.isGuest;
+
+/// Asks a guest to sign in because of [reason]; they can always say no.
+/// True when they are signed in, straight away for those who already are.
+Future<bool> askToSignIn(
+  BuildContext context,
+  SignInReason reason, {
+  String? title,
+}) async {
+  if (!learnerIsGuest()) return true;
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (_) => _SignInSheet(reason: reason, title: title),
+  );
+  return !learnerIsGuest();
+}
+
+/// Streak days at which a guest is asked to save their progress: the first
+/// day, then twice more if they said no.
+const kSaveMilestones = [1, 3, 7];
+
+/// The milestone to ask at with a [streak], given the last one [asked] at;
+/// null when it isn't time.
+@visibleForTesting
+int? saveMilestoneDue(int streak, int asked) {
+  final reached = kSaveMilestones.where((m) => m <= streak);
+  if (reached.isEmpty || reached.last <= asked) return null;
+  return reached.last;
+}
+
+/// After a finished lesson: asks a guest to save their progress, on the
+/// first day already. Waits for another lesson when a rating was just asked
+/// for, so two questions never follow each other.
+Future<void> askToSaveProgress(BuildContext context) async {
+  if (!learnerIsGuest() || RatingService.instance.askedThisSession) return;
+  const key = 'save_prompt_asked';
+  final streak = currentStreak();
+  final prefs = await SharedPreferences.getInstance();
+  final due = saveMilestoneDue(streak, prefs.getInt(key) ?? 0);
+  if (due == null || !context.mounted) return;
+  await prefs.setInt(key, due);
+  if (!context.mounted) return;
+  await askToSignIn(
+    context,
+    SignInReason.progress,
+    title: streak == 1
+        ? 'Day 1 done! Save your progress'
+        : 'Save your $streak-day streak',
+  );
+}
+
+class _SignInSheet extends StatefulWidget {
+  const _SignInSheet({required this.reason, this.title});
+
+  final SignInReason reason;
+  final String? title;
+
+  @override
+  State<_SignInSheet> createState() => _SignInSheetState();
+}
+
+class _SignInSheetState extends State<_SignInSheet>
+    with _AuthActions<_SignInSheet> {
+  Future<void> _google() async {
+    if (await run(AuthService.instance.signInWithGoogle) && mounted) {
+      Navigator.pop(context);
+    }
+  }
+
+  Future<void> _email() async {
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            const LoginScreen(startOnSignUp: true, returnWhenDone: true),
+      ),
+    );
+    if (done == true && mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Center(child: Mascot(size: 96, still: true)),
+            const SizedBox(height: 10),
+            Text(
+              widget.title ?? widget.reason.title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              widget.reason.text,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 22),
+            GoogleButton(onPressed: busy ? null : _google),
+            const SizedBox(height: 10),
+            submitButton('Use my email', _email),
+            if (error != null) ...[
+              const SizedBox(height: 10),
+              Center(child: errorText()),
+            ],
+            const SizedBox(height: 6),
+            TextButton(
+              onPressed: busy ? null : () => Navigator.pop(context),
+              child: const Text('Not now'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import '../services/referrals.dart';
 import '../services/social_store.dart';
 import 'app_theme.dart';
 import 'invite_ui.dart';
+import 'auth_screens.dart';
 
 const _tierColors = [
   Color(0xFFCD7F32), // Bronze
@@ -105,6 +106,11 @@ class _JoinLeagueState extends State<_JoinLeague> {
     super.dispose();
   }
 
+  Future<void> _join() async {
+    if (!await askToSignIn(context, SignInReason.leagues) || !mounted) return;
+    await SocialStore.instance.setOptIn(true, name: _name.text);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -150,8 +156,7 @@ class _JoinLeagueState extends State<_JoinLeague> {
             foregroundColor: Colors.white,
             minimumSize: const Size.fromHeight(52),
           ),
-          onPressed: () =>
-              SocialStore.instance.setOptIn(true, name: _name.text),
+          onPressed: _join,
           child: const Text('Join leagues'),
         ),
       ],
@@ -385,6 +390,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
   }
 
   Future<void> _add() async {
+    if (!await askToSignIn(context, SignInReason.friends) || !mounted) return;
     final result = await SocialStore.instance.addFriend(_field.text);
     if (!mounted) return;
     setState(() {

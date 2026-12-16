@@ -463,6 +463,10 @@ class WordService {
     'habitHour': habitHour,
   });
 
+  /// Forgets the learner on this phone: which words were shown, known or
+  /// missed, today's revision and the streak. Phone settings stay.
+  Future<void> resetLearner() => _channel.invokeMethod<void>('resetLearner');
+
   /// The revision is finished: stops its reminders and quizzes.
   Future<void> revisionDone() => _channel.invokeMethod<void>('revisionDone');
 
