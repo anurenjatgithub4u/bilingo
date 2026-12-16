@@ -1,0 +1,117 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2F80FF; font-family: "Nunito Local", sans-serif; }
+    .ap-shot { position: absolute; inset: 0; }
+    .ap-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="app" data-width="1080" data-height="1920">
+    <!-- A: the Life Clock -->
+    <div id="ap-life" class="clip ap-shot" data-start="0" data-duration="2.45" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="ap-bg" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#5CA0FF" /><stop offset="1" stop-color="#1F5FD0" /></radialGradient>
+          <clipPath id="ap-scr"><rect x="180" y="300" width="720" height="1200" rx="62" /></clipPath>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#ap-bg)" />
+        <g id="ap-intro">
+          <image href="assets/img/icon.png" x="390" y="620" width="300" height="300" />
+          <text x="540" y="1060" text-anchor="middle" font-size="120" font-weight="900" fill="#FFFFFF" letter-spacing="-2">BiLingo</text>
+        </g>
+        <g transform="translate(75.6 9.2) scale(0.86)"><g id="ap-ph">
+          <rect x="160" y="280" width="760" height="1240" rx="82" fill="#16131F" />
+          <g clip-path="url(#ap-scr)">
+            <rect x="180" y="300" width="720" height="1200" fill="#D9E9FF" />
+            <g id="ap-zoom"><image href="assets/img/life_top.png" x="180" y="330" width="720" height="1058" /></g>
+          </g>
+        </g></g>
+        <rect id="ap-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: the apps that steal the years get locked -->
+    <div id="ap-lock" class="clip ap-shot" data-start="2.45" data-duration="2.33" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="ap-home" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A6E" /><stop offset="1" stop-color="#E0565B" /></linearGradient>
+          <clipPath id="ap-scr2"><rect x="180" y="300" width="720" height="1200" rx="62" /></clipPath>
+        </defs>
+        <rect width="1080" height="1920" fill="#1F5FD0" />
+        <g transform="translate(75.6 9.2) scale(0.86)"><g id="ap-ph2">
+          <rect x="160" y="280" width="760" height="1240" rx="82" fill="#16131F" />
+          <g clip-path="url(#ap-scr2)">
+            <rect x="180" y="300" width="720" height="1200" fill="url(#ap-home)" />
+            <g id="ap-icons" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle"></g>
+            <!-- the real App Blocked screen -->
+            <g id="ap-block">
+              <rect x="180" y="300" width="720" height="1200" fill="#F7F9FC" />
+              <rect x="230" y="560" width="620" height="700" rx="40" fill="#FFFFFF" />
+              <g transform="translate(540 660)">
+                <rect x="-46" y="-10" width="92" height="76" rx="14" fill="#2F80FF" />
+                <path d="M-28,-10 L-28,-34 C-28,-74 28,-74 28,-34 L28,-10" fill="none" stroke="#2F80FF" stroke-width="14" />
+              </g>
+              <text x="540" y="830" text-anchor="middle" font-size="58" font-weight="900" fill="#1E2028">App Blocked</text>
+              <text x="540" y="900" text-anchor="middle" font-size="30" font-weight="800" fill="#5A5D6B">Reels is currently blocked</text>
+              <text x="540" y="942" text-anchor="middle" font-size="30" font-weight="800" fill="#5A5D6B">to help you stay focused (45m).</text>
+              <rect x="270" y="1010" width="540" height="96" rx="48" fill="#2F80FF" />
+              <path d="M330,1030 L306,1066 L324,1066 L316,1090 L344,1050 L326,1050 Z" fill="#FFE066" />
+              <text x="574" y="1070" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">Take a Quick Learning Break</text>
+              <rect x="270" y="1126" width="540" height="84" rx="42" fill="#F1F3F8" />
+              <text x="540" y="1180" text-anchor="middle" font-size="30" font-weight="800" fill="#5A5D6B">Back to Home Screen</text>
+            </g>
+          </g>
+        </g></g>
+        <rect id="ap-flash2" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const tl = gsap.timeline({ paused: true });
+
+      // A
+      tl.fromTo("#ap-intro", { scale: 0.3, opacity: 0, svgOrigin: "540 800" }, { scale: 1, opacity: 1, svgOrigin: "540 800", duration: 0.3, ease: "back.out(2.5)" }, 0);
+      tl.to("#ap-intro", { scale: 0.6, opacity: 0, svgOrigin: "540 800", duration: 0.2, ease: "power2.in" }, 0.45);
+      gsap.set("#ap-ph", { svgOrigin: "540 900" });
+      gsap.set("#ap-zoom", { svgOrigin: "430 410" });
+      tl.fromTo("#ap-ph", { y: 1500, rotation: 12, scale: 1 }, { y: 0, rotation: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 0.5);
+      tl.fromTo("#ap-zoom", { scale: 1 }, { scale: 1.9, duration: 0.35, ease: "expo.out" }, 1.0);
+      FX.flash(tl, "#ap-flash", 1.0, 0.45, 0.15);
+      tl.to("#ap-zoom", { scale: 1, duration: 0.45, ease: "power3.inOut" }, 1.75);
+      tl.to("#ap-ph", { scale: 1.04, duration: 1.9, ease: "none" }, 0.95);
+
+      // B: an app grid; four of the hungriest get padlocked
+      const icons = document.getElementById("ap-icons");
+      const apps = [["Reels", "#E1306C"], ["Shorts", "#FF3B30"], ["Feed", "#4C6EF5"], ["Chat", "#25D366"], ["Games", "#9B5CFF"], ["Clips", "#16131F"], ["News", "#FF9500"], ["Music", "#1DB954"], ["Photos", "#FFB020"], ["Maps", "#34A0A4"], ["Mail", "#5AC8FA"], ["Notes", "#FFD60A"]];
+      const lockAt = { 0: 2.89, 1: 3.06, 2: 3.33, 5: 3.52 };
+      const locks = [];
+      apps.forEach(([name, col], i) => {
+        const cx = 290 + (i % 3) * 250, cy = 470 + Math.floor(i / 3) * 250;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("id", "ap-i" + i);
+        g.innerHTML = `<rect x="${cx - 80}" y="${cy - 80}" width="160" height="160" rx="40" fill="${col}"/><circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="#FFFFFF" stroke-width="12"/><text x="${cx}" y="${cy + 125}">${name}</text>`;
+        icons.appendChild(g);
+        if (lockAt[i] != null) {
+          const l = document.createElementNS(NS, "g");
+          l.setAttribute("id", "ap-l" + i);
+          l.innerHTML = `<rect x="${cx - 80}" y="${cy - 80}" width="160" height="160" rx="40" fill="#16131F" opacity="0.72"/><rect x="${cx - 36}" y="${cy - 6}" width="72" height="58" rx="12" fill="#FFFFFF"/><path d="M${cx - 22},${cy - 6} L${cx - 22},${cy - 24} C${cx - 22},${cy - 56} ${cx + 22},${cy - 56} ${cx + 22},${cy - 24} L${cx + 22},${cy - 6}" fill="none" stroke="#FFFFFF" stroke-width="11"/>`;
+          l.setAttribute("opacity", 0);
+          icons.appendChild(l);
+          locks.push([l, lockAt[i], cx, cy]);
+        }
+      });
+      gsap.set("#ap-ph2", { svgOrigin: "540 900" });
+      tl.fromTo("#ap-ph2", { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 2.45);
+      FX.flash(tl, "#ap-flash2", 2.45, 0.5, 0.12);
+      locks.forEach(([l, at, cx, cy], k) => {
+        tl.fromTo(l, { opacity: 0, scale: 2, svgOrigin: `${cx} ${cy}` }, { opacity: 1, scale: 1, svgOrigin: `${cx} ${cy}`, duration: 0.14, ease: "power4.in" }, at - 0.14);
+        FX.shake(tl, "#ap-ph2", at, 0.16, 12, 20 + k);
+      });
+      tl.fromTo("#ap-block", { y: 1250 }, { y: 0, duration: 0.4, ease: "expo.out" }, 3.8);
+      tl.set({}, {}, 4.78);
+      window.__timelines["app"] = tl;
+    })();
+  </script>
+</template>

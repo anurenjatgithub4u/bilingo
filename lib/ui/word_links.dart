@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../services/word_service.dart';
+import 'exam_question_sheet.dart';
 import 'patrol.dart';
+import 'revision_screen.dart';
 import 'word_detail_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -24,7 +26,35 @@ class WordLinks {
   void init() {
     _service.onOpenWord(_open);
     _service.onOpenArrest((_, _) => _openArrest());
+    _service.onOpenRevision(_openRevision);
+    _service.onOpenExamQuestion(_openExam);
   }
+
+  Map<String, String>? _pendingExam;
+
+  void _openExam(Map<String, String> q) {
+    final nav = navigatorKey.currentState;
+    if (_shellReady && nav != null) {
+      showExamQuestion(nav.overlay!.context, q);
+    } else {
+      _pendingExam = q;
+    }
+  }
+
+  bool _pendingRevision = false;
+
+  void _openRevision() {
+    final nav = navigatorKey.currentState;
+    if (_shellReady && nav != null) {
+      _pushRevision(nav);
+    } else {
+      _pendingRevision = true;
+    }
+  }
+
+  void _pushRevision(NavigatorState nav) => nav.push(
+    MaterialPageRoute<void>(builder: (_) => const RevisionScreen()),
+  );
 
   /// Called by the home shell once it is on screen.
   Future<void> shellReady() async {
@@ -42,10 +72,29 @@ class WordLinks {
     } catch (_) {
       // No native side.
     }
+    try {
+      if (await _service.takeLaunchRevision()) _pendingRevision = true;
+    } catch (_) {
+      // No native side.
+    }
+    try {
+      _pendingExam ??= await _service.takeLaunchExam();
+    } catch (_) {
+      // No native side.
+    }
+    final exam = _pendingExam;
+    _pendingExam = null;
+    final examNav = navigatorKey.currentState;
+    if (exam != null && examNav != null) {
+      showExamQuestion(examNav.overlay!.context, exam);
+    }
+    final revision = _pendingRevision;
+    _pendingRevision = false;
     final arrest = _pendingArrest;
     _pendingArrest = false;
     final nav = navigatorKey.currentState;
     // Opening the app is also when Scroll Patrol catches up.
+    if (nav != null && revision) _pushRevision(nav);
     if (nav != null) await Patrol.instance.check(nav, fromNotification: arrest);
   }
 

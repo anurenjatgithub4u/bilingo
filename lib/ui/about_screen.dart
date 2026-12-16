@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_info.dart';
+import '../services/ad_service.dart';
 import '../services/rating_service.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
@@ -20,10 +21,25 @@ class AboutScreen extends StatefulWidget {
 class _AboutScreenState extends State<AboutScreen> {
   String? _version;
 
+  /// The learner must be able to change their ad consent (EU, UK and some
+  /// US states).
+  bool _privacyChoices = false;
+
   @override
   void initState() {
     super.initState();
     _loadVersion();
+    AdService.instance.privacyChoicesRequired().then((required) {
+      if (mounted && required) setState(() => _privacyChoices = true);
+    });
+  }
+
+  Future<void> _showPrivacyChoices() async {
+    final shown = await AdService.instance.showPrivacyChoices();
+    if (shown || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Couldn’t open that. Please try again.')),
+    );
   }
 
   Future<void> _loadVersion() async {
@@ -124,7 +140,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 children: [
                   _Feature(
                     icon: Icons.lock_open_rounded,
-                    color: Color(0xFF2EB67D),
+                    color: Color(0xFF2F80FF),
                     title: 'A word every unlock',
                     text:
                         'English or German, with its meaning, right on your '
@@ -135,8 +151,8 @@ class _AboutScreenState extends State<AboutScreen> {
                     color: kBrandBlue,
                     title: 'Learning reels',
                     text:
-                        'Swipe through quizzes, puzzles and read-aloud for '
-                        'languages, maths and coding, at your level.',
+                        'Swipe through English and German words, quizzes, '
+                        'spelling and read-aloud, at your level.',
                   ),
                   _Feature(
                     icon: Icons.local_police_rounded,
@@ -148,7 +164,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   ),
                   _Feature(
                     icon: Icons.hourglass_bottom_rounded,
-                    color: Color(0xFF8E5CF7),
+                    color: Color(0xFFE23A5C),
                     title: 'Your Time',
                     text:
                         'See where your screen time goes and how much you '
@@ -174,7 +190,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   ),
                   _Feature(
                     icon: Icons.phone_android_rounded,
-                    color: Color(0xFF2EB67D),
+                    color: Color(0xFF2F80FF),
                     title: 'Screen time',
                     text:
                         'Read with Android’s usage access and worked out on '
@@ -196,6 +212,20 @@ class _AboutScreenState extends State<AboutScreen> {
                     text:
                         'Shown by Google AdMob, which may use your device’s '
                         'advertising ID.',
+                  ),
+                  _Feature(
+                    icon: Icons.menu_book_rounded,
+                    color: Color(0xFF2F80FF),
+                    title: 'Word data',
+                    text:
+                        'Word meanings and pronunciations from Wiktionary '
+                        '(via kaikki.org, CC BY-SA 4.0), English meanings from '
+                        'Princeton WordNet 3.0, and word frequencies from '
+                        'wordfreq (CC BY-SA 4.0). Shared under the same licences. '
+                        'Malayalam meanings of English words and the Malayalam '
+                        'Kerala PSC questions were written with AI help and may '
+                        'have mistakes. Exam questions are for practice and are '
+                        'not official papers.',
                     last: true,
                   ),
                 ],
@@ -211,7 +241,7 @@ class _AboutScreenState extends State<AboutScreen> {
                     color: const Color(0xFFFFB627),
                     title: 'Rate $kAppName',
                     onTap: () {
-                      RatingService.instance.markRated();
+                      RatingService.instance.storeOpened();
                       _open(kPlayStoreAppUrl, fallback: kPlayStoreUrl);
                     },
                   ),
@@ -224,14 +254,21 @@ class _AboutScreenState extends State<AboutScreen> {
                   if (kPrivacyPolicyUrl.isNotEmpty)
                     _Action(
                       icon: Icons.privacy_tip_rounded,
-                      color: const Color(0xFF2EB67D),
+                      color: const Color(0xFF2F80FF),
                       title: 'Privacy policy',
                       onTap: () => _open(kPrivacyPolicyUrl),
+                    ),
+                  if (_privacyChoices)
+                    _Action(
+                      icon: Icons.tune_rounded,
+                      color: const Color(0xFF2EC4B6),
+                      title: 'Ad privacy choices',
+                      onTap: _showPrivacyChoices,
                     ),
                   if (kSupportEmail.isNotEmpty)
                     _Action(
                       icon: Icons.mail_rounded,
-                      color: const Color(0xFF8E5CF7),
+                      color: const Color(0xFFE23A5C),
                       title: 'Send feedback',
                       onTap: () => _open(
                         'mailto:$kSupportEmail?subject=$kAppName%20feedback',

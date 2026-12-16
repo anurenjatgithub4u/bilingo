@@ -3,19 +3,32 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/app_block_store.dart';
 import '../services/arrest_store.dart';
 import '../services/profile_store.dart';
-import '../services/progress_store.dart';
+import '../services/usage_summary.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
+import 'arrest_screen.dart';
+import 'bold_style.dart';
 import 'mascot.dart';
 
+export 'arrest_screen.dart' show ArrestScreen;
+
 const _siren = Color(0xFFFF3B5C);
-const _sirenBlue = Color(0xFF2F80FF);
-const _night = Color(0xFF0B1020);
 const _paper = Color(0xFFF4E4C1);
 const _ink = Color(0xFF4A2F17);
-const _gold = Color(0xFFF6CB4A);
+
+/// The kind of block a guilty verdict sets, so a release can lift it.
+const kArrestBlock = 'arrest';
+
+/// Unblocks what a guilty verdict locked; other blocks stay.
+Future<void> liftArrestLocks() async {
+  final store = AppBlockStore.instance;
+  for (final b in [...store.blockedApps]) {
+    if (b.blockType == kArrestBlock) await store.unblockApp(b.packageName);
+  }
+}
 
 /// Asks the home shell to show a tab (0 is the feed).
 final shellTabRequest = ValueNotifier<int?>(null);
@@ -30,18 +43,17 @@ class Patrol {
   final _service = const WordService();
   bool _busy = false;
 
-  bool get _police => ProfileStore.instance.mascot == MascotStyle.police;
-
   /// Brings in arrests made in the background.
   Future<void> collect() async {
     final store = ArrestStore.instance;
     await store.ensureLoaded();
     try {
-      for (final (at, app, minutes) in await _service.takeArrests()) {
+      for (final (at, app, minutes, package) in await _service.takeArrests()) {
         store.book(
           offence: Offence.scrolling,
           at: at,
           app: app,
+          package: package,
           minutes: minutes,
         );
       }
@@ -74,411 +86,23 @@ class Patrol {
         );
         return;
       }
-      await ProgressStore.instance.ensureLoaded();
-      final goal = ProfileStore.instance.dailyGoal;
-      final answered = ProgressStore.instance.answeredToday;
-      if (_police &&
-          navigator.mounted &&
-          store.shouldShowWanted(answered: answered, goal: goal)) {
-        store.markWantedShown();
-        await showDialog<void>(
-          context: navigator.context,
-          builder: (_) => WantedPoster(answered: answered, goal: goal),
-        );
-      }
     } finally {
       _busy = false;
     }
   }
 }
 
-/// "Busted!": what the learner was caught doing and the bail to pay.
-class ArrestScreen extends StatefulWidget {
-  const ArrestScreen({super.key, required this.arrest});
-
-  final Arrest arrest;
-
-  @override
-  State<ArrestScreen> createState() => _ArrestScreenState();
-}
-
-class _ArrestScreenState extends State<ArrestScreen>
-    with TickerProviderStateMixin {
-  late final _lights = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  );
-  late final _stamp = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 500),
-  );
-
-  /// The cell bars: 0 up and open, 1 down and locked.
-  late final _bars = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 650),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    HapticFeedback.heavyImpact();
-    ArrestStore.instance.addListener(_onStore);
-    if (ArrestStore.instance.serving) {
-      _bars.forward().whenComplete(() {
-        if (mounted && _bars.value == 1) HapticFeedback.mediumImpact();
-      });
-    }
-    Future.delayed(const Duration(milliseconds: 650), () {
-      if (mounted) _stamp.forward();
-    });
-  }
-
-  /// Bail paid while the screen is open: the bars lift.
-  void _onStore() {
-    if (!ArrestStore.instance.serving && _bars.value > 0) _bars.reverse();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Flashing lights only when the phone allows animation.
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _lights.value = 0.5;
-    } else if (!_lights.isAnimating) {
-      _lights.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    ArrestStore.instance.removeListener(_onStore);
-    _lights.dispose();
-    _stamp.dispose();
-    _bars.dispose();
-    super.dispose();
-  }
-
-  void _payBail() {
-    Navigator.of(context).pop();
-    shellTabRequest.value = 0;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final a = widget.arrest;
-    final unit = a.minutes == 1 ? 'minute' : 'minutes';
-    final charge = a.offence == Offence.scrolling
-        ? 'Kept scrolling ${a.app} after a warning: ${a.minutes} $unit'
-        : 'Skipping study: daily goal not met';
-    final name = ProfileStore.instance.name.trim();
-    return Theme(
-      data: buildTheme(Brightness.dark),
-      child: Scaffold(
-        backgroundColor: _night,
-        body: Stack(
-          children: [
-            // Police lights washing in from the top corners.
-            Positioned.fill(
-              child: AnimatedBuilder(
-                animation: _lights,
-                builder: (context, _) =>
-                    CustomPaint(painter: _LightsPainter(_lights.value)),
-              ),
-            ),
-            SafeArea(
-              child: ListenableBuilder(
-                listenable: ArrestStore.instance,
-                builder: (context, _) => ListView(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                  children: [
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: IconButton(
-                        tooltip: 'Close',
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close_rounded),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 260,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              _Cell(bars: _bars, name: name),
-                              Mascot(
-                                size: 150,
-                                mood: ArrestStore.instance.serving
-                                    ? GhostMood.thinking
-                                    : GhostMood.happy,
-                                style: MascotStyle.police,
-                              ),
-                            ],
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            child: ScaleTransition(
-                              scale: CurvedAnimation(
-                                parent: _stamp,
-                                curve: Curves.elasticOut,
-                              ),
-                              child: _Stamp(
-                                ArrestStore.instance.serving
-                                    ? 'BUSTED!'
-                                    : 'RELEASED',
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      ArrestStore.instance.serving
-                          ? 'You’re under arrest!'
-                          : 'You’re free to go!',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w900),
-                    ),
-                    const SizedBox(height: 16),
-                    _InfoCard(
-                      icon: Icons.gavel_rounded,
-                      color: _siren,
-                      title: 'Charge',
-                      body: charge,
-                    ),
-                    const SizedBox(height: 12),
-                    _BailCard(store: ArrestStore.instance),
-                    const SizedBox(height: 24),
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: _gold,
-                        foregroundColor: Colors.black87,
-                        minimumSize: const Size.fromHeight(54),
-                      ),
-                      onPressed: _payBail,
-                      icon: const Icon(Icons.lock_open_rounded),
-                      label: const Text(
-                        'Pay bail now',
-                        style: TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Later'),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'No XP or streak is ever taken away. Paying bail only '
-                      'earns you more.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: Colors.white60),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.body,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-    ),
-    child: Row(
-      children: [
-        Icon(icon, color: color, size: 28),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title.toUpperCase(),
-                style: TextStyle(
-                  color: color,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                  letterSpacing: 1,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                body,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// The bail as a row of locks that open as reels are answered.
-class _BailCard extends StatelessWidget {
-  const _BailCard({required this.store});
-
-  final ArrestStore store;
-
-  @override
-  Widget build(BuildContext context) {
-    final total = math.max(store.bailTotal, 1);
-    final paid = store.serving ? total - store.bailLeft : total;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.account_balance_rounded, color: _gold),
-              const SizedBox(width: 10),
-              const Text(
-                'BAIL',
-                style: TextStyle(
-                  color: _gold,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                  letterSpacing: 1,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '+${store.serving ? store.bailReward : ArrestStore.bailXp} XP',
-                style: const TextStyle(
-                  color: Color(0xFFB7F34D),
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            store.serving
-                ? 'Answer ${store.bailLeft} more '
-                      '${store.bailLeft == 1 ? 'reel' : 'reels'} to walk free'
-                : 'Paid. You’re free to go!',
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (var i = 0; i < total; i++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: Icon(
-                    i < paid ? Icons.lock_open_rounded : Icons.lock_rounded,
-                    color: i < paid ? const Color(0xFFB7F34D) : Colors.white38,
-                    size: 28,
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stamp extends StatelessWidget {
-  const _Stamp(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Transform.rotate(
-    angle: -0.14,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      decoration: BoxDecoration(
-        border: Border.all(color: _siren, width: 4),
-        borderRadius: BorderRadius.circular(10),
-        color: _night.withValues(alpha: 0.6),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: _siren,
-          fontSize: 34,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 3,
-        ),
-      ),
-    ),
-  );
-}
-
-/// Red and blue glows that trade places, like a patrol car's lights.
-class _LightsPainter extends CustomPainter {
-  _LightsPainter(this.t);
-
-  final double t;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    void glow(Offset c, Color color, double a) {
-      final r = size.width * 0.9;
-      canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              color.withValues(alpha: a),
-              color.withValues(alpha: 0),
-            ],
-          ).createShader(Rect.fromCircle(center: c, radius: r)),
-      );
-    }
-
-    glow(Offset(0, 0), _siren, 0.12 + 0.33 * t);
-    glow(Offset(size.width, 0), _sirenBlue, 0.12 + 0.33 * (1 - t));
-  }
-
-  @override
-  bool shouldRepaint(_LightsPainter old) => old.t != t;
-}
-
 /// A jail cell: the learner, in prison stripes, behind bars that drop in
 /// as [bars] goes to 1 and lift as it goes back.
-class _Cell extends StatelessWidget {
-  const _Cell({required this.bars, required this.name});
+class PrisonerCell extends StatelessWidget {
+  const PrisonerCell({
+    super.key,
+    required this.bars,
+    required this.name,
+    this.scale = 1,
+  });
+
+  final double scale;
 
   final Animation<double> bars;
   final String name;
@@ -489,80 +113,89 @@ class _Cell extends StatelessWidget {
     return Semantics(
       label: 'You, behind bars',
       excludeSemantics: true,
-      child: Container(
-        width: 160,
-        height: 200,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: const Color(0xFF1B2233),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFF3A4458), width: 3),
-        ),
-        child: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            // Bricks on the back wall.
-            const Positioned.fill(child: CustomPaint(painter: _BrickPainter())),
-            // The prisoner: a striped shirt and a worried face.
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 74,
-                  height: 74,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFD3B6),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        initial,
-                        style: const TextStyle(
-                          color: Color(0xFF5A3A28),
-                          fontWeight: FontWeight.w900,
-                          fontSize: 26,
-                          height: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        '•  •',
-                        style: TextStyle(
-                          color: Color(0xFF2A1A12),
-                          fontSize: 14,
-                          height: 1,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const SizedBox(
-                  width: 110,
-                  height: 62,
-                  child: CustomPaint(painter: _StripesPainter()),
-                ),
-              ],
-            ),
-            // The bars, dropping from the top.
-            Positioned.fill(
-              child: AnimatedBuilder(
-                animation: bars,
-                builder: (context, _) => CustomPaint(
-                  painter: _BarsPainter(
-                    Curves.bounceOut.transform(bars.value.clamp(0.0, 1.0)),
-                  ),
-                ),
-              ),
-            ),
-          ],
+      child: SizedBox(
+        width: 160 * scale,
+        height: 200 * scale,
+        child: FittedBox(
+          // A picture, so its letters keep to their size.
+          child: MediaQuery.withNoTextScaling(child: _cell(initial)),
         ),
       ),
     );
   }
+
+  Widget _cell(String initial) => Container(
+    width: 160,
+    height: 200,
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: const Color(0xFF1B2233),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: const Color(0xFF3A4458), width: 3),
+    ),
+    child: Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        // Bricks on the back wall.
+        const Positioned.fill(child: CustomPaint(painter: _BrickPainter())),
+        // The prisoner: a striped shirt and a worried face.
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 74,
+              height: 74,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFD3B6),
+                shape: BoxShape.circle,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    initial,
+                    style: const TextStyle(
+                      color: Color(0xFF5A3A28),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 26,
+                      height: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '•  •',
+                    style: TextStyle(
+                      color: Color(0xFF2A1A12),
+                      fontSize: 14,
+                      height: 1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            const SizedBox(
+              width: 110,
+              height: 62,
+              child: CustomPaint(painter: _StripesPainter()),
+            ),
+          ],
+        ),
+        // The bars, dropping from the top.
+        Positioned.fill(
+          child: AnimatedBuilder(
+            animation: bars,
+            builder: (context, _) => CustomPaint(
+              painter: _BarsPainter(
+                Curves.bounceOut.transform(bars.value.clamp(0.0, 1.0)),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _BrickPainter extends CustomPainter {
@@ -819,7 +452,7 @@ class BailBanner extends StatelessWidget {
                   child: Icon(
                     i < paid ? Icons.lock_open_rounded : Icons.lock_rounded,
                     size: 16,
-                    color: i < paid ? const Color(0xFF2EB67D) : _siren,
+                    color: i < paid ? const Color(0xFF2F80FF) : _siren,
                   ),
                 ),
             ],
@@ -833,6 +466,7 @@ class BailBanner extends StatelessWidget {
 /// Bail paid: the officer lets the learner go, with their XP.
 Future<void> showReleased(BuildContext context, int xp) {
   HapticFeedback.mediumImpact();
+  liftArrestLocks();
   return showDialog<void>(
     context: context,
     builder: (context) {
@@ -853,7 +487,7 @@ Future<void> showReleased(BuildContext context, int xp) {
                 'Released!',
                 style: theme.textTheme.displaySmall?.copyWith(
                   fontWeight: FontWeight.w900,
-                  color: const Color(0xFF2EB67D),
+                  color: const Color(0xFF2F80FF),
                 ),
               ),
               const SizedBox(height: 4),
@@ -975,7 +609,7 @@ class CaseFileCard extends StatelessWidget {
                         a.bailPaid ? 'Bail paid' : 'Pending',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: a.bailPaid ? const Color(0xFF2EB67D) : _siren,
+                          color: a.bailPaid ? const Color(0xFF2F80FF) : _siren,
                         ),
                       ),
                     ],
@@ -989,7 +623,7 @@ class CaseFileCard extends StatelessWidget {
   );
 }
 
-const _months = [
+const kShortMonths = [
   'Jan',
   'Feb',
   'Mar',
@@ -1008,17 +642,13 @@ const _months = [
 String _when(DateTime d) {
   final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
   final m = d.minute.toString().padLeft(2, '0');
-  return '${d.day} ${_months[d.month - 1]}, $h:$m ${d.hour < 12 ? 'am' : 'pm'}';
+  return '${d.day} ${kShortMonths[d.month - 1]}, $h:$m ${d.hour < 12 ? 'am' : 'pm'}';
 }
 
-/// The learner's Scroll Patrol record for Profile: jail status, all-time
-/// arrests and bail, warnings and how often they stopped in time. Tapping
-/// it lists every arrest.
-class PatrolRecordCard extends StatelessWidget {
-  const PatrolRecordCard({super.key, this.onPayBail});
-
-  /// Takes the learner to the feed to pay bail.
-  final VoidCallback? onPayBail;
+/// The learner's record on Profile: one line when clean, the last charge while
+/// serving. Tapping it lists every arrest.
+class RapSheetCard extends StatelessWidget {
+  const RapSheetCard({super.key});
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -1027,113 +657,114 @@ class PatrolRecordCard extends StatelessWidget {
       final store = ArrestStore.instance;
       final police = ProfileStore.instance.mascot == MascotStyle.police;
       if (!police && store.totalArrests == 0) return const SizedBox.shrink();
-      final theme = Theme.of(context);
-      final muted = theme.colorScheme.onSurfaceVariant;
+      final dark = Theme.of(context).brightness == Brightness.dark;
       final clean = store.daysClean;
-      const free = Color(0xFF2EB67D);
-      final (statusIcon, status, statusColor) = store.serving
-          ? (
-              Icons.lock_rounded,
-              'In jail now · ${store.bailLeft} '
-                  '${store.bailLeft == 1 ? 'reel' : 'reels'} to bail',
-              _siren,
-            )
+      final last = store.current;
+      final (bg, fg, disc) = store.serving
+          ? (dark
+                ? (
+                    const Color(0xFF3A1420),
+                    const Color(0xFFFFC9CF),
+                    const Color(0xFFFF8A94),
+                  )
+                : (
+                    const Color(0xFFFFE3E6),
+                    const Color(0xFF7A0F28),
+                    const Color(0xFFB01B38),
+                  ))
+          : (dark
+                ? (
+                    const Color(0xFF4A1424),
+                    const Color(0xFFFFF8F5),
+                    const Color(0xFFFF526D),
+                  )
+                : (
+                    const Color(0xFFE3EEFF),
+                    const Color(0xFF1F5FCC),
+                    const Color(0xFF2F80FF),
+                  ));
+      String n(int count, String one, String many) =>
+          '$count ${count == 1 ? one : many}';
+      final title = store.serving
+          ? 'Serving time'
+          : store.totalArrests == 0
+          ? 'Clean record'
           : clean == null
-          ? (Icons.verified_rounded, 'Clean record', free)
-          : (
-              Icons.lock_open_rounded,
-              clean == 0
-                  ? 'Free · arrested today'
-                  : 'Free · $clean ${clean == 1 ? 'day' : 'days'} clean',
-              free,
-            );
-      Widget stat(String value, String label) => Expanded(
-        child: Column(
-          children: [
-            Text(
-              value,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: muted),
-            ),
-          ],
-        ),
-      );
-      return GlassCard(
-        onTap: () => showArrestHistory(context),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.local_police_rounded, color: _siren),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Arrest record',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const Icon(Icons.chevron_right_rounded),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: statusColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(12),
-              ),
+          ? 'Free'
+          : clean == 0
+          ? 'Arrested today'
+          : '${n(clean, 'day', 'days')} clean';
+      final sub = store.serving
+          ? last == null
+                ? 'Bail is still open'
+                : last.offence == Offence.goal
+                ? 'Last arrest: daily goal missed'
+                : 'Last arrest: ${formatDuration(last.minutes * 60000)} on '
+                      '${last.app}'
+          : store.totalArrests == 0
+          ? 'Keep it that way.'
+          : '${n(store.totalPaid, 'bail', 'bails')} paid, '
+                '${n(store.heeded, 'stop', 'stops')} in time';
+      return Padding(
+        padding: const EdgeInsets.only(top: 18),
+        child: Material(
+          color: bg,
+          borderRadius: BorderRadius.circular(26),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => showArrestHistory(context),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(statusIcon, size: 16, color: statusColor),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      status,
-                      style: TextStyle(
-                        color: statusColor,
-                        fontWeight: FontWeight.w800,
+                  Container(
+                    width: 60,
+                    height: 60,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: disc,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${store.totalArrests}',
+                        semanticsLabel: n(
+                          store.totalArrests,
+                          'arrest',
+                          'arrests',
+                        ),
+                        style: boldType(28, bg, weight: FontWeight.w900),
                       ),
                     ),
                   ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: boldType(20, fg, weight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          sub,
+                          style: boldType(
+                            15,
+                            fg,
+                            weight: FontWeight.w700,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: fg, size: 28),
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                stat('${store.totalArrests}', 'Times in jail'),
-                stat('${store.totalPaid}', 'Bail paid'),
-                stat('${store.warnings}', 'Warnings'),
-                stat('${store.heeded}', 'Stopped in time'),
-              ],
-            ),
-            if (store.serving && onPayBail != null) ...[
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _gold,
-                    foregroundColor: Colors.black87,
-                  ),
-                  onPressed: onPayBail,
-                  icon: const Icon(Icons.lock_open_rounded),
-                  label: const Text('Pay bail'),
-                ),
-              ),
-            ],
-          ],
+          ),
         ),
       );
     },
@@ -1154,7 +785,7 @@ Future<void> showArrestHistory(BuildContext context) =>
           final store = ArrestStore.instance;
           final list = store.arrests.reversed.toList();
           final muted = theme.colorScheme.onSurfaceVariant;
-          const free = Color(0xFF2EB67D);
+          const free = Color(0xFF2F80FF);
           final times = store.totalArrests == 1 ? 'time' : 'times';
           return ListView(
             controller: controller,

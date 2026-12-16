@@ -226,6 +226,13 @@ class LikeCounts extends ChangeNotifier {
     }
   }
 
+  /// Signing out: likes not sent yet were this learner's, not the next one's.
+  Future<void> forgetPending() async {
+    _pending.clear();
+    _delta.clear();
+    await _prefs?.remove(_pendingKey);
+  }
+
   Future<void> _savePending() async =>
       _prefs?.setString(_pendingKey, jsonEncode(_pending));
 

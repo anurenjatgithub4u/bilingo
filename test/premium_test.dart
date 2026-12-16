@@ -65,7 +65,7 @@ void main() {
     expect(store.toCloud(), {'active': false, 'product': null});
   });
 
-  test('only answers at a picked Hard count towards the free five', () async {
+  test('only answers at a picked Hard are counted as Hard', () async {
     final p = ProgressStore.instance;
     p.record('en', correct: true);
     expect(p.hardAnsweredToday, 0);
@@ -75,24 +75,62 @@ void main() {
     expect(p.hardAnsweredToday, 2);
   });
 
-  testWidgets('the Premium screen lists the benefits and, before Play is '
-      'set up, says it isn’t on sale', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: const PremiumScreen(reason: 'Free covers up to 3 tracked apps.'),
-      ),
-    );
-    await _settle(tester);
-    expect(find.text('BiLingo Premium'), findsOneWidget);
-    expect(find.text('Free covers up to 3 tracked apps.'), findsOneWidget);
-    expect(find.text('No ads'), findsOneWidget);
-    expect(find.text('Unlimited tracked apps'), findsOneWidget);
-    expect(find.text('Unlimited Hard reels'), findsOneWidget);
-    expect(find.textContaining('can’t be bought here'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+  for (final b in Brightness.values) {
+    testWidgets('the Premium screen sells learning, ${b.name}', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(b),
+          home: const PremiumScreen(
+            reason: 'Free covers up to 3 tracked apps.',
+          ),
+        ),
+      );
+      await _settle(tester);
+      expect(find.text('BiLingo Premium'), findsOneWidget);
+      expect(find.textContaining('Pass sooner.'), findsOneWidget);
+      expect(find.text('Free covers up to 3 tracked apps.'), findsOneWidget);
+      // Sample plans in tests; yearly picked, with the real saving.
+      expect(find.text('Save 50%'), findsOneWidget);
+      expect(find.text('₹50 a month'), findsOneWidget);
+      expect(find.text('Billed every month'), findsOneWidget);
+      // No trial offer: a plain buy button with the yearly price.
+      expect(find.text('Get Premium'), findsOneWidget);
+      expect(find.text('₹599 for the year'), findsOneWidget);
+      await tester.tap(find.text('Monthly'));
+      await tester.pump();
+      expect(find.text('₹99 a month'), findsOneWidget);
+      // The perks, the learning ones first.
+      expect(
+        find.textContaining('Practise your past mistakes'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Hard level for every exam and language'),
+        findsOneWidget,
+      );
+      expect(find.text('No ads, ever'), findsOneWidget);
+      expect(find.text('Limit every app, not just 3'), findsOneWidget);
+      // What it costs: about ₹1.6 a day beside a chai and coaching.
+      await tester.scrollUntilVisible(find.text('Coaching'), 200);
+      expect(find.text('What it costs'), findsOneWidget);
+      expect(find.text('₹1.6'), findsOneWidget);
+      expect(find.text('Chai'), findsOneWidget);
+      // Questions open to their answers.
+      await tester.scrollUntilVisible(find.text('What stays free?'), 200);
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await _settle(tester);
+      await tester.tap(find.text('What stays free?'));
+      await _settle(tester);
+      expect(find.textContaining('Easy and Medium questions'), findsOneWidget);
+      // No Google Play here: the button says the prices are samples.
+      await tester.tap(find.text('Get Premium'));
+      await tester.pump();
+      expect(find.textContaining('Sample prices'), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
 
   group('tracked apps', () {
     late List<MethodCall> calls;
@@ -160,7 +198,7 @@ void main() {
     });
   });
 
-  testWidgets('after five Hard reels a free learner goes back to Auto', (
+  testWidgets('Hard reels are free: no daily cap, no Premium prompt', (
     tester,
   ) async {
     _phone(tester);
@@ -174,28 +212,25 @@ void main() {
     await SeenContent.instance.load();
     await ContentPacks.instance.load();
     await TasteStore.instance.load();
-    await ProfileStore.instance.setFlowMaths(true);
     final p = ProgressStore.instance;
-    await p.setDifficulty('math', 3);
-    for (var i = 0; i < kFreeHardPerDay - 1; i++) {
-      p.record('math', correct: true, difficulty: 3);
+    await p.setDifficulty('en', 3);
+    for (var i = 0; i < 12; i++) {
+      p.record('en', correct: true, difficulty: 3);
     }
     await tester.pumpWidget(
       MaterialApp(
         theme: buildTheme(Brightness.light),
         home: const GradientBackground(
-          child: Scaffold(body: SafeArea(child: WordFlowTab())),
+          child: Scaffold(
+            body: SafeArea(child: WordFlowTab(startOnLevels: false)),
+          ),
         ),
       ),
     );
-    await _settle(tester, 3);
-    // The fifth: any answer to the maths question on screen.
-    await tester.tap(find.byType(AnimatedContainer).hitTestable().first);
     await _settle(tester, 30);
-
-    expect(p.hardAnsweredToday, kFreeHardPerDay);
-    expect(p.chosenTier('math'), isNull);
-    expect(find.text('That’s today’s 5 free Hard reels'), findsOneWidget);
+    // Still on Hard after a dozen, with nothing asking for Premium.
+    expect(p.chosenTier('en'), 3);
+    expect(find.textContaining('free Hard reels'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

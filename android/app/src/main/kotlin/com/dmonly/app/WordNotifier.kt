@@ -35,14 +35,24 @@ object WordNotifier {
         "Aufwiedersehen" to "Auf Wiedersehen",
     )
 
-    private const val WORD_CHANNEL = "word_of_the_moment_v2"
+    /**
+     * v3: a short vibration, because several phones (Samsung among them)
+     * only pop a notification up on screen when it makes a sound or vibrates;
+     * a silent one goes straight into the shade.
+     */
+    private const val WORD_CHANNEL = "word_of_the_moment_v3"
     private const val SERVICE_CHANNEL = "word_service"
-    private const val WORD_NOTIFICATION_ID = 1001
+    const val WORD_NOTIFICATION_ID = 1001
     const val SERVICE_NOTIFICATION_ID = 1002
     private const val PATROL_CHANNEL = "scroll_patrol"
     private const val WARNING_NOTIFICATION_ID = 1003
     private const val ARREST_NOTIFICATION_ID = 1004
     private const val PATROL_RED = 0xFFE5484D.toInt()
+    private const val SUMMARY_CHANNEL = "daily_recap"
+    private const val DAILY_LIMIT_NOTIFICATION_ID = 1005
+    private const val SUMMARY_NOTIFICATION_ID = 1006
+    private const val VIOLET = 0xFF6E4CF5.toInt()
+    private const val REVISION_NOTIFICATION_ID = 1007
 
     /** Screen-on within this window of the last word is ignored. */
     private const val SCREEN_ON_THROTTLE_MS = 30_000L
@@ -62,7 +72,246 @@ object WordNotifier {
             Log.d("BiLingo", "screen-on skipped: throttled")
             return
         }
-        show(context)
+        onWake(context)
+    }
+
+    /** A revision is offered after every this many words in a day. */
+    const val CHECKPOINT_EVERY = 10
+
+    /** The most words in one revision. */
+    const val REVISION_MAX = 30
+
+    /** Earlier mistakes included in a revision, at most. */
+    private const val REVISION_MISTAKES = 10
+
+    /** Revisions ignored before some unlocks turn into one-tap quizzes. */
+    private const val QUIZ_AFTER_IGNORED = 2
+
+    /** While revisions are ignored, every this many allowed unlocks is a quiz. */
+    private const val QUIZ_EVERY = 3
+
+    /**
+     * One wake-up of the phone: decides whether it shows a new word, the
+     * revision that is due, a quiz, or nothing (the user's "every 2nd unlock",
+     * or today's word limit). Screen-on and the unlock that follows it are one
+     * wake-up, so the second is not counted again.
+     */
+    private fun onWake(context: Context) {
+        val prefs = WordPrefs(context)
+        val now = System.currentTimeMillis()
+        if (now - prefs.lastWakeAt < SAME_WORD_WINDOW_MS) {
+            // Posted on the lock screen, where it may not have been seen.
+            if (prefs.lastWakeKind == "revision") postRevision(context)
+            return
+        }
+        prefs.lastWakeAt = now
+        prefs.lastWakeKind = decide(context, prefs)
+        Log.d("BiLingo", "wake: ${prefs.lastWakeKind}")
+    }
+
+    private fun decide(context: Context, prefs: WordPrefs): String {
+        if (prefs.unlocksSkipped + 1 < prefs.unlockEvery) {
+            prefs.unlocksSkipped = prefs.unlocksSkipped + 1
+            return "skip"
+        }
+        prefs.unlocksSkipped = 0
+        val shown = prefs.shownToday
+        // 10, 20, 30... words today: this unlock offers the revision instead of a word.
+        val mark = shown / CHECKPOINT_EVERY * CHECKPOINT_EVERY
+        if (mark > 0 && mark > prefs.checkpointAt) {
+            prefs.checkpointAt = mark
+            if (offerRevision(context)) return "revision"
+        }
+        val cap = prefs.dailyWordCap
+        if (cap > 0 && shown >= cap) return "skip"
+        // Exam-only learners: a quick exam question instead of a word.
+        if (prefs.unlockExams.isNotEmpty()) {
+            return if (ExamNotifier.post(context)) "exam" else "skip"
+        }
+        if (prefs.revisionPending > 0 && prefs.revisionsIgnored >= QUIZ_AFTER_IGNORED) {
+            prefs.quizTick = prefs.quizTick + 1
+            if (prefs.quizTick % QUIZ_EVERY == 0 && postQuiz(context)) return "quiz"
+        }
+        return if (show(context) != null) "word" else "skip"
+    }
+
+    /**
+     * What a revision covers: earlier mistakes first (they matter most), then
+     * the latest of today's words, [REVISION_MAX] in all.
+     */
+    fun revisionWords(context: Context): List<Word> {
+        val prefs = WordPrefs(context)
+        val db = WordDatabase.get(context)
+        val mistakes = db.mistakes(prefs.languages, REVISION_MISTAKES)
+        val ids = mistakes.map { it.id }.toSet()
+        val today = db.activeByIds(prefs.todayWordIds).filter { it.id !in ids }
+        return today.takeLast(REVISION_MAX - mistakes.size) + mistakes
+    }
+
+    /** Offers today's revision; an earlier one still waiting counts as ignored. */
+    private fun offerRevision(context: Context): Boolean {
+        val prefs = WordPrefs(context)
+        val size = revisionSize(context)
+        if (size == 0) return false
+        if (prefs.revisionPending > 0) prefs.revisionsIgnored = prefs.revisionsIgnored + 1
+        prefs.revisionPending = size
+        postRevision(context)
+        return true
+    }
+
+    /** Questions in today's revision: exam questions for exam learners, else words. */
+    fun revisionSize(context: Context): Int =
+        if (WordPrefs(context).unlockExams.isNotEmpty()) ExamNotifier.revisionKeys(context).size
+        else revisionWords(context).size
+
+    /** Today's revision is done: no more reminders or quizzes until the next one. */
+    fun revisionDone(context: Context) {
+        val prefs = WordPrefs(context)
+        prefs.revisionPending = 0
+        prefs.revisionsIgnored = 0
+        prefs.quizTick = 0
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+            .cancel(REVISION_NOTIFICATION_ID)
+    }
+
+    private fun postRevision(context: Context) {
+        if (!hasPermission(context)) return
+        val prefs = WordPrefs(context)
+        val size = prefs.revisionPending
+        if (size == 0) return
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        ensureChannels(manager)
+        val cap = prefs.dailyWordCap
+        val final = cap > 0 && prefs.checkpointAt >= cap
+        val exams = prefs.unlockExams.isNotEmpty()
+        val things = if (exams) "questions" else "words"
+        val title = if (final) "🏁 Final revision: $size $things"
+        else "📝 Your revision is ready: $size $things"
+        val minutes = (size + 9) / 10
+        val text = "Test yourself on today's $things · about $minutes min"
+        val start = Notification.Action.Builder(
+            Icon.createWithResource(context, R.drawable.ic_stat_word),
+            "Start revision",
+            openRevision(context),
+        ).build()
+        val n = builder(context, WORD_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_word)
+            .setLargeIcon(badge(context, "✓", VIOLET, surprised = false))
+            .setColor(VIOLET)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(
+                Notification.BigTextStyle()
+                    .setBigContentTitle(title)
+                    .bigText(
+                        if (exams) "$text. Pick the right answer; mistakes come back until you get them."
+                        else "$text. Pick the right meaning or word; mistakes come back until you get them.",
+                    ),
+            )
+            .setContentIntent(openRevision(context))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(false)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .addAction(start)
+            .build()
+        manager.cancel(REVISION_NOTIFICATION_ID)
+        manager.notify(REVISION_NOTIFICATION_ID, n)
+    }
+
+    /** The first sense of a meaning, short enough for a notification button. */
+    private fun shortMeaning(meaning: String): String {
+        val first = meaning.split(';', ',', '(').first().trim().ifEmpty { meaning.trim() }
+        return if (first.length > 22) first.take(21).trimEnd() + "…" else first
+    }
+
+    /**
+     * A one-tap quiz in the word notification: a word from the revision and
+     * three meanings to pick from. The answer counts like one in the app.
+     */
+    private fun postQuiz(context: Context): Boolean {
+        if (!hasPermission(context)) return false
+        val word = revisionWords(context).randomOrNull() ?: return false
+        val wrong = WordDatabase.get(context).others(word, 2)
+        if (wrong.size < 2) return false
+        val options = (wrong.map { it to false } + (word to true)).shuffled()
+        val labels = options.map { shortMeaning(it.first.meaning) }
+        // Two buttons that read the same would make the quiz unfair.
+        if (labels.toSet().size < labels.size) return false
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        ensureChannels(manager)
+        val lang = Languages.byCode(word.lang)
+        val headword = headword(context, word)
+        val title = "Remember this? $headword"
+        val b = builder(context, WORD_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_word)
+            .setLargeIcon(badge(context, lang.badge, lang.color, surprised = true))
+            .setColor(lang.color)
+            .setContentTitle(title)
+            .setContentText("Tap the right meaning")
+            .setSubText("Quick revision · ${lang.label}")
+            .setContentIntent(openRevision(context))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(false)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setTimeoutAfter(10 * 60 * 1000L)
+        options.forEachIndexed { i, (_, correct) ->
+            b.addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(context, R.drawable.ic_stat_word),
+                    labels[i],
+                    PendingIntent.getBroadcast(
+                        context,
+                        20 + i,
+                        Intent(context, NextWordReceiver::class.java)
+                            .setAction(NextWordReceiver.ACTION_QUIZ)
+                            .putExtra(NextWordReceiver.EXTRA_WORD_ID, word.id)
+                            .putExtra(NextWordReceiver.EXTRA_CORRECT, correct),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    ),
+                ).build(),
+            )
+        }
+        manager.notify(WORD_NOTIFICATION_ID, b.build())
+        return true
+    }
+
+    /** Records a quiz answer and turns the quiz into its result. */
+    fun answerQuiz(context: Context, wordId: Long, correct: Boolean) {
+        val db = WordDatabase.get(context)
+        db.recordAnswer(wordId, correct)
+        val word = db.activeByIds(listOf(wordId)).firstOrNull()
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (word == null || !hasPermission(context)) {
+            manager.cancel(WORD_NOTIFICATION_ID)
+            return
+        }
+        val lang = Languages.byCode(word.lang)
+        val title = if (correct) "✅ Right!" else "❌ Not quite"
+        val text = "${headword(context, word)} = ${word.meaning}"
+        val n = builder(context, WORD_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_word)
+            .setLargeIcon(badge(context, lang.badge, lang.color, surprised = !correct))
+            .setColor(lang.color)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().setBigContentTitle(title).bigText(text))
+            .setSubText(if (correct) "Quick revision" else "It will come back in your revision")
+            .setContentIntent(openRevision(context))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setTimeoutAfter(60 * 1000L)
+            .addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(context, R.drawable.ic_stat_word),
+                    "Revise all",
+                    openRevision(context),
+                ).build(),
+            )
+            .build()
+        manager.notify(WORD_NOTIFICATION_ID, n)
     }
 
     /**
@@ -84,7 +333,7 @@ object WordNotifier {
             cancelWord(context)
             post(context, last)
         } else {
-            show(context)
+            onWake(context)
         }
     }
 
@@ -92,25 +341,145 @@ object WordNotifier {
      * The user passed their limit in a tracked app: same word notification, but
      * headed with a nudge to stop scrolling and learn instead.
      */
-    fun onScrollLimit(context: Context, app: String, minutes: Int) {
-        val unit = if (minutes == 1) "minute" else "minutes"
-        show(context, Nudge("Enough scrolling! Let's learn something new", "$minutes $unit on $app"))
+    fun onScrollLimit(context: Context, app: String, minutes: Int, appTodayMs: Long) {
+        val today = if (appTodayMs >= 60_000L) "  ·  ${duration(appTodayMs)} today" else ""
+        learnNudge(
+            context,
+            "$minutes min on $app$today",
+            "${perYear(appTodayMs)} Learn 3 words instead?".trim(),
+        )
+    }
+
+    /**
+     * A usage nudge that teaches: a word in language mode, an exam question in
+     * exam mode, headed with [title] and [note]. False when nothing could show.
+     */
+    private fun learnNudge(context: Context, title: String, note: String): Boolean =
+        if (WordPrefs(context).unlockExams.isNotEmpty()) {
+            ExamNotifier.post(context, nudgeTitle = title, nudgeNote = note)
+        } else {
+            show(context, Nudge(title, note, usage = true)) != null
+        }
+
+    /** "1h 42m" or "15 min". */
+    fun duration(ms: Long): String {
+        val minutes = (ms / 60_000L).toInt()
+        val h = minutes / 60
+        val m = minutes % 60
+        return when {
+            h > 0 && m > 0 -> "${h}h ${m}m"
+            h > 0 -> "${h}h"
+            else -> "$minutes min"
+        }
+    }
+
+    /** What today's pace adds up to in a year, e.g. "≈ 26 days a year at this pace." */
+    private fun perYear(todayMs: Long): String {
+        val hours = todayMs * 365.0 / 3_600_000.0
+        return when {
+            hours >= 48 -> "≈ ${Math.round(hours / 24)} days a year at this pace."
+            hours >= 1 -> "≈ ${Math.round(hours)} hours a year at this pace."
+            else -> ""
+        }
     }
 
     /**
      * Scroll Patrol, step one: the limit is reached. Stopping within [grace]
      * minutes clears it; carrying on gets the learner arrested.
      */
-    fun onScrollWarning(context: Context, app: String, minutes: Int, grace: Int) {
+    fun onScrollWarning(context: Context, app: String, minutes: Int, grace: Int, appTodayMs: Long = 0L) {
         val unit = if (minutes == 1) "minute" else "minutes"
+        val today = if (appTodayMs >= 60_000L) " (${duration(appTodayMs)} today)" else ""
+        // The warning is a word (or exam question) to learn, not just a telling-off.
+        if (learnNudge(
+                context,
+                "⚠️ $minutes min on $app: time for a word break",
+                "Stop within $grace min or you're under arrest",
+            )
+        ) return
+        // Nothing to learn could show (no words left): the plain warning.
         postPatrol(
             context,
             WARNING_NOTIFICATION_ID,
             "\u26A0\uFE0F Time to stop scrolling!",
-            "$minutes $unit on $app. Stop within $grace minutes or you're under arrest!",
+            "$minutes $unit on $app$today. Stop within $grace minutes or you're under arrest!",
             openApp(context, 7),
         )
     }
+
+    /** Today's screen time reached [percent] (80 or 100) of the daily limit. */
+    fun onDailyLimit(context: Context, percent: Int, usedMs: Long, limitMs: Long, app: String) {
+        val title = if (percent >= 100) "Daily limit reached" else "80% of today's limit used"
+        val text = "${duration(usedMs)} of ${duration(limitMs)} on social, video and game apps today. " +
+            if (percent >= 100) "Time to put $app down?" else "Plan a break soon."
+        postUsage(context, DAILY_LIMIT_NOTIFICATION_ID, PATROL_CHANNEL, title, text, PATROL_RED, snooze = percent < 100)
+    }
+
+    /** Removes the daily-limit alert (after a snooze). */
+    fun cancelUsage(context: Context) {
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+            .cancel(DAILY_LIMIT_NOTIFICATION_ID)
+    }
+
+    /** The evening recap of today's screen time. */
+    fun onEveningSummary(context: Context, text: String) {
+        postUsage(context, SUMMARY_NOTIFICATION_ID, SUMMARY_CHANNEL, "Your day on the phone", text, VIOLET, snooze = false)
+    }
+
+    /**
+     * A usage notification: hidden on the lock screen (only "Time for a break"
+     * shows there), since which apps someone uses is private.
+     */
+    private fun postUsage(
+        context: Context,
+        id: Int,
+        channel: String,
+        title: String,
+        text: String,
+        color: Int,
+        snooze: Boolean,
+    ) {
+        if (!hasPermission(context)) return
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        ensureChannels(manager)
+        val b = builder(context, channel)
+            .setSmallIcon(R.drawable.ic_stat_word)
+            .setLargeIcon(badge(context, "!", color, surprised = true))
+            .setColor(color)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setContentIntent(openApp(context, 8))
+            .setAutoCancel(true)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .addAction(Notification.Action.Builder(null, "Learn 3 words", openApp(context, 9)).build())
+        if (snooze) b.addAction(snoozeAction(context))
+        manager.notify(id, hideOnLockScreen(context, b, channel).build())
+    }
+
+    /** Lock-screen privacy: the full text only shows once unlocked. */
+    private fun hideOnLockScreen(context: Context, full: Notification.Builder, channel: String): Notification.Builder =
+        full
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setPublicVersion(
+                builder(context, channel)
+                    .setSmallIcon(R.drawable.ic_stat_word)
+                    .setContentTitle("Time for a break")
+                    .setContentText("Unlock to see more from BiLingo")
+                    .build(),
+            )
+
+    private fun snoozeAction(context: Context): Notification.Action =
+        Notification.Action.Builder(
+            null,
+            "Snooze 30 min",
+            PendingIntent.getBroadcast(
+                context,
+                10,
+                Intent(context, NextWordReceiver::class.java).setAction(NextWordReceiver.ACTION_SNOOZE),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            ),
+        ).build()
 
     /** The learner stopped in time (or locked the phone): the warning goes. */
     fun cancelWarning(context: Context) {
@@ -119,14 +488,16 @@ object WordNotifier {
     }
 
     /** Scroll Patrol, step two: still scrolling after the warning. */
-    fun onArrest(context: Context, app: String, minutes: Int) {
-        WordPrefs(context).recordArrest(app, minutes)
+    fun onArrest(context: Context, app: String, minutes: Int, pkg: String) {
+        WordPrefs(context).recordArrest(app, minutes, pkg)
         cancelWarning(context)
+        // Only the arrest stays: the word-break warning goes.
+        cancelWord(context)
         postPatrol(
             context,
             ARREST_NOTIFICATION_ID,
             "\uD83D\uDEA8 You're under arrest!",
-            "You kept scrolling $app after a warning ($minutes minutes). Open BiLingo to pay bail.",
+            "You kept scrolling $app after a warning ($minutes minutes). Open BiLingo to stand trial.",
             openArrest(context, Arrest(app, minutes)),
         )
     }
@@ -144,14 +515,12 @@ object WordNotifier {
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(intent)
             .setAutoCancel(true)
-            .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setCategory(Notification.CATEGORY_REMINDER)
-            .build()
-        manager.notify(id, notification)
+        manager.notify(id, hideOnLockScreen(context, notification, PATROL_CHANNEL).build())
     }
 
     /** Headline and note that replace the usual title when posting a scroll nudge. */
-    private class Nudge(val title: String, val note: String)
+    private class Nudge(val title: String, val note: String, val usage: Boolean = false)
 
     /** A Scroll Patrol arrest: tapping the notification opens the arrest screen. */
     private class Arrest(val app: String, val minutes: Int)
@@ -165,6 +534,7 @@ object WordNotifier {
         prefs.lastShownAt = System.currentTimeMillis()
         prefs.lastWord = word
         prefs.recordShown()
+        prefs.addTodayWord(word.id)
         Log.d("BiLingo", "showing '${word.word}', permission=${hasPermission(context)}")
         post(context, word, nudge)
         return word
@@ -203,7 +573,7 @@ object WordNotifier {
      * The word as a learner should see it: "die Gemeinschaft" for German
      * nouns, with the plural when there is one ("der Apfel · die Äpfel").
      */
-    private fun headword(context: Context, word: Word): String {
+    fun headword(context: Context, word: Word): String {
         if (word.lang != "de") return word.word
         val article = articles(context)[word.word]
             ?: return GERMAN_DISPLAY[word.word] ?: word.word
@@ -215,6 +585,9 @@ object WordNotifier {
     private fun post(context: Context, word: Word, nudge: Nudge? = null) {
         if (!hasPermission(context)) return
         val prefs = WordPrefs(context)
+        val malayalam = if (prefs.malayalam) MalayalamMeanings.of(context, word) else null
+        val meaning = if (malayalam != null) "$malayalam  ·  ${word.meaning}" else word.meaning
+        val longMeaning = if (malayalam != null) "$malayalam\n${word.meaning}" else word.meaning
         val db = WordDatabase.get(context)
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         ensureChannels(manager)
@@ -233,35 +606,61 @@ object WordNotifier {
         val summary = "Word #${stats.totalShown}  ·  Today ${prefs.shownToday}$streakText  ·  " +
             "$language $learned/$available learned"
 
-        // Android shows up to three buttons; all of them move on to a new word.
-        val known = action(context, 4, "I know it", NextWordReceiver.ACTION_KNOWN, word)
-        val hide = action(context, 5, "Hide", NextWordReceiver.ACTION_HIDE, word)
+        // Three buttons: Details opens the word screen; Known retires the word and
+        // moves on; Turn off stops words on unlock. Next is kept for the usage nudge.
+        val details = Notification.Action.Builder(
+            Icon.createWithResource(context, R.drawable.ic_stat_word),
+            "Details",
+            openWord(context, word),
+        ).build()
+        // The thumbs-up just closes it; the word stays in today's revision.
+        val known = action(context, 4, "👍", NextWordReceiver.ACTION_DISMISS, word)
         val next = action(context, 2, "Next word", NextWordReceiver.ACTION_NEXT, word)
+        val turnOff = action(context, 6, "Turn off", NextWordReceiver.ACTION_TURN_OFF, word)
 
-        val notification = builder(context, WORD_CHANNEL)
+        val b = builder(context, WORD_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_word)
             .setLargeIcon(badge(context, lang.badge, color, surprised = nudge != null))
             .setColor(color)
             .setContentTitle(nudge?.title ?: headword)
-            .setContentText(if (nudge != null) "$headword  ·  ${word.meaning}" else word.meaning)
+            .setContentText(if (nudge != null) "$headword  ·  $meaning" else meaning)
             .setSubText(nudge?.note ?: progress)
             .setStyle(
                 Notification.BigTextStyle()
                     .setBigContentTitle(nudge?.title ?: headword)
-                    .bigText(if (nudge != null) "$headword\n${word.meaning}" else word.meaning)
+                    .bigText(if (nudge != null) "$headword\n$longMeaning" else longMeaning)
                     .setSummaryText(nudge?.note ?: summary)
             )
-            .addAction(known)
-            .addAction(hide)
-            .addAction(next)
             .setContentIntent(openWord(context, word))
             .setAutoCancel(true)
             // Alert every time, even when replacing a word still in the shade.
             .setOnlyAlertOnce(false)
-            .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .setCategory(Notification.CATEGORY_RECOMMENDATION)
+            // A reminder (not a "recommendation", which some phones keep
+            // quiet in the shade) at high priority, so it pops up on screen.
+            .setCategory(Notification.CATEGORY_REMINDER)
             .setTimeoutAfter(10 * 60 * 1000L)
-            .build()
+        @Suppress("DEPRECATION")
+        b.setPriority(Notification.PRIORITY_HIGH)
+        if (Build.VERSION.SDK_INT < 26) {
+            // Before channels: the same short buzz the channel has.
+            @Suppress("DEPRECATION")
+            b.setVibrate(longArrayOf(0, 40))
+        }
+        if (nudge?.usage == true) {
+            // A usage nudge: learn now, or a break from nudges.
+            b
+                .addAction(Notification.Action.Builder(null, "Learn 3 words", openApp(context, 9)).build())
+                .addAction(next)
+                .addAction(snoozeAction(context))
+        } else {
+            b.addAction(details).addAction(known).addAction(turnOff)
+        }
+        // A plain word is fine on the lock screen; a nudge names an app, so it isn't.
+        val notification = if (nudge != null) {
+            hideOnLockScreen(context, b, WORD_CHANNEL).build()
+        } else {
+            b.setVisibility(Notification.VISIBILITY_PUBLIC).build()
+        }
         // Same id: a new word replaces the previous one instead of stacking.
         manager.notify(WORD_NOTIFICATION_ID, notification)
     }
@@ -336,6 +735,19 @@ object WordNotifier {
         return bitmap
     }
 
+    /** A notification on the word channel, for [ExamNotifier]. */
+    fun wordBuilder(context: Context): Notification.Builder {
+        ensureChannels(context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+        return builder(context, WORD_CHANNEL).setSmallIcon(R.drawable.ic_stat_word)
+    }
+
+    fun badgeFor(context: Context, label: String, color: Int): Bitmap =
+        badge(context, label, color, surprised = false)
+
+    fun openAppIntent(context: Context): PendingIntent = openApp(context, 9)
+
+    fun openRevisionIntent(context: Context): PendingIntent = openRevision(context)
+
     private fun builder(context: Context, channel: String): Notification.Builder =
         if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context, channel)
         else @Suppress("DEPRECATION") Notification.Builder(context)
@@ -365,6 +777,17 @@ object WordNotifier {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
+    /** Opens the app on the revision screen. */
+    private fun openRevision(context: Context): PendingIntent =
+        PendingIntent.getActivity(
+            context,
+            8,
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(MainActivity.EXTRA_REVISION, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
     private fun openApp(context: Context, requestCode: Int): PendingIntent =
         PendingIntent.getActivity(
             context,
@@ -377,17 +800,24 @@ object WordNotifier {
         if (Build.VERSION.SDK_INT < 26) return
         // Importance cannot be raised on an existing channel, hence the v2 id.
         manager.deleteNotificationChannel("word_of_the_moment")
+        manager.deleteNotificationChannel("word_of_the_moment_v2")
         manager.createNotificationChannel(
-            NotificationChannel(WORD_CHANNEL, "Word of the moment", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(WORD_CHANNEL, "Word on unlock", NotificationManager.IMPORTANCE_HIGH)
                 .apply {
-                    description = "A word and its meaning when you wake or unlock your phone"
+                    description = "A word and its meaning, popping up when you unlock your phone"
                     setSound(null, null)
-                    enableVibration(false)
+                    enableVibration(true)
+                    vibrationPattern = longArrayOf(0, 40)
+                    lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 }
         )
         manager.createNotificationChannel(
             NotificationChannel(PATROL_CHANNEL, "App Usage Warnings", NotificationManager.IMPORTANCE_HIGH)
                 .apply { description = "A warning when you pass your scrolling limit, then an arrest if you keep going" }
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(SUMMARY_CHANNEL, "Daily recap", NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = "One short summary of your screen time each evening" }
         )
         manager.createNotificationChannel(
             NotificationChannel(SERVICE_CHANNEL, "Background listener", NotificationManager.IMPORTANCE_MIN)

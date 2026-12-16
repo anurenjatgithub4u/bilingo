@@ -26,14 +26,23 @@ class WordExtra {
   final String? translation;
 }
 
-const kLanguageNames = {'en': 'English', 'de': 'German', 'hi': 'Hindi'};
+const kLanguageNames = {
+  'en': 'English',
+  'de': 'German',
+  'fr': 'French',
+  'es': 'Spanish',
+  'hi': 'Hindi',
+  'ja': 'Japanese',
+  'ko': 'Korean',
+  'ar': 'Arabic',
+};
 
 /// Grammatical gender of a German noun, shown with a colour per article
 /// (blue der, red die, green das), as most German courses do.
 enum GermanGender {
   masculine('der', 'masculine', Color(0xFF2F80FF)),
   feminine('die', 'feminine', Color(0xFFE5484D)),
-  neuter('das', 'neuter', Color(0xFF2EB67D));
+  neuter('das', 'neuter', Color(0xFFE08A00));
 
   const GermanGender(this.article, this.label, this.color);
 
@@ -99,10 +108,13 @@ class VocabWord {
   }
 
   /// Latin spelling of a Hindi word, taken from the start of its meaning.
-  String? get romanised => _romanised.firstMatch(source.meaning)?.group(1);
+  late final String? romanised = _romanised
+      .firstMatch(source.meaning)
+      ?.group(1);
 
-  /// The meaning without the Hindi romanisation prefix.
-  String get meaning => source.meaning.replaceFirst(_romanised, '');
+  /// The meaning without the Hindi romanisation prefix. Worked out once:
+  /// feeds and quizzes read it many times.
+  late final String meaning = source.meaning.replaceFirst(_romanised, '');
 
   String? get example => _extra?.example;
   String? get translation => _extra?.translation;

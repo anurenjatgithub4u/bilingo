@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:dmonly/services/content_packs.dart';
+import 'package:dmonly/services/premium_store.dart';
 import 'package:dmonly/services/profile_store.dart';
 import 'package:dmonly/services/progress_store.dart';
 import 'package:dmonly/services/reels.dart';
@@ -171,7 +172,9 @@ void main() {
       MaterialApp(
         theme: buildTheme(Brightness.light),
         home: const GradientBackground(
-          child: Scaffold(body: SafeArea(child: WordFlowTab())),
+          child: Scaffold(
+            body: SafeArea(child: WordFlowTab(startOnLevels: false)),
+          ),
         ),
       ),
     );
@@ -196,12 +199,20 @@ void main() {
     expect(find.text('Auto (recommended)'), findsOneWidget);
     expect(find.textContaining('×1.5 XP'), findsOneWidget);
     expect(find.textContaining('×2 XP'), findsOneWidget);
+    // Hard is Premium: locked for a free learner.
+    expect(find.text('Hard · Premium'), findsOneWidget);
+    Navigator.of(tester.element(find.text('How hard?'))).pop();
+    await settle();
+    PremiumStore.instance.resetForTest(premium: true);
+    await tester.tap(pill.hitTestable().first);
+    await settle();
     await tester.tap(find.text('Hard'));
     await settle();
 
     expect(ProgressStore.instance.chosenTier('en'), 3);
-    // Only easy words exist, so the learner is told others fill in.
-    expect(find.textContaining('No new Hard ones'), findsOneWidget);
+    // The words are all easy, but the English grammar bank has plenty of
+    // Hard questions, so no "others fill in" message is needed.
+    expect(find.textContaining('No new Hard ones'), findsNothing);
 
     // From a reel pill: back to Auto.
     await tester.tap(pill.hitTestable().first);

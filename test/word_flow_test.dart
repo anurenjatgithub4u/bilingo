@@ -80,9 +80,15 @@ Future<List<MethodCall>> _setUp({
 Widget _app({Brightness brightness = Brightness.light}) => MaterialApp(
   theme: buildTheme(brightness),
   home: const GradientBackground(
-    child: Scaffold(body: SafeArea(child: WordFlowTab())),
+    child: Scaffold(body: SafeArea(child: WordFlowTab(startOnLevels: false))),
   ),
 );
+
+/// A reel's kind pill, shown as "German · Read aloud" or just "Read aloud".
+Finder _pill(String kind) => find.byWidgetPredicate((w) {
+  final text = w is Text ? w.data : null;
+  return text != null && (text == kind || text.endsWith(' · $kind'));
+});
 
 /// The word on screen now (with its article), read from the card title.
 String _currentWord(WidgetTester tester) {
@@ -100,6 +106,11 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+// ignore: unused_element
+void _dump(WidgetTester tester, String tag) => debugPrint(
+  'DBG $tag: ${find.byType(Text).hitTestable().evaluate().map((e) => (e.widget as Text).data).whereType<String>().take(18).join(' | ')}',
+);
+
 Future<void> _swipeUp(WidgetTester tester) async {
   await tester.fling(find.byType(PageView), const Offset(0, -500), 1500);
   for (var i = 0; i < 10; i++) {
@@ -115,6 +126,29 @@ Future<void> _swipeDown(WidgetTester tester) async {
 }
 
 void main() {
+  // First, while the tab's remembered mode is still unset.
+  testWidgets('the tab opens on Levels by default', (tester) async {
+    _phone(tester);
+    await _setUp();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: const GradientBackground(
+          child: Scaffold(body: SafeArea(child: WordFlowTab())),
+        ),
+      ),
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.textContaining('DAY 1 ·'), findsOneWidget);
+    expect(find.text('Like'), findsNothing);
+    // Back to Reels for the tests that follow.
+    await tester.tap(find.text('Reels'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets('card shows German article, example and three actions '
         '($brightness)', (tester) async {
@@ -255,7 +289,7 @@ void main() {
     // Third reel: German noun, article hidden.
     await _swipeUp(tester);
     await _swipeUp(tester);
-    expect(find.text('DER, DIE OR DAS?'), findsOneWidget);
+    expect(_pill('der, die or das?'), findsOneWidget);
     final word = ['Fernweh', 'Heimat', 'Ohrwurm'].firstWhere(
       (w) => find
           .textContaining('___ $w', findRichText: true)
@@ -279,7 +313,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('maths can be picked and answered', (tester) async {
+  testWidgets('an exam can be picked and answered', (tester) async {
     _phone(tester);
     await _setUp();
     await tester.pumpWidget(_app());
@@ -287,22 +321,29 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel(RegExp('^Change what to practise')));
     await _settle(tester);
-    expect(find.text('Hindi'), findsNothing);
-    await tester.tap(find.text('Maths'));
+    // Languages, then exams; maths and coding were retired.
+    expect(find.text('Exams (switches off languages)'), findsOneWidget);
+    expect(find.text('Kerala PSC'), findsOneWidget);
+    expect(find.text('Maths'), findsNothing);
+    await tester.ensureVisible(find.text('SSC'));
+    await tester.pump();
+    await tester.tap(find.text('SSC'));
     await _settle(tester);
-    expect(find.textContaining(RegExp(r'^Question \d+ of')), findsNothing);
-    expect(ProfileStore.instance.flowMaths, isTrue);
+    expect(ProfileStore.instance.flowCode, 'ssc');
     expect(ProfileStore.instance.language, 'de');
-    // Maths reels can be liked, shared and saved too.
+    expect(ProfileStore.instance.exams, ['ssc']);
+    // Exam reels can be liked, shared and saved too.
     expect(find.bySemanticsLabel('Share question'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Like'));
     await tester.tap(find.bySemanticsLabel('Save word'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(WordInteractions.instance.likedCount, 1);
-    expect(WordInteractions.instance.savedIds.single, startsWith('math|'));
+    expect(WordInteractions.instance.savedIds, hasLength(1));
 
     // Any answer shows feedback and counts towards quiz accuracy.
-    final options = find.byType(AnimatedContainer).hitTestable();
+    final options = find
+        .byWidgetPredicate((w) => w.runtimeType.toString() == '_OptionButton')
+        .hitTestable();
     await tester.tap(options.first);
     await tester.pump(const Duration(milliseconds: 300));
     expect(
@@ -316,7 +357,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('German'));
     await _settle(tester);
-    expect(ProfileStore.instance.flowMaths, isFalse);
+    expect(ProfileStore.instance.flowCode, isNull);
   });
 
   testWidgets('maths games: make the target and beat the clock', (
@@ -330,7 +371,7 @@ void main() {
 
     // Second reel: sort it, smallest first.
     await _swipeUp(tester);
-    expect(find.text('SORT IT'), findsOneWidget);
+    expect(_pill('Sort it'), findsOneWidget);
     final labels = [
       for (final e in find.bySemanticsLabel(RegExp(r'^Number ')).evaluate())
         e.renderObject!.debugSemantics!.label.replaceFirst('Number ', ''),
@@ -350,15 +391,7 @@ void main() {
     await _swipeUp(tester);
 
     // Fourth reel: make the target.
-    expect(find.text('MAKE THE TARGET'), findsOneWidget);
-    final target = int.parse(
-      tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => t.data ?? '')
-          .where((t) => RegExp(r'^\d+$').hasMatch(t))
-          // The first number on screen is the level ring.
-          .elementAt(1),
-    );
+    expect(_pill('Make the target'), findsOneWidget);
     final numbers = [
       for (final e in find.bySemanticsLabel(RegExp(r'^Number ')).evaluate()) e,
     ];
@@ -369,22 +402,32 @@ void main() {
           (e.renderObject!.debugSemantics!.label).replaceFirst('Number ', ''),
         ),
     ];
-    // Beginner level adds.
-    late int a, b;
-    for (var x = 0; x < 6; x++) {
-      for (var y = x + 1; y < 6; y++) {
-        if (values[x] + values[y] == target) (a, b) = (x, y);
+    // Beginner level adds. The target is the number on screen that two
+    // tiles add up to.
+    final shownNumbers = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .where((t) => RegExp(r'^\d+$').hasMatch(t))
+        .map(int.parse);
+    int? a, b;
+    for (final target in shownNumbers) {
+      for (var x = 0; x < 6 && a == null; x++) {
+        for (var y = x + 1; y < 6; y++) {
+          if (values[x] + values[y] == target) (a, b) = (x, y);
+        }
       }
+      if (a != null) break;
     }
-    await tester.tap(find.bySemanticsLabel('Number ${values[a]}'));
-    await tester.tap(find.bySemanticsLabel('Number ${values[b]}'));
+    expect(a, isNotNull);
+    await tester.tap(find.bySemanticsLabel('Number ${values[a!]}'));
+    await tester.tap(find.bySemanticsLabel('Number ${values[b!]}'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('Correct!', findRichText: true), findsOneWidget);
 
     // Sixth reel: memory flash. Numbers show, hide, then a question.
     await _swipeUp(tester);
     await _swipeUp(tester);
-    expect(find.text('MEMORY FLASH'), findsOneWidget);
+    expect(_pill('Memory flash'), findsOneWidget);
     await tester.tap(find.text('Show me'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.bySemanticsLabel(RegExp(r'^Number \d+$')), findsWidgets);
@@ -396,7 +439,7 @@ void main() {
 
     // Seventh reel: beat the clock. Let the time run out.
     await _swipeUp(tester);
-    expect(find.text('BEAT THE CLOCK'), findsOneWidget);
+    expect(_pill('Beat the clock'), findsOneWidget);
     await tester.tap(find.text('Start'));
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.textContaining('= ?'), findsOneWidget);
@@ -417,7 +460,7 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await _swipeUp(tester);
     }
-    expect(find.text('SUDOKU'), findsOneWidget);
+    expect(_pill('Sudoku'), findsOneWidget);
 
     // Read the 4×4 grid from the cells' labels and solve it here.
     final cell = RegExp(r'^Row (\d) column (\d), (empty|\d)$');
@@ -488,8 +531,10 @@ void main() {
     await _setUp(language: 'en', words: words);
     await tester.pumpWidget(_app());
     await tester.pump(const Duration(milliseconds: 100));
-    // Eight words plus the reading reel before the sixth.
-    for (var i = 0; i < 9; i++) {
+    // After eight words (bank questions and a reading come in between).
+    for (var i = 0;
+        i < 16 && find.text('Find the word that means…').evaluate().isEmpty;
+        i++) {
       await _swipeUp(tester);
     }
     expect(find.text('Find the word that means…'), findsOneWidget);
@@ -567,10 +612,10 @@ void main() {
     await _setUp(words: words);
     await tester.pumpWidget(_app());
     await tester.pump(const Duration(milliseconds: 100));
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 10 && _pill('Read aloud').evaluate().isEmpty; i++) {
       await _swipeUp(tester);
     }
-    expect(find.text('READ ALOUD'), findsOneWidget);
+    expect(_pill('Read aloud'), findsOneWidget);
     expect(find.bySemanticsLabel('Like'), findsOneWidget);
 
     // One short sentence on screen, with its meaning for German.
@@ -694,10 +739,10 @@ void main() {
     await _setUp(language: 'en', words: _englishWords);
     await tester.pumpWidget(_app());
     await tester.pump(const Duration(milliseconds: 100));
-    for (var i = 0; i < 3 && find.text('SPELL IT').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 10 && _pill('Spell it').evaluate().isEmpty; i++) {
       await _swipeUp(tester);
     }
-    expect(find.text('SPELL IT'), findsOneWidget);
+    expect(_pill('Spell it'), findsOneWidget);
     for (var i = 0; i < 10 && find.text('Hint').evaluate().isNotEmpty; i++) {
       await tester.tap(find.text('Hint'));
       await tester.pump(const Duration(milliseconds: 200));
@@ -726,7 +771,7 @@ void main() {
             await tester.tap(find.text('Hint'));
             await tester.pump(const Duration(milliseconds: 200));
           }
-        } else if (find.text('PICK THE MEANING').evaluate().isNotEmpty) {
+        } else if (_pill('Pick the meaning').evaluate().isNotEmpty) {
           await tester.tap(find.bySemanticsLabel(RegExp('^Eager')));
           await tester.pump(const Duration(milliseconds: 300));
         }
@@ -751,7 +796,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Show Speed'));
     await tester.pump(const Duration(milliseconds: 200));
     for (var i = 0; i < 4; i++) {
-      expect(find.text('BEAT THE CLOCK'), findsOneWidget);
+      expect(_pill('Beat the clock'), findsOneWidget);
       await _swipeUp(tester);
     }
 
@@ -763,7 +808,7 @@ void main() {
       'Memory flash',
       'Sudoku',
     ]) {
-      expect(find.text(kind.toUpperCase()), findsOneWidget);
+      expect(_pill(kind), findsOneWidget);
       expect(tester.takeException(), isNull);
       await _swipeUp(tester);
     }
@@ -798,7 +843,7 @@ void main() {
     await ProfileStore.instance.setFlowFilter('de', 'read');
     await tester.pumpWidget(_app());
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.text('READ ALOUD'), findsWidgets);
+    expect(_pill('Read aloud'), findsWidgets);
     expect(find.bySemanticsLabel('Start reading'), findsOneWidget);
     await _swipeUp(tester);
     expect(find.bySemanticsLabel('Start reading'), findsOneWidget);
@@ -806,11 +851,11 @@ void main() {
     await ProfileStore.instance.setFlowCode('python');
     await ProfileStore.instance.setFlowFilter('python', 'puzzles');
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.text('ORDER THE LINES'), findsOneWidget);
+    expect(_pill('Order the lines'), findsOneWidget);
     await ProfileStore.instance.setFlowFilter('python', 'fix');
     await tester.pump(const Duration(milliseconds: 200));
     expect(
-      find.textContaining(RegExp('FIND THE BUG|FILL THE BLANK')),
+      find.textContaining(RegExp(r'(Find the bug|Fill the blank)$')),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -838,9 +883,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('onboarded learners are asked their interests once', (
-    tester,
-  ) async {
+  testWidgets('the feed never pops up the interests sheet', (tester) async {
     _phone(tester);
     await _setUp();
     await ProfileStore.instance.completeOnboarding();
@@ -848,23 +891,37 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('What are you into?'), findsOneWidget);
-    await tester.tap(find.text('Travel'));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-    for (var i = 0; i < 8; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
+    // Interests are only picked from Profile → Your interests.
     expect(find.text('What are you into?'), findsNothing);
-    expect(TasteStore.instance.picked, {'travel'});
-    expect(TasteStore.instance.asked, isTrue);
+    expect(tester.takeException(), isNull);
+  });
 
-    await tester.pumpWidget(const SizedBox());
+  testWidgets('Reels | Levels switches between the feed and the path', (
+    tester,
+  ) async {
+    _phone(tester);
+    await _setUp();
     await tester.pumpWidget(_app());
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('What are you into?'), findsNothing);
+    // The streak and goal pills gave way to the switch.
+    expect(find.textContaining('today'), findsNothing);
+    expect(find.text('Reels'), findsOneWidget);
+    expect(find.text('Like'), findsOneWidget);
+
+    await tester.tap(find.text('Levels'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Like'), findsNothing);
+    expect(find.textContaining('DAY 1 ·'), findsOneWidget);
+
+    await tester.tap(find.text('Reels'));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Like'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -1,0 +1,180 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04050A; font-family: "Baloo ML", sans-serif; }
+    .bd-shot { position: absolute; inset: 0; }
+    .bd-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #bd-label { position: absolute; left: 190px; width: 700px; top: 250px; height: 120px; border-radius: 60px; background: rgba(255, 194, 74, 0.14); border: 4px solid #ffc24a; color: #ffd98a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="build" data-width="1080" data-height="1920">
+    <!-- A: the sand on top is the life you have left -->
+    <div id="bd-top" class="clip bd-shot" data-start="0" data-duration="2.95" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="bd-bg" cx="0.5" cy="0.42" r="0.65"><stop offset="0" stop-color="#3E2508" /><stop offset="0.55" stop-color="#100B0A" /><stop offset="1" stop-color="#04050A" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#bd-bg)" />
+        <g id="bd-cam"><g id="bd-hg" transform="translate(540 1000)"></g></g>
+        <rect id="bd-flash" width="1080" height="1920" fill="#FFE2A8" opacity="0" />
+      </svg>
+      <div id="bd-label">ബാക്കിയുള്ള ജീവിതം</div>
+    </div>
+
+    <!-- B: one grain, in slow motion -->
+    <div id="bd-grain" class="clip bd-shot" data-start="2.95" data-duration="2.05" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="bd-gr" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF1C4" /><stop offset="0.45" stop-color="#FFB938" /><stop offset="1" stop-color="#9A4A0A" /></radialGradient>
+          <filter id="bd-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" /></filter>
+        </defs>
+        <rect width="1080" height="1920" fill="#07060A" />
+        <g id="bd-bokeh" filter="url(#bd-blur)"></g>
+        <g id="bd-walls"></g>
+        <g id="bd-streaks"></g>
+        <g id="bd-g1">
+          <circle r="150" fill="#FFB938" opacity="0.35" filter="url(#bd-blur)" />
+          <path d="M-70,-40 L-20,-78 L52,-62 L80,-6 L58,58 L-6,80 L-66,46 Z" fill="url(#bd-gr)" />
+          <path d="M-20,-78 L52,-62 L18,-20 Z" fill="#FFF6DC" opacity="0.55" />
+          <path d="M-70,-40 L-20,-78 L18,-20 L-30,10 Z" fill="#FFE29A" opacity="0.35" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- C: and it falls into the phone -->
+    <div id="bd-phone" class="clip bd-shot" data-start="5.0" data-duration="1.1" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="bd-bg2" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#2A1A10" /><stop offset="1" stop-color="#04050A" /></radialGradient>
+          <clipPath id="bd-scr"><rect x="360" y="770" width="360" height="650" rx="36" /></clipPath>
+          <radialGradient id="bd-sglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5C8CFF" stop-opacity="0.55" /><stop offset="1" stop-color="#5C8CFF" stop-opacity="0" /></radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#bd-bg2)" />
+        <g id="bd-cam3"><g transform="translate(0 -90)">
+          <g id="bd-hg3" transform="translate(540 560) scale(0.75)"></g>
+          <g id="bd-phw"><g id="bd-ph">
+            <ellipse cx="540" cy="1100" rx="420" ry="520" fill="url(#bd-sglow)" />
+            <rect x="340" y="750" width="400" height="690" rx="54" fill="#15131C" stroke="#2C2A36" stroke-width="4" />
+            <g clip-path="url(#bd-scr)">
+              <rect x="360" y="770" width="360" height="650" fill="#0E1730" />
+              <g id="bd-feed"></g>
+              <rect id="bd-red" x="360" y="770" width="360" height="650" fill="#FF2D4B" opacity="0" />
+            </g>
+            <g id="bd-sparks"></g>
+          </g></g>
+        </g></g>
+        <rect id="bd-flash3" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- D: it's you. he scrolls; the hourglass beside him pours straight into his phone -->
+    <div id="bd-human" class="clip bd-shot" data-start="6.1" data-duration="1.42" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="bd-bg4" cx="0.4" cy="0.5" r="0.7"><stop offset="0" stop-color="#1C2A4A" /><stop offset="1" stop-color="#04050A" /></radialGradient><linearGradient id="bd-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04050A" stop-opacity="0" /><stop offset="1" stop-color="#04050A" stop-opacity="1" /></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#bd-bg4)" />
+        <g id="bd-cam4">
+          <g id="bd-hg4" transform="translate(830 560) scale(0.4)"></g>
+          <g id="bd-rig" transform="translate(60 380) scale(1.2)"></g>
+          <g id="bd-arc"></g>
+        </g>
+        <rect x="0" y="1250" width="1080" height="670" fill="url(#bd-fd)" />
+        <rect id="bd-flash4" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const el = HG.el;
+      const tl = gsap.timeline({ paused: true });
+      const r = FX.rnd(11);
+
+      // A
+      const hgA = HG.mount(document.getElementById("bd-hg"), { id: "bda" });
+      const sA = { top: 0.8, bot: 0.16, flow: 1, t: 0 };
+      gsap.set("#bd-cam", { svgOrigin: "540 780" });
+      tl.fromTo("#bd-cam", { scale: 1, y: 0 }, { scale: 1.6, y: 0, duration: 2.6, ease: "power2.inOut" }, 0);
+      tl.fromTo("#bd-label", { opacity: 0, y: 40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 1.62);
+      tl.fromTo(hgA.glowG, { opacity: 0.75 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.62);
+      FX.flash(tl, "#bd-flash", 1.62, 0.22, 0.3);
+
+      // B: walls of the neck slide past, streaks rush upward, the grain tumbles down
+      const bok = document.getElementById("bd-bokeh"), bk = [];
+      for (let i = 0; i < 16; i++) bk.push({ c: el("circle", { r: (30 + r() * 70).toFixed(0), fill: "#FFB938", opacity: (0.08 + r() * 0.18).toFixed(2) }, bok), x: r() * 1080, y: r() * 1920, v: 80 + r() * 160 });
+      const walls = document.getElementById("bd-walls");
+      const wl = el("path", { d: "M300,-200 C300,300 470,500 480,900 C470,1300 300,1500 300,2100", fill: "none", stroke: "#D8E8FF", "stroke-width": 10, opacity: 0.5 }, walls);
+      const wr = el("path", { d: "M780,-200 C780,300 610,500 600,900 C610,1300 780,1500 780,2100", fill: "none", stroke: "#D8E8FF", "stroke-width": 10, opacity: 0.5 }, walls);
+      const stg = document.getElementById("bd-streaks"), st = [];
+      for (let i = 0; i < 26; i++) st.push({ l: el("line", { x1: 0, x2: 0, y1: 0, y2: 0, stroke: "#FFD27A", "stroke-width": (2 + r() * 4).toFixed(1), "stroke-linecap": "round", opacity: (0.2 + r() * 0.5).toFixed(2) }, stg), x: 380 + r() * 320, y: r() * 1920, len: 60 + r() * 160, v: 900 + r() * 900 });
+      gsap.set("#bd-g1", { svgOrigin: "0 0" });
+      tl.fromTo("#bd-g1", { x: 540, y: 160, rotation: -20, scale: 0.8 }, { x: 540, y: 1180, rotation: 140, scale: 1.25, duration: 2.05, ease: "sine.in" }, 2.95);
+
+      // C
+      const hgC = HG.mount(document.getElementById("bd-hg3"), { id: "bdc" });
+      const sC = { top: 0.62, bot: 0, flow: 1, t: 0, y2: 265, speed: 900 };
+      const feed = document.getElementById("bd-feed");
+      const cols = ["#E1306C", "#FF3B30", "#4C6EF5", "#9B5CFF", "#FF9500", "#1DB954"];
+      for (let i = 0; i < 10; i++) {
+        const y = 790 + i * 230;
+        const g = el("g", {}, feed);
+        el("rect", { x: 376, y, width: 328, height: 210, rx: 22, fill: cols[i % cols.length], opacity: 0.85 }, g);
+        el("circle", { cx: 410, cy: y + 30, r: 16, fill: "#FFFFFF", opacity: 0.8 }, g);
+        el("rect", { x: 436, y: y + 22, width: 140, height: 16, rx: 8, fill: "#FFFFFF", opacity: 0.7 }, g);
+        el("path", { d: `M${520},${y + 95} l40,25 l-40,25 Z`, fill: "#FFFFFF", opacity: 0.85 }, g);
+      }
+      const spk = document.getElementById("bd-sparks"), sp = [];
+      for (let i = 0; i < 18; i++) sp.push({ c: el("circle", { r: (3 + r() * 5).toFixed(1), fill: "#FFD27A" }, spk), an: -Math.PI * (0.1 + r() * 0.8), v: 120 + r() * 220, ph: r() });
+      gsap.set("#bd-ph", { svgOrigin: "540 1100" });
+      tl.fromTo("#bd-phw", { y: 1200 }, { y: 0, duration: 0.45, ease: "expo.out" }, 5.28);
+      FX.shake(tl, "#bd-cam3", 5.7, 0.2, 8, 4);
+      gsap.set("#bd-cam3", { svgOrigin: "540 900" });
+      tl.fromTo("#bd-cam3", { scale: 1.08 }, { scale: 1, duration: 1.1, ease: "power1.out", immediateRender: false }, 5.0);
+
+      // D: the character
+      const hgD = HG.mount(document.getElementById("bd-hg4"), { id: "bdd" });
+      const sD = { top: 0.55, bot: 0.4, flow: 1, t: 0 };
+      const rig = Rig.mount(document.getElementById("bd-rig"), { id: "bdr" });
+      const rs = { age: 0.15, smile: 0, sad: 0.35, eye: 1, glow: 1, ly: 1, lx: 0, tilt: 6, nod: 8, breath: 0, phone: 1, armR: 0, shirt: "#3F6E7A" };
+      const arc = document.getElementById("bd-arc"), ag = [];
+      for (let i = 0; i < 34; i++) ag.push({ c: el("circle", { r: (4 + r() * 5).toFixed(1), fill: "#FFC24A" }, arc), ph: r(), j: (r() * 2 - 1) * 22 });
+      gsap.set("#bd-cam4", { svgOrigin: "500 900" });
+      tl.fromTo("#bd-cam4", { scale: 1.12 }, { scale: 1, duration: 1.42, ease: "power2.out" }, 6.1);
+      FX.flash(tl, "#bd-flash4", 6.1, 0.15, 0.15);
+      FX.punch(tl, "#bd-cam4", 6.48, 0.07, "420px 1060px");
+
+      function draw() {
+        const t = tl.time();
+        if (t < 2.95) { sA.t = t; sA.top = 0.8 - 0.03 * t; sA.bot = 0.16 + 0.03 * t; hgA.set(sA); }
+        else if (t < 5.0) {
+          const u = t - 2.95;
+          for (const b of bk) { b.c.setAttribute("cx", b.x.toFixed(0)); b.c.setAttribute("cy", ((b.y - b.v * u + 1920 * 3) % 1920).toFixed(0)); }
+          const wy = -u * 500;
+          wl.setAttribute("transform", `translate(0 ${wy.toFixed(1)})`); wr.setAttribute("transform", `translate(0 ${wy.toFixed(1)})`);
+          for (const q of st) { const y = (q.y - q.v * u + 1920 * 4) % 1920; q.l.setAttribute("x1", q.x.toFixed(0)); q.l.setAttribute("x2", q.x.toFixed(0)); q.l.setAttribute("y1", y.toFixed(0)); q.l.setAttribute("y2", (y + q.len).toFixed(0)); }
+        } else if (t >= 6.1) {
+          const u = t - 6.1;
+          sD.t = u; sD.top = 0.55 - 0.06 * u; sD.bot = 0.4 + 0.06 * u; hgD.set(sD);
+          rs.eye = Rig.blink(t, 5); rs.breath = (Math.sin(t * 2.4) + 1) / 2; rs.armR = Math.max(0, Math.sin(t * 10)) * 0.12;
+          rig.apply(rs);
+          for (const p of ag) {
+            const k = (u * 1.3 + p.ph) % 1, m = 1 - k;
+            const x = m * m * 830 + 2 * m * k * 840 + k * k * 450 + p.j * Math.sin(k * 3.14);
+            const y = m * m * 650 + 2 * m * k * 1130 + k * k * 1070;
+            p.c.setAttribute("cx", x.toFixed(1)); p.c.setAttribute("cy", y.toFixed(1));
+            p.c.setAttribute("opacity", Math.min(1, k * 6, (1 - k) * 6).toFixed(2));
+          }
+        } else {
+          const u = t - 5.0;
+          sC.t = u; sC.top = 0.62 - 0.05 * u; hgC.set(sC);
+          feed.setAttribute("transform", `translate(0 ${(-((u * 520) % 460)).toFixed(1)})`);
+          for (const p of sp) {
+            const k = (u * 2.2 + p.ph) % 1;
+            const x = 540 + Math.cos(p.an) * p.v * k, y = 770 + Math.sin(p.an) * p.v * k + 260 * k * k;
+            p.c.setAttribute("cx", x.toFixed(1)); p.c.setAttribute("cy", y.toFixed(1)); p.c.setAttribute("opacity", (u > 0.5 ? (1 - k) : 0).toFixed(2));
+          }
+        }
+      }
+      tl.eventCallback("onUpdate", draw);
+      rig.apply(rs);
+      draw();
+      tl.set({}, {}, 7.52);
+      window.__timelines["build"] = tl;
+    })();
+  </script>
+</template>

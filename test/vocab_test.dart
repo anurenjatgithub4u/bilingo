@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dmonly/services/malayalam_meanings.dart';
 import 'package:dmonly/services/vocab.dart';
 import 'package:dmonly/services/word_extras.dart';
 import 'package:dmonly/services/word_service.dart';
@@ -14,13 +15,73 @@ void main() {
     final words = jsonDecode(
       File('android/app/src/main/assets/words.json').readAsStringSync(),
     ) as List;
+    // The hand-written English, German and Hindi words carry examples; the
+    // words built from open word data (marked with a "src") and the 1.9
+    // languages fall back to the meaning.
+    const withExamples = {'en', 'de', 'hi'};
     for (final w in words.cast<Map<String, dynamic>>()) {
+      if (!withExamples.contains(w['lang']) || w['src'] != null) continue;
       final key = '${w['lang']}|${w['word']}';
       expect(kWordExtras[key]?.example, isNotNull, reason: key);
       if (w['lang'] != 'en') {
         expect(kWordExtras[key]?.translation, isNotNull, reason: key);
       }
     }
+  });
+
+  test('every language has 5,000 graded words, no repeats', () {
+    final words = (jsonDecode(
+      File('android/app/src/main/assets/words.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>();
+    for (final lang in ['en', 'de', 'fr', 'es', 'hi', 'ja', 'ko', 'ar']) {
+      final mine = words.where((w) => w['lang'] == lang).toList();
+      expect(mine.length, 5000, reason: lang);
+      final keys = mine.map((w) => (w['word'] as String).toLowerCase());
+      expect(keys.toSet().length, mine.length, reason: '$lang repeats');
+      for (final w in mine) {
+        expect([1, 2, 3], contains(w['level']), reason: '$lang ${w['word']}');
+        expect((w['meaning'] as String).trim(), isNotEmpty);
+      }
+      // Each level has a fair share: easy, medium and hard.
+      for (final level in [1, 2, 3]) {
+        expect(
+          mine.where((w) => w['level'] == level).length,
+          greaterThan(1000),
+          reason: '$lang level $level',
+        );
+      }
+      // Scripts other than Latin show how to say the word.
+      if (const {'hi', 'ja', 'ko', 'ar'}.contains(lang)) {
+        for (final w in mine) {
+          expect(w['meaning'], startsWith('('), reason: '$lang ${w['word']}');
+        }
+      }
+    }
+  });
+
+  test('every English word has a Malayalam meaning', () {
+    final words = (jsonDecode(
+      File('android/app/src/main/assets/words.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>();
+    final ml = (jsonDecode(
+      File('assets/meanings_ml.json').readAsStringSync(),
+    ) as Map).cast<String, String>();
+    final english = {for (final w in words) if (w['lang'] == 'en') w['word']};
+    expect(ml.keys.toSet(), english);
+    final malayalamScript = RegExp('[\u0D00-\u0D7F]');
+    for (final e in ml.entries) {
+      expect(e.value, matches(malayalamScript), reason: e.key);
+    }
+  });
+
+  test('Malayalam meanings show only when on, and only for English', () {
+    final ml = MalayalamMeanings.instance
+      ..debugSet({'water': 'വെള്ളം'}, on: false);
+    expect(ml.shownFor('en', 'water'), isNull);
+    ml.debugSet({'water': 'വെള്ളം'});
+    expect(ml.shownFor('en', 'water'), 'വെള്ളം');
+    expect(ml.shownFor('de', 'water'), isNull);
+    ml.debugSet(const {}, on: false);
   });
 
   test('German nouns get their article', () {

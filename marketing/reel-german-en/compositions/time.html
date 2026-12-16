@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .tm-shot { position: absolute; inset: 0; }
+    .tm-head { position: absolute; left: 150px; right: 190px; top: 320px; text-align: center; color: #FFF4EE; font-size: 56px; font-weight: 800; line-height: 1.22; }
+    .tm-four { font-size: 60px; white-space: nowrap; }
+    .tm-head b { color: #FFCE00; font-weight: 800; }
+    #tm-phone { position: absolute; left: 310px; top: 640px; width: 420px; height: 760px; border-radius: 60px; background: #14131B; border: 4px solid #34323F; padding: 16px; }
+    #tm-screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #22202C; }
+    #tm-feed { position: absolute; left: 18px; right: 18px; top: 0; }
+    .tm-post { height: 250px; margin-top: 18px; border-radius: 26px; background: #3A3646; position: relative; }
+    .tm-post::before { content: ""; position: absolute; left: 18px; top: 18px; width: 46px; height: 46px; border-radius: 50%; background: #5A5566; }
+    .tm-post::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 20px; height: 110px; border-radius: 18px; background: #4A4657; }
+    #tm-dim { position: absolute; inset: 0; background: #FFF4EE; opacity: 0; }
+    #tm-card { position: absolute; left: 170px; width: 700px; top: 700px; height: 470px; border-radius: 48px; background: #FFF4EE; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 12px #FFCE00, 0 30px 80px rgba(0, 0, 0, 0.5); }
+    #tm-card .de { font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 128px; color: #1E2028; line-height: 1.05; }
+    #tm-card .ml { font-size: 84px; font-weight: 800; color: #E0365A; }
+    #tm-card .ln { width: 120px; height: 8px; border-radius: 4px; background: #FFCE00; margin: 10px 0 4px; }
+  </style>
+  <div id="root" data-composition-id="time" data-width="1080" data-height="1920">
+    <div id="tm-a" class="clip tm-shot" data-start="0" data-duration="3.44" data-track-index="0">
+      <div class="tm-head tm-four">How often do we<br />use our phones<br /><b>without even noticing?</b></div>
+      <div id="tm-phone"><div id="tm-screen">
+        <div id="tm-feed">
+          <div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div>
+          <div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div>
+          <div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div><div class="tm-post"></div>
+        </div>
+        <div id="tm-dim"></div>
+      </div></div>
+    </div>
+    <div id="tm-b" class="clip tm-shot" data-start="3.44" data-duration="2.77" data-track-index="0">
+      <div class="tm-head">What if we used<br />that time<br /><b>to gain knowledge?</b></div>
+      <div id="tm-card"><span class="de">Wissen</span><span class="ln"></span><span class="ml">Knowledge</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // A: an endless feed scrolls by, faster and faster.
+      tl.fromTo("#tm-a .tm-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#tm-phone", { y: 500 }, { y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+      tl.fromTo("#tm-feed", { y: 0 }, { y: -3400, duration: 3.1, ease: "power2.in" }, 0.3);
+      tl.to("#tm-phone", { scale: 0.92, duration: 2.9, ease: "none" }, 0.4);
+      tl.to("#tm-dim", { opacity: 1, duration: 0.24, ease: "power2.in" }, 3.2);
+      // B: the time turns into one bright word.
+      tl.fromTo("#tm-card", { scale: 0.5, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 3.44);
+      tl.fromTo("#tm-b .tm-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.46);
+      tl.to("#tm-card", { y: -16, duration: 2.2, ease: "sine.inOut" }, 3.95);
+      tl.set({}, {}, 6.21);
+      window.__timelines["time"] = tl;
+    })();
+  </script>
+</template>

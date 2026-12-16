@@ -36,7 +36,9 @@ class BlockedApp {
     if (rem.inMinutes <= 0) return 'Ending soon';
     if (rem.inHours > 0) {
       final mins = rem.inMinutes % 60;
-      return mins > 0 ? '${rem.inHours}h ${mins}m left' : '${rem.inHours}h left';
+      return mins > 0
+          ? '${rem.inHours}h ${mins}m left'
+          : '${rem.inHours}h left';
     }
     return '${rem.inMinutes}m left';
   }
@@ -53,8 +55,12 @@ class BlockedApp {
   factory BlockedApp.fromMap(Map<dynamic, dynamic> map) => BlockedApp(
     packageName: (map['packageName'] ?? map['package']) as String,
     label: (map['label'] ?? '') as String,
-    startTime: (map['startTime'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
-    endTime: (map['endTime'] as num?)?.toInt() ?? (DateTime.now().millisecondsSinceEpoch + 3600000),
+    startTime:
+        (map['startTime'] as num?)?.toInt() ??
+        DateTime.now().millisecondsSinceEpoch,
+    endTime:
+        (map['endTime'] as num?)?.toInt() ??
+        (DateTime.now().millisecondsSinceEpoch + 3600000),
     blockType: (map['blockType'] as String?) ?? 'manual',
     isActive: (map['isActive'] as bool?) ?? true,
   );
@@ -77,14 +83,18 @@ class AppBlockStore extends ChangeNotifier {
   Timer? _ticker;
   bool _loaded = false;
 
-  List<BlockedApp> get blockedApps => List.unmodifiable(_blockedApps.where((b) => !b.isExpired && b.isActive));
+  List<BlockedApp> get blockedApps =>
+      List.unmodifiable(_blockedApps.where((b) => !b.isExpired && b.isActive));
 
-  bool isBlocked(String packageName) =>
-      _blockedApps.any((b) => b.packageName == packageName && !b.isExpired && b.isActive);
+  bool isBlocked(String packageName) => _blockedApps.any(
+    (b) => b.packageName == packageName && !b.isExpired && b.isActive,
+  );
 
   BlockedApp? getBlock(String packageName) {
     try {
-      return _blockedApps.firstWhere((b) => b.packageName == packageName && !b.isExpired && b.isActive);
+      return _blockedApps.firstWhere(
+        (b) => b.packageName == packageName && !b.isExpired && b.isActive,
+      );
     } catch (_) {
       return null;
     }
@@ -113,7 +123,9 @@ class AppBlockStore extends ChangeNotifier {
 
   Future<void> _loadFromNative() async {
     try {
-      final result = await _channel.invokeMethod<List<dynamic>>('getBlockedApps');
+      final result = await _channel.invokeMethod<List<dynamic>>(
+        'getBlockedApps',
+      );
       if (result != null) {
         _blockedApps = [
           for (final item in result)
@@ -149,6 +161,24 @@ class AppBlockStore extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('bilingo_blocked_apps', jsonEncode(list));
+    } catch (_) {}
+  }
+
+  /// Whether BiLingo may show its block screen over other apps. Android 10+
+  /// only lets an app open a screen from the background with this granted.
+  Future<bool> canShowBlockScreen() async {
+    try {
+      return await _channel.invokeMethod<bool>('checkOverlayPermission') ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the system "Display over other apps" page for BiLingo.
+  Future<void> requestBlockScreenPermission() async {
+    try {
+      await _channel.invokeMethod<void>('requestOverlayPermission');
     } catch (_) {}
   }
 

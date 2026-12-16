@@ -48,3 +48,7 @@ app.*.map.json
 .widget_preview/
 
 functions/node_modules/
+
+# HyperFrames caches (snapshots, downloaded media)
+marketing/**/.hyperframes/
+marketing/**/.media/

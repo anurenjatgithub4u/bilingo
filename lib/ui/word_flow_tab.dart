@@ -9,8 +9,9 @@ import '../services/ad_service.dart';
 import '../services/arrest_store.dart';
 import '../services/content_packs.dart';
 import '../services/like_counts.dart';
+import '../services/missed_questions.dart';
 import '../services/passage_service.dart';
-import '../services/premium_store.dart';
+import '../services/premium_gates.dart';
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
 import '../services/rating_service.dart';
@@ -19,30 +20,43 @@ import '../services/reading_session.dart';
 import '../services/reels.dart';
 import '../services/seen_content.dart';
 import '../services/speech_service.dart';
+import '../services/streak.dart';
 import '../services/taste_store.dart';
 import '../services/vocab.dart';
 import '../services/word_interactions.dart';
 import '../services/word_aligner.dart';
 import '../services/word_service.dart';
+import 'ad_widgets.dart';
 import 'app_theme.dart';
-import 'interests_sheet.dart';
+import 'malayalam_meaning.dart';
 import 'mascot.dart';
-import 'patrol.dart';
+import 'milestone_screen.dart';
+import 'path_tab.dart';
 import 'premium_screen.dart';
-import 'rating_sheet.dart';
+import 'mistakes_review.dart';
+import 'patrol.dart';
 import 'topics.dart';
 import 'word_share.dart';
 
 /// Room left at the bottom for the floating navigation bar.
 const _navBarSpace = 104.0;
 
-const _correctColor = Color(0xFF2EB67D);
+const _correctColor = Color(0xFF2F80FF);
 const _wrongColor = Color(0xFFE5484D);
-const _quizColor = Color(0xFF8E5CF7);
+const _quizColor = Color(0xFFE23A5C);
 
 /// Behind the reel feed in the dark theme, like a video feed. The light
 /// theme shows the app's own background.
-const _reelBackground = Color(0xFF0E0F13);
+const _reelBackground = Color(0xFF2A0A14);
+
+/// The light feed's sky wash.
+const _lavenderTop = Color(0xFFE8F1FF);
+const _lavenderBottom = Color(0xFFD6E6FF);
+
+/// The feed's accent: brand blue in the light theme, coral in the dark.
+Color get _violet =>
+    themeModeNotifier.value == ThemeMode.dark ? kCoral : kBrandBlue;
+const _violetInk = Color(0xFF1E2028);
 
 /// Edges inside the code panels, which stay dark in both themes.
 const _codeBorder = Color(0x26FFFFFF);
@@ -57,7 +71,7 @@ class _Feed {
   final bool dark;
 
   /// Chips, answer buttons and other raised parts.
-  Color get surface => dark ? const Color(0xFF1A1B21) : Colors.white;
+  Color get surface => dark ? const Color(0xFF3A0F1E) : Colors.white;
   Color get border => dark ? const Color(0x26FFFFFF) : const Color(0x1F000000);
 
   /// Main text and icons, and the quieter version of them.
@@ -88,6 +102,12 @@ const _autoCode = 'auto';
 /// The "What to practise" row that opens the difficulty picker.
 const _difficultyCode = 'difficulty';
 
+/// The practise sheet's entry for the mistakes review.
+const _mistakesCode = 'mistakes';
+
+/// Picker row that switches Kerala PSC questions between Malayalam and English.
+const _pscLanguageCode = 'psc_language';
+
 /// Fewer new reels than this at a picked difficulty, and the learner is told
 /// that others fill the feed.
 const _fewNew = 5;
@@ -101,9 +121,14 @@ class WordFlowTab extends StatefulWidget {
     super.key,
     this.service = const WordService(),
     this.interactions,
+    this.startOnLevels = true,
   });
 
   final WordService service;
+
+  /// Opens on Levels (the learning path) rather than the reels, the first
+  /// time the tab is shown while the app runs.
+  final bool startOnLevels;
 
   /// Defaults to [WordInteractions.instance].
   final WordInteractions? interactions;
@@ -131,9 +156,16 @@ class _WordFlowTabState extends State<WordFlowTab> {
   /// The Profile setting this feed was built with.
   int? _builtLevel;
   String? _builtFilter;
+  bool? _builtMalayalam;
 
   /// Nothing more can be added, so the feed ends with a card.
   bool _noMore = false;
+
+  bool _milestoneOpen = false;
+
+  /// The last reel allowed today once [kDailyReelCap] is reached (-1: none
+  /// left at all); the page after it says to come back tomorrow.
+  int? _capIndex;
 
   /// When the reel on screen appeared, to notice one swiped straight past.
   DateTime _shownAt = DateTime.now();
@@ -144,15 +176,61 @@ class _WordFlowTabState extends State<WordFlowTab> {
   var _generation = 0;
   bool _extending = false;
 
+  /// The rest of a word feed, turned into reels a batch at a time as the
+  /// learner nears the end, instead of thousands at once.
+  WordReelBuilder? _rest;
+  static const _wordsPerBatch = 40;
+
+  /// Bumped by each [_load], so a batch still being made for an older feed
+  /// is dropped.
+  var _loadId = 0;
+
+  /// The feed needs building again before the reels show; set while Levels
+  /// is on screen, where the reels are not built at all.
+  bool _stale = true;
+
   String get _feedKey =>
       _store.flowCode ?? (_store.flowMaths ? _mathsCode : _store.language);
+
+  /// Whether this feed (fixed when it loads) has an ad page after every
+  /// [AdService.reelsPerFeedAd] reels.
+  bool _adsInFeed = false;
+  static const _adSlot = AdService.reelsPerFeedAd + 1;
+
+  bool _isAdPage(int page) => _adsInFeed && (page + 1) % _adSlot == 0;
+
+  /// The reel (or end card) shown on [page].
+  int _reelAt(int page) => _adsInFeed ? page - (page + 1) ~/ _adSlot : page;
+
+  /// The page that shows reel [index].
+  int _pageOf(int index) =>
+      _adsInFeed ? index + index ~/ AdService.reelsPerFeedAd : index;
+
+  /// Reels or Levels; kept while the app runs, so leaving the tab keeps it.
+  /// Null until the tab first opens, which starts on [WordFlowTab.startOnLevels].
+  static bool? _mode;
+  bool get _showLevels => _mode ?? widget.startOnLevels;
+
+  void _setLevels(bool v) {
+    setState(() => _mode = v);
+    // The reels are built when they are first shown.
+    if (!v && _stale) _load();
+  }
 
   @override
   void initState() {
     super.initState();
     _store.addListener(_onStore);
     _interactions.addListener(_onInteraction);
-    _load();
+    if (!_showLevels) {
+      _load();
+    } else {
+      // Reads this subject's questions in the background, so Practise opens
+      // without a wait.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(ContentPacks.instance.ensureLoaded(_feedKey));
+      });
+    }
   }
 
   @override
@@ -212,34 +290,47 @@ class _WordFlowTabState extends State<WordFlowTab> {
   void _onStore() {
     if (_feedKey != _feed ||
         _store.level != _builtLevel ||
-        _filterOf(_feedKey) != _builtFilter) {
-      _load();
+        _filterOf(_feedKey) != _builtFilter ||
+        _store.pscMalayalam != _builtMalayalam) {
+      // On Levels the reels wait until they are opened.
+      if (_showLevels) {
+        _stale = true;
+        if (_feedKey != _feed && _feed != null) setState(() => _feed = null);
+      } else {
+        _load();
+      }
     }
   }
 
   Future<void> _load() async {
     final feed = _feedKey;
     final filter = _filterOf(feed);
+    final loadId = ++_loadId;
+    _stale = false;
     _feed = feed;
     _builtFilter = filter;
+    _builtMalayalam = _store.pscMalayalam;
+    _rest = null;
     setState(() => _loading = true);
     _builtLevel = _store.level;
     final seen = SeenContent.instance;
     await seen.ensureLoaded();
     await ProgressStore.instance.ensureLoaded();
-    await ContentPacks.instance.ensureLoaded();
+    await ContentPacks.instance.ensureLoaded(feed);
     await TasteStore.instance.ensureLoaded();
+    await MissedQuestions.instance.ensureLoaded();
     ProgressStore.instance.startTier = _store.level;
     _generation = 0;
-    final reels = await _build(feed, _generation);
-    if (!mounted || feed != _feed || filter != _builtFilter) return;
+    final (reels, rest) = await _build(feed, _generation);
+    if (!mounted || loadId != _loadId || feed != _feed) return;
+    _rest = rest;
     // A new list starts at its first reel with a fresh controller; the old
     // one is still attached until this frame is built.
     final old = _page;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       old.dispose();
     });
-    final chosen = ProgressStore.instance.chosenTier(feed);
+    final chosen = activeChoice(feed);
     // Counted before the first reel is marked seen.
     final freshAtChosen = chosen == null
         ? 0
@@ -250,35 +341,34 @@ class _WordFlowTabState extends State<WordFlowTab> {
       _reels = reels;
       _loading = false;
       _page = PageController(keepPage: false);
+      _adsInFeed = AdService.instance.cardsEnabled;
       _progress = _ReelProgress(
         subject: feed,
         onReward: _onReward,
         onReleased: _onReleased,
       )..addLevels(reels);
       _noMore = false;
+      // Today's reels may already be used up.
+      _capIndex = ProgressStore.instance.dailyCapReached ? -1 : null;
     });
     _current.value = 0;
     if (chosen != null && reels.isNotEmpty && freshAtChosen < _fewNew) {
       _tellMixed(chosen, none: freshAtChosen == 0);
     }
-    if (reels.isNotEmpty) {
+    if (reels.isNotEmpty && _capIndex == null) {
       SeenContent.instance.mark(contentKey(reels.first));
       _showReel(reels.first);
+      _countSeen(0);
     }
-    _askInterests();
     if (reels.length < 5) unawaited(_extend());
   }
 
-  /// Once, for anyone past onboarding who hasn't been asked yet.
-  Future<void> _askInterests() async {
-    if (!_store.onboarded || TasteStore.instance.asked) return;
-    await TasteStore.instance.markAsked();
-    if (!mounted) return;
-    if (await showInterestsSheet(context) && mounted) _load();
-  }
-
-  /// One batch of reels for [feed], at the learner's current difficulty.
-  Future<List<Reel>> _build(String feed, int generation) async {
+  /// One batch of reels for [feed], at the learner's current difficulty. A
+  /// word feed returns its first words' reels, and a builder for the rest.
+  Future<(List<Reel>, WordReelBuilder?)> _build(
+    String feed,
+    int generation,
+  ) async {
     final now = DateTime.now();
     // Changes daily but not on every visit.
     final random = math.Random(
@@ -287,36 +377,55 @@ class _WordFlowTabState extends State<WordFlowTab> {
     final seen = SeenContent.instance;
     final progress = ProgressStore.instance;
     // A picked difficulty stays put; Auto also slips in harder stretch items.
-    final auto = progress.chosenTier(feed) == null;
-    final tier = progress.feedTier(feed);
+    // Hard is Premium: free feeds top out at Medium.
+    final (tier, auto) = feedDifficulty(feed);
     final filter = _filterOf(feed);
     final taste = TasteStore.instance;
     if (feed == _mathsCode) {
-      return buildMathReels(
-        tier,
-        random,
-        avoid: seen.keys,
-        filter: filter,
-        favourites: favouriteMathKinds(taste),
-        stretch: auto,
+      return (
+        buildMathReels(
+          tier,
+          random,
+          avoid: seen.keys,
+          filter: filter,
+          favourites: favouriteMathKinds(taste),
+          stretch: auto,
+        ),
+        null,
       );
     }
     final items = ContentPacks.instance.itemsFor(feed);
+    final malayalam = feed == 'psc' && _store.pscMalayalam;
+    final all = [
+      for (final i in items) reelFromItem(i, random, malayalam: malayalam),
+    ];
     final questions = levelledFeed<Reel>(
-      [for (final i in items) reelFromItem(i, random)],
+      all,
       levelOf: (r) => (r as MathsItem).level,
       keyOf: contentKey,
       tier: tier,
       seen: seen,
       random: random,
+      // Missed questions come back once their wait is up.
+      review: MissedQuestions.instance.dueAmong(all, contentKey),
       tasteOf: (r) => taste.scoreOf(reelTopics(r)),
       stretch: auto,
+      // Exams interleave their sections; coding its concepts.
+      topicOf: (r) => switch (r) {
+        QuizReel(:final subject, :final topic)
+            when kExamNames.containsKey(subject) =>
+          examSection(topic),
+        _ => reelTopics(r).firstOrNull ?? '',
+      },
     );
-    if (kCodeNames.containsKey(feed)) {
-      return [
-        for (final q in questions)
-          if (matchesFilter(q, filter)) q,
-      ];
+    if (kCodeNames.containsKey(feed) || kExamNames.containsKey(feed)) {
+      return (
+        [
+          for (final q in questions)
+            if (matchesFilter(q, filter)) q,
+        ],
+        null,
+      );
     }
 
     List<ShownWord> shown = const [];
@@ -327,7 +436,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
     }
     final words = [for (final w in shown) VocabWord(w)];
     final due = progress.dueWords(feed).toSet();
-    return buildWordReels(
+    final builder = WordReelBuilder(
       levelledFeed<VocabWord>(
         words,
         levelOf: (w) => w.level,
@@ -356,19 +465,40 @@ class _WordFlowTabState extends State<WordFlowTab> {
       quizzes: questions,
       filter: filter,
     );
+    return (builder.next(_wordsPerBatch), builder);
   }
 
-  /// Near the end, adds another batch: anything not already in this feed.
-  /// Maths never runs out; a word comes back as a reel type not used yet.
+  /// Near the end, adds another batch: the next words' reels, then once
+  /// every word has had its turn, anything not already in this feed. Maths
+  /// never runs out; a word comes back as a reel type not used yet.
   Future<void> _extend() async {
     final feed = _feed;
     if (_extending || feed == null) return;
     _extending = true;
+    final loadId = _loadId;
     try {
       final inFeed = {for (final r in _reels) r.id};
-      final more = await _build(feed, ++_generation);
-      final fresh = more.where((r) => inFeed.add(r.id)).toList();
-      if (!mounted || feed != _feed) return;
+      var rest = _rest;
+      var fresh = <Reel>[];
+      var rebuilt = false;
+      while (fresh.isEmpty) {
+        if (rest == null || rest.isDone) {
+          // One new round per call, as before batches.
+          if (rebuilt) break;
+          rebuilt = true;
+          final (more, next) = await _build(feed, ++_generation);
+          if (!mounted || loadId != _loadId) return;
+          rest = next;
+          fresh = more.where((r) => inFeed.add(r.id)).toList();
+        } else {
+          fresh = rest
+              .next(_wordsPerBatch)
+              .where((r) => inFeed.add(r.id))
+              .toList();
+        }
+      }
+      if (!mounted || loadId != _loadId || feed != _feed) return;
+      _rest = rest;
       setState(() {
         if (fresh.isEmpty) {
           _noMore = true;
@@ -385,96 +515,89 @@ class _WordFlowTabState extends State<WordFlowTab> {
   void _onReward(Reward reward) {
     TasteStore.instance.signalCurrent(TasteStore.answered);
     _reward.value = reward;
-    unawaited(RatingService.instance.recordReelAnswered());
+    RatingService.instance.recordReelAnswered();
     if (reward.leveledUp && mounted) {
       _showLevelUp(reward.level);
     } else {
       _checkRatingMilestone();
     }
-    _checkHardLimit();
   }
 
-  void _checkRatingMilestone() {
-    final rating = RatingService.instance;
+  /// The milestone celebration once enough right answers have built up
+  /// (5, then 10, then 20, then every 30); waits for the next swipe if
+  /// something else (a level up, a sheet) is on screen.
+  void _showMilestone() {
     final progress = ProgressStore.instance;
-    final goal = ProfileStore.instance.dailyGoal;
-    RatingTrigger? trigger;
-    if (rating.totalReelsAnswered == RatingService.minReelsBeforePrompt) {
-      trigger = RatingTrigger.firstTenReels;
-    } else if (progress.answeredToday == goal) {
-      trigger = RatingTrigger.dailyGoal;
+    if (_milestoneOpen || !mounted || !progress.milestoneReady) return;
+    if (ModalRoute.of(context)?.isCurrent == false) return;
+    final goal = progress.milestoneGoal;
+    final xp = progress.milestoneXp;
+    final next = progress.nextMilestoneGoal;
+    _milestoneOpen = true;
+    final navigator = Navigator.of(context);
+    void finish() {
+      if (navigator.canPop()) navigator.pop();
     }
-    if (trigger == null || !rating.shouldPrompt()) return;
-    Future.delayed(const Duration(milliseconds: 1400), () async {
-      if (!mounted) return;
-      await rating.promptIfEligible(context, trigger: trigger!);
-    });
-  }
 
-  /// Free Hard reels left today.
-  int get _hardLeft =>
-      (kFreeHardPerDay - ProgressStore.instance.hardAnsweredToday).clamp(
-        0,
-        kFreeHardPerDay,
-      );
-
-  /// The last free Hard reel of the day: once its answer has been seen,
-  /// back to Auto, with the way to unlimited Hard.
-  void _checkHardLimit() {
-    final feed = _feed ?? _feedKey;
-    final progress = ProgressStore.instance;
-    if (PremiumStore.instance.isPremium ||
-        progress.chosenTier(feed) != 3 ||
-        _hardLeft > 0) {
-      return;
-    }
-    Future.delayed(const Duration(milliseconds: 1500), () async {
-      if (!mounted || progress.chosenTier(feed) != 3) return;
-      await progress.setDifficulty(feed, null);
-      if (!mounted) return;
-      await _load();
-      if (!mounted) return;
-      final upgrade = await showModalBottomSheet<bool>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Mascot(size: 110, mood: GhostMood.wink),
-                Text(
-                  'That’s today’s $kFreeHardPerDay free Hard reels',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'You’re back on Auto. Come back tomorrow for more, or go '
-                  'Premium for unlimited Hard reels.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                  onPressed: () => Navigator.pop(context, true),
-                  icon: const Icon(Icons.workspace_premium_rounded),
-                  label: const Text('Go Premium'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context, false),
-                  child: const Text('OK'),
-                ),
-              ],
+    navigator
+        .push(
+          MilestoneScreen.route(
+            correctCount: goal,
+            goal: goal,
+            nextGoal: next,
+            xpEarned: xp,
+            streakDays: currentStreak(),
+            onContinue: finish,
+            onShare: () => widget.service.shareText(
+              'I just got $goal answers right on BiLingo: +$xp XP.',
             ),
           ),
-        ),
-      );
-      if (upgrade == true && mounted) await showPremium(context);
+        )
+        .whenComplete(() {
+          _milestoneOpen = false;
+          // On to the next, bigger goal.
+          ProgressStore.instance.completeMilestone();
+          // A natural break: at most one ad per celebration.
+          unawaited(AdService.instance.showAt(AdMoment.celebration));
+        });
+  }
+
+  /// Daily cap reached: a rewarded ad adds [AdRewards.reelsPerAd] reels.
+  Future<void> _moreReels() async {
+    final earned = await offerRewardedAd(
+      context,
+      title: 'Want more reels today?',
+      reward: '${AdRewards.reelsPerAd} more reels',
+      icon: Icons.playlist_add_rounded,
+      premiumReason: 'Premium has no daily reel limit.',
+    );
+    if (!earned || !mounted) return;
+    await AdRewards.instance.addReels();
+    await _load();
+  }
+
+  /// Counts the reel at [index] towards today's cap; the 30th one is the
+  /// last, and the page after it is the done-for-today card.
+  void _countSeen(int index) {
+    final progress = ProgressStore.instance;
+    progress.markReelSeen();
+    if (progress.dailyCapReached && _capIndex == null && mounted) {
+      setState(() => _capIndex = index);
+    }
+  }
+
+  /// The tenth reel ever, or today's goal reached: a good moment to ask for
+  /// a rating, once the answer has been seen and nothing else is on screen.
+  void _checkRatingMilestone() {
+    final rating = RatingService.instance;
+    final reached =
+        rating.totalReelsAnswered == RatingService.minReels ||
+        ProgressStore.instance.answeredToday == ProfileStore.instance.dailyGoal;
+    if (!reached || !rating.mayAsk) return;
+    Future.delayed(const Duration(milliseconds: 1400), () async {
+      if (!mounted || AdService.instance.showing) return;
+      if (ModalRoute.of(context)?.isCurrent == false) return;
+      await rating.ask();
     });
   }
 
@@ -483,12 +606,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
     final xp = ArrestStore.instance.bailReward;
     _reward.value = ProgressStore.instance.addXp(_feed ?? _feedKey, xp);
     if (mounted) await showReleased(context, xp);
-    if (mounted) {
-      await RatingService.instance.promptIfEligible(
-        context,
-        trigger: RatingTrigger.bailPaid,
-      );
-    }
+    if (mounted) await RatingService.instance.ask();
   }
 
   Future<void> _showLevelUp(int level) async {
@@ -539,12 +657,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
         );
       },
     );
-    if (mounted) {
-      await RatingService.instance.promptIfEligible(
-        context,
-        trigger: RatingTrigger.levelUp,
-      );
-    }
+    if (mounted) await RatingService.instance.ask();
   }
 
   /// One picker sheet; returns the chosen code. [selected] gets the tick,
@@ -554,7 +667,9 @@ class _WordFlowTabState extends State<WordFlowTab> {
     String title,
     List<(String, String, String, IconData)> choices, {
     String? selected,
-    (String, String, String, IconData)? lead,
+    List<(String, String, String, IconData)> leads = const [],
+    int? splitAt,
+    String? splitLabel,
   }) => showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
@@ -571,12 +686,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
               child: Text(title, style: Theme.of(context).textTheme.titleLarge),
             ),
-            if (lead case (
-              final code,
-              final name,
-              final subtitle,
-              final icon,
-            )) ...[
+            for (final (code, name, subtitle, icon) in leads) ...[
               ListTile(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -587,9 +697,18 @@ class _WordFlowTabState extends State<WordFlowTab> {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => Navigator.pop(context, code),
               ),
-              const Divider(indent: 16, endIndent: 16),
             ],
-            for (final (code, name, subtitle, icon) in choices)
+            if (leads.isNotEmpty) const Divider(indent: 16, endIndent: 16),
+            for (final (i, (code, name, subtitle, icon))
+                in choices.indexed) ...[
+              if (i == splitAt && splitLabel != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: Text(
+                    splitLabel,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
               ListTile(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -602,6 +721,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
                     : null,
                 onTap: () => Navigator.pop(context, code),
               ),
+            ],
           ],
         ),
       ),
@@ -609,25 +729,63 @@ class _WordFlowTabState extends State<WordFlowTab> {
   );
 
   Future<void> _pickFeed() async {
-    final chosen = ProgressStore.instance.chosenTier(_feed ?? _feedKey);
+    final chosen = activeChoice(_feed ?? _feedKey);
+    final psc = (_feed ?? _feedKey) == 'psc';
     var code = await _pickSheet(
       'What to practise',
       [
+        // Maths and coding were retired; languages and exams remain.
         for (final t in kTopics) (t.code, t.name, t.subtitle, t.icon),
-        (_mathsCode, 'Maths', 'Quick mental maths', Icons.calculate_outlined),
-        (kCodingCode, 'Coding', 'Python & JavaScript logic', Icons.code_rounded),
+        for (final t in kExams) (t.code, t.name, t.subtitle, t.icon),
+        if (psc)
+          (
+            _pscLanguageCode,
+            _store.pscMalayalam
+                ? 'Kerala PSC in English'
+                : 'Kerala PSC in Malayalam',
+            _store.pscMalayalam
+                ? 'Questions are in Malayalam now'
+                : 'Questions are in English now',
+            Icons.translate_rounded,
+          ),
       ],
-      lead: (
-        _difficultyCode,
-        'Difficulty: ${chosen == null ? 'Auto' : kDifficultyNames[chosen]}',
-        chosen == null
-            ? 'Follows how you’re doing'
-            : 'Harder ones earn more XP',
-        Icons.tune_rounded,
-      ),
+      splitAt: kTopics.length,
+      splitLabel: 'Exams (switches off languages)',
+      leads: [
+        (
+          _difficultyCode,
+          'Difficulty: ${chosen == null ? 'Auto' : kDifficultyNames[chosen]}',
+          chosen == null
+              ? 'Follows how you’re doing'
+              : 'Harder ones earn more XP',
+          Icons.tune_rounded,
+        ),
+        (
+          _mistakesCode,
+          'Practise your mistakes',
+          premiumLearning
+              ? 'Questions you got wrong, until you get them right'
+              : 'Premium · questions you got wrong, until you get them right',
+          premiumLearning ? Icons.replay_rounded : Icons.lock_rounded,
+        ),
+      ],
     );
     if (code == _difficultyCode) {
       await _pickDifficulty();
+      return;
+    }
+    if (code == _mistakesCode) {
+      if (mounted) await openMistakes(context, _feed ?? _feedKey);
+      return;
+    }
+    if (code == _pscLanguageCode) {
+      final malayalam = !_store.pscMalayalam;
+      await _store.setPscMalayalam(malayalam);
+      try {
+        await widget.service.update(pscMalayalam: malayalam);
+      } catch (_) {
+        // Unlock questions follow on the next settings change.
+      }
       return;
     }
     if (code == null || code == _feedKey) return;
@@ -635,15 +793,24 @@ class _WordFlowTabState extends State<WordFlowTab> {
       await _store.setFlowMaths(true);
       return;
     }
-    if (kCodeNames.containsKey(code)) {
+    if (kCodeNames.containsKey(code) || kExamNames.containsKey(code)) {
       await _store.setFlowCode(code);
+      if (kExamNames.containsKey(code) && !_store.learnsLanguage) {
+        try {
+          await widget.service.update(unlockExams: _store.exams);
+        } catch (_) {
+          // Unlock questions follow on the next settings change.
+        }
+      }
       return;
     }
     // Language first, while maths is still on, so the feed loads only once.
-    if (code != _store.language) {
+    // From exam mode, even the current language switches back to languages.
+    if (code != _store.language || !_store.learnsLanguage) {
       await _store.setLanguage(code);
       try {
-        await widget.service.update(languages: {code});
+        // A language learner gets words on unlock again, not exam questions.
+        await widget.service.update(languages: {code}, unlockExams: const []);
       } catch (_) {
         // Notification languages can still be changed in their own settings.
       }
@@ -661,11 +828,13 @@ class _WordFlowTabState extends State<WordFlowTab> {
       return '×${m == m.roundToDouble() ? m.toInt() : m} XP';
     }
 
+    final premium = premiumLearning;
+    final (autoTier, _) = feedDifficulty(feed, premium: premium);
     final code = await _pickSheet('How hard?', [
       (
         _autoCode,
         'Auto (recommended)',
-        'Follows how you’re doing · now ${kDifficultyNames[progress.tierOf(feed)]}',
+        'Follows how you’re doing · now ${kDifficultyNames[autoTier]}',
         Icons.auto_awesome_rounded,
       ),
       (
@@ -682,23 +851,24 @@ class _WordFlowTabState extends State<WordFlowTab> {
       ),
       (
         '3',
-        kDifficultyNames[3]!,
-        PremiumStore.instance.isPremium
+        premium ? kDifficultyNames[3]! : '${kDifficultyNames[3]} · Premium',
+        premium
             ? 'For what you know well · ${multiplier(3)}'
-            : '${multiplier(3)} · $_hardLeft of $kFreeHardPerDay free today',
-        Icons.signal_cellular_alt_rounded,
+            : 'Exam-level questions · ${multiplier(3)} · unlock with Premium',
+        premium ? Icons.signal_cellular_alt_rounded : Icons.lock_rounded,
       ),
-    ], selected: '${progress.chosenTier(feed) ?? _autoCode}');
+    ], selected: '${activeChoice(feed, premium: premium) ?? _autoCode}');
     if (code == null || !mounted) return;
     final tier = int.tryParse(code);
-    if (tier == progress.chosenTier(feed)) return;
-    if (tier == 3 && !PremiumStore.instance.isPremium && _hardLeft == 0) {
+    if (tier == kHardTier && !premiumLearning) {
       await showPremium(
         context,
-        reason: 'You’ve used today’s $kFreeHardPerDay free Hard reels.',
+        reason: 'Hard questions are part of Premium.',
       );
-      return;
+      // Bought just now: Hard is theirs.
+      if (!mounted || !premiumLearning) return;
     }
+    if (tier == activeChoice(feed)) return;
     HapticFeedback.selectionClick();
     await progress.setDifficulty(feed, tier);
     if (mounted) await _load();
@@ -742,101 +912,143 @@ class _WordFlowTabState extends State<WordFlowTab> {
                 left: 0,
                 right: 0,
                 bottom: -view.padding.bottom / view.devicePixelRatio,
-                child: ColoredBox(
-                  color: dark ? _reelBackground : Colors.transparent,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: dark ? _reelBackground : null,
+                    gradient: dark
+                        ? null
+                        : const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [_lavenderTop, _lavenderBottom],
+                          ),
+                  ),
                 ),
               ),
               Positioned.fill(
                 child: Column(
                   children: [
-                    _StoryBar(current: _current),
+                    if (!_showLevels) _StoryBar(current: _current),
+                    if (_showLevels) const SizedBox(height: 6),
                     _Header(
                       feed: _feed ?? _feedKey,
                       reward: _reward,
                       onFeed: _pickFeed,
+                      levels: _showLevels,
+                      onLevels: _setLevels,
                     ),
-                    _FilterChips(
-                      feed: _feed ?? _feedKey,
-                      selected: _filterOf(_feed ?? _feedKey),
-                      onSelect: (f) {
-                        HapticFeedback.selectionClick();
-                        _store.setFlowFilter(_feed ?? _feedKey, f);
-                      },
-                    ),
-                    _GoalBanner(
-                      feed: _feed ?? _feedKey,
-                      onChange: _pickDifficulty,
-                    ),
-                    const BailBanner(),
-                    Expanded(
-                      child: _DifficultyScope(
-                        onPick: _pickDifficulty,
-                        child: _loading
-                            ? const Center(child: CircularProgressIndicator())
-                            : _reels.isEmpty
-                            ? _Empty(filtered: _builtFilter != kFilterAll)
-                            : PageView.builder(
-                                key: ValueKey(_page),
-                                controller: _page,
-                                scrollDirection: Axis.vertical,
-                                itemCount: _reels.length + (_noMore ? 1 : 0),
-                                onPageChanged: (i) {
-                                  ProgressStore.instance.touchLearning();
-                                  // Gone within two seconds and not tried: not their thing.
-                                  final was = _current.value;
-                                  if (was < _reels.length &&
-                                      !_progress.attempted.contains(
-                                        _reels[was].id,
-                                      ) &&
-                                      DateTime.now()
-                                              .difference(_shownAt)
-                                              .inSeconds <
-                                          2) {
-                                    TasteStore.instance.signal(
-                                      reelTopics(_reels[was]),
-                                      TasteStore.skipped,
-                                    );
-                                  }
-                                  if (i >= _reels.length) return;
-                                  _current.value = i;
-                                  _showReel(_reels[i]);
-                                  SeenContent.instance.mark(
-                                    contentKey(_reels[i]),
-                                  );
-                                  if (i >= _reels.length - 4) _extend();
-                                  AdService.instance.onReelSwiped();
-                                },
-                                itemBuilder: (context, i) => i >= _reels.length
-                                    ? _EndCard(
-                                        filtered: _builtFilter != kFilterAll,
-                                        onReview: _load,
-                                        onAll: () => _store.setFlowFilter(
-                                          _feed ?? _feedKey,
-                                          kFilterAll,
-                                        ),
-                                      )
-                                    : _ReelPage(
-                                        key: ValueKey(_reels[i].id),
-                                        reel: _reels[i],
-                                        progress: _progress,
-                                        interactions: _interactions,
-                                        service: widget.service,
-                                        showHint: i == 0,
-                                        subject: _feed ?? _feedKey,
-                                        onNext: () {
-                                          if (_page.hasClients) {
-                                            _page.nextPage(
-                                              duration: const Duration(
-                                                milliseconds: 320,
-                                              ),
-                                              curve: Curves.easeInOut,
-                                            );
-                                          }
-                                        },
-                                      ),
-                              ),
+                    if (_showLevels)
+                      Expanded(
+                        child: PathTab(
+                          // Practise goes back to the reels for this subject.
+                          onPractise: () => _setLevels(false),
+                        ),
                       ),
-                    ),
+                    if (!_showLevels)
+                      _FilterChips(
+                        feed: _feed ?? _feedKey,
+                        selected: _filterOf(_feed ?? _feedKey),
+                        onSelect: (f) {
+                          HapticFeedback.selectionClick();
+                          _store.setFlowFilter(_feed ?? _feedKey, f);
+                        },
+                      ),
+                    if (!_showLevels) const BailBanner(),
+                    if (!_showLevels)
+                      Expanded(
+                        child: _DifficultyScope(
+                          onPick: _pickDifficulty,
+                          child: _loading
+                              ? const Center(child: CircularProgressIndicator())
+                              : _reels.isEmpty
+                              ? _Empty(filtered: _builtFilter != kFilterAll)
+                              : PageView.builder(
+                                  key: ValueKey(_page),
+                                  controller: _page,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount: _capIndex != null
+                                      ? _pageOf(_capIndex! + 1) + 1
+                                      : _pageOf(
+                                              _reels.length +
+                                                  (_noMore ? 1 : 0) -
+                                                  1,
+                                            ) +
+                                            1,
+                                  onPageChanged: (page) {
+                                    // An ad page is not a reel.
+                                    if (_isAdPage(page)) return;
+                                    final i = _reelAt(page);
+                                    ProgressStore.instance.touchLearning();
+                                    // Gone within two seconds and not tried: not their thing.
+                                    final was = _current.value;
+                                    if (was < _reels.length &&
+                                        !_progress.attempted.contains(
+                                          _reels[was].id,
+                                        ) &&
+                                        DateTime.now()
+                                                .difference(_shownAt)
+                                                .inSeconds <
+                                            2) {
+                                      TasteStore.instance.signal(
+                                        reelTopics(_reels[was]),
+                                        TasteStore.skipped,
+                                      );
+                                    }
+                                    if (was != i) _showMilestone();
+                                    if (i >= _reels.length) return;
+                                    // Past today's last reel: only the done card.
+                                    if (_capIndex != null && i > _capIndex!) {
+                                      return;
+                                    }
+                                    _current.value = i;
+                                    _countSeen(i);
+                                    _showReel(_reels[i]);
+                                    SeenContent.instance.mark(
+                                      contentKey(_reels[i]),
+                                    );
+                                    if (i >= _reels.length - 4) _extend();
+                                    AdService.instance.onReelSwiped();
+                                  },
+                                  itemBuilder: (context, page) {
+                                    if (_isAdPage(page)) {
+                                      return const FeedAdPage();
+                                    }
+                                    final i = _reelAt(page);
+                                    return _capIndex != null && i > _capIndex!
+                                        ? _DailyDoneCard(onMore: _moreReels)
+                                        : i >= _reels.length
+                                        ? _EndCard(
+                                            filtered:
+                                                _builtFilter != kFilterAll,
+                                            onReview: _load,
+                                            onAll: () => _store.setFlowFilter(
+                                              _feed ?? _feedKey,
+                                              kFilterAll,
+                                            ),
+                                          )
+                                        : _ReelPage(
+                                            key: ValueKey(_reels[i].id),
+                                            reel: _reels[i],
+                                            progress: _progress,
+                                            interactions: _interactions,
+                                            service: widget.service,
+                                            showHint: i == 0,
+                                            subject: _feed ?? _feedKey,
+                                            onNext: () {
+                                              if (_page.hasClients) {
+                                                _page.nextPage(
+                                                  duration: const Duration(
+                                                    milliseconds: 320,
+                                                  ),
+                                                  curve: Curves.easeInOut,
+                                                );
+                                              }
+                                            },
+                                          );
+                                  },
+                                ),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -884,6 +1096,12 @@ class _ReelProgress {
     final wordId = const {'meaning', 'article', 'spell'}.contains(kind)
         ? reelId.substring(at + 1)
         : null;
+    // Questions come back in the feed if missed. Words have their own
+    // review there, but a missed word is still kept for the mistakes review.
+    MissedQuestions.instance.record(
+      wordId == null ? reelId : 'w|$wordId',
+      correct: correct,
+    );
     final reward = ProgressStore.instance.record(
       subject,
       correct: correct,
@@ -901,87 +1119,119 @@ class _Header extends StatelessWidget {
     required this.feed,
     required this.reward,
     required this.onFeed,
+    required this.levels,
+    required this.onLevels,
   });
 
   final String feed;
   final ValueListenable<Reward?> reward;
   final VoidCallback onFeed;
 
+  /// Showing the learning path (Levels) instead of the reels.
+  final bool levels;
+  final ValueChanged<bool> onLevels;
+
   String get _flagEmoji => switch (feed) {
     'de' => '🇩🇪',
     'en' => '🇬🇧',
     'hi' => '🇮🇳',
+    'fr' => '🇫🇷',
+    'es' => '🇪🇸',
+    'ja' => '🇯🇵',
+    'ko' => '🇰🇷',
+    'ar' => '🇸🇦',
     'math' => '🔢',
     'coding' => '💻',
     'javascript' => '📜',
     'python' => '🐍',
+    'jee' => '⚛️',
+    'neet' => '🩺',
+    'upsc' => '🏛️',
+    'ssc' => '📝',
+    'psc' => '🌴',
     _ => '🌐',
   };
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final maths = feed == _mathsCode;
     final feedName = maths
         ? 'Maths'
-        : kCodeNames[feed] ?? kLanguageNames[feed] ?? feed.toUpperCase();
+        : kCodeNames[feed] ??
+              kExamNames[feed] ??
+              kLanguageNames[feed] ??
+              feed.toUpperCase();
+    final ink = dark ? Colors.white : _violetInk;
+
+    Widget pill({required Widget child, Color? color}) => Container(
+      constraints: const BoxConstraints(minHeight: 34),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: color ?? (dark ? const Color(0xFF222430) : Colors.white),
+        borderRadius: BorderRadius.circular(17),
+        boxShadow: dark
+            ? const []
+            : const [
+                BoxShadow(
+                  color: Color(0x142F80FF),
+                  blurRadius: 10,
+                  offset: Offset(0, 3),
+                ),
+              ],
+      ),
+      child: child,
+    );
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
       child: Row(
         children: [
-          ListenableBuilder(
-            listenable: ProgressStore.instance,
-            builder: (context, _) {
-              final days = ProgressStore.instance.practiceStreak;
-              if (days == 0) return const SizedBox.shrink();
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: const Color(0x33FF7A00),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text('🔥 $days', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
-              );
-            },
-          ),
-          const Spacer(),
-          Semantics(
-            button: true,
-            label: 'Change what to practise: $feedName',
-            excludeSemantics: true,
-            child: GestureDetector(
-              onTap: onFeed,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? const Color(0xFF222430)
-                      : const Color(0xFFF1F3F8),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_flagEmoji, style: const TextStyle(fontSize: 16)),
-                    const SizedBox(width: 6),
-                    Text(
-                      feedName,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.white
-                            : const Color(0xFF1E2028),
+          _ModeSwitch(levels: levels, onChanged: onLevels, dark: dark),
+          const SizedBox(width: 8),
+          // The subject pill takes what is left, so narrow phones never overflow.
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 170),
+                child: Semantics(
+                  button: true,
+                  label: 'Change what to practise: $feedName',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    onTap: onFeed,
+                    child: pill(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _flagEmoji,
+                            style: const TextStyle(fontSize: 15),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              feedName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            size: 18,
+                            color: dark ? Colors.white70 : _violet,
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      size: 18,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.white70
-                          : const Color(0xFF5A5D6B),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -992,111 +1242,91 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Goal banner showing user's target with change button.
-class _GoalBanner extends StatelessWidget {
-  const _GoalBanner({required this.feed, required this.onChange});
+/// Reels or Levels: the swipeable feed, or the day-by-day learning path for
+/// the same subject.
+class _ModeSwitch extends StatelessWidget {
+  const _ModeSwitch({
+    required this.levels,
+    required this.onChanged,
+    required this.dark,
+  });
 
-  final String feed;
-  final VoidCallback onChange;
+  final bool levels;
+  final ValueChanged<bool> onChanged;
+  final bool dark;
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final maths = feed == _mathsCode;
-    final feedName = maths
-        ? 'Maths'
-        : kCodeNames[feed] ?? kLanguageNames[feed] ?? 'English';
-
-    return ListenableBuilder(
-      listenable: ProfileStore.instance,
-      builder: (context, _) {
-        final goal = ProfileStore.instance.dailyGoal;
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: dark
-                  ? const Color(0xFF24223A)
-                  : const Color(0xFFEDE8FF),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: dark ? const Color(0xFF332F52) : Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
+    final track = dark ? const Color(0xFF222430) : Colors.white;
+    Widget option(String label, IconData icon, bool on, bool value) =>
+        Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              if (on) return;
+              HapticFeedback.selectionClick();
+              onChanged(value);
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: on ? _violet : Colors.transparent,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    size: 16,
+                    color: on
+                        ? Colors.white
+                        : (dark ? Colors.white70 : _violetInk),
                   ),
-                  child: const Text('🎯', style: TextStyle(fontSize: 22)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Your Goal',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: dark
-                              ? const Color(0xFFAAA5C7)
-                              : const Color(0xFF6B5899),
-                        ),
-                      ),
-                      const SizedBox(height: 1),
-                      Text(
-                        'Master $feedName · $goal/day',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: dark
-                              ? Colors.white
-                              : const Color(0xFF261858),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Material(
-                  color: dark ? const Color(0xFF3B3566) : const Color(0xFFDDD2FA),
-                  borderRadius: BorderRadius.circular(16),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: onChange,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                      child: Text(
-                        'Change',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF5B3FE6),
-                        ),
-                      ),
+                  const SizedBox(width: 5),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      color: on
+                          ? Colors.white
+                          : (dark ? Colors.white70 : _violetInk),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
-      },
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: track,
+        borderRadius: BorderRadius.circular(17),
+        boxShadow: dark
+            ? const []
+            : const [
+                BoxShadow(
+                  color: Color(0x142F80FF),
+                  blurRadius: 10,
+                  offset: Offset(0, 3),
+                ),
+              ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          option('Reels', Icons.play_circle_rounded, !levels, false),
+          option('Levels', Icons.route_rounded, levels, true),
+        ],
+      ),
     );
   }
 }
@@ -1266,22 +1496,22 @@ class _ReelPageState extends State<_ReelPage>
         : null;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, _navBarSpace),
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, _navBarSpace),
       child: Container(
         decoration: BoxDecoration(
           color: dark ? const Color(0xFF1E2028) : Colors.white,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(28),
           boxShadow: dark
               ? const []
               : const [
                   BoxShadow(
-                    color: Color(0x12000000),
-                    blurRadius: 18,
-                    offset: Offset(0, 6),
+                    color: Color(0x1A2F80FF),
+                    blurRadius: 24,
+                    offset: Offset(0, 8),
                   ),
                 ],
         ),
-        padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
+        padding: const EdgeInsets.fromLTRB(16, 18, 8, 14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1297,9 +1527,13 @@ class _ReelPageState extends State<_ReelPage>
             ),
             if (actionBar != null) ...[
               const SizedBox(width: 8),
+              // Low on the right, just above the footer, like a reel.
               Align(
-                alignment: Alignment.topRight,
-                child: actionBar,
+                alignment: Alignment.bottomRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 52),
+                  child: actionBar,
+                ),
               ),
             ],
           ],
@@ -1319,10 +1553,21 @@ class _ReelFooter extends StatelessWidget {
   static const _names = {
     'coding': ('CODE', '@coding.daily'),
     'python': ('PY', '@python.daily'),
+    'jee': ('JEE', '@jee.daily'),
+    'neet': ('NEET', '@neet.daily'),
+    'upsc': ('UPSC', '@upsc.daily'),
+    'ssc': ('SSC', '@ssc.daily'),
+    'psc': ('PSC', '@keralapsc.daily'),
     'javascript': ('JS', '@js.daily'),
     'math': ('MA', '@maths.daily'),
     'de': ('DE', '@german.daily'),
     'en': ('EN', '@english.daily'),
+    'fr': ('FR', '@french.daily'),
+    'es': ('ES', '@spanish.daily'),
+    'hi': ('HI', '@hindi.daily'),
+    'ja': ('JA', '@japanese.daily'),
+    'ko': ('KO', '@korean.daily'),
+    'ar': ('AR', '@arabic.daily'),
   };
 
   /// A rough time for this reel, in seconds.
@@ -1339,9 +1584,12 @@ class _ReelFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final (badge, name) = _names[subject] ??
+    final (badge, name) =
+        _names[subject] ??
         (
-          subject.length > 2 ? subject.substring(0, 2).toUpperCase() : subject.toUpperCase(),
+          subject.length > 2
+              ? subject.substring(0, 2).toUpperCase()
+              : subject.toUpperCase(),
           '@$subject.daily',
         );
     final seconds = _seconds;
@@ -1355,17 +1603,17 @@ class _ReelFooter extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: dark ? const Color(0xFF282A36) : const Color(0xFFF1F3F8),
+              color: dark ? const Color(0xFF282A36) : const Color(0xFFF0EBFF),
               border: Border.all(
-                color: dark ? const Color(0x33FFFFFF) : const Color(0xFFE2E5EE),
+                color: dark ? const Color(0x33FFFFFF) : const Color(0xFFDCD3FB),
               ),
             ),
             child: Text(
               badge,
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                fontSize: 12,
-                color: dark ? Colors.white70 : const Color(0xFF4B4F5E),
+                fontSize: badge.length > 2 ? 10 : 12,
+                color: dark ? Colors.white70 : _violet,
               ),
             ),
           ),
@@ -1428,8 +1676,8 @@ class _CardShell extends StatelessWidget {
 }
 
 Color _levelColor(int level) => switch (level) {
-  1 => const Color(0xFF2EB67D),
-  3 => const Color(0xFF8E5CF7),
+  1 => const Color(0xFF2F80FF),
+  3 => const Color(0xFFE23A5C),
   _ => kBrandBlue,
 };
 
@@ -1452,49 +1700,72 @@ class _ReelPills extends StatelessWidget {
     final onPick = _DifficultyScope.of(context);
     final diffName = kDifficultyNames[level] ?? 'Medium';
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    final code =
+        topicText.contains('Python') ||
+        topicText.contains('JavaScript') ||
+        topicText.contains('Coding');
+    final (diffFg, diffBg) = switch (level) {
+      1 => (const Color(0xFF1F5FCC), const Color(0xFFE3EEFF)),
+      3 => (const Color(0xFFE8590C), const Color(0xFFFFEEDF)),
+      _ => (const Color(0xFFB45309), const Color(0xFFFFF4E0)),
+    };
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 6,
       children: [
-        // Topic pill (Blue)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: const Color(0xFFE8F1FF),
+            color: const Color(0xFFF0EBFF),
             borderRadius: BorderRadius.circular(16),
           ),
-          child: Text(
-            topicText,
-            style: const TextStyle(
-              color: Color(0xFF2F80FF),
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                code ? Icons.code_rounded : Icons.auto_awesome_rounded,
+                size: 14,
+                color: _violet,
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  topicText.replaceAll(' • ', ' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _violet,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(width: 8),
-        // Difficulty pill (Amber)
         GestureDetector(
           onTap: onPick,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF4E5),
+              color: diffBg,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
-                  Icons.signal_cellular_alt_rounded,
+                Icon(
+                  Icons.local_fire_department_rounded,
                   size: 14,
-                  color: Color(0xFFD97706),
+                  color: diffFg,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   diffName,
-                  style: const TextStyle(
-                    color: Color(0xFFD97706),
-                    fontWeight: FontWeight.w700,
+                  style: TextStyle(
+                    color: diffFg,
+                    fontWeight: FontWeight.w800,
                     fontSize: 12,
                   ),
                 ),
@@ -1527,11 +1798,13 @@ class _Feedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = correct
-        ? (dark ? const Color(0xFF143322) : const Color(0xFFE8F8F0))
+        ? (dark ? const Color(0xFF4A1424) : const Color(0xFFE3EEFF))
         : (dark ? const Color(0xFF38181A) : const Color(0xFFFFECEF));
-    final iconColor = correct ? const Color(0xFF22C55E) : const Color(0xFFE5484D);
+    final iconColor = correct
+        ? const Color(0xFF2F80FF)
+        : const Color(0xFFE5484D);
     final titleColor = correct
-        ? (dark ? const Color(0xFF4ADE80) : const Color(0xFF166534))
+        ? (dark ? const Color(0xFF9CC8FF) : const Color(0xFF1F5FCC))
         : (dark ? const Color(0xFFF87171) : const Color(0xFF991B1B));
 
     return Container(
@@ -1562,7 +1835,8 @@ class _Feedback extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        title ?? (correct ? 'Correct! 🎉 +10 XP' : 'Not quite.'),
+                        title ??
+                            (correct ? 'Correct! 🎉 +10 XP' : 'Not quite.'),
                         style: TextStyle(
                           color: titleColor,
                           fontWeight: FontWeight.w800,
@@ -1581,14 +1855,18 @@ class _Feedback extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: dark ? Colors.white70 : const Color(0xFF374151),
+                                color: dark
+                                    ? Colors.white70
+                                    : const Color(0xFF374151),
                               ),
                             ),
                             const SizedBox(width: 2),
                             Icon(
                               Icons.arrow_forward_rounded,
                               size: 13,
-                              color: dark ? Colors.white70 : const Color(0xFF374151),
+                              color: dark
+                                  ? Colors.white70
+                                  : const Color(0xFF374151),
                             ),
                           ],
                         ),
@@ -1695,8 +1973,6 @@ class _ChoiceCardState extends State<_ChoiceCard> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
     final reel = widget.reel;
     final picked = _picked;
     final (subject, level) = switch (reel) {
@@ -1705,12 +1981,15 @@ class _ChoiceCardState extends State<_ChoiceCard> {
       MathReel(:final level) => ('Maths', level),
       CodeReel(:final languageName, :final level) => (languageName, level),
       QuizReel(:final subject, :final level) => (
-        kLanguageNames[subject] ?? subject,
+        kExamNames[subject] ?? kLanguageNames[subject] ?? subject,
         level,
       ),
       _ => ('', 2),
     };
     final short = reel.options.every((o) => o.length <= 8);
+    // Four short answers sit two by two, like a quiz show.
+    final grid =
+        reel.options.length == 4 && reel.options.every((o) => o.length <= 18);
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -1741,13 +2020,36 @@ class _ChoiceCardState extends State<_ChoiceCard> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _ReelPills(kind: reel.kind, subject: subject, level: level),
-                const SizedBox(height: 14),
+                SizedBox(height: compact ? 14 : 20),
                 if (reel is CodeReel)
-                  _Prompt(reel: reel, revealed: picked != null, compact: compact)
+                  _Prompt(
+                    reel: reel,
+                    revealed: picked != null,
+                    compact: compact,
+                  )
                 else
-                  _Prompt(reel: reel, revealed: picked != null, compact: compact),
-                SizedBox(height: compact ? 12 : 18),
-                if (short && buttons.length < 4)
+                  _Prompt(
+                    reel: reel,
+                    revealed: picked != null,
+                    compact: compact,
+                  ),
+                SizedBox(height: compact ? 16 : 24),
+                if (grid)
+                  for (var r = 0; r < 2; r++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: buttons[r * 2]),
+                            const SizedBox(width: 10),
+                            Expanded(child: buttons[r * 2 + 1]),
+                          ],
+                        ),
+                      ),
+                    )
+                else if (short && buttons.length < 4)
                   Row(
                     children: [
                       for (var i = 0; i < buttons.length; i++) ...[
@@ -1762,68 +2064,9 @@ class _ChoiceCardState extends State<_ChoiceCard> {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: b,
                     ),
-                const SizedBox(height: 10),
-                // Submit / Next CTA button
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: _picked != null ? _submit : null,
-                    icon: Icon(
-                      _picked != null
-                          ? Icons.arrow_forward_rounded
-                          : Icons.play_arrow_rounded,
-                      size: 20,
-                    ),
-                    label: Text(
-                      _picked != null ? 'Next Question' : 'Submit Answer',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 15,
-                      ),
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: kBrandBlue,
-                      foregroundColor: Colors.white,
-                      disabledBackgroundColor: kBrandBlue.withValues(alpha: 0.35),
-                      disabledForegroundColor: Colors.white.withValues(alpha: 0.65),
-                      minimumSize: const Size.fromHeight(48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: _picked != null || _selected != null ? 2 : 0,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // Timer & points row
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time_rounded,
-                      size: 14,
-                      color: muted,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '8 sec · ${xpFor(correct: true, difficulty: level)} pt',
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const Spacer(),
-                    if (_picked == null && widget.showHint)
-                      Text(
-                        'Select an answer to submit',
-                        style: TextStyle(
-                          color: muted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                  ],
-                ),
+                const SizedBox(height: 4),
+                if (picked == null)
+                  const _SwipeHint('Tap an answer · swipe up to skip'),
                 if (picked != null) ...[
                   const SizedBox(height: 12),
                   _Feedback(
@@ -1834,21 +2077,37 @@ class _ChoiceCardState extends State<_ChoiceCard> {
                       showModalBottomSheet<void>(
                         context: context,
                         showDragHandle: true,
-                        builder: (context) => Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        // Draggable and scrollable, clear of the system
+                        // navigation bar, so long explanations are readable.
+                        isScrollControlled: true,
+                        useSafeArea: true,
+                        builder: (context) => DraggableScrollableSheet(
+                          expand: false,
+                          initialChildSize: 0.45,
+                          minChildSize: 0.3,
+                          maxChildSize: 0.9,
+                          builder: (context, scroll) => ListView(
+                            controller: scroll,
+                            padding: EdgeInsets.fromLTRB(
+                              20,
+                              8,
+                              20,
+                              32 + MediaQuery.paddingOf(context).bottom,
+                            ),
                             children: [
                               Row(
                                 children: [
-                                  const Icon(Icons.school_rounded, color: kBrandBlue),
+                                  const Icon(
+                                    Icons.school_rounded,
+                                    color: kBrandBlue,
+                                  ),
                                   const SizedBox(width: 8),
                                   Text(
                                     'Explanation',
-                                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.w800),
                                   ),
                                 ],
                               ),
@@ -1857,13 +2116,37 @@ class _ChoiceCardState extends State<_ChoiceCard> {
                                 reel.explanation.isNotEmpty
                                     ? reel.explanation
                                     : 'Good job working through this question!',
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(height: 1.45),
                               ),
                             ],
                           ),
                         ),
                       );
                     },
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _submit,
+                      icon: const Icon(Icons.arrow_downward_rounded, size: 18),
+                      label: const Text(
+                        'Next',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                        ),
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: _violet,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(46),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ],
@@ -1892,7 +2175,7 @@ class _Prompt extends StatelessWidget {
     final theme = Theme.of(context);
     final style = TextStyle(
       fontWeight: FontWeight.w800,
-      fontSize: compact ? 17 : 20,
+      fontSize: compact ? 20 : 23,
       height: 1.3,
       color: _Feed.of(context).ink,
     );
@@ -1907,23 +2190,21 @@ class _Prompt extends StatelessWidget {
               kind.startsWith('What does') ? kind : prompt,
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.w800,
-                fontSize: compact ? 20 : 24,
+                fontSize: compact ? 23 : 27,
                 height: 1.15,
               ),
             ),
-            const SizedBox(height: 12),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.topLeft,
-                child: _CodeBlock(code, subject: subject),
-              ),
-            ),
+            SizedBox(height: compact ? 12 : 16),
+            _CodeBlock(code, subject: subject),
           ],
         ),
       QuizReel(:final prompt) => Text(
         prompt,
-        style: style,
+        style: prompt.length > 140
+            ? style.copyWith(fontSize: compact ? 15 : 17, height: 1.4)
+            : prompt.length > 70
+            ? style.copyWith(fontSize: compact ? 17 : 19, height: 1.35)
+            : style,
       ),
       // The article blank fills in, in its gender colour, once answered.
       ArticleReel(:final word) => Text.rich(
@@ -1986,11 +2267,11 @@ class _OptionButton extends StatelessWidget {
 
     final (fill, border, letterBg, letterFg, textFg) = switch (state) {
       _OptionState.right => (
-        dark ? const Color(0xFF143322) : const Color(0xFFE8F8F0),
-        const Color(0xFF22C55E),
-        const Color(0xFF22C55E),
+        dark ? const Color(0xFF4A1424) : const Color(0xFFE3EEFF),
+        const Color(0xFF2F80FF),
+        const Color(0xFF2F80FF),
         Colors.white,
-        dark ? Colors.white : const Color(0xFF166534),
+        dark ? Colors.white : const Color(0xFF1F5FCC),
       ),
       _OptionState.wrong => (
         dark ? const Color(0xFF38181A) : const Color(0xFFFFECEF),
@@ -2000,11 +2281,11 @@ class _OptionButton extends StatelessWidget {
         dark ? Colors.white : const Color(0xFF991B1B),
       ),
       _OptionState.selected => (
-        dark ? const Color(0xFF1E2838) : const Color(0xFFEFF6FF),
-        kBrandBlue,
-        kBrandBlue,
+        dark ? const Color(0xFF4A1424) : const Color(0xFFE3EEFF),
+        _violet,
+        _violet,
         Colors.white,
-        dark ? Colors.white : const Color(0xFF1E3A8A),
+        dark ? Colors.white : _violetInk,
       ),
       _OptionState.faded => (
         dark ? const Color(0xFF1E2028) : Colors.white,
@@ -2015,10 +2296,10 @@ class _OptionButton extends StatelessWidget {
       ),
       _OptionState.open => (
         dark ? const Color(0xFF262833) : Colors.white,
-        dark ? const Color(0x33FFFFFF) : const Color(0xFFE4E7EC),
-        dark ? const Color(0x22FFFFFF) : const Color(0xFFF1F3F8),
-        dark ? Colors.white70 : const Color(0xFF4B5563),
-        dark ? Colors.white : const Color(0xFF1F2937),
+        dark ? const Color(0x33FFFFFF) : const Color(0xFFE6E1F5),
+        dark ? const Color(0x22FFFFFF) : const Color(0xFFF0EBFF),
+        dark ? Colors.white70 : _violet,
+        dark ? Colors.white : _violetInk,
       ),
     };
 
@@ -2034,14 +2315,24 @@ class _OptionButton extends StatelessWidget {
             : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          constraints: BoxConstraints(minHeight: compact ? 44 : 50),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          constraints: BoxConstraints(minHeight: compact ? 52 : 62),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: fill,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: dark || state != _OptionState.open
+                ? const []
+                : const [
+                    BoxShadow(
+                      color: Color(0x0F2F80FF),
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
             border: Border.all(
               color: border,
-              width: state == _OptionState.selected ||
+              width:
+                  state == _OptionState.selected ||
                       state == _OptionState.right ||
                       state == _OptionState.wrong
                   ? 2.0
@@ -2052,8 +2343,8 @@ class _OptionButton extends StatelessWidget {
             children: [
               if (letter != null) ...[
                 Container(
-                  width: 30,
-                  height: 30,
+                  width: 28,
+                  height: 28,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: letterBg,
@@ -2068,18 +2359,18 @@ class _OptionButton extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
               ],
               Expanded(
                 child: Text(
                   label,
                   textAlign: TextAlign.start,
-                  maxLines: 2,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: textFg,
                     fontWeight: FontWeight.w700,
-                    fontSize: compact ? 14 : 15,
+                    fontSize: compact ? 15 : 17,
                     height: 1.25,
                   ),
                 ),
@@ -2087,7 +2378,7 @@ class _OptionButton extends StatelessWidget {
               if (state == _OptionState.right)
                 const Icon(
                   Icons.check_circle_rounded,
-                  color: Color(0xFF22C55E),
+                  color: Color(0xFF2F80FF),
                   size: 20,
                 )
               else if (state == _OptionState.wrong)
@@ -2164,6 +2455,24 @@ class _SpellCardState extends State<_SpellCard> {
     setState(() => _picked.removeLast());
   }
 
+  /// A free hint while today's last, else a rewarded ad for more.
+  Future<void> _askHint() async {
+    if (_solved || _wrong) return;
+    final rewards = AdRewards.instance;
+    if (rewards.hintsLeft == 0) {
+      final earned = await offerRewardedAd(
+        context,
+        title: 'Out of free hints today',
+        reward: '${AdRewards.hintsPerAd} more hints',
+        icon: Icons.lightbulb_rounded,
+      );
+      if (!earned || !mounted) return;
+      await rewards.addHints();
+    }
+    await rewards.useHint();
+    if (mounted) _hint();
+  }
+
   /// Keeps the right start of the answer and adds its next letter.
   void _hint() {
     if (_solved || _wrong) return;
@@ -2211,6 +2520,16 @@ class _SpellCardState extends State<_SpellCard> {
                 level: word.level,
               ),
               const Spacer(),
+              MalayalamMeaning(
+                lang: word.lang,
+                word: word.source.word,
+                maxLines: 1,
+                padding: const EdgeInsets.only(bottom: 6),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: kBrandBlue,
+                ),
+              ),
               Text(
                 word.meaning,
                 maxLines: compact ? 2 : 3,
@@ -2296,12 +2615,18 @@ class _SpellCardState extends State<_SpellCard> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: _hint,
+                        onPressed: _askHint,
                         icon: const Icon(
                           Icons.lightbulb_outline_rounded,
                           size: 18,
                         ),
-                        label: const Text('Hint'),
+                        label: ListenableBuilder(
+                          listenable: AdRewards.instance,
+                          builder: (context, _) {
+                            final left = AdRewards.instance.hintsLeft;
+                            return Text(left > 0 ? 'Hint ($left)' : 'Hint ▶');
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -2479,7 +2804,7 @@ class _WordCard extends StatelessWidget {
                         ProfileStore.instance.isLearned(word.id)
                         ? const _Pill(
                             'Learned',
-                            Color(0xFF2EB67D),
+                            Color(0xFF2F80FF),
                             icon: Icons.check_rounded,
                           )
                         : const SizedBox.shrink(),
@@ -2531,6 +2856,16 @@ class _WordCard extends StatelessWidget {
                   ),
                 ),
               SizedBox(height: compact ? 8 : 14),
+              MalayalamMeaning(
+                lang: word.lang,
+                word: word.source.word,
+                padding: EdgeInsets.only(bottom: compact ? 4 : 8),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: kBrandBlue,
+                  height: 1.3,
+                ),
+              ),
               Text(
                 word.meaning,
                 maxLines: compact ? 3 : 4,
@@ -2771,32 +3106,35 @@ class _ActionButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 44,
+                height: 44,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: dark
                       ? const Color(0x22FFFFFF)
                       : (active
-                          ? (color ?? kBrandBlue).withValues(alpha: 0.1)
-                          : Colors.transparent),
+                            ? (color ?? _violet).withValues(alpha: 0.1)
+                            : Colors.white),
+                  border: dark
+                      ? null
+                      : Border.all(color: const Color(0xFFE6E1F5), width: 1.2),
                 ),
                 child: IconTheme.merge(
                   data: IconThemeData(
-                    size: 26,
-                    color: color ?? (dark ? Colors.white70 : const Color(0xFF4B5563)),
+                    size: 22,
+                    color: color ?? (dark ? Colors.white70 : _violetInk),
                   ),
                   child: icon,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 label,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
-                  color: dark ? Colors.white60 : const Color(0xFF6B7280),
+                  color: dark ? Colors.white60 : const Color(0xFF6B6584),
                 ),
               ),
             ],
@@ -4123,7 +4461,7 @@ class _WordSearchCardState extends State<_WordSearchCard> {
   static const _found = [
     Color(0xFF22B573),
     Color(0xFFFF9F43),
-    Color(0xFF8E5CF7),
+    Color(0xFFE23A5C),
     Color(0xFF4FC3F7),
   ];
 
@@ -4972,8 +5310,12 @@ class _StoryBar extends StatelessWidget {
                       value:
                           ((at + 1 - s * _reelsPerSegment) / _reelsPerSegment)
                               .clamp(0.0, 1.0),
-                      color: _Feed.of(context).xp,
-                      backgroundColor: _Feed.of(context).track,
+                      color: _Feed.of(context).dark
+                          ? _Feed.of(context).xp
+                          : _violet,
+                      backgroundColor: _Feed.of(context).dark
+                          ? _Feed.of(context).track
+                          : const Color(0x1F2F80FF),
                     ),
                   ),
                 ),
@@ -5038,10 +5380,11 @@ class _CodeBlock extends StatelessWidget {
     const mono = TextStyle(
       fontFamily: 'monospace',
       fontSize: 15,
-      height: 1.5,
+      height: 1.45,
       color: _plain,
     );
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: const Color(0xFF12141C),
         borderRadius: BorderRadius.circular(16),
@@ -5079,16 +5422,16 @@ class _CodeBlock extends StatelessWidget {
               ],
             ),
           ),
-          Container(height: 1, width: 280, color: _codeBorder),
+          Container(height: 1, color: _codeBorder),
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 18, 12),
+            padding: const EdgeInsets.fromLTRB(12, 10, 14, 12),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (var i = 0; i < lines.length; i++)
                   Row(
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                         width: 24,
@@ -5097,9 +5440,11 @@ class _CodeBlock extends StatelessWidget {
                           style: mono.copyWith(color: _gutter),
                         ),
                       ),
-                      Text.rich(
-                        TextSpan(style: mono, children: _spans(lines[i])),
-                        softWrap: false,
+                      // Long lines wrap so the code stays full size.
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(style: mono, children: _spans(lines[i])),
+                        ),
                       ),
                     ],
                   ),
@@ -5281,7 +5626,7 @@ class _OrderLinesCardState extends State<_OrderLinesCard> {
   }
 }
 
-/// The chips under the header that narrow a feed to one kind of reel.
+/// The feed's filters as underlined text tabs.
 class _FilterChips extends StatelessWidget {
   const _FilterChips({
     required this.feed,
@@ -5296,49 +5641,107 @@ class _FilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final on = dark ? Colors.white : _violetInk;
+    final off = dark ? Colors.white54 : const Color(0xFF8A84A3);
     return SizedBox(
-      height: 33,
+      height: 38,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         children: [
           for (final (code, label) in filtersFor(feed))
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Semantics(
-                button: true,
-                selected: code == selected,
-                label: 'Show $label',
-                excludeSemantics: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: code == selected ? null : () => onSelect(code),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: code == selected
-                          ? kBrandBlue
-                          : (dark ? const Color(0xFF222430) : const Color(0xFFF1F3F8)),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Center(
-                      child: Text(
-                        label,
+            Semantics(
+              button: true,
+              selected: code == selected,
+              label: 'Show $label',
+              excludeSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: code == selected ? null : () => onSelect(code),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 180),
                         style: TextStyle(
-                          color: code == selected
-                              ? Colors.white
-                              : (dark ? Colors.white70 : const Color(0xFF5A5D6B)),
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
+                          color: code == selected ? on : off,
+                          fontWeight: code == selected
+                              ? FontWeight.w800
+                              : FontWeight.w600,
+                          fontSize: 14,
+                        ),
+                        child: Text(label),
+                      ),
+                      const SizedBox(height: 5),
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        height: 3,
+                        width: code == selected ? 22 : 0,
+                        decoration: BoxDecoration(
+                          color: dark ? Colors.white : _violet,
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// After today's [kDailyReelCap] reels: come back tomorrow.
+class _DailyDoneCard extends StatelessWidget {
+  const _DailyDoneCard({this.onMore});
+
+  /// Watch an ad for more reels today.
+  final VoidCallback? onMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final streak = currentStreak();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, _navBarSpace),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Mascot(size: 140, mood: GhostMood.happy),
+            const SizedBox(height: 16),
+            Text(
+              'That’s your $kDailyReelCap for today',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              streak > 0
+                  ? 'Great work. Your $streak-day streak is safe. '
+                        'New reels are ready tomorrow.'
+                  : 'Great work. New reels are ready tomorrow.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            if (onMore != null) ...[
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: onMore,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text('Watch an ad: ${AdRewards.reelsPerAd} more reels'),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

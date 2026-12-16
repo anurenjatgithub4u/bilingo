@@ -18,7 +18,8 @@ class ScreenTimeStore extends ChangeNotifier {
   static const _keyDefaultLimit = 'screen_time_default_limit_minutes';
   static const _keyTodayCustomLimit = 'screen_time_today_custom_limit_minutes';
   static const _keyTodayCustomDate = 'screen_time_today_custom_date';
-  static const _keyWeeklyScheduleEnabled = 'screen_time_weekly_schedule_enabled';
+  static const _keyWeeklyScheduleEnabled =
+      'screen_time_weekly_schedule_enabled';
   static const _keyWeeklySchedule = 'screen_time_weekly_schedule';
 
   late SharedPreferences _prefs;
@@ -41,7 +42,8 @@ class ScreenTimeStore extends ChangeNotifier {
   };
 
   int get defaultDailyLimitMinutes => _defaultDailyLimitMinutes;
-  int? get todayCustomLimitMinutes => _isTodayCustomValid(DateTime.now()) ? _todayCustomLimitMinutes : null;
+  int? get todayCustomLimitMinutes =>
+      _isTodayCustomValid(DateTime.now()) ? _todayCustomLimitMinutes : null;
   bool get weeklyScheduleEnabled => _weeklyScheduleEnabled;
   Map<int, int> get weeklySchedule => Map.unmodifiable(_weeklySchedule);
 
@@ -49,7 +51,9 @@ class ScreenTimeStore extends ChangeNotifier {
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   bool _isTodayCustomValid(DateTime now) {
-    if (_todayCustomLimitMinutes == null || _todayCustomDate == null) return false;
+    if (_todayCustomLimitMinutes == null || _todayCustomDate == null) {
+      return false;
+    }
     return _todayCustomDate == _isoDate(now);
   }
 
@@ -79,7 +83,8 @@ class ScreenTimeStore extends ChangeNotifier {
       try {
         final decoded = jsonDecode(rawWeekly) as Map<String, dynamic>;
         _weeklySchedule = {
-          for (final e in decoded.entries) int.parse(e.key): (e.value as num).toInt(),
+          for (final e in decoded.entries)
+            int.parse(e.key): (e.value as num).toInt(),
         };
       } catch (_) {}
     }
@@ -136,7 +141,9 @@ class ScreenTimeStore extends ChangeNotifier {
     _weeklySchedule[weekday] = minutes.clamp(15, 1440);
     await _prefs.setString(
       _keyWeeklySchedule,
-      jsonEncode({for (final e in _weeklySchedule.entries) e.key.toString(): e.value}),
+      jsonEncode({
+        for (final e in _weeklySchedule.entries) e.key.toString(): e.value,
+      }),
     );
     notifyListeners();
   }

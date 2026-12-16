@@ -1,8 +1,9 @@
-import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/malayalam_meanings.dart';
 import '../services/premium_store.dart';
 import '../services/profile_store.dart';
 import '../services/usage_summary.dart';
@@ -11,6 +12,9 @@ import 'app_theme.dart';
 import 'main_shell.dart';
 import 'mascot.dart';
 import 'topics.dart';
+import '../services/auth_service.dart';
+import '../services/cloud_sync.dart';
+import 'auth_screens.dart';
 
 const _pageDuration = Duration(milliseconds: 480);
 const _pageCurve = Curves.easeInOutCubic;
@@ -27,15 +31,14 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen>
     with WidgetsBindingObserver {
-  static const _pageCount = 8;
+  static const _pageCount = 7;
   static const _welcomeIndex = 0;
   static const _nameIndex = 1;
-  static const _subjectsIndex = 2;
+  static const _languageIndex = 2;
   static const _usageIndex = 3;
-  static const _howIndex = 4;
-  static const _setupIndex = 5;
-  static const _reminderIndex = 6;
-  static const _permissionsIndex = 7;
+  static const _setupIndex = 4;
+  static const _reminderIndex = 5;
+  static const _permissionsIndex = 6;
 
   /// Popular scrolling apps, picked for the user up front if installed.
   static const _timeSinks = {
@@ -65,11 +68,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   final _pages = PageController();
   final _name = TextEditingController();
 
-  /// Subjects picked on the third step: language codes and/or [kMathsCode].
+  /// The languages the learner picked, in the order they were tapped: the
+  /// first is the main feed. Changeable later from the Reels feed or Profile.
   final Set<String> _subjects = {};
 
-  /// What the learner picked.
-  Set<String> get _topicCodes => _subjects;
+  /// Exams picked under Exams ([kExams] codes), in the order tapped.
+  final Set<String> _exams = {};
+
+  /// The language page shows the Exams list instead of Languages.
+  bool _examTab = false;
+
+  /// Kerala PSC questions in Malayalam (the default) or English.
+  bool _pscMalayalam = true;
+
+  /// What the learner picked: languages and exams.
+  Set<String> get _topicCodes => {..._subjects, ..._exams};
 
   /// The learner's own estimate of daily scrolling, in hours.
   int _scrollHours = 3;
@@ -82,6 +95,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// Whether the user chose to enter manually (skipped auto-detect).
   bool _usageManual = false;
+
+  /// Usage access is on but the phone has no app time yet (a new phone,
+  /// or early in the day): nothing worth showing as measured.
+  bool _usageEmpty = false;
 
   /// The real detected daily average in milliseconds, if available.
   int _realDailyMs = 0;
@@ -129,11 +146,31 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   int get _grantedCount => _relevantGrants.where((ok) => ok).length;
 
-  /// Languages among the picked subjects, in the app's order.
+  /// Languages among the picked subjects, first pick first.
   List<String> get _pickedLanguages => [
-    for (final t in kTopics)
-      if (_subjects.contains(t.code)) t.code,
+    for (final code in _subjects)
+      if (kWordLanguageCodes.contains(code)) code,
   ];
+
+  /// Languages or exams, not both: picking an exam clears the languages.
+  void _toggleExam(String code) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      if (!_exams.remove(code)) _exams.add(code);
+      _subjects.clear();
+    });
+    _loadSamples();
+  }
+
+  /// Picking a language clears the exams.
+  void _toggleLanguage(String code) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      if (!_subjects.remove(code)) _subjects.add(code);
+      _exams.clear();
+    });
+    _loadSamples();
+  }
 
   @override
   void initState() {
@@ -142,6 +179,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     _name.addListener(() => setState(() {}));
     _refreshPermissions();
     _loadApps();
+    _loadSamples();
   }
 
   Future<void> _loadApps() async {
@@ -250,7 +288,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   bool get _canContinue => switch (_page) {
     _nameIndex => _name.text.trim().isNotEmpty,
-    _subjectsIndex => _subjects.isNotEmpty,
+    _languageIndex => _pickedLanguages.isNotEmpty || _exams.isNotEmpty,
     _ => true,
   };
 
@@ -298,11 +336,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// The ghost reacts to where you are and what you pick.
   GhostMood? get _mood => switch (_page) {
     _welcomeIndex => GhostMood.happy,
-    _subjectsIndex => _subjects.isEmpty ? GhostMood.thinking : GhostMood.happy,
-    _usageIndex => _usageDetected
-        ? _usageMood((_realDailyMs / 3600000).round().clamp(1, 8))
-        : (_usageManual ? _usageMood(_scrollHours) : GhostMood.thinking),
-    _howIndex => GhostMood.wink,
+    _languageIndex =>
+      _pickedLanguages.isEmpty ? GhostMood.thinking : GhostMood.love,
+    _usageIndex =>
+      _usageDetected
+          ? _usageMood((_realDailyMs / 3600000).round().clamp(1, 8))
+          : (_usageManual ? _usageMood(_scrollHours) : GhostMood.thinking),
     _setupIndex => _monitoring ? GhostMood.surprised : GhostMood.thinking,
     _reminderIndex => switch (_limit) {
       <= 2 => GhostMood.surprised,
@@ -327,13 +366,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     await store.setName(_name.text);
     await store.setLanguage(language);
     await store.setTopics(_topicCodes);
-    if (_topicCodes.contains(kCodingCode) && languages.isEmpty) {
-      await store.setFlowCode(kCodingCode);
+    await store.setPscMalayalam(_pscMalayalam);
+    // The feed and path open on the first language; with none, on the
+    // first exam picked.
+    final exams = _exams.toList();
+    if (languages.isEmpty && exams.isNotEmpty) {
+      await store.setFlowCode(exams.first);
     } else {
-      await store.setFlowMaths(languages.isEmpty);
-      if (_topicCodes.contains(kCodingCode)) {
-        await store.setFlowCode(kCodingCode);
-      }
+      await store.setFlowMaths(false);
     }
     await store.setScrollHoursEstimate(_scrollHours);
     await store.saveSetup({
@@ -358,13 +398,64 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         },
         trackedApps: _picked,
         limitMinutes: _limit,
+        // Exam-only learners get a quick exam question on unlock instead.
+        unlockExams: languages.isEmpty ? exams : const [],
+        pscMalayalam: _pscMalayalam,
       );
     } catch (_) {
       // Word notifications can be configured later from Profile.
     }
     // Last, so an interrupted setup runs onboarding again.
     await store.completeOnboarding();
+    if (mounted) _enterApp();
+  }
+
+  /// Signs in someone who already has an account. With their setup restored
+  /// they go straight in; a new account carries on with the steps here.
+  Future<void> _haveAccount() async {
+    final signedIn = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(returnWhenDone: true),
+      ),
+    );
+    if (signedIn != true || !mounted) return;
+    setState(() => _finishing = true);
+    final loaded = await CloudSync.instance.mergeOnline();
     if (!mounted) return;
+    final store = ProfileStore.instance;
+    if (!store.onboarded) {
+      setState(() => _finishing = false);
+      if (_name.text.isEmpty) {
+        _name.text = store.name.isNotEmpty
+            ? store.name
+            : AuthService.instance.currentUser?.displayName ?? '';
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            loaded
+                ? 'You’re signed in. Let’s set up this phone.'
+                : 'You’re signed in. Your progress will appear once it can '
+                      'be loaded.',
+          ),
+        ),
+      );
+      return;
+    }
+    final languages = store.topics.where(kWordLanguageCodes.contains).toSet();
+    try {
+      // Notifications are asked for by the card on the Levels screen.
+      await _service.update(
+        languages: languages.isEmpty ? {store.language} : languages,
+        unlockExams: languages.isEmpty ? store.topics.toList() : const [],
+      );
+    } catch (_) {
+      // Word notifications can be configured later from Profile.
+    }
+    if (mounted) _enterApp();
+  }
+
+  void _enterApp() {
     Navigator.of(context).pushAndRemoveUntil(
       PageRouteBuilder<void>(
         pageBuilder: (_, _, _) => const MainShell(),
@@ -402,13 +493,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 animation: _pages,
                 builder: (context, child) {
                   final p = _pagePosition;
-                  final welcomeRatio =
-                      (1 - (p - _welcomeIndex).abs()).clamp(0.0, 1.0);
-                  final usageRatio =
-                      (1 - (p - _usageIndex).abs()).clamp(0.0, 1.0);
+                  final welcomeRatio = (1 - (p - _welcomeIndex).abs()).clamp(
+                    0.0,
+                    1.0,
+                  );
+                  final usageRatio = (1 - (p - _usageIndex).abs()).clamp(
+                    0.0,
+                    1.0,
+                  );
                   final height = keyboardOpen
                       ? 70.0
-                      : 90.0 + 30.0 * welcomeRatio + 80.0 * usageRatio;
+                      : 90.0 + 30.0 * welcomeRatio + 10.0 * usageRatio;
                   return Padding(
                     padding: EdgeInsets.only(
                       top: keyboardOpen ? 8 : (welcomeRatio > 0.5 ? 12 : 24),
@@ -444,18 +539,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                     _PageFx(
                       controller: _pages,
-                      index: _subjectsIndex,
-                      child: _subjectsPage(theme),
+                      index: _languageIndex,
+                      child: _languagePage(theme),
                     ),
                     _PageFx(
                       controller: _pages,
                       index: _usageIndex,
                       child: _usagePage(theme),
-                    ),
-                    _PageFx(
-                      controller: _pages,
-                      index: _howIndex,
-                      child: _howItWorksPage(theme),
                     ),
                     _PageFx(
                       controller: _pages,
@@ -561,6 +651,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         ),
                       ],
                     ),
+                    if (_page == _welcomeIndex)
+                      TextButton(
+                        onPressed: _finishing || _navigating
+                            ? null
+                            : _haveAccount,
+                        child: const Text('I already have an account'),
+                      ),
                   ],
                 ),
               ),
@@ -628,7 +725,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       Icons.self_improvement_rounded,
       'Be fully present.',
       "Because life isn't happening on your screen.",
-      Color(0xFF10B981),
+      Color(0xFF2F80FF),
     ),
   ];
 
@@ -808,7 +905,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.5,
-                      color: const Color(0xFF16A34A),
+                      color: const Color(0xFF2F80FF),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -847,18 +944,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           const TextSpan(text: 'Use '),
           TextSpan(
             text: 'BiLingo',
-            style: TextStyle(
-              color: kBrandBlue,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(color: kBrandBlue, fontWeight: FontWeight.w900),
           ),
           const TextSpan(text: ' and Turn Scrolling to '),
           TextSpan(
             text: 'Learning',
-            style: TextStyle(
-              color: kBrandBlue,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(color: kBrandBlue, fontWeight: FontWeight.w900),
           ),
         ],
       ),
@@ -914,10 +1005,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
     child: Column(
       children: [
-        _FadeSlide(
-          play: _page == _welcomeIndex,
-          child: _comparisonCard(theme),
-        ),
+        _FadeSlide(play: _page == _welcomeIndex, child: _comparisonCard(theme)),
         const SizedBox(height: 20),
         _FadeSlide(
           play: _page == _welcomeIndex,
@@ -973,12 +1061,281 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     ),
   );
 
-  void _toggleSubject(String code) {
-    HapticFeedback.selectionClick();
-    setState(() {
-      if (!_subjects.remove(code)) _subjects.add(code);
-    });
-    _loadSamples();
+  Widget _languagePage(ThemeData theme) => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+    child: Column(
+      children: [
+        _heading(
+          theme,
+          _languageIndex,
+          'What do you want to learn?',
+          'Pick languages or exams. You can switch later from the feed.',
+        ),
+        const SizedBox(height: 16),
+        SegmentedButton<bool>(
+          segments: [
+            ButtonSegment(
+              value: false,
+              icon: const Icon(Icons.translate_rounded),
+              label: Text(
+                _pickedLanguages.isEmpty
+                    ? 'Languages'
+                    : 'Languages (${_pickedLanguages.length})',
+              ),
+            ),
+            ButtonSegment(
+              value: true,
+              icon: const Icon(Icons.school_outlined),
+              label: Text(
+                _exams.isEmpty ? 'Exams' : 'Exams (${_exams.length})',
+              ),
+            ),
+          ],
+          selected: {_examTab},
+          showSelectedIcon: false,
+          onSelectionChanged: (v) {
+            HapticFeedback.selectionClick();
+            setState(() => _examTab = v.first);
+          },
+        ),
+        const SizedBox(height: 16),
+        _FadeSlide(
+          play: _page == _languageIndex,
+          delay: const Duration(milliseconds: 150),
+          child: GridView.count(
+            crossAxisCount: _examTab ? 1 : 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: _examTab ? 5.2 : 2.15,
+            children: [
+              if (_examTab)
+                for (final t in kExams) _examTile(theme, t)
+              else
+                for (final t in kTopics)
+                  if (kWordLanguageCodes.contains(t.code))
+                    _languageTile(theme, t),
+            ],
+          ),
+        ),
+        if (_examTab && _exams.contains('psc')) ...[
+          const SizedBox(height: 14),
+          Material(
+            color: theme.colorScheme.surface.withValues(alpha: 0.7),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: BorderSide(color: theme.colorScheme.outlineVariant),
+            ),
+            child: SwitchListTile(
+              value: _pscMalayalam,
+              onChanged: (v) => setState(() => _pscMalayalam = v),
+              activeThumbColor: Colors.white,
+              activeTrackColor: kBrandBlue,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              title: Text(
+                'Kerala PSC questions in Malayalam',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              subtitle: const Text(
+                'കേരള PSC ചോദ്യങ്ങൾ മലയാളത്തിൽ',
+                locale: Locale('ml'),
+              ),
+            ),
+          ),
+        ],
+        // Malayalam speakers learning English can see meanings in both.
+        if (!_examTab && _pickedLanguages.contains('en')) ...[
+          const SizedBox(height: 14),
+          ValueListenableBuilder<bool>(
+            valueListenable: MalayalamMeanings.instance.enabled,
+            builder: (context, on, _) => Material(
+              color: theme.colorScheme.surface.withValues(alpha: 0.7),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(color: theme.colorScheme.outlineVariant),
+              ),
+              child: SwitchListTile(
+                value: on,
+                onChanged: (v) =>
+                    MalayalamMeanings.instance.setEnabled(v, service: _service),
+                activeThumbColor: Colors.white,
+                activeTrackColor: kBrandBlue,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                title: Text(
+                  'English meanings in Malayalam too',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                subtitle: const Text(
+                  'ഇംഗ്ലീഷ് വാക്കുകളുടെ അർത്ഥം മലയാളത്തിലും',
+                  locale: Locale('ml'),
+                ),
+              ),
+            ),
+          ),
+        ],
+        if (_pickedLanguages.isNotEmpty || _exams.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(
+            _examTab == _exams.isNotEmpty
+                ? (_exams.isNotEmpty
+                      ? 'Exam mode: a question on every unlock.'
+                      : 'Language mode: a new word on every unlock.')
+                : 'Picking here switches to ${_examTab ? 'exams' : 'languages'} '
+                      'and clears your ${_examTab ? 'languages' : 'exams'}.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+        if (_pickedLanguages.length + _exams.length > 1) ...[
+          const SizedBox(height: 14),
+          Text(
+            'Reels start with ${_pickedLanguages.isNotEmpty ? kTopics.firstWhere((t) => t.code == _pickedLanguages.first).name : kExams.firstWhere((t) => t.code == _exams.first).name}. '
+            'Switch any time from the feed.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+
+  Widget _languageTile(ThemeData theme, Topic t) {
+    final picked = _subjects.contains(t.code);
+    final order = _pickedLanguages.indexOf(t.code);
+    return Material(
+      color: picked
+          ? kBrandBlue.withValues(alpha: 0.14)
+          : theme.colorScheme.surface.withValues(alpha: 0.7),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: picked ? kBrandBlue : theme.colorScheme.outlineVariant,
+          width: picked ? 2 : 1,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _toggleLanguage(t.code),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              Text(
+                kLanguageFlags[t.code] ?? '🌐',
+                style: const TextStyle(fontSize: 26),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.name,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      t.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (picked)
+                CircleAvatar(
+                  radius: 11,
+                  backgroundColor: kBrandBlue,
+                  child: Text(
+                    '${order + 1}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _examTile(ThemeData theme, Topic t) {
+    final picked = _exams.contains(t.code);
+    return Material(
+      color: picked
+          ? kBrandBlue.withValues(alpha: 0.14)
+          : theme.colorScheme.surface.withValues(alpha: 0.7),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: picked ? kBrandBlue : theme.colorScheme.outlineVariant,
+          width: picked ? 2 : 1,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _toggleExam(t.code),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Row(
+            children: [
+              Icon(t.icon, size: 26, color: kBrandBlue),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.name,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      t.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                picked
+                    ? Icons.check_circle_rounded
+                    : Icons.radio_button_unchecked_rounded,
+                color: picked ? kBrandBlue : theme.colorScheme.outline,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   /// Words for the reminder preview, from the first language picked.
@@ -986,7 +1343,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     final languages = _pickedLanguages;
     final code = languages.isEmpty ? 'en' : languages.first;
     try {
-      final words = await _service.pathWords(code);
+      // Only the first word is shown.
+      final words = await _service.pathWords(code, limit: 1);
       final now = _pickedLanguages;
       if (mounted && (now.isEmpty ? 'en' : now.first) == code) {
         setState(() => _samples = words);
@@ -994,93 +1352,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     } catch (_) {
       // No native side (tests): the preview shows a generic line.
     }
-  }
-
-  /// A full-width choice row; the selected one gets a brand border and a tick.
-  Widget _option(
-    ThemeData theme, {
-    required bool selected,
-    required Widget leading,
-    required String title,
-    String? subtitle,
-    String? trailing,
-    required VoidCallback onTap,
-  }) {
-    final dark = theme.brightness == Brightness.dark;
-    return AnimatedScale(
-      scale: selected ? 1.02 : 1,
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutBack,
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: selected
-                ? kBrandBlue.withValues(alpha: dark ? 0.25 : 0.12)
-                : (dark
-                      ? const Color(0x22FFFFFF)
-                      : Colors.white.withValues(alpha: 0.75)),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: selected ? kBrandBlue : Colors.transparent,
-              width: 2,
-            ),
-          ),
-          child: Row(
-            children: [
-              leading,
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              if (trailing != null)
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: Text(
-                    trailing,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                transitionBuilder: (child, animation) =>
-                    ScaleTransition(scale: animation, child: child),
-                child: Icon(
-                  selected ? Icons.check_circle : Icons.circle_outlined,
-                  key: ValueKey(selected),
-                  color: selected
-                      ? kBrandBlue
-                      : theme.colorScheme.onSurfaceVariant.withValues(
-                          alpha: 0.4,
-                        ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _iconBox(IconData icon) => Container(
@@ -1093,51 +1364,39 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     child: Icon(icon, color: kBrandBlue),
   );
 
-  Widget _subjectsPage(ThemeData theme) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-    child: Column(
-      children: [
-        _heading(
-          theme,
-          _subjectsIndex,
-          'What would you like to learn?',
-          'Pick one or more. You can change this later in Profile.',
-        ),
-        const SizedBox(height: 24),
-        for (var i = 0; i < kSubjects.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _FadeSlide(
-              play: _page == _subjectsIndex,
-              // Options slide in one after another.
-              delay: Duration(milliseconds: 160 + i * 70),
-              child: _option(
-                theme,
-                selected: _subjects.contains(kSubjects[i].code),
-                leading: _iconBox(kSubjects[i].icon),
-                title: kSubjects[i].name,
-                subtitle: kSubjects[i].subtitle,
-                onTap: () => _toggleSubject(kSubjects[i].code),
-              ),
-            ),
-          ),
-      ],
-    ),
-  );
-
   void _setScrollHours(int hours) {
     if (hours == _scrollHours) return;
     HapticFeedback.selectionClick();
-    setState(() => _scrollHours = hours);
+    setState(() {
+      _scrollHours = hours;
+      _usageManual = true;
+    });
   }
 
   /// Ask for usage access, then fetch actual screen time data.
   Future<void> _detectUsage() async {
     setState(() => _usageLoading = true);
     try {
-      await _allowUsage();
+      // Already allowed: measure straight away, no Settings trip.
+      if (!_usageOk) await _allowUsage();
       if (_usageOk) {
-        await _tryFetchUsageData();
+        // Long enough for "Checking screen time…" to be seen.
+        await Future.wait([
+          _tryFetchUsageData(),
+          Future<void>.delayed(const Duration(milliseconds: 600)),
+        ]);
+        if (mounted && _usageEmpty) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Still no app time today. Use your phone a little, then '
+                  'check again.',
+                ),
+              ),
+            );
+        }
       } else {
         if (mounted) {
           setState(() {
@@ -1164,9 +1423,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       if (!mounted) return;
       if (summary.granted) {
         final dailyMs = summary.averageMs ?? summary.todayMs;
+        if (dailyMs < 60000) {
+          // Nothing measured yet: keep the guess, and offer to try again.
+          setState(() {
+            _usageOk = true;
+            _usageDetected = false;
+            _usageEmpty = true;
+            _usageLoading = false;
+            _usageManual = true;
+          });
+          return;
+        }
         final hours = (dailyMs / 3600000).round().clamp(1, 8);
         setState(() {
           _usageOk = true;
+          _usageEmpty = false;
           _usageDetected = true;
           _usageLoading = false;
           _usageManual = false;
@@ -1175,7 +1446,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           _realApps = [
             for (final a in summary.apps)
               if (a.todayMs >= 60000) a,
-          ].take(5).toList();
+          ].take(6).toList();
         });
       } else {
         setState(() {
@@ -1193,610 +1464,372 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     }
   }
 
-  /// Switch to manual entry mode.
-  void _useManualEntry() {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _usageManual = true;
-      _usageDetected = false;
-    });
-  }
+  /// One step for both ways in. Before measuring: a blurred, locked peek at
+  /// the per-app breakdown with "Measure my real usage" on top, and hour
+  /// chips to guess instead. After: the real figure and apps. Either way, a
+  /// year of days shows how many go to the phone.
+  Widget _usagePage(ThemeData theme) {
+    final hours = _scrollHours;
+    final days = (hours * 365 / 24).round();
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final longest = _realApps.isEmpty ? 1 : _realApps.first.todayMs;
 
-  /// Switch back to auto-detect mode.
-  void _useAutoDetect() {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _usageManual = false;
-    });
-  }
-
-  static String _usageMessage(int hours) {
-    final week = 'That’s ${hours * 7} hours every week';
-    return switch (hours) {
-      1 => "$week. Let's make them count!",
-      2 => '$week. Some of that could be learning.',
-      3 || 4 => '$week. Imagine what you could learn!',
-      5 || 6 => '$week. Your ghost is worried!',
-      _ => '$week! We need a little change.',
-    };
-  }
-
-  Widget _detectedAppsPreview(ThemeData theme) {
-    if (_realApps.isEmpty) return const SizedBox.shrink();
-    return Container(
-      margin: const EdgeInsets.only(top: 14),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Top apps found:',
-            style: theme.textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 8),
-          for (final app in _realApps.take(3))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: SizedBox.square(
-                      dimension: 22,
-                      child: app.icon == null
-                          ? const Icon(Icons.apps_rounded, size: 18)
-                          : Image.memory(app.icon!, gaplessPlayback: true),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      app.label,
+    Widget appRow(String label, double share, Widget icon, String? time) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(7),
+                child: SizedBox.square(dimension: 28, child: icon),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ),
-                  Text(
-                    formatDuration(app.todayMs),
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: kBrandBlue,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _autoDetectPromptPage(ThemeData theme) {
-    final muted = theme.colorScheme.onSurfaceVariant;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-      child: Column(
-        children: [
-          _heading(
-            theme,
-            _usageIndex,
-            'How much time do you really spend scrolling?',
-            'Let BiLingo check your actual app usage so you don’t have to guess.',
-          ),
-          const SizedBox(height: 20),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 180),
-            child: GlassCard(
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
-              child: Column(
-                children: [
-                  Container(
-                    width: 58,
-                    height: 58,
-                    decoration: BoxDecoration(
-                      color: kBrandBlue.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: const Icon(
-                      Icons.auto_graph_rounded,
-                      color: kBrandBlue,
-                      size: 30,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Track actual time automatically',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 18,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Allow usage access so BiLingo can check how long social '
-                    'and entertainment apps are open. We only count the time, '
-                    'never what you do inside.',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: muted,
-                      height: 1.35,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF10B981).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.shield_outlined,
-                          size: 15,
-                          color: Color(0xFF10B981),
-                        ),
-                        SizedBox(width: 6),
-                        Text(
-                          '100% on-device · Private · Never uploaded',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF10B981),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      onPressed: _usageLoading ? null : _detectUsage,
-                      icon: _usageLoading
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Icon(Icons.speed_rounded, size: 20),
-                      label: Text(
-                        _usageLoading
-                            ? 'Checking screen time...'
-                            : 'Check my actual screen time',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 260),
-            child: TextButton.icon(
-              onPressed: _useManualEntry,
-              icon: const Icon(Icons.tune_rounded, size: 18),
-              label: const Text(
-                "I'd rather estimate manually",
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _detectedUsagePage(ThemeData theme) {
-    final hours = _scrollHours;
-    final perYear = hours * 365;
-    final days = (perYear / 24).round();
-    final muted = theme.colorScheme.onSurfaceVariant;
-    String grouped(int n) => n.toString().replaceAllMapped(
-      RegExp(r'\B(?=(\d{3})+(?!\d))'),
-      (_) => ',',
-    );
-    Widget stat(String value, String label) => Expanded(
-      child: GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        child: Column(
-          children: [
-            Text(
-              value,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: kBrandBlue,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: muted),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    final displayDaily = _realDailyMs > 0
-        ? formatDuration(_realDailyMs)
-        : '$hours ${hours == 1 ? 'hour' : 'hours'}';
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-      child: Column(
-        children: [
-          _heading(
-            theme,
-            _usageIndex,
-            'Here is where your time really goes',
-            'Measured directly from your phone’s recent app usage.',
-          ),
-          const SizedBox(height: 20),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 180),
-            child: GlassCard(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF10B981).withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.verified_rounded,
-                          color: Color(0xFF10B981),
-                          size: 16,
-                        ),
-                        SizedBox(width: 6),
-                        Text(
-                          'Measured from your phone',
-                          style: TextStyle(
-                            color: Color(0xFF10B981),
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    '$displayDaily a day',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: kBrandBlue,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Average across your active social & media apps',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                  ),
-                  if (_realApps.isNotEmpty) _detectedAppsPreview(theme),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 260),
-            child: Row(
-              children: [
-                stat('${hours * 7} h', 'every week'),
-                const SizedBox(width: 10),
-                stat('${grouped(perYear)} h', 'a year, about $days days'),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            _usageMessage(hours),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: _useManualEntry,
-            icon: const Icon(Icons.tune_rounded, size: 16),
-            label: const Text(
-              'Adjust estimate manually',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _manualUsagePage(ThemeData theme) {
-    final hours = _scrollHours;
-    final perYear = hours * 365;
-    final days = (perYear / 24).round();
-    final muted = theme.colorScheme.onSurfaceVariant;
-    String grouped(int n) => n.toString().replaceAllMapped(
-      RegExp(r'\B(?=(\d{3})+(?!\d))'),
-      (_) => ',',
-    );
-    Widget stat(String value, String label) => Expanded(
-      child: GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        child: Column(
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              transitionBuilder: (child, animation) =>
-                  ScaleTransition(scale: animation, child: child),
-              child: Text(
-                value,
-                key: ValueKey(value),
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: kBrandBlue,
-                ),
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: muted),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-      child: Column(
-        children: [
-          _heading(
-            theme,
-            _usageIndex,
-            'Uh-oh! How much time do you spend on apps you don’t really need?',
-            'Be honest! How much time do you spend scrolling every day?',
-          ),
-          const SizedBox(height: 16),
-          if (!_usageOk)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: TextButton.icon(
-                onPressed: _useAutoDetect,
-                icon: const Icon(Icons.auto_graph_rounded, size: 16),
-                label: const Text(
-                  'Prefer automatic? Measure with BiLingo',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
-            ),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 180),
-            child: GlassCard(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
-              child: Column(
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    transitionBuilder: (child, animation) => FadeTransition(
-                      opacity: animation,
-                      child: ScaleTransition(scale: animation, child: child),
-                    ),
-                    child: Text(
-                      '$hours ${hours == 1 ? 'hour' : 'hours'} a day',
-                      key: ValueKey(hours),
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
+                    const SizedBox(height: 3),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: share,
+                        minHeight: 6,
                         color: kBrandBlue,
-                      ),
-                    ),
-                  ),
-                  Semantics(
-                    label: 'Hours of scrolling a day',
-                    value: '$hours',
-                    child: Slider(
-                      value: hours.toDouble(),
-                      min: 1,
-                      max: 8,
-                      divisions: 7,
-                      label: '${hours}h',
-                      onChanged: (v) => _setScrollHours(v.round()),
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('1h', style: theme.textTheme.labelMedium),
-                      Text('8h', style: theme.textTheme.labelMedium),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 260),
-            child: Row(
-              children: [
-                stat('${hours * 7} h', 'every week'),
-                const SizedBox(width: 10),
-                stat('${grouped(perYear)} h', 'a year, about $days days'),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: Text(
-              _usageMessage(hours),
-              key: ValueKey(hours),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'An estimate from your answer, not measured usage.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(color: muted),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _usagePage(ThemeData theme) {
-    if (_usageDetected) {
-      return _detectedUsagePage(theme);
-    }
-    if (_usageManual) {
-      return _manualUsagePage(theme);
-    }
-    return _autoDetectPromptPage(theme);
-  }
-
-  static const _howSteps = [
-    (
-      Icons.timer_outlined,
-      'Scrolling reminders',
-      'I time the apps you pick. Past your limit, I offer a learning break.',
-    ),
-    (
-      Icons.lock_open_outlined,
-      'Unlock learning',
-      'If you want, a new word pops up each time you unlock your phone.',
-    ),
-    (
-      Icons.swipe_up_outlined,
-      'WordFlow',
-      'Open BiLingo any time and swipe through interactive learning cards.',
-    ),
-  ];
-
-  Widget _howItWorksPage(ThemeData theme) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-    child: Column(
-      children: [
-        _heading(
-          theme,
-          _howIndex,
-          'Turn scrolling into learning',
-          'Three ways I help, in a friendly-ghost way',
-        ),
-        const SizedBox(height: 24),
-        for (var i = 0; i < _howSteps.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _FadeSlide(
-              play: _page == _howIndex,
-              delay: Duration(milliseconds: 160 + i * 90),
-              child: GlassCard(
-                child: Row(
-                  children: [
-                    _iconBox(_howSteps[i].$1),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _howSteps[i].$2,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            _howSteps[i].$3,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
+                        backgroundColor: kBrandBlue.withValues(alpha: 0.12),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
+              if (time != null) ...[
+                const SizedBox(width: 10),
+                Text(
+                  time,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ],
           ),
-        const SizedBox(height: 4),
-        _FadeSlide(
-          play: _page == _howIndex,
-          delay: const Duration(milliseconds: 480),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.lock_outline,
-                size: 16,
-                color: theme.colorScheme.onSurfaceVariant,
+        );
+
+    final Widget top = _usageDetected
+        ? GlassCard(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.verified_rounded,
+                      color: kBrandBlue,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Measured on your phone',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: kBrandBlue,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${formatDuration(_realDailyMs)} a day',
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: kBrandBlue,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                if (_realApps.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      'No social, video or game time found yet today.',
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                    ),
+                  )
+                else
+                  for (final app in _realApps)
+                    appRow(
+                      app.label,
+                      app.todayMs / longest,
+                      app.icon == null
+                          ? const Icon(Icons.apps_rounded, size: 20)
+                          : Image.memory(app.icon!, gaplessPlayback: true),
+                      formatDuration(app.todayMs),
+                    ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: _usageLoading ? null : _detectUsage,
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: const Text('Measure again'),
+                  ),
+                ),
+              ],
+            ),
+          )
+        : GlassCard(
+            padding: EdgeInsets.zero,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: Stack(
+                children: [
+                  // A blurred peek at what measuring shows; not real data.
+                  ExcludeSemantics(
+                    child: ImageFiltered(
+                      imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '?h ??m',
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                color: kBrandBlue,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            for (final (label, share) in const [
+                              ('Instagram', 1.0),
+                              ('YouTube', 0.7),
+                              ('Games', 0.45),
+                              ('Others', 0.3),
+                            ])
+                              appRow(
+                                label,
+                                share,
+                                ColoredBox(
+                                  color: kBrandBlue.withValues(alpha: 0.25),
+                                ),
+                                null,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: Colors.white.withValues(alpha: 0.4),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const CircleAvatar(
+                              radius: 20,
+                              backgroundColor: kBrandBlue,
+                              child: Icon(
+                                Icons.lock_open_rounded,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _usageEmpty
+                                  ? 'No app time yet today'
+                                  : 'See your real numbers',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 44),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                ),
+                              ),
+                              onPressed: _usageLoading ? null : _detectUsage,
+                              icon: _usageLoading
+                                  ? const SizedBox(
+                                      width: 18,
+                                      height: 18,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Icon(
+                                      Icons.bar_chart_rounded,
+                                      size: 20,
+                                    ),
+                              label: Text(
+                                _usageLoading
+                                    ? 'Checking screen time…'
+                                    : _usageEmpty
+                                    ? 'Measure again'
+                                    : 'Measure my real usage',
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _usageEmpty
+                                  ? 'Usage access is on. Guess for now and '
+                                        'I’ll measure as you use your phone.'
+                                  : 'Only time is counted, never what you do.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  'Bilingo measures how long selected apps are in use. It does '
-                  'not read your messages or inspect what you do inside those '
-                  'apps.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+            ),
+          );
+
+    Widget chip(int h) {
+      final on = h == 6 ? hours >= 6 : h == hours;
+      return Semantics(
+        button: true,
+        selected: on,
+        label: h == 6
+            ? '6 hours or more a day'
+            : '$h ${h == 1 ? 'hour' : 'hours'} a day',
+        excludeSemantics: true,
+        child: Material(
+          color: on ? kBrandBlue : Colors.white,
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: () => _setScrollHours(h),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 42),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    h == 6 ? '6h+' : '${h}h',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      color: on ? Colors.white : const Color(0xFF16131F),
+                    ),
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
-      ],
-    ),
-  );
+      );
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+      child: Column(
+        children: [
+          _heading(
+            theme,
+            _usageIndex,
+            'Your phone, by the numbers',
+            _usageDetected
+                ? 'Here’s what your phone measured. Adjust it if it looks off.'
+                : 'See your real numbers, or guess for now.',
+          ),
+          const SizedBox(height: 14),
+          _FadeSlide(
+            play: _page == _usageIndex,
+            delay: const Duration(milliseconds: 100),
+            child: top,
+          ),
+          const SizedBox(height: 14),
+          _FadeSlide(
+            play: _page == _usageIndex,
+            delay: const Duration(milliseconds: 140),
+            child: Column(
+              children: [
+                Text(
+                  _usageDetected
+                      ? 'Your daily figure'
+                      : 'Not now? Guess instead',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: muted,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    for (var h = 1; h <= 6; h++) ...[
+                      if (h > 1) const SizedBox(width: 6),
+                      Expanded(child: chip(h)),
+                    ],
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          _FadeSlide(
+            play: _page == _usageIndex,
+            delay: const Duration(milliseconds: 180),
+            child: GlassCard(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '$hours ${hours == 1 ? 'hour' : 'hours'} a day is '
+                    '$days days a year',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Each square is a day. Blue ones go to your phone.',
+                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                  ),
+                  const SizedBox(height: 8),
+                  Semantics(
+                    image: true,
+                    label: '$days of 365 days go to your phone',
+                    excludeSemantics: true,
+                    child: AspectRatio(
+                      aspectRatio: 26 / 15,
+                      child: CustomPaint(painter: _YearPainter(days)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Cut 1 hour a day and win back 15 days every year.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+  }
 
   /// The picked apps' names, for copy like "Instagram and 2 more".
   List<String> get _pickedLabels => [
@@ -2201,9 +2234,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: (allSet ? Colors.green : kBrandBlue).withValues(
-                    alpha: 0.14,
-                  ),
+                  color: (kBrandBlue).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -2212,7 +2243,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       : '$_grantedCount of $total ready',
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: allSet ? Colors.green.shade700 : kBrandBlue,
+                    color: allSet ? const Color(0xFF1F5FCC) : kBrandBlue,
                   ),
                 ),
               ),
@@ -2333,7 +2364,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               ? const Icon(
                   Icons.check_circle,
                   key: ValueKey('ok'),
-                  color: Colors.green,
+                  color: kBrandBlue,
                   size: 30,
                 )
               : FilledButton.tonal(
@@ -2670,4 +2701,33 @@ class _FadeSlideState extends State<_FadeSlide>
       ),
     );
   }
+}
+
+/// A year as 365 small squares, 26 to a row; the first [days] are blue.
+class _YearPainter extends CustomPainter {
+  const _YearPainter(this.days);
+
+  final int days;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const cols = 26, gap = 2.0;
+    final cell = (size.width - gap * (cols - 1)) / cols;
+    final on = Paint()..color = kBrandBlue;
+    final off = Paint()..color = const Color(0xFFDCE7F7);
+    for (var i = 0; i < 365; i++) {
+      final x = (i % cols) * (cell + gap);
+      final y = (i ~/ cols) * (cell + gap);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x, y, cell, cell),
+          Radius.circular(cell * 0.25),
+        ),
+        i < days ? on : off,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_YearPainter old) => old.days != days;
 }

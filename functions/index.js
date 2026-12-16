@@ -199,3 +199,15 @@ exports.generateContentPacks = onSchedule(
   },
   generateAll,
 );
+
+// Invite codes and the week of Premium for both sides.
+exports.onUserWritten = require('./referrals').onUserWritten;
+
+// Clears what is left of a deleted account.
+exports.onAccountDeleted = require('./accounts').onAccountDeleted;
+
+// Friends, public profiles and weekly leagues.
+const social = require('./social');
+exports.onUserLeague = social.onUserLeague;
+exports.onFriendRequest = social.onFriendRequest;
+exports.weeklyLeagues = social.weeklyLeagues;

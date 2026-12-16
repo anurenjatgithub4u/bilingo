@@ -6,6 +6,12 @@ import 'services/word_service.dart';
 const kLanguages = [
   (code: 'en', label: 'English'),
   (code: 'de', label: 'Deutsch'),
+  (code: 'fr', label: 'Français'),
+  (code: 'es', label: 'Español'),
+  (code: 'hi', label: 'हिन्दी'),
+  (code: 'ja', label: '日本語'),
+  (code: 'ko', label: '한국어'),
+  (code: 'ar', label: 'العربية'),
 ];
 
 class HomeScreen extends StatefulWidget {
@@ -129,7 +135,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Icon(
           ok ? Icons.check_circle : Icons.error_outline,
           size: 20,
-          color: ok ? Colors.green : Theme.of(context).colorScheme.error,
+          color: ok
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).colorScheme.error,
         ),
         const SizedBox(width: 8),
         Expanded(child: Text(label)),
@@ -184,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               padding: const EdgeInsets.all(16),
               children: [
                 Text(
-                  'Get a new English or German word, with its meaning, '
+                  'Get a new word in the language you’re learning, with its meaning, '
                   'as a notification whenever your screen turns on or you unlock your phone.',
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),

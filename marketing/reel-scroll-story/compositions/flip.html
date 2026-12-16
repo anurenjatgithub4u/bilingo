@@ -1,0 +1,175 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #05060B; font-family: "Nunito Local", sans-serif; }
+    .fl-shot { position: absolute; inset: 0; }
+    .fl-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="flip" data-width="1080" data-height="1920">
+    <!-- A: the hourglass flips; dark becomes daylight -->
+    <div id="fl-glass" class="clip fl-shot" data-start="0" data-duration="0.96" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#05060B" />
+        <circle id="fl-sun" cx="540" cy="900" r="1200" fill="#FFC93C" />
+        <g id="fl-streaks" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0"></g>
+        <g id="fl-hgs"><g id="fl-hg">
+          <rect x="330" y="420" width="420" height="44" rx="22" fill="#2F80FF" />
+          <rect x="330" y="1336" width="420" height="44" rx="22" fill="#2F80FF" />
+          <path d="M370,464 C370,700 520,800 540,900 C560,800 710,700 710,464 Z" fill="#DDEBFF" stroke="#16131F" stroke-width="14" />
+          <path d="M370,1336 C370,1100 520,1000 540,900 C560,1000 710,1100 710,1336 Z" fill="#DDEBFF" stroke="#16131F" stroke-width="14" />
+          <path id="fl-low" d="M384,1322 C420,1180 660,1180 696,1322 Z" fill="#E0304A" />
+          <path id="fl-top" d="M384,478 C420,620 660,620 696,478 Z" fill="#FFB020" opacity="0" />
+        </g></g>
+        <rect id="fl-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: twenty hours to the basics of a skill -->
+    <div id="fl-book" class="clip fl-shot" data-start="0.96" data-duration="4.0" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="fl-day" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#FFE38A" /><stop offset="1" stop-color="#FFB547" /></radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#fl-day)" />
+        <g id="fl-rays" opacity="0.25" fill="#FFFFFF"></g>
+        <g id="fl-bcam">
+          <!-- the claim's source, as a book -->
+          <g id="fl-bk"><g transform="translate(-60 80)">
+            <rect x="600" y="250" width="360" height="470" rx="18" fill="#1E3A8A" />
+            <rect x="600" y="250" width="36" height="470" fill="#152B66" />
+            <text x="790" y="360" text-anchor="middle" font-size="40" font-weight="900" fill="#FFFFFF">THE FIRST</text>
+            <text x="790" y="490" text-anchor="middle" font-size="150" font-weight="900" fill="#FFC93C">20</text>
+            <text x="790" y="560" text-anchor="middle" font-size="48" font-weight="900" fill="#FFFFFF">HOURS</text>
+            <text x="790" y="660" text-anchor="middle" font-size="32" font-weight="800" fill="#C7D2FE">Josh Kaufman</text>
+          </g></g>
+          <!-- the timer -->
+          <g id="fl-timer">
+            <circle cx="300" cy="470" r="170" fill="#FFFFFF" />
+            <circle cx="300" cy="470" r="140" fill="none" stroke="#FFE3B0" stroke-width="30" />
+            <circle id="fl-ring" cx="300" cy="470" r="140" fill="none" stroke="#2F80FF" stroke-width="30" stroke-linecap="round" stroke-dasharray="880" stroke-dashoffset="880" transform="rotate(-90 300 470)" />
+            <text id="fl-hrs" x="300" y="500" text-anchor="middle" font-size="96" font-weight="900" fill="#16131F">0</text>
+            <text x="300" y="550" text-anchor="middle" font-size="32" font-weight="900" fill="#5B6478">HOURS</text>
+          </g>
+          <g id="fl-rigm"><g id="fl-rig" transform="translate(240 740) scale(1.0)"></g></g>
+          <g id="fl-bulb" opacity="0">
+            <circle cx="790" cy="900" r="80" fill="#FFF5C2" />
+            <circle cx="790" cy="900" r="56" fill="#FFE066" />
+            <rect x="764" y="960" width="52" height="40" rx="8" fill="#5B6478" />
+            <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+              <line x1="790" y1="790" x2="790" y2="760" /><line x1="690" y1="830" x2="668" y2="808" /><line x1="890" y1="830" x2="912" y2="808" />
+            </g>
+          </g>
+        </g>
+        <rect id="fl-flash2" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- C: a new skill every four days -->
+    <div id="fl-grid" class="clip fl-shot" data-start="4.96" data-duration="2.29" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#FFD25A" />
+        <g id="fl-gcam">
+          <g id="fl-t1"><rect x="90" y="250" width="430" height="320" rx="36" fill="#FFFFFF" />
+            <g transform="translate(305 390) rotate(-30)"><rect x="-12" y="-150" width="24" height="150" fill="#6B4E36" /><circle cx="0" cy="20" r="56" fill="#E07A2E" /><circle cx="0" cy="-30" r="42" fill="#E07A2E" /><circle cx="0" cy="10" r="16" fill="#3B2A22" /></g>
+            <text x="305" y="545" text-anchor="middle" font-size="40" font-weight="900" fill="#16131F">Guitar</text></g>
+          <g id="fl-t2"><rect x="560" y="250" width="430" height="320" rx="36" fill="#16131F" />
+            <text x="775" y="440" text-anchor="middle" font-size="130" font-weight="900" fill="#5BE37D">&lt;/&gt;</text>
+            <text x="775" y="545" text-anchor="middle" font-size="40" font-weight="900" fill="#FFFFFF">Coding</text></g>
+          <g id="fl-t3"><rect x="90" y="610" width="430" height="320" rx="36" fill="#FFFFFF" />
+            <path transform="translate(0 -30)" d="M305,680 C390,680 440,730 440,780 C440,830 400,830 380,820 C350,806 340,850 360,870 C380,890 340,900 305,900 C220,900 170,850 170,790 C170,730 220,680 305,680 Z" fill="#F2D3A6" />
+            <circle cx="250" transform="translate(0 -30)" cy="750" r="22" fill="#E0304A" /><circle cx="320" transform="translate(0 -30)" cy="730" r="22" fill="#2F80FF" /><circle cx="380" transform="translate(0 -30)" cy="770" r="20" fill="#5BBF4A" /><circle cx="235" transform="translate(0 -30)" cy="830" r="22" fill="#FFB020" />
+            <text x="305" y="905" text-anchor="middle" font-size="40" font-weight="900" fill="#16131F" dy="0">Painting</text></g>
+          <g id="fl-t4"><rect x="560" y="610" width="430" height="320" rx="36" fill="#FFFFFF" />
+            <ellipse cx="760" cy="780" rx="120" ry="50" fill="#2A2F42" /><rect x="870" y="768" width="110" height="24" rx="12" fill="#2A2F42" />
+            <ellipse cx="760" cy="770" rx="96" ry="34" fill="#FFD25A" /><circle cx="740" cy="766" r="20" fill="#FFFFFF" /><circle cx="740" cy="766" r="9" fill="#FFB020" />
+            <text x="775" y="905" text-anchor="middle" font-size="40" font-weight="900" fill="#16131F">Cooking</text></g>
+          <g id="fl-t5"><rect x="90" y="970" width="430" height="320" rx="36" fill="#FFFFFF" />
+            <circle cx="305" cy="1040" r="34" fill="#16131F" /><path d="M265,1080 L345,1080 L330,1150 L370,1200 L240,1200 L280,1150 Z" fill="#16131F" />
+            <text x="305" y="1265" text-anchor="middle" font-size="40" font-weight="900" fill="#16131F">Chess</text></g>
+          <g id="fl-t6"><rect x="560" y="970" width="430" height="320" rx="36" fill="#FFFFFF" />
+            <rect x="660" y="1040" width="230" height="150" rx="24" fill="#2A2F42" /><rect x="700" y="1020" width="70" height="30" rx="8" fill="#2A2F42" />
+            <circle cx="775" cy="1115" r="52" fill="#FFFFFF" /><circle cx="775" cy="1115" r="34" fill="#2F80FF" />
+            <text x="775" y="1265" text-anchor="middle" font-size="40" font-weight="900" fill="#16131F">Photography</text></g>
+          <g id="fl-days" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">
+            <g id="fl-d1"><rect x="380" y="226" width="160" height="58" rx="29" fill="#E0304A" /><text x="460" y="266">DAY 4</text></g>
+            <g id="fl-d2"><rect x="850" y="226" width="160" height="58" rx="29" fill="#E0304A" /><text x="930" y="266">DAY 8</text></g>
+            <g id="fl-d3"><rect x="370" y="586" width="170" height="58" rx="29" fill="#E0304A" /><text x="455" y="626">DAY 12</text></g>
+            <g id="fl-d4"><rect x="840" y="586" width="170" height="58" rx="29" fill="#E0304A" /><text x="925" y="626">DAY 16</text></g>
+            <g id="fl-d5"><rect x="370" y="946" width="170" height="58" rx="29" fill="#E0304A" /><text x="455" y="986">DAY 20</text></g>
+            <g id="fl-d6"><rect x="840" y="946" width="170" height="58" rx="29" fill="#E0304A" /><text x="925" y="986">DAY 24</text></g>
+          </g>
+        </g>
+        <rect id="fl-flash3" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const tl = gsap.timeline({ paused: true });
+
+      // A
+      tl.fromTo("#fl-sun", { scale: 0, svgOrigin: "540 900" }, { scale: 1, svgOrigin: "540 900", duration: 0.55, ease: "power3.in" }, 0.3);
+      tl.fromTo("#fl-hg", { rotation: 0, svgOrigin: "540 900" }, { rotation: 180, svgOrigin: "540 900", duration: 0.45, ease: "back.inOut(1.6)" }, 0.12);
+      tl.fromTo("#fl-hgs", { scale: 1, svgOrigin: "540 900" }, { scale: 1.25, svgOrigin: "540 900", duration: 0.96, ease: "none", immediateRender: false }, 0);
+      tl.to("#fl-low", { fill: "#FFB020", duration: 0.3 }, 0.4);
+      const streaks = document.getElementById("fl-streaks"), r = FX.rnd(31);
+      for (let i = 0; i < 16; i++) {
+        const l = document.createElementNS(NS, "line");
+        const y = 150 + r() * 1600, x = r() * 900;
+        l.setAttribute("x1", x); l.setAttribute("x2", x + 200 + r() * 300); l.setAttribute("y1", y); l.setAttribute("y2", y);
+        streaks.appendChild(l);
+      }
+      tl.fromTo("#fl-streaks", { opacity: 0, x: 400 }, { opacity: 0.8, x: -400, duration: 0.45, ease: "power2.in" }, 0.1);
+      tl.to("#fl-streaks", { opacity: 0, duration: 0.1 }, 0.55);
+      FX.flash(tl, "#fl-flash", 0.84, 0.9, 0.2);
+
+      // B
+      const rays = document.getElementById("fl-rays");
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElementNS(NS, "path");
+        const a0 = (i / 12) * Math.PI * 2, a1 = a0 + 0.13;
+        p.setAttribute("d", `M540,900 L${540 + Math.cos(a0) * 1600},${900 + Math.sin(a0) * 1600} L${540 + Math.cos(a1) * 1600},${900 + Math.sin(a1) * 1600} Z`);
+        rays.appendChild(p);
+      }
+      tl.fromTo("#fl-rays", { rotation: 0, svgOrigin: "540 900" }, { rotation: 40, svgOrigin: "540 900", duration: 4, ease: "none" }, 0.96);
+      const rig = Rig.mount(document.getElementById("fl-rig"), { id: "flb" });
+      const s = { age: 0, smile: 0.6, open: 0, sad: 0, eye: 1, warm: 0.7, glow: 0, ly: -0.6, lx: 0.8, tilt: -4, breath: 0, phone: 0, phoneVis: 0, shirt: "#2F80FF" };
+      tl.fromTo("#fl-bk", { x: 500, rotation: 20, svgOrigin: "780 480" }, { x: 0, rotation: 6, svgOrigin: "780 480", duration: 0.45, ease: "back.out(1.7)" }, 1.0);
+      tl.fromTo("#fl-timer", { scale: 0, svgOrigin: "300 470" }, { scale: 1, svgOrigin: "300 470", duration: 0.4, ease: "back.out(2)" }, 1.5);
+      tl.fromTo("#fl-rigm", { y: 600 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0.96);
+      tl.to(s, { smile: 1, open: 0.4, ly: -0.8, duration: 0.3 }, 3.1);
+      tl.fromTo("#fl-bulb", { opacity: 0, scale: 0.2, svgOrigin: "790 900" }, { opacity: 1, scale: 1, svgOrigin: "790 900", duration: 0.35, ease: "back.out(3)" }, 3.08);
+      const hrs = { v: 0 };
+      tl.fromTo(hrs, { v: 0 }, { v: 20, duration: 0.6, ease: "power2.out" }, 3.72);
+      tl.fromTo("#fl-ring", { attr: { "stroke-dashoffset": 880 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, 3.72);
+      FX.punch(tl, "#fl-timer", 4.3, 0.18, "300px 470px");
+      FX.shake(tl, "#fl-bcam", 4.22, 0.25, 12, 6);
+
+      // C: tiles slam in, one every third of a second
+      tl.fromTo("#fl-gcam", { scale: 1.15, transformOrigin: "540px 760px" }, { scale: 1, duration: 2.29, ease: "power1.out" }, 4.96);
+      FX.flash(tl, "#fl-flash3", 4.96, 0.6, 0.15);
+      for (let i = 1; i <= 6; i++) {
+        const at = 4.98 + (i - 1) * 0.3;
+        const ox = i % 2 ? 305 : 775, oy = [410, 410, 770, 770, 1130, 1130][i - 1];
+        tl.fromTo("#fl-t" + i, { scale: 0, rotation: i % 2 ? -12 : 12, svgOrigin: `${ox} ${oy}` }, { scale: 1, rotation: 0, svgOrigin: `${ox} ${oy}`, duration: 0.3, ease: "back.out(2.2)" }, at);
+        tl.fromTo("#fl-d" + i, { scale: 0, svgOrigin: `${ox + 150} ${oy - 155}` }, { scale: 1, svgOrigin: `${ox + 150} ${oy - 155}`, duration: 0.22, ease: "back.out(3)" }, at + 0.12);
+      }
+      FX.shake(tl, "#fl-gcam", 6.29, 0.3, 14, 12);
+
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        if (t >= 0.96 && t < 4.96) {
+          s.eye = Rig.blink(t, 13);
+          s.breath = (Math.sin(t * 2) + 1) / 2;
+          rig.apply(s);
+          document.getElementById("fl-hrs").textContent = Math.round(hrs.v);
+        }
+      });
+      rig.apply(s);
+      tl.set({}, {}, 7.25);
+      window.__timelines["flip"] = tl;
+    })();
+  </script>
+</template>

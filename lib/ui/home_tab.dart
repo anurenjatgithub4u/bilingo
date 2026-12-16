@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../services/profile_store.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
+import 'malayalam_meaning.dart';
 import 'mascot.dart';
 import 'word_detail_screen.dart';
 
@@ -68,7 +69,11 @@ class _HomeTabState extends State<HomeTab> {
   static String _extractWord(String input) {
     var s = input.trim().toLowerCase();
     final patterns = [
-      RegExp(r'^what(?: does| is|s|’s|' "'" r's) (.+?)(?: mean)?\s*\??$'),
+      RegExp(
+        r'^what(?: does| is|s|’s|'
+        "'"
+        r's) (.+?)(?: mean)?\s*\??$',
+      ),
       RegExp(r'^(?:meaning of|define|translate|explain) (.+?)\s*\??$'),
     ];
     for (final p in patterns) {
@@ -173,7 +178,9 @@ class _HomeTabState extends State<HomeTab> {
     final store = ProfileStore.instance;
     // The shell's body ends at the keyboard; without it, clear the pill nav.
     final keyboardOpen = View.of(context).viewInsets.bottom > 0;
-    final bottomGap = keyboardOpen ? 12.0 : MediaQuery.paddingOf(context).bottom + 8;
+    final bottomGap = keyboardOpen
+        ? 12.0
+        : MediaQuery.paddingOf(context).bottom + 8;
     final chatting = _messages.isNotEmpty;
 
     return Column(
@@ -522,6 +529,14 @@ class _WordCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
+                MalayalamMeaning(
+                  lang: word.lang,
+                  word: word.word,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
                 Text(
                   word.meaning,
                   style: theme.textTheme.bodyMedium?.copyWith(
@@ -574,7 +589,11 @@ class _TypingBubbleState extends State<_TypingBubble>
                 Transform.translate(
                   offset: Offset(
                     0,
-                    -5 * math.max(0, math.sin((_c.value - i * 0.18) * 2 * math.pi)),
+                    -5 *
+                        math.max(
+                          0,
+                          math.sin((_c.value - i * 0.18) * 2 * math.pi),
+                        ),
                   ),
                   child: Container(
                     width: 8,

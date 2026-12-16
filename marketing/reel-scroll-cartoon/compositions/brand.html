@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    @font-face { font-family: "Nunito XB"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 400 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; }
+    .scene-svg { position: absolute; left: 0; top: 0; }
+    .full { position: absolute; inset: 0; }
+
+    #br-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    #br-ic { position: absolute; left: 400px; top: 330px; width: 280px; height: 280px; border-radius: 66px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    #br-nm { position: absolute; left: 150px; right: 192px; top: 640px; text-align: center; font-family: "Nunito Local", sans-serif; font-size: 110px; color: #FFF4EE; }
+    #br-tag { position: absolute; left: 150px; right: 192px; top: 790px; text-align: center; font-family: "Nunito Local", sans-serif; font-size: 62px; line-height: 1.15; color: #FFCE00; }
+    #br-phone { position: absolute; left: 330px; top: 1090px; width: 420px; height: 700px; border-radius: 56px; background: #15101A; box-shadow: 0 40px 100px rgba(0,0,0,.55); overflow: hidden; }
+    #br-phone img { position: absolute; left: 16px; top: 16px; width: 388px; border-radius: 42px; }
+    #br-play { position: absolute; left: 290px; top: 950px; padding: 14px 34px; border-radius: 40px; background: #FFFFFF; font-family: "Nunito Local", sans-serif; font-size: 36px; color: #2B1C00; display: flex; gap: 12px; align-items: center; box-shadow: 0 14px 30px rgba(0,0,0,.35); z-index: 2; }
+    #br-ghost { position: absolute; left: 120px; top: 1180px; width: 220px; }
+
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <div id="brand-main" class="clip full" data-start="0" data-duration="5.0" data-track-index="0">
+
+      <div id="br-bg"></div>
+      <img id="br-ic" src="assets/img/icon.png" alt="BiLingo icon" />
+      <div id="br-nm">BiLingo</div>
+      <div id="br-tag">Make Every Unlock Count!</div>
+      <div id="br-phone"><img src="assets/img/app_01.png" alt="BiLingo app" /></div>
+      <div id="br-play"><span style="color:#1FA463">▶</span>Get it on Google Play</div>
+      <img id="br-ghost" src="assets/img/ghost.png" alt="" />
+
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#br-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+      tl.fromTo("#br-ic", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 0.15);
+      tl.from("#br-nm", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.6);
+      tl.from("#br-tag", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 1.4);
+      tl.from("#br-phone", { y: 500, duration: 0.7, ease: "back.out(1.1)" }, 1.4);
+      tl.from("#br-play", { scale: 0, duration: 0.4, ease: "back.out(2.4)" }, 2.0);
+      tl.from("#br-ghost", { x: -200, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 2.2);
+      tl.to("#br-ghost", { rotation: 10, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut", transformOrigin: "50% 90%" }, 2.7);
+      tl.to("#br-tag", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.6);
+
+      tl.set({}, {}, 5.0);
+      window.__timelines["brand"] = tl;
+    })();
+  </script>
+</template>

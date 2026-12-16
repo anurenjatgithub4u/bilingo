@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .ct-shot { position: absolute; inset: 0; }
+    #cn-head { position: absolute; left: 150px; right: 190px; top: 310px; text-align: center; color: #FFF4EE; font-size: 62px; font-weight: 800; line-height: 1.2; }
+    #cn-num { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #FFCE00; }
+    #cn-num small { font-size: 56px; color: #FFF4EE; margin-left: 14px; }
+    #cn-grid { position: absolute; left: 150px; top: 600px; width: 730px; display: grid; grid-template-columns: repeat(4, 170px); gap: 14px 16px; }
+    .cn-chip { height: 100px; border-radius: 24px; background: #FFF4EE; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3); }
+    .cn-de { font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 34px; color: #1E2028; line-height: 1.05; }
+    .cn-ml { font-size: 28px; font-weight: 800; color: #E0365A; line-height: 1.15; }
+    #cn-end { position: absolute; left: 150px; right: 190px; top: 1162px; text-align: center; padding: 6px 0 12px; border-radius: 50px; background: #FFCE00; color: #3D091B; font-size: 50px; font-weight: 800; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1080" data-height="1920">
+    <div id="cn-main" class="clip ct-shot" data-start="0" data-duration="7.0" data-track-index="0">
+      <div id="cn-head">Unlock your phone</div>
+      <div id="cn-num"><span id="cn-n">1</span><small>times a day</small></div>
+      <div id="cn-grid">
+        <div class="cn-chip"><span class="cn-de">Hallo</span><span class="cn-ml">Hello</span></div>
+        <div class="cn-chip"><span class="cn-de">Danke</span><span class="cn-ml">Thank you</span></div>
+        <div class="cn-chip"><span class="cn-de">Wasser</span><span class="cn-ml">Water</span></div>
+        <div class="cn-chip"><span class="cn-de">Bitte</span><span class="cn-ml">Please</span></div>
+        <div class="cn-chip"><span class="cn-de">Freund</span><span class="cn-ml">Friend</span></div>
+        <div class="cn-chip"><span class="cn-de">Haus</span><span class="cn-ml">House</span></div>
+        <div class="cn-chip"><span class="cn-de">Liebe</span><span class="cn-ml">Love</span></div>
+        <div class="cn-chip"><span class="cn-de">Zeit</span><span class="cn-ml">Time</span></div>
+        <div class="cn-chip"><span class="cn-de">Buch</span><span class="cn-ml">Book</span></div>
+        <div class="cn-chip"><span class="cn-de">Essen</span><span class="cn-ml">Food</span></div>
+        <div class="cn-chip"><span class="cn-de">Arbeit</span><span class="cn-ml">Work</span></div>
+        <div class="cn-chip"><span class="cn-de">Schule</span><span class="cn-ml">School</span></div>
+        <div class="cn-chip"><span class="cn-de">Morgen</span><span class="cn-ml">Morning</span></div>
+        <div class="cn-chip"><span class="cn-de">Stadt</span><span class="cn-ml">City</span></div>
+        <div class="cn-chip"><span class="cn-de">Brot</span><span class="cn-ml">Bread</span></div>
+        <div class="cn-chip"><span class="cn-de">Apfel</span><span class="cn-ml">Apple</span></div>
+        <div class="cn-chip"><span class="cn-de">Hund</span><span class="cn-ml">Dog</span></div>
+        <div class="cn-chip"><span class="cn-de">Katze</span><span class="cn-ml">Cat</span></div>
+        <div class="cn-chip"><span class="cn-de">Sonne</span><span class="cn-ml">Sun</span></div>
+        <div class="cn-chip"><span class="cn-de">Mond</span><span class="cn-ml">Moon</span></div>
+      </div>
+      <div id="cn-end">= 20 new German words!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const chips = document.querySelectorAll(".cn-chip");
+      const n = document.getElementById("cn-n");
+      const first = 0.8, gap = 0.158;
+      tl.fromTo("#cn-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#cn-num", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.25);
+      chips.forEach((c, i) => tl.fromTo(c, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.4)" }, first + i * gap));
+      // The counter follows the chips: one unlock, one word.
+      const counter = { v: 1 };
+      tl.fromTo(counter, { v: 1 }, { v: 20, duration: 19 * gap, ease: "none", onUpdate: () => (n.textContent = String(Math.round(counter.v))) }, first);
+      tl.fromTo("#cn-num", { scale: 1 }, { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, first + 19 * gap + 0.05);
+      tl.fromTo("#cn-end", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in" }, 3.6);
+      tl.set({}, {}, 7.0);
+      window.__timelines["count"] = tl;
+    })();
+  </script>
+</template>

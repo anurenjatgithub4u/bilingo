@@ -581,12 +581,17 @@ class QuizReel extends ChoiceReel with MathsItem {
     required this.explanation,
     required this.level,
     this.topic = 'daily life',
+    this.saveKey,
   });
 
   final String subject;
 
   /// What it's about, for matching a learner's taste.
   final String topic;
+
+  /// Id to use instead of one made from the text shown: a Malayalam PSC
+  /// question keeps its English question's id.
+  final String? saveKey;
   @override
   final String kind;
   @override
@@ -601,7 +606,7 @@ class QuizReel extends ChoiceReel with MathsItem {
   final int level;
 
   @override
-  String get saveId => mathsSaveId(title, solution, 'quiz');
+  String get saveId => saveKey ?? mathsSaveId(title, solution, 'quiz');
   @override
   String get id => saveId;
   @override
@@ -615,10 +620,88 @@ class QuizReel extends ChoiceReel with MathsItem {
       '\n\nPractising with BiLingo';
 }
 
-const kCodeNames = {'coding': 'Coding', 'python': 'Python', 'javascript': 'JavaScript'};
+const kCodeNames = {
+  'coding': 'Coding',
+  'python': 'Python',
+  'javascript': 'JavaScript',
+};
+
+/// Exam-prep feeds, by code.
+const kExamNames = {
+  'psc': 'Kerala PSC',
+  'ssc': 'SSC',
+  'upsc': 'UPSC',
+  'neet': 'NEET',
+  'jee': 'JEE',
+};
+
+/// The sections of each exam, as (filter code, chip label). An exam
+/// question's topic starts with its section, as in 'physics:optics'.
+const kExamSections = {
+  'psc': [
+    ('kerala', 'Kerala'),
+    ('renaissance', 'Renaissance'),
+    ('india', 'India'),
+    ('science', 'Science'),
+    ('maths', 'Maths'),
+  ],
+  'ssc': [
+    ('quant', 'Quant'),
+    ('reasoning', 'Reasoning'),
+    ('english', 'English'),
+    ('gk', 'GK'),
+  ],
+  'jee': [
+    ('physics', 'Physics'),
+    ('chemistry', 'Chemistry'),
+    ('maths', 'Maths'),
+  ],
+  'neet': [
+    ('physics', 'Physics'),
+    ('chemistry', 'Chemistry'),
+    ('botany', 'Botany'),
+    ('zoology', 'Zoology'),
+  ],
+  'upsc': [
+    ('polity', 'Polity'),
+    ('history', 'History'),
+    ('geography', 'Geography'),
+    ('economy', 'Economy'),
+    ('environment', 'Environment'),
+    ('science', 'Science'),
+    ('culture', 'Art & Culture'),
+  ],
+};
+
+/// The section of an exam question's topic: 'physics' for 'physics:optics'.
+String examSection(String topic) {
+  final at = topic.indexOf(':');
+  return at < 0 ? topic : topic.substring(0, at);
+}
 
 /// The reel for a checked item; answers are shuffled here, ids don't change.
-Reel reelFromItem(ContentItem item, math.Random random) {
+/// [malayalam] shows a Kerala PSC question in Malayalam when it has it; its
+/// id stays that of the English text, so progress carries across.
+Reel reelFromItem(
+  ContentItem item,
+  math.Random random, {
+  bool malayalam = false,
+}) {
+  if (malayalam && item.hasMalayalam && !item.isOrder && item.code == null) {
+    final order = [for (var i = 0; i < item.options.length; i++) i]
+      ..shuffle(random);
+    return QuizReel(
+      subject: item.subject,
+      kind: item.kindMl ?? item.kind,
+      prompt: item.promptMl!,
+      options: [for (final i in order) item.optionsMl[i]],
+      answer: order.indexOf(item.answer),
+      explanation: item.explanationMl ?? item.explanation,
+      level: item.difficulty,
+      topic: item.topic ?? 'daily life',
+      saveKey: mathsSaveId(item.prompt, item.options[item.answer], 'quiz'),
+    );
+  }
   if (item.isOrder) {
     final shuffled = [...item.lines];
     for (var tries = 0; tries < 10; tries++) {
@@ -740,6 +823,30 @@ List<T> _byTaste<T>(List<T> items, double Function(T)? tasteOf) {
   return out;
 }
 
+/// Reorders [items] so the same topic rarely shows twice in a row
+/// (interleaving helps learning more than blocks of one topic). Each item
+/// that repeats the one before swaps with the nearest later item of a
+/// different topic within [window]; the order is otherwise kept.
+List<T> spreadTopics<T>(
+  List<T> items,
+  String Function(T) topicOf, {
+  int window = 6,
+}) {
+  final out = [...items];
+  for (var i = 1; i < out.length; i++) {
+    final before = topicOf(out[i - 1]);
+    if (topicOf(out[i]) != before) continue;
+    for (var j = i + 1; j < out.length && j <= i + window; j++) {
+      if (topicOf(out[j]) != before) {
+        final moved = out.removeAt(j);
+        out.insert(i, moved);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 /// Orders content for a feed at difficulty [tier]: mostly new items at this
 /// tier, every fifth one a [review] due again, every tenth a new one from the
 /// tier above as a stretch. After that, seen items at this tier and below,
@@ -759,13 +866,22 @@ List<T> levelledFeed<T>(
   List<T> review = const [],
   double Function(T)? tasteOf,
   bool stretch = true,
+  String Function(T)? topicOf,
 }) {
+  // Each item's topic and taste are worked out once: sorting and spreading
+  // ask again and again, and a code question's topic is a regex search.
+  final topics = <T, String>{};
+  final tastes = <T, double>{};
+  final topic = topicOf == null ? null : (T i) => topics[i] ??= topicOf(i);
+  final taste = tasteOf == null ? null : (T i) => tastes[i] ??= tasteOf(i);
+  List<T> spread(List<T> list) =>
+      topic == null ? list : spreadTopics(list, topic);
   final shuffled = [...items]..shuffle(random);
   final reviewKeys = {for (final r in review) keyOf(r)};
   final rest = shuffled.where((i) => !reviewKeys.contains(keyOf(i)));
   final fresh = _byTaste(
     rest.where((i) => levelOf(i) == tier && !seen.has(keyOf(i))).toList(),
-    tasteOf,
+    taste,
   );
 
   // ── Strict mode: when the learner picked a difficulty (!stretch), keep
@@ -777,7 +893,8 @@ List<T> levelledFeed<T>(
       keyOf,
     );
     final sameTierReview = [
-      for (final r in review) if (levelOf(r) == tier) r,
+      for (final r in review)
+        if (levelOf(r) == tier) r,
     ];
     final out = <T>[];
     var f = 0, r = 0;
@@ -792,7 +909,7 @@ List<T> levelledFeed<T>(
       ..addAll(sameTierReview.skip(r))
       ..addAll(sameTierSeen);
     // Only fall back to everything when the chosen tier is truly empty.
-    return out.isEmpty ? shuffled : out;
+    return spread(out.isEmpty ? shuffled : out);
   }
 
   // ── Auto mode: mix in stretch items from the tier above.
@@ -823,7 +940,7 @@ List<T> levelledFeed<T>(
     ..addAll(review.skip(r))
     ..addAll(older)
     ..addAll(above.skip(s));
-  return out.isEmpty ? shuffled : out;
+  return spread(out.isEmpty ? shuffled : out);
 }
 
 /// The filter showing every kind of reel.
@@ -843,6 +960,7 @@ List<(String, String)> filtersFor(String feed) => [
       ('fix', 'Fix code'),
       ('puzzles', 'Puzzles'),
     ],
+    _ when kExamSections.containsKey(feed) => kExamSections[feed]!,
     _ => const [
       ('words', 'Words'),
       ('quiz', 'Quiz'),
@@ -858,6 +976,9 @@ bool matchesFilter(Reel reel, String filter) {
   return filter ==
       switch (reel) {
         LearnReel() => 'words',
+        QuizReel(:final subject, :final topic)
+            when kExamNames.containsKey(subject) =>
+          examSection(topic),
         MeaningReel() || ArticleReel() || QuizReel() => 'quiz',
         SpellReel() || WordSearchReel() => 'puzzles',
         ReadingReel() => 'read',
@@ -883,9 +1004,13 @@ String contentKey(Reel reel) => switch (reel) {
 };
 
 /// Words that can be spelled from tiles: one token, 3–9 letters.
+/// Languages written with Latin letters, where spelling and word-search reels work.
+const _latinScript = {'en', 'de', 'fr', 'es'};
+
 bool canSpell(VocabWord w) {
   final s = w.word;
-  return s.length >= 3 &&
+  return _latinScript.contains(w.lang) &&
+      s.length >= 3 &&
       s.length <= 9 &&
       !s.contains(' ') &&
       !s.contains('-') &&
@@ -903,54 +1028,118 @@ List<Reel> buildWordReels(
   List<ReadingText> readings = const [],
   List<Reel> quizzes = const [],
   String filter = kFilterAll,
-}) {
-  if (filter != kFilterAll) {
-    return _focusedWordReels(words, random, filter, readings, quizzes);
-  }
-  final reels = <Reel>[];
-  var read = 0, quiz = 0;
-  for (var i = 0; i < words.length; i++) {
-    // Generated questions, once any have been downloaded.
-    if (i % 7 == 3 && quiz < quizzes.length) reels.add(quizzes[quiz++]);
-    // Every sixth reel or so, a paragraph to read aloud.
-    if (i % 6 == 5 && read < readings.length) {
-      reels.add(ReadingReel(readings[read++]));
-    }
-    // After every eight words, a word search with some of them.
-    if (i > 0 && i % 8 == 0) {
-      final search = makeWordSearch(words.sublist(i - 8, i), random);
-      if (search != null) reels.add(search);
-    }
-    final w = words[i];
-    final slot = i % 4;
-    if (slot == 2 && w.article != null) {
-      reels.add(ArticleReel(w));
-    } else if ((slot == 2 || slot == 3) && canSpell(w)) {
-      reels.add(SpellReel(w, _scramble(w.word.toUpperCase(), random)));
-    } else if (slot != 0 && words.length >= 4) {
-      reels.add(_meaning(w, words, random));
-    } else {
-      reels.add(LearnReel(w));
-    }
-  }
-  return reels;
-}
+}) => WordReelBuilder(
+  words,
+  random,
+  readings: readings,
+  quizzes: quizzes,
+  filter: filter,
+).next();
 
-/// A word feed of one kind only, one reel per word where it can.
-List<Reel> _focusedWordReels(
-  List<VocabWord> words,
-  math.Random random,
-  String filter,
-  List<ReadingText> readings,
-  List<Reel> quizzes,
-) {
-  if (filter == 'read') return [for (final t in readings) ReadingReel(t)];
-  if (filter == 'words') return [for (final w in words) LearnReel(w)];
-  final reels = <Reel>[];
-  if (filter == 'quiz') {
-    var quiz = 0;
-    for (var i = 0; i < words.length; i++) {
-      if (i % 3 == 2 && quiz < quizzes.length) reels.add(quizzes[quiz++]);
+/// [buildWordReels] a few words at a time: [next] makes the reels for the
+/// next words only, so a list of thousands of words costs nothing until the
+/// learner scrolls that far. All batches together give the same feed as one
+/// [buildWordReels] call with the same [random].
+class WordReelBuilder {
+  WordReelBuilder(
+    this.words,
+    this.random, {
+    this.readings = const [],
+    this.quizzes = const [],
+    this.filter = kFilterAll,
+  }) : _perWord = words.length <= _warmUp
+           ? 0
+           : (quizzes.length - _warmUp ~/ 7) ~/ (words.length - _warmUp);
+
+  /// The first words keep the light mix; after that grammar and quiz
+  /// questions spread evenly after each word, so a big bank is used up over
+  /// the words instead of only one question in seven.
+  static const _warmUp = 12;
+
+  final List<VocabWord> words;
+  final math.Random random;
+  final List<ReadingText> readings;
+  final List<Reel> quizzes;
+  final String filter;
+  final int _perWord;
+
+  var _i = 0, _read = 0, _quiz = 0;
+  bool _done = false;
+
+  /// Every word has its reels.
+  bool get isDone => _done;
+
+  /// The reels for the next [count] words, or for all that are left; empty
+  /// once [isDone].
+  List<Reel> next([int? count]) {
+    if (_done) return const [];
+    final end = count == null
+        ? words.length
+        : math.min(words.length, _i + count);
+    final reels = <Reel>[];
+    switch (filter) {
+      case kFilterAll:
+        _mixed(reels, end);
+      case 'read':
+        reels.addAll([for (final t in readings) ReadingReel(t)]);
+        _i = words.length;
+      case 'words':
+        for (; _i < end; _i++) {
+          reels.add(LearnReel(words[_i]));
+        }
+      case 'quiz':
+        _quizOnly(reels, end);
+      default:
+        _puzzles(reels, end);
+    }
+    if (_i >= words.length) {
+      _done = true;
+      // Questions left once the words run out.
+      if (filter == kFilterAll || filter == 'quiz') {
+        reels.addAll(quizzes.skip(_quiz));
+      }
+    }
+    return reels;
+  }
+
+  /// Learn, pick the meaning, der/die/das and spell-it reels taking turns.
+  void _mixed(List<Reel> reels, int end) {
+    for (; _i < end; _i++) {
+      final i = _i;
+      if (i % 7 == 3 && _quiz < quizzes.length) reels.add(quizzes[_quiz++]);
+      // Every sixth reel or so, a paragraph to read aloud.
+      if (i % 6 == 5 && _read < readings.length) {
+        reels.add(ReadingReel(readings[_read++]));
+      }
+      // After every eight words, a word search with some of them.
+      if (i > 0 && i % 8 == 0) {
+        final search = makeWordSearch(words.sublist(i - 8, i), random);
+        if (search != null) reels.add(search);
+      }
+      final w = words[i];
+      final slot = i % 4;
+      if (slot == 2 && w.article != null) {
+        reels.add(ArticleReel(w));
+      } else if ((slot == 2 || slot == 3) && canSpell(w)) {
+        reels.add(SpellReel(w, _scramble(w.word.toUpperCase(), random)));
+      } else if (slot != 0 && words.length >= 4) {
+        reels.add(_meaning(w, words, random));
+      } else {
+        reels.add(LearnReel(w));
+      }
+      if (i >= _warmUp) {
+        for (var q = 0; q < _perWord && _quiz < quizzes.length; q++) {
+          reels.add(quizzes[_quiz++]);
+        }
+      }
+    }
+  }
+
+  /// One quiz per word where it can, with a bank question every third.
+  void _quizOnly(List<Reel> reels, int end) {
+    for (; _i < end; _i++) {
+      final i = _i;
+      if (i % 3 == 2 && _quiz < quizzes.length) reels.add(quizzes[_quiz++]);
       final w = words[i];
       if (w.article != null && (words.length < 4 || random.nextBool())) {
         reels.add(ArticleReel(w));
@@ -958,30 +1147,53 @@ List<Reel> _focusedWordReels(
         reels.add(_meaning(w, words, random));
       }
     }
-    return [...reels, ...quizzes.skip(quiz)];
   }
-  // Puzzles: spelling, with a word search of the last eight words now and then.
-  for (var i = 0; i < words.length; i++) {
-    if (i > 0 && i % 6 == 0) {
-      final from = math.max(0, i - 8);
-      final search = makeWordSearch(words.sublist(from, i), random);
-      if (search != null) reels.add(search);
-    }
-    final w = words[i];
-    if (canSpell(w)) {
-      reels.add(SpellReel(w, _scramble(w.word.toUpperCase(), random)));
+
+  /// Spelling, with a word search of the last eight words now and then.
+  void _puzzles(List<Reel> reels, int end) {
+    for (; _i < end; _i++) {
+      final i = _i;
+      if (i > 0 && i % 6 == 0) {
+        final from = math.max(0, i - 8);
+        final search = makeWordSearch(words.sublist(from, i), random);
+        if (search != null) reels.add(search);
+      }
+      final w = words[i];
+      if (canSpell(w)) {
+        reels.add(SpellReel(w, _scramble(w.word.toUpperCase(), random)));
+      }
     }
   }
-  return reels;
 }
 
+/// Pick the meaning of [w], with three wrong meanings from [all].
+MeaningReel meaningReelFor(
+  VocabWord w,
+  List<VocabWord> all,
+  math.Random random,
+) => _meaning(w, all, random);
+
+/// Pick the meaning of [w], with three wrong meanings from [all].
 MeaningReel _meaning(VocabWord w, List<VocabWord> all, math.Random random) {
-  final others = [
-    for (final o in all)
-      if (o.id != w.id && o.meaning != w.meaning) o.meaning,
-  ]..shuffle(random);
-  final options = {w.meaning, ...others}.take(4).toList()..shuffle(random);
-  return MeaningReel(w, options, options.indexOf(w.meaning));
+  final right = w.meaning;
+  final wrong = <String>{};
+  // A few random picks find three wrong answers in a long list without
+  // going through all of it, which took seconds for thousands of words.
+  for (var tries = 0; tries < 30 && wrong.length < 3; tries++) {
+    final o = all[random.nextInt(all.length)];
+    if (o.id != w.id && o.meaning != right) wrong.add(o.meaning);
+  }
+  if (wrong.length < 3) {
+    // Short lists, or many words with the same meaning: look at them all.
+    wrong.addAll(
+      [
+        for (final o in all)
+          if (o.id != w.id && o.meaning != right) o.meaning,
+      ]..shuffle(random),
+    );
+  }
+  final options = [right, ...wrong.take(3)]..shuffle(random);
+  return MeaningReel(w, options, options.indexOf(right));
 }
 
 List<String> _scramble(String word, math.Random random) {

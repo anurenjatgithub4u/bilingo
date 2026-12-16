@@ -1,0 +1,76 @@
+physics:units|2|How many significant figures does 0.00450 have?|3|5|2|6|Leading zeros don't count; the trailing zero after 5 does.
+physics:units|2|What is the least count of a vernier callipers with 10 vernier divisions equal to 9 main-scale mm divisions?|0.1 mm|0.01 mm|1 mm|0.9 mm|LC = 1 MSD − 1 VSD = 1 − 0.9 mm.
+physics:units|3|If percentage errors in mass and speed are 2% and 3%, what is the maximum percentage error in kinetic energy?|8%|5%|6%|11%|KE = ½mv²: 2% + 2 × 3%.
+physics:kinematics|2|A car moves 100 m east then 100 m west in 20 s. What is its average velocity?|0 m/s|10 m/s|5 m/s|20 m/s|Displacement is zero.
+physics:kinematics|2|What is the average speed for the trip in the previous case (200 m in 20 s)?|10 m/s|0 m/s|5 m/s|20 m/s|Speed uses total distance.
+physics:kinematics|2|A stone is dropped from rest. How far does it fall in 2 s? (g = 10 m/s²)|20 m|10 m|40 m|5 m|s = ½gt².
+physics:kinematics|3|A boat crosses a river of width 100 m at 5 m/s perpendicular to the flow; the river flows at 3 m/s. How long does it take?|20 s|25 s|12.5 s|33 s|Time = width / perpendicular speed.
+physics:kinematics|2|What is the horizontal acceleration of a projectile (ignoring air)?|Zero|g|g/2|Depends on angle|Only gravity acts, vertically.
+physics:laws|2|What is the momentum of a 5 kg body moving at 4 m/s?|20 kg m/s|9 kg m/s|1.25 kg m/s|80 kg m/s|p = mv.
+physics:laws|2|A lift accelerates upward at 2 m/s². What does a 50 kg person weigh on a scale? (g = 10 m/s²)|600 N|500 N|400 N|100 N|N = m(g + a).
+physics:laws|2|In a lift falling freely, what does a weighing scale show?|Zero|The true weight|Double the weight|Half the weight|Apparent weightlessness.
+physics:laws|2|The coefficient of static friction is usually what compared with kinetic friction?|Greater|Smaller|Equal|Zero|It is harder to start motion than keep it going.
+physics:laws|3|What is the angle of repose related to?|tan θ = coefficient of static friction|sin θ = μ|cos θ = μ|θ = μ|A block just starts sliding at this angle.
+physics:work|2|Work done by a force perpendicular to the displacement is what?|Zero|Maximum|Negative|Equal to Fd|W = Fd cos 90° = 0.
+physics:work|2|What is the potential energy of a 2 kg body at 10 m height? (g = 10 m/s²)|200 J|20 J|100 J|2000 J|PE = mgh.
+physics:work|2|A spring of constant 200 N/m is stretched by 0.1 m. What energy is stored?|1 J|10 J|20 J|2 J|E = ½kx².
+physics:work|3|A 1 kg ball at 4 m/s hits an identical ball at rest elastically head-on. What happens?|The first stops and the second moves at 4 m/s|Both move at 2 m/s|The first rebounds at 4 m/s|Both stop|Equal masses exchange velocities.
+physics:rotation|2|What is the moment of inertia of a uniform rod of length L about its centre, perpendicular to it?|ML²/12|ML²/3|ML²/2|ML²|About one end it is ML²/3.
+physics:rotation|2|Angular momentum is conserved when what is zero?|The net external torque|The net force|The velocity|The mass|L = Iω.
+physics:rotation|3|Which rolls down an incline fastest from rest: ring, disc or solid sphere?|Solid sphere|Ring|Disc|All arrive together|Lower I/MR² means more energy in translation.
+physics:rotation|2|Where is the centre of mass of a uniform ring?|At its centre, where there is no mass|On the ring itself|Anywhere on it|At the top|The centre of mass need not lie on the body.
+physics:gravitation|2|If Earth's radius stayed the same and its mass doubled, g would become what?|Twice as large|Half|Four times|Unchanged|g = GM/R².
+physics:gravitation|2|How does g change as you go deep into the Earth?|It decreases|It increases|It stays the same|It becomes infinite|g = g0(1 − d/R).
+physics:gravitation|3|What is the period of a geostationary satellite?|24 hours|12 hours|1 hour|30 days|It matches Earth's rotation.
+physics:matter|2|What is the SI unit of pressure?|Pascal|Newton|Bar|Atmosphere|1 Pa = 1 N/m².
+physics:matter|2|What does the equation of continuity say for an incompressible fluid?|A × v is constant|P + ρgh is constant|A/v is constant|v is constant|Water speeds up in a narrow pipe.
+physics:matter|2|Why does a small needle float on water?|Surface tension|Buoyancy only|Viscosity|Air pressure|The water surface behaves like a stretched film.
+physics:matter|3|What is the terminal velocity of a falling sphere proportional to?|The square of its radius|Its radius|The cube of its radius|The inverse of its radius|From Stokes' law: v ∝ r².
+physics:matter|2|Capillary rise of water in a narrow tube is due to what?|Surface tension and adhesion|Gravity|Viscosity|Atmospheric pressure only|Rise is greater in narrower tubes.
+physics:thermal|2|What is the specific heat capacity of water, approximately?|4200 J/(kg K)|420 J/(kg K)|42 J/(kg K)|1 J/(kg K)|That's why water heats and cools slowly.
+physics:thermal|2|What is the first law of thermodynamics?|ΔQ = ΔU + ΔW|ΔU = 0 always|Heat cannot flow from cold to hot|Entropy always increases|It is energy conservation.
+physics:thermal|3|For a monatomic ideal gas, what is the ratio Cp/Cv?|5/3|7/5|4/3|1|For diatomic gases it is 7/5.
+physics:thermal|2|What does Wien's displacement law state?|λmax × T is constant|E ∝ T⁴|Heat flows from hot to cold|λ ∝ T|Hotter bodies peak at shorter wavelengths.
+physics:thermal|3|By the Stefan–Boltzmann law, if absolute temperature doubles, radiated power becomes what?|16 times|4 times|2 times|8 times|P ∝ T⁴.
+physics:kinetic|2|The average kinetic energy of gas molecules depends only on what?|Absolute temperature|Pressure|Volume|Type of gas|KE = (3/2)kT per molecule.
+physics:kinetic|3|The rms speed of gas molecules is proportional to what?|√(T/M)|T/M|√(M/T)|T²|vrms = √(3RT/M).
+physics:oscillations|2|If the length of a pendulum is made four times, its period becomes what?|Twice as long|Four times|Half|The same|T ∝ √l.
+physics:oscillations|3|What is the time period of a mass m on a spring of constant k?|2π√(m/k)|2π√(k/m)|2πmk|√(m/k)|It does not depend on g.
+physics:waves|2|What is the relation between wave speed, frequency and wavelength?|v = fλ|v = f/λ|v = λ/f|v = f + λ|For all waves.
+physics:waves|3|In a pipe closed at one end, which harmonics are present?|Only odd harmonics|Only even harmonics|All harmonics|No harmonics|An open pipe has all harmonics.
+physics:waves|2|What happens when two waves of slightly different frequencies interfere?|Beats are heard|Silence always|Echo|Resonance|Beat frequency = difference of frequencies.
+physics:electrostatics|2|What is the electric potential due to a point charge proportional to?|1/r|1/r²|r|r²|V = kq/r.
+physics:electrostatics|2|Electric field lines start and end where?|Start on positive charges and end on negative charges|Start on negative and end on positive|Form closed loops|Never end|Electrostatic field lines don't form loops.
+physics:electrostatics|3|Capacitors of 2 μF and 3 μF in series give what total capacitance?|1.2 μF|5 μF|6 μF|0.83 μF|1/C = 1/2 + 1/3.
+physics:current|2|What happens to the resistance of a wire if its length doubles (same area)?|It doubles|It halves|It stays the same|It becomes four times|R = ρL/A.
+physics:current|3|If a wire is stretched to twice its length (volume fixed), its resistance becomes what?|Four times|Twice|Half|The same|Length doubles and area halves.
+physics:current|2|What is the internal resistance of an ideal cell?|Zero|Infinite|1 Ω|Depends on current|Real cells have some.
+physics:current|2|Heat produced in a resistor is given by which law?|Joule's law, H = I²Rt|Ohm's law|Faraday's law|Kirchhoff's law|Used in heaters and fuses.
+physics:magnetism|2|What is the magnetic field at the centre of a circular loop of radius R carrying current I?|μ0I/2R|μ0I/2πR|μ0I/4πR|μ0IR|For a long straight wire it is μ0I/2πr.
+physics:magnetism|3|A charged particle enters a uniform magnetic field perpendicular to it. What path does it follow?|A circle|A straight line|A parabola|A helix always|The magnetic force is centripetal.
+physics:magnetism|2|How is a galvanometer converted into an ammeter?|By connecting a low resistance in parallel|By a high resistance in series|By a high resistance in parallel|By a low resistance in series|The shunt carries most of the current.
+physics:magnetism|2|How is a galvanometer converted into a voltmeter?|By connecting a high resistance in series|By a low resistance in parallel|By a capacitor|By an inductor|So it draws very little current.
+physics:ac|2|In a purely inductive AC circuit, how does current relate to voltage?|Current lags voltage by 90°|Current leads voltage by 90°|They are in phase|Current lags by 180°|In a capacitor, current leads.
+physics:ac|3|What is the resonant frequency of an LC circuit?|1/(2π√(LC))|2π√(LC)|√(L/C)|1/LC|At resonance, XL = XC.
+physics:optics|2|A ray going from glass into air at an angle greater than the critical angle does what?|Reflects totally back into the glass|Refracts into air|Is absorbed|Bends towards the normal|Total internal reflection.
+physics:optics|2|What is the refractive index of a medium where light travels at 2 × 10^8 m/s?|1.5|2|0.67|3|n = c/v.
+physics:optics|3|Using the lens formula 1/v − 1/u = 1/f, where is the image for an object at 2F of a convex lens?|At 2F on the other side, same size|At F|At infinity|Between F and 2F|A real, inverted image of equal size.
+physics:optics|2|Why does a prism split white light into colours?|Different colours have different refractive indices|Reflection inside the prism|Interference|Polarisation|This is dispersion; violet bends most.
+physics:modern|2|What does the work function of a metal mean?|The minimum energy needed to remove an electron|The energy of a photon|The kinetic energy of electrons|The voltage of a cell|Below the threshold frequency, no electrons are emitted.
+physics:modern|3|What is the stopping potential for electrons of maximum kinetic energy 2 eV?|2 V|1 V|4 V|0.5 V|eV0 = KEmax.
+physics:modern|2|Which spectral series of hydrogen lies in the visible region?|Balmer series|Lyman series|Paschen series|Brackett series|Lyman is ultraviolet.
+physics:modern|2|Nuclear fission of uranium-235 is started by what?|A slow neutron|A fast proton|An electron|An alpha particle|Moderators slow neutrons down.
+chemistry:basic|2|What is the empirical formula of glucose (C6H12O6)?|CH2O|C6H12O6|C2H4O2|CHO|Divide by the common factor 6.
+chemistry:basic|3|How many oxygen atoms are in 0.5 mol of CO2?|6.022 × 10^23|3.011 × 10^23|1.2 × 10^24|6.022 × 10^22|0.5 mol CO2 has 1 mol O atoms.
+chemistry:atomic|2|What is the shape of a p-orbital?|Dumbbell|Spherical|Double dumbbell|Ring|s-orbitals are spherical.
+chemistry:atomic|3|Which set of quantum numbers is not allowed?|n = 2, l = 2, m = 0|n = 3, l = 2, m = −2|n = 2, l = 1, m = 0|n = 1, l = 0, m = 0|l must be less than n.
+chemistry:bonding|2|Which has the strongest intermolecular hydrogen bonding?|HF|HCl|HBr|HI|Fluorine is most electronegative.
+chemistry:bonding|3|What is the hybridisation of the central atom in PCl5?|sp3d|sp3|sp3d2|dsp2|Trigonal bipyramidal shape.
+chemistry:thermo|2|What is the entropy change when a solid melts?|Positive|Negative|Zero|Depends on mass only|Molecules become more disordered.
+chemistry:equilibrium|2|What is the conjugate base of H2SO4?|HSO4-|SO4 2-|H3SO4+|H2O|Remove one proton.
+chemistry:redox|3|In the reaction Zn + Cu2+ → Zn2+ + Cu, which species is oxidised?|Zn|Cu2+|Zn2+|Cu|Zn loses electrons.
+chemistry:organic|2|What is the general formula of alkanes?|CnH2n+2|CnH2n|CnH2n−2|CnHn|Alkenes are CnH2n.
+chemistry:organic|2|Which isomerism is shown by but-2-ene?|Geometrical (cis–trans)|Optical|Chain only|Metamerism|Each double-bond carbon has two different groups.
+chemistry:organic|3|A carbon atom bonded to four different groups is called what?|Chiral (asymmetric) carbon|Achiral carbon|Planar carbon|Primary carbon|It can show optical isomerism.
+chemistry:organic|2|Which reaction makes alkanes by coupling two alkyl halides with sodium in dry ether?|Wurtz reaction|Kolbe reaction|Friedel–Crafts reaction|Sandmeyer reaction|E.g. 2 CH3Br → C2H6.
+chemistry:organic|3|Which reagent converts benzene to toluene?|CH3Cl with anhydrous AlCl3|CH3OH with H2SO4|CH4 with light|CH3COCl alone|Friedel–Crafts alkylation.

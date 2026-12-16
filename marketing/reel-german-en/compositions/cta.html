@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .ca-shot { position: absolute; inset: 0; }
+    .ca-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #ca-head { position: absolute; left: 150px; right: 190px; top: 320px; text-align: center; color: #FFF4EE; font-size: 64px; font-weight: 800; line-height: 1.22; }
+    #ca-head b { color: #FFCE00; font-weight: 800; }
+    #ca-card { position: absolute; left: 290px; width: 500px; top: 620px; height: 600px; border-radius: 48px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding-top: 50px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); }
+    #ca-card img { width: 180px; height: 180px; border-radius: 46px; }
+    .ca-name { font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 62px; color: #1E2028; margin-top: 14px; }
+    .ca-tag { font-family: "Nunito Local", sans-serif; font-size: 30px; font-weight: 900; color: #6B7280; }
+    #ca-btn { position: relative; margin-top: 34px; width: 380px; height: 104px; border-radius: 52px; background: #1A9E5C; color: #FFFFFF; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 44px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #ca-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 380px; background: #0E6B3C; transform-origin: 0 50%; }
+    #ca-label { position: relative; }
+    #ca-icon { position: absolute; left: 380px; top: 400px; width: 300px; height: 300px; border-radius: 84px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+    #ca-title { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 130px; color: #FFFFFF; }
+    #ca-slogan { position: absolute; left: 150px; right: 190px; top: 900px; text-align: center; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 54px; line-height: 1.2; color: #FFCE00; }
+    #ca-play { position: absolute; left: 170px; width: 680px; top: 1080px; height: 116px; border-radius: 58px; background: #FFFFFF; color: #3D091B; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 44px; font-weight: 800; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+    #ca-play svg { position: static; width: 52px; height: 52px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ca-install" class="clip ca-shot" data-start="0" data-duration="3.2" data-track-index="0">
+      <div id="ca-head">Download BiLingo<br />from the <b>Play Store</b> now!</div>
+      <div id="ca-card">
+        <img src="assets/img/icon.png" alt="BiLingo icon" />
+        <div class="ca-name">BiLingo</div>
+        <div class="ca-tag">Learn on every unlock</div>
+        <div id="ca-btn"><div id="ca-bar"></div><span id="ca-label">Install</span></div>
+      </div>
+      <svg viewBox="0 0 1080 1920">
+        <circle id="ca-ripple" cx="540" cy="1065" r="20" fill="#FFFFFF" opacity="0" />
+        <g id="ca-thumbw"><g id="ca-thumb" transform="translate(560 1178) scale(0.85)"></g></g>
+      </svg>
+    </div>
+    <div id="ca-end" class="clip ca-shot" data-start="3.2" data-duration="4.89" data-track-index="0">
+      <img id="ca-icon" src="assets/img/icon.png" alt="BiLingo icon" />
+      <div id="ca-title">BiLingo</div>
+      <div id="ca-slogan">Learn something new,<br />every unlock!</div>
+      <div id="ca-play">
+        <svg viewBox="0 0 52 52"><path d="M12 6 L44 26 L12 46 Z" fill="#1A9E5C" /></svg>
+        <span>Available on Google Play</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      Phone.thumb(document.getElementById("ca-thumb"));
+      tl.fromTo("#ca-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#ca-card", { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.2);
+      // The thumb taps Install; the button fills and turns to Open.
+      tl.fromTo("#ca-thumbw", { y: 400 }, { y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+      tl.fromTo("#ca-ripple", { attr: { r: 20 }, opacity: 0.7 }, { attr: { r: 150 }, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.88);
+      tl.to("#ca-thumbw", { y: 700, duration: 0.35, ease: "power2.in" }, 2.15);
+      tl.fromTo("#ca-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power1.inOut" }, 1.92);
+      tl.set("#ca-label", { textContent: "Installing…" }, 1.92);
+      tl.set("#ca-label", { textContent: "Open" }, 2.95);
+      tl.set("#ca-bar", { scaleX: 0 }, 2.95);
+      tl.fromTo("#ca-btn", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 2.95);
+      // End card.
+      tl.fromTo("#ca-icon", { scale: 0.4, opacity: 0, y: 80 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, 3.22);
+      tl.fromTo("#ca-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.4);
+      tl.fromTo("#ca-slogan", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.25);
+      tl.fromTo("#ca-play", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 4.6);
+      tl.set({}, {}, 8.09);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

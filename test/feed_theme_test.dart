@@ -13,8 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const _channel = MethodChannel('com.dmonly.app/words');
 
-/// The dark feed's backdrop.
-const _videoBlack = Color(0xFF0E0F13);
+/// The dark feed's wine backdrop.
+const _videoBlack = Color(0xFF2A0A14);
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -29,7 +29,7 @@ void main() {
       await ProgressStore.instance.load();
       await ContentPacks.instance.load();
       await TasteStore.instance.load();
-      await ProfileStore.instance.setFlowCode('javascript');
+      await ProfileStore.instance.setFlowCode('ssc');
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_channel, (call) async => null);
       addTearDown(
@@ -41,7 +41,9 @@ void main() {
         MaterialApp(
           theme: buildTheme(brightness),
           home: const GradientBackground(
-            child: Scaffold(body: SafeArea(child: WordFlowTab())),
+            child: Scaffold(
+              body: SafeArea(child: WordFlowTab(startOnLevels: false)),
+            ),
           ),
         ),
       );
@@ -51,7 +53,10 @@ void main() {
       // Black backdrop only at night; by day the app's background shows.
       expect(
         find.byWidgetPredicate(
-          (w) => w is ColoredBox && w.color == _videoBlack,
+          (w) =>
+              w is DecoratedBox &&
+              w.decoration is BoxDecoration &&
+              (w.decoration as BoxDecoration).color == _videoBlack,
         ),
         dark ? findsOneWidget : findsNothing,
       );
@@ -64,8 +69,8 @@ void main() {
         dark ? Brightness.light : Brightness.dark,
       );
       // Reel text uses the theme's ink, not white on white.
-      final title = tester.widget<Text>(find.text('JavaScript').first);
-      final context = tester.element(find.text('JavaScript').first);
+      final title = tester.widget<Text>(find.text('SSC').first);
+      final context = tester.element(find.text('SSC').first);
       final color =
           title.style?.color ?? DefaultTextStyle.of(context).style.color!;
       expect(

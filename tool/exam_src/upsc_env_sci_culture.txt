@@ -1,0 +1,124 @@
+environment:ecology|1|What is an ecosystem?|Living organisms interacting with each other and their physical environment|Only the plants of an area|A group of the same species|The non-living parts of nature|It includes biotic and abiotic parts.
+environment:ecology|2|In a food chain, which organisms are the primary producers?|Green plants|Herbivores|Carnivores|Decomposers|They make food by photosynthesis.
+environment:ecology|2|About what share of energy passes from one trophic level to the next?|About 10%|About 50%|About 90%|About 1%|Lindeman's ten per cent law.
+environment:ecology|2|Which pyramid is always upright?|Pyramid of energy|Pyramid of numbers|Pyramid of biomass|Pyramid of age|Energy decreases at each trophic level.
+environment:ecology|2|What is 'biomagnification'?|Increasing concentration of toxins at higher trophic levels|Growth of algae in lakes|Increase in species numbers|Spread of invasive species|DDT and mercury biomagnify.
+environment:ecology|2|What is 'eutrophication'?|Excess nutrients in water causing algal blooms and low oxygen|Drying of lakes|Acid rain|Increase of fish in rivers|Fertiliser run-off is a main cause.
+environment:ecology|2|What does BOD (Biochemical Oxygen Demand) indicate?|The level of organic pollution in water|The amount of salt in water|The temperature of water|The hardness of water|Higher BOD means more organic waste.
+environment:ecology|2|What is an 'ecotone'?|A transition zone between two ecosystems|A protected forest|A type of soil|A coral reef|For example, a mangrove between land and sea.
+environment:ecology|3|What is the 'edge effect'?|Greater species diversity in an ecotone|Erosion of coastlines|Warming of cities|Loss of species at borders|Ecotones often have more species.
+environment:ecology|2|What is a 'keystone species'?|A species with an outsized effect on its ecosystem|The most numerous species|A species found only in one area|An introduced species|Removing it changes the ecosystem greatly.
+environment:ecology|2|What is an 'endemic species'?|A species found naturally only in one area|A species found everywhere|An extinct species|A migratory species|The Nilgiri tahr is endemic to the Western Ghats.
+environment:biodiversity|2|Which body publishes the Red List of threatened species?|IUCN|WWF|UNEP|CITES|The International Union for Conservation of Nature.
+environment:biodiversity|2|CITES regulates what?|International trade in endangered species|Climate emissions|Wetland conservation|Ozone-depleting substances|The Convention on International Trade in Endangered Species.
+environment:biodiversity|2|The Ramsar Convention is about the conservation of what?|Wetlands|Migratory birds only|Forests|Deserts|Signed at Ramsar, Iran, in 1971.
+environment:biodiversity|2|The Montreal Protocol aims to protect what?|The ozone layer|Wetlands|Biodiversity|Forests|It phases out ozone-depleting substances such as CFCs.
+environment:biodiversity|3|The Kigali Amendment to the Montreal Protocol targets what?|Hydrofluorocarbons (HFCs)|CFCs|Carbon dioxide|Methane|HFCs do not harm ozone but are strong greenhouse gases.
+environment:biodiversity|2|The Kyoto Protocol is linked to which convention?|UNFCCC|CBD|UNCCD|Ramsar|It set binding emission targets for developed countries.
+environment:biodiversity|2|The Paris Agreement aims to limit global warming to well below what?|2°C above pre-industrial levels|1°C|3°C|4°C|And to pursue efforts to limit it to 1.5°C.
+environment:biodiversity|3|The Nagoya Protocol under the CBD deals with what?|Access to genetic resources and fair sharing of benefits|Biosafety of GM organisms|Trade in wildlife|Desertification|The Cartagena Protocol deals with biosafety.
+environment:biodiversity|3|Which of India's biodiversity hotspots includes Sri Lanka?|Western Ghats and Sri Lanka|Himalaya|Indo-Burma|Sundaland|India has four hotspots: Himalaya, Indo-Burma, Western Ghats–Sri Lanka and Sundaland.
+environment:biodiversity|2|What is 'in-situ' conservation?|Protecting species in their natural habitat|Protecting species in zoos|Seed banks|Botanical gardens|National parks and sanctuaries are in-situ.
+environment:biodiversity|2|Which of these is 'ex-situ' conservation?|Seed bank|National park|Biosphere reserve|Wildlife sanctuary|Ex-situ means outside the natural habitat.
+environment:protected|2|Which was India's first national park?|Jim Corbett National Park|Kaziranga|Gir|Bandipur|Established in 1936 as Hailey National Park.
+environment:protected|2|Kaziranga National Park is famous for which animal?|One-horned rhinoceros|Asiatic lion|Snow leopard|Nilgiri tahr|It is in Assam.
+environment:protected|2|Gir forest in Gujarat is the only natural home of which animal?|Asiatic lion|Bengal tiger|One-horned rhino|Wild ass|Asiatic lions live wild only in the Gir landscape.
+environment:protected|2|Which national park is a floating park on Loktak Lake?|Keibul Lamjao|Kaziranga|Manas|Dibru-Saikhowa|Home of the Sangai (brow-antlered deer).
+environment:protected|2|The Rann of Kutch is home to which animal?|Indian wild ass|One-horned rhino|Snow leopard|Red panda|The Wild Ass Sanctuary is in the Little Rann.
+environment:protected|2|Project Tiger was launched in which year?|1973|1972|1980|1992|It is run by the National Tiger Conservation Authority.
+environment:protected|2|Which law provides for wildlife sanctuaries and national parks in India?|Wild Life (Protection) Act, 1972|Forest Conservation Act, 1980|Environment Protection Act, 1986|Biological Diversity Act, 2002|Its Schedules list protected species.
+environment:protected|2|Biosphere reserves in India are set up under which UNESCO programme?|Man and the Biosphere (MAB)|World Heritage|Ramsar|Global Geoparks|Several Indian reserves are in the MAB network.
+environment:protected|3|Which is India's first biosphere reserve?|Nilgiri|Sundarbans|Nanda Devi|Gulf of Mannar|Nilgiri Biosphere Reserve, 1986.
+environment:protected|2|The Sundarbans are known for what?|Mangrove forests and the Bengal tiger|Coral reefs|Alpine meadows|Desert wildlife|The world's largest mangrove forest.
+environment:pollution|2|Which gas is mainly responsible for acid rain?|Sulphur dioxide|Carbon dioxide|Methane|Ozone|SO2 and nitrogen oxides form acids.
+environment:pollution|2|Which gas is the most abundant greenhouse gas emitted by humans?|Carbon dioxide|Methane|Nitrous oxide|Ozone|Methane is stronger per molecule but less abundant.
+environment:pollution|2|PM2.5 refers to what?|Particles 2.5 micrometres or smaller in diameter|Particles larger than 2.5 mm|Pollution index of 2.5|Ozone at 2.5 ppm|They reach deep into the lungs.
+environment:pollution|2|What causes the 'ozone hole' over Antarctica?|Chlorine and bromine from CFCs and halons|Carbon dioxide|Volcanic dust|Methane|Polar stratospheric clouds speed up ozone loss.
+environment:pollution|2|What is the main cause of 'Minamata disease'?|Mercury poisoning|Cadmium poisoning|Arsenic poisoning|Lead poisoning|First seen in Minamata, Japan.
+environment:pollution|2|'Itai-itai' disease is caused by which metal?|Cadmium|Mercury|Lead|Arsenic|It causes bone and kidney damage.
+environment:pollution|2|What is 'fly ash'?|Fine ash left after burning coal in power plants|Dust from deserts|Smoke from vehicles|Volcanic ash|It is used in bricks and cement.
+environment:pollution|3|Which of these greenhouse gases has the longest atmospheric lifetime?|Sulphur hexafluoride (SF6)|Methane|Water vapour|Carbon monoxide|SF6 lasts for thousands of years.
+environment:pollution|2|What is 'smog'?|Smoke and fog mixed with pollutants|Pure fog|Dust storms|Rain with acids|Photochemical smog forms from vehicle emissions in sunlight.
+environment:climate|2|What is a 'carbon sink'?|Something that absorbs more carbon than it releases|A factory emitting carbon|A carbon tax|A coal mine|Forests, oceans and soil are carbon sinks.
+environment:climate|2|What does 'carbon sequestration' mean?|Capturing and storing carbon dioxide|Releasing carbon into air|Burning fossil fuels|Measuring emissions|Natural or artificial storage of carbon.
+environment:climate|3|What is 'ocean acidification' caused by?|Oceans absorbing more carbon dioxide|Oil spills|Plastic waste|Acid rain only|Dissolved CO2 forms carbonic acid, harming corals and shellfish.
+environment:climate|2|What is 'coral bleaching'?|Corals expelling their algae under stress such as warm water|Corals turning green|Coral growth after storms|Corals being mined|Without the algae, corals lose colour and food.
+environment:climate|2|What does 'net zero' emissions mean?|Emissions balanced by removals|No use of fossil fuels anywhere|Only renewable energy|Zero industries|Remaining emissions are offset by removals.
+environment:laws|2|Which Act set up the National Green Tribunal?|NGT Act, 2010|Environment Protection Act, 1986|Water Act, 1974|Air Act, 1981|It deals with environmental cases quickly.
+environment:laws|2|The Environment (Protection) Act was passed after which disaster?|Bhopal gas tragedy|Chernobyl|Minamata|Kosi floods|It was passed in 1986.
+environment:laws|3|The Forest Rights Act, 2006 recognises rights of whom?|Forest-dwelling Scheduled Tribes and other traditional forest dwellers|Timber companies|Only state forest departments|Urban residents|It covers individual and community forest rights.
+environment:laws|2|The 'Chipko Movement' was started to protect what?|Trees|Rivers|Wildlife|Grasslands|It began in the 1970s in the Garhwal Himalaya.
+environment:laws|3|The 'Appiko Movement' was a forest-protection movement in which state?|Karnataka|Uttarakhand|Kerala|Odisha|It was inspired by Chipko.
+environment:laws|3|The Silent Valley movement was to save forests in which state?|Kerala|Karnataka|Tamil Nadu|Goa|It stopped a hydroelectric project in the 1980s.
+science:biology|1|What is the 'powerhouse of the cell'?|Mitochondria|Nucleus|Ribosome|Golgi body|Mitochondria produce ATP.
+science:biology|2|Which vitamin is made in the skin when it is exposed to sunlight?|Vitamin D|Vitamin A|Vitamin C|Vitamin K|Its deficiency causes rickets.
+science:biology|2|Deficiency of vitamin C causes which disease?|Scurvy|Rickets|Beriberi|Night blindness|Vitamin C is found in citrus fruit.
+science:biology|2|Which vitamin's deficiency causes night blindness?|Vitamin A|Vitamin B1|Vitamin D|Vitamin E|Vitamin A is needed for the retina.
+science:biology|2|Which vitamin helps blood clotting?|Vitamin K|Vitamin A|Vitamin C|Vitamin B12|Vitamin K is needed for clotting factors.
+science:biology|2|Which blood group is called the universal donor?|O negative|AB positive|A positive|B negative|AB positive is the universal recipient.
+science:biology|2|Which disease is caused by a virus?|Measles|Tuberculosis|Cholera|Typhoid|TB, cholera and typhoid are bacterial.
+science:biology|2|Malaria is caused by which organism?|Plasmodium, a protozoan|A virus|A bacterium|A fungus|It spreads through female Anopheles mosquitoes.
+science:biology|2|Dengue is spread by which mosquito?|Aedes|Anopheles|Culex|Mansonia|Aedes aegypti also spreads chikungunya and Zika.
+science:biology|2|Which organ produces insulin?|Pancreas|Liver|Kidney|Thyroid|Beta cells of the islets of Langerhans.
+science:biology|3|What is the role of 'CRISPR-Cas9'?|Editing genes at precise locations|Making vaccines from plants|Measuring DNA amount|Cloning whole animals|It cuts DNA at a chosen spot.
+science:biology|3|What is a 'monoclonal antibody'?|An antibody made by identical immune cells to target one specific antigen|A vaccine with weakened virus|An antibiotic|A hormone|Used in treating cancers and infections.
+science:biology|2|Penicillin was discovered by whom?|Alexander Fleming|Louis Pasteur|Edward Jenner|Robert Koch|In 1928.
+science:biology|2|Who developed the first vaccine, against smallpox?|Edward Jenner|Louis Pasteur|Robert Koch|Jonas Salk|In 1796, using cowpox.
+science:physics|1|What is the SI unit of force?|Newton|Joule|Watt|Pascal|1 N = 1 kg m/s².
+science:physics|2|Why does the sky look blue?|Air scatters shorter (blue) wavelengths of sunlight more|Oceans reflect blue light|The Sun gives out mostly blue light|Ozone is blue|Rayleigh scattering is stronger for shorter wavelengths.
+science:physics|2|Which type of lens is used to correct short-sightedness (myopia)?|Concave lens|Convex lens|Bifocal lens|Cylindrical lens|A diverging lens moves the image back onto the retina.
+science:physics|2|Sound cannot travel through what?|A vacuum|Water|Steel|Air|Sound needs a medium.
+science:physics|2|Which electromagnetic waves are used in TV remote controls?|Infrared|Ultraviolet|X-rays|Gamma rays|Most remotes use infrared LEDs.
+science:physics|3|What does an LED's colour depend on?|The band gap of its semiconductor|The voltage supplied only|The size of the LED|The glass colour only|A wider band gap gives shorter wavelength light.
+science:physics|2|Nuclear power plants in India mainly use which process?|Nuclear fission|Nuclear fusion|Radioactive decay only|Chemical burning|Uranium nuclei split to release energy.
+science:physics|3|What is the main fuel in the third stage of India's nuclear programme?|Thorium|Uranium-235|Plutonium only|Hydrogen|India has large thorium reserves.
+science:chemistry|2|What is the chemical name of baking soda?|Sodium bicarbonate|Sodium carbonate|Calcium carbonate|Sodium chloride|NaHCO3; washing soda is sodium carbonate.
+science:chemistry|2|Which gas is used in fire extinguishers?|Carbon dioxide|Oxygen|Hydrogen|Nitrogen dioxide|CO2 cuts off oxygen supply.
+science:chemistry|2|What is the main component of natural gas?|Methane|Ethane|Propane|Butane|LPG is mainly propane and butane.
+science:chemistry|2|Which gas leaked in the Bhopal gas tragedy?|Methyl isocyanate|Chlorine|Ammonia|Hydrogen sulphide|It leaked from the Union Carbide plant in 1984.
+science:chemistry|2|Hard water contains salts of which metals?|Calcium and magnesium|Sodium and potassium|Iron and copper|Zinc and lead|They stop soap from lathering.
+science:space|2|Which was India's first satellite?|Aryabhata|Bhaskara|Rohini|INSAT-1A|Launched in 1975 with Soviet help.
+science:space|2|Chandrayaan-3 landed near which region of the Moon?|The south pole region|The north pole|The equator|The far side's centre|It landed in August 2023.
+science:space|2|Which mission was India's first to Mars?|Mangalyaan (Mars Orbiter Mission)|Chandrayaan-1|Aditya-L1|Gaganyaan|Launched in 2013; reached Mars orbit in 2014.
+science:space|3|Aditya-L1 studies which object?|The Sun|The Moon|Mars|Venus|It is placed near the L1 Lagrange point.
+science:space|3|What is a geostationary orbit?|An orbit about 36,000 km up where a satellite keeps pace with Earth's rotation|A low orbit about 500 km up|An orbit over the poles|An orbit around the Moon|The satellite seems fixed over one place.
+science:space|2|Which Indian navigation satellite system gives regional positioning?|NavIC|GAGAN only|GPS|GLONASS|NavIC (IRNSS) covers India and nearby regions.
+science:tech|2|What does 'AI' stand for in technology?|Artificial intelligence|Automated internet|Advanced integration|Applied information|Machines doing tasks that need human-like intelligence.
+science:tech|3|What is 'blockchain'?|A shared, tamper-resistant digital ledger|A computer virus|A type of hard disk|A kind of mobile network|Records are linked in blocks with cryptography.
+science:tech|2|What is 'quantum computing' based on?|Qubits that can be in superposition|Faster silicon transistors only|Optical fibres only|Larger hard disks|Qubits use superposition and entanglement.
+science:tech|2|What does 5G mainly offer compared to 4G?|Higher speed and lower latency|Only better voice quality|Longer battery life only|Satellite TV|It also supports far more connected devices.
+culture:arch|2|Which temple is called the 'Black Pagoda'?|Konark Sun Temple|Jagannath Temple|Lingaraja Temple|Brihadeeswara Temple|Built by Narasimhadeva I of the Eastern Ganga dynasty.
+culture:arch|2|The Khajuraho temples were built by which dynasty?|Chandelas|Paramaras|Pratiharas|Solankis|In Madhya Pradesh, 10th–11th centuries.
+culture:arch|2|Which temple style is common in north India, with a curved tower (shikhara)?|Nagara|Dravida|Vesara|Hoysala|Dravida temples have a pyramid-like vimana.
+culture:arch|2|The 'gopuram', a tall gateway tower, is a feature of which temple style?|Dravida|Nagara|Vesara|Kalinga|South Indian temples have large gopurams.
+culture:arch|2|The Ajanta caves are mainly associated with which religion?|Buddhism|Jainism|Hinduism|Islam|They contain Buddhist paintings and sculptures.
+culture:arch|2|Ellora caves contain monuments of which religions?|Buddhist, Hindu and Jain|Only Buddhist|Only Hindu|Hindu and Islamic|Ellora has 34 caves of three faiths.
+culture:arch|2|The Sanchi Stupa was originally commissioned by whom?|Ashoka|Kanishka|Harsha|Chandragupta II|Later expanded under the Shungas and Satavahanas.
+culture:arch|2|Who built the Qutub Minar's first storey?|Qutb-ud-din Aibak|Iltutmish|Alauddin Khalji|Firoz Shah Tughlaq|Iltutmish completed more storeys.
+culture:arch|2|Fatehpur Sikri, with the Buland Darwaza, was built by whom?|Akbar|Shah Jahan|Jahangir|Humayun|The Buland Darwaza celebrated Akbar's Gujarat victory.
+culture:arch|2|The Hampi monuments belong to which empire?|Vijayanagara|Chola|Chalukya|Hoysala|Hampi was the Vijayanagara capital.
+culture:arch|2|Which dynasty built the Hoysaleswara temple at Halebidu?|Hoysalas|Kakatiyas|Chalukyas|Gangas|Known for intricate soapstone carving.
+culture:arch|3|The Gandhara school of art shows a strong influence of which culture?|Greek (Hellenistic)|Persian only|Chinese|Egyptian|It made Buddha images in a Greco-Buddhist style.
+culture:arch|3|The Mathura school of art mainly used which material?|Spotted red sandstone|Grey schist|White marble|Granite|Gandhara used grey-blue schist.
+culture:arch|3|Which of these is a rock-cut temple built by the Pallavas?|Pancha Rathas at Mahabalipuram|Kailasa at Ellora|Brihadeeswara at Thanjavur|Virupaksha at Pattadakal|The five rathas are monolithic.
+culture:dance|1|Bharatanatyam originates from which state?|Tamil Nadu|Kerala|Andhra Pradesh|Odisha|One of India's classical dances.
+culture:dance|2|Kathakali is a classical dance of which state?|Kerala|Karnataka|Tamil Nadu|Manipur|Known for elaborate make-up and costume.
+culture:dance|2|Kuchipudi is from which state?|Andhra Pradesh|Tamil Nadu|Odisha|Assam|Named after a village in Andhra Pradesh.
+culture:dance|2|Sattriya is the classical dance of which state?|Assam|Manipur|Odisha|West Bengal|Introduced by Srimanta Sankardev.
+culture:dance|2|Mohiniyattam is a classical dance from which state?|Kerala|Tamil Nadu|Karnataka|Goa|A graceful solo dance.
+culture:dance|2|Which classical dance comes from Uttar Pradesh and the courts of north India?|Kathak|Odissi|Manipuri|Kuchipudi|Kathak means storyteller.
+culture:music|2|Who is called the 'father of Carnatic music'?|Purandara Dasa|Tyagaraja|Muthuswami Dikshitar|Annamacharya|He set up its basic lessons.
+culture:music|2|The Carnatic 'Trinity' includes Tyagaraja, Dikshitar and whom?|Syama Sastri|Purandara Dasa|Swati Tirunal|Annamacharya|All three lived in the 18th–19th centuries.
+culture:music|3|Which instrument is Ustad Bismillah Khan famous for?|Shehnai|Sitar|Sarod|Tabla|He played the shehnai at the Red Fort in 1947.
+culture:music|3|Dhrupad is a form of which music tradition?|Hindustani|Carnatic|Folk music of Bengal|Sufi qawwali|One of the oldest forms of Hindustani music.
+culture:painting|2|Madhubani painting comes from which state?|Bihar|Odisha|Rajasthan|Maharashtra|From the Mithila region.
+culture:painting|2|Warli painting is the art of a tribe from which state?|Maharashtra|Gujarat|Madhya Pradesh|Jharkhand|It uses simple geometric figures.
+culture:painting|2|Pattachitra is a traditional painting style from which states?|Odisha and West Bengal|Kerala and Tamil Nadu|Punjab and Haryana|Gujarat and Rajasthan|Painted on cloth.
+culture:painting|3|Kalamkari, painting with a pen on fabric, is associated with which state?|Andhra Pradesh|Bihar|Assam|Punjab|Srikalahasti and Machilipatnam styles.
+culture:festivals|2|Hornbill Festival is celebrated in which state?|Nagaland|Assam|Mizoram|Meghalaya|Held in December at Kisama.
+culture:festivals|2|Onam is a harvest festival of which state?|Kerala|Tamil Nadu|Karnataka|Goa|It honours King Mahabali.
+culture:festivals|2|Bihu is celebrated in which state?|Assam|West Bengal|Odisha|Tripura|There are three Bihus a year.
+culture:literature|2|Who wrote 'Abhijnanashakuntalam'?|Kalidasa|Bhasa|Shudraka|Bhavabhuti|A Sanskrit play.
+culture:literature|2|The 'Silappatikaram' is a classic epic in which language?|Tamil|Kannada|Telugu|Malayalam|By Ilango Adigal.
+culture:literature|3|Who wrote 'Gitanjali', for which he won the Nobel Prize in 1913?|Rabindranath Tagore|Bankim Chandra|Sarojini Naidu|Sri Aurobindo|The first Asian Nobel laureate.
+culture:literature|2|The national song 'Vande Mataram' was written by whom?|Bankim Chandra Chattopadhyay|Rabindranath Tagore|Muhammad Iqbal|Sarojini Naidu|It appears in his novel Anandamath.

@@ -1,0 +1,67 @@
+economy:banking|3|Consider: 1. The RBI is the banker to the Government. 2. The RBI issues all currency notes and coins in India. 3. The RBI is the lender of last resort. How many of the above are correct?|Only two|Only one|All three|None|Coins are issued by the Government of India; the RBI only distributes them. Statements 1 and 3 are correct.
+economy:banking|3|Which of these is not a quantitative tool of monetary policy?|Moral suasion|Repo rate|Cash Reserve Ratio|Open market operations|Moral suasion is a qualitative tool.
+economy:banking|2|What is the 'bank rate'?|The rate at which the RBI lends long-term to banks without collateral of securities|The rate on fixed deposits|The repo rate's other name|The rate for priority loans|It is also used to set penalty rates.
+economy:banking|2|Small Finance Banks are mainly meant to serve whom?|Small businesses, farmers and unorganised-sector workers|Large corporates|Foreign investors|Only government employees|They promote financial inclusion.
+economy:banking|2|Payments Banks cannot do which of the following?|Give loans|Accept deposits|Issue debit cards|Offer remittance services|They can take deposits but not lend.
+economy:banking|3|What is 'priority sector lending'?|A share of bank credit that must go to sectors like agriculture and small enterprises|Loans only to the government|Loans to big industries first|Lending in foreign currency|The RBI sets targets for banks.
+economy:fiscal|3|Consider: 1. Revenue deficit is revenue expenditure minus revenue receipts. 2. Fiscal deficit includes borrowings as receipts. 3. Primary deficit excludes interest payments. How many are correct?|Only two|Only one|All three|None|Statement 2 is wrong: fiscal deficit excludes borrowings from receipts.
+economy:fiscal|2|Which of these is a capital receipt of the government?|Disinvestment proceeds|Income tax|GST collections|Dividends from PSUs|Dividends are revenue receipts; disinvestment is a capital receipt.
+economy:fiscal|2|What is 'disinvestment'?|The government selling its stake in public sector enterprises|The government investing in new firms|Foreign companies leaving India|Reducing tax rates|It raises capital receipts.
+economy:fiscal|2|The Union Budget is called what in the Constitution?|Annual Financial Statement|Finance Bill|Appropriation Statement|Budget Paper|Article 112.
+economy:fiscal|2|Which Article requires an Appropriation Act to withdraw money from the Consolidated Fund?|Article 114|Article 112|Article 110|Article 266|No money can be withdrawn without it.
+economy:fiscal|2|The Contingency Fund of India is placed at whose disposal?|The President|The Finance Minister|Parliament|The CAG|Article 267; spending is approved by Parliament later.
+economy:external|2|What is 'Foreign Direct Investment'?|Investment that gives lasting interest and control in a business|Buying a few shares on the stock market|Foreign aid grants|Loans from the World Bank|Portfolio investment does not involve control.
+economy:external|2|What does 'convertibility on current account' mean?|Free exchange of currency for trade and current transactions|Free movement of capital|Fixed exchange rate|A ban on imports|India allowed current-account convertibility in 1994.
+economy:external|2|The World Trade Organization came into being in which year?|1995|1947|1991|2001|It replaced GATT.
+economy:external|3|What is 'dumping' in international trade?|Selling goods abroad below their normal home price|Banning imports|Exporting waste|Giving export subsidies|Countries can impose anti-dumping duty.
+economy:external|2|Foreign exchange reserves of India are managed by whom?|Reserve Bank of India|Ministry of Commerce|SEBI|NITI Aayog|The RBI is the custodian.
+economy:misc|2|Which index measures India's industrial output?|Index of Industrial Production|Consumer Price Index|Wholesale Price Index|Sensex|IIP is released monthly.
+economy:misc|2|What are the 'eight core industries'?|Coal, crude oil, natural gas, refinery products, fertilisers, steel, cement and electricity|Textiles and IT only|Agriculture and fisheries|Automobile and pharma only|They carry a large weight in the IIP.
+economy:misc|2|What is the 'demographic dividend'?|Growth potential from a large working-age population|Money paid to large families|A tax on population|Fall in population|India has a young workforce.
+economy:misc|2|Sensex is the index of which stock exchange?|Bombay Stock Exchange|National Stock Exchange|Calcutta Stock Exchange|NSE IFSC|Nifty 50 belongs to the NSE.
+economy:misc|3|What is a 'bear market'?|A market where prices are falling|A market where prices are rising|A market with no trading|A market for commodities|A rising market is a bull market.
+economy:misc|2|What is 'financial inclusion'?|Access to affordable financial services for all|Merging banks|Raising interest rates|Closing rural branches|Jan Dhan accounts aim at this.
+economy:misc|3|What does a 'cooperative society' operate on?|Voluntary membership and democratic control|Profit for a single owner|Government ownership|Foreign investment|The 97th Amendment gave cooperatives constitutional status.
+economy:agri|2|What is 'crop diversification'?|Growing a wider variety of crops instead of one|Growing only cash crops|Using one variety everywhere|Leaving land fallow|It reduces risk and improves soil.
+economy:agri|2|Which body procures food grains for the public distribution system?|Food Corporation of India|NABARD|CACP|APEDA|Set up in 1965.
+environment:ecology|3|Consider: 1. Mangroves protect coasts from storms. 2. Mangroves grow only in fresh water. 3. Mangroves store large amounts of carbon. How many are correct?|Only two|Only one|All three|None|Mangroves grow in salty or brackish water; 1 and 3 are correct.
+environment:ecology|2|Which plants are adapted to salty coastal soils with breathing roots?|Mangroves|Cacti|Ferns|Mosses|Pneumatophores help them breathe.
+environment:ecology|2|What is 'ecological succession'?|The gradual change of species in an area over time|Migration of birds|Extinction of species|Flow of energy|Pioneer species give way to a climax community.
+environment:ecology|2|Lichens are a partnership between which organisms?|Fungi and algae|Bacteria and plants|Mosses and ferns|Fungi and animals|They are early colonisers of bare rock.
+environment:ecology|2|What is 'symbiosis'?|A close relationship between two species|Competition between species|Predation|Decay of organic matter|Mutualism, commensalism and parasitism are types.
+environment:biodiversity|2|Which Indian law provides for the National Biodiversity Authority?|Biological Diversity Act, 2002|Wild Life (Protection) Act, 1972|Forest Conservation Act, 1980|Environment Protection Act, 1986|The Act implements the CBD.
+environment:biodiversity|2|The Convention on Biological Diversity was opened for signature at which summit?|Rio Earth Summit, 1992|Stockholm Conference, 1972|Kyoto, 1997|Johannesburg, 2002|It has three goals: conservation, sustainable use and benefit sharing.
+environment:biodiversity|2|The UN Convention to Combat Desertification deals mainly with what?|Land degradation in drylands|Ozone depletion|Wetlands|Marine pollution|UNCCD was adopted in 1994.
+environment:biodiversity|3|The Bonn Convention protects which species?|Migratory species of wild animals|Endangered plants only|Marine mammals only|Wetland birds only|The Convention on Migratory Species.
+environment:biodiversity|2|What is a 'gene bank'?|A facility storing seeds or genetic material for conservation|A bank funding biotech firms|A list of endangered species|A DNA test centre|A form of ex-situ conservation.
+environment:protected|2|What is the main difference between a national park and a wildlife sanctuary?|National parks allow fewer human activities, such as no grazing|Sanctuaries are larger always|National parks are only for birds|Sanctuaries are run by UNESCO|National parks have stricter protection.
+environment:protected|2|Which animal is protected under 'Project Elephant'?|Asian elephant|African elephant|Indian rhinoceros|Gaur|Launched in 1992.
+environment:protected|2|The Great Indian Bustard is found mainly in which habitat?|Dry grasslands of Rajasthan and Gujarat|Mangroves of Sundarbans|Himalayan forests|Western Ghats rainforests|It is critically endangered; power lines are a big threat.
+environment:protected|2|The Olive Ridley turtles nest in large numbers on which coast?|Odisha|Gujarat|Kerala|Konkan|Mass nesting called 'arribada' at Gahirmatha and Rushikulya.
+environment:protected|2|The red panda is found mainly in which region of India?|Eastern Himalayas|Western Ghats|Thar Desert|Deccan Plateau|In Sikkim, Arunachal and northern Bengal.
+environment:pollution|2|What is 'e-waste'?|Discarded electronic and electrical devices|Organic kitchen waste|Industrial smoke|Sewage water|It contains toxic metals like lead and mercury.
+environment:pollution|2|What is 'bioremediation'?|Using microbes to clean up pollutants|Burning waste|Burying plastic|Adding chemicals to soil|Oil-eating bacteria are an example.
+environment:pollution|3|Consider: 1. Ground-level ozone is a pollutant. 2. Stratospheric ozone protects life from UV rays. 3. Ozone is made of three oxygen atoms. How many are correct?|All three|Only one|Only two|None|All three statements are correct.
+environment:pollution|2|Which is the main source of methane from agriculture?|Paddy fields and livestock|Wheat fields|Orchards|Tea gardens|Flooded rice fields and cattle digestion produce methane.
+environment:climate|2|What is 'albedo'?|The share of sunlight a surface reflects|The heat stored by oceans|Wind speed|Rainfall intensity|Ice has a high albedo.
+environment:climate|2|What is the 'urban heat island' effect?|Cities being warmer than surrounding rural areas|Islands getting hotter|Heat waves at sea|Cooling of cities at night|Concrete and fewer trees trap heat.
+environment:climate|2|What is a 'carbon credit'?|A permit representing one tonne of CO2 reduced or removed|A bank loan for green projects|A tax on cars|A coal mining licence|It can be traded in carbon markets.
+science:biology|2|Which part of the brain controls balance and posture?|Cerebellum|Cerebrum|Medulla|Hypothalamus|The cerebellum coordinates movement.
+science:biology|2|Which blood cells fight infection?|White blood cells|Red blood cells|Platelets|Plasma cells only|WBCs are part of the immune system.
+science:biology|2|Which gland is called the 'master gland'?|Pituitary|Thyroid|Adrenal|Pancreas|It controls other endocrine glands.
+science:biology|2|Iodine deficiency causes which condition?|Goitre|Anaemia|Rickets|Scurvy|Iodine is needed for thyroid hormones.
+science:biology|3|What does a 'genetically modified' crop like Bt cotton contain?|A gene from the bacterium Bacillus thuringiensis|Extra chromosomes|A virus gene for growth|A gene from cotton weeds|It makes a protein toxic to bollworms.
+science:biology|2|What is 'antimicrobial resistance'?|Microbes becoming resistant to medicines that used to kill them|Immunity from vaccines|Allergy to antibiotics|Viruses dying in heat|Overuse of antibiotics speeds it up.
+science:physics|2|Why do we see lightning before hearing thunder?|Light travels faster than sound|Sound travels faster than light|Thunder happens later|Our ears are slower|Light is about a million times faster.
+science:physics|2|What is the SI unit of electric current?|Ampere|Volt|Ohm|Coulomb|One of the seven SI base units.
+science:physics|2|Optical fibres work on which principle?|Total internal reflection|Refraction only|Diffraction|Polarisation|Light stays trapped inside the fibre.
+science:chemistry|2|Which gas makes up most of the Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Argon|About 78% nitrogen.
+science:chemistry|2|Which metal is liquid at room temperature?|Mercury|Sodium|Aluminium|Tin|Mercury is used in old thermometers.
+science:tech|2|What is 'Internet of Things'?|Everyday devices connected to the internet to share data|A faster internet cable|A social network|A type of computer virus|Smart meters and wearables are examples.
+science:tech|2|What is 'cloud computing'?|Using computing resources over the internet on demand|Weather forecasting|Computing with satellites only|Storing files only on a pen drive|Servers in data centres provide storage and processing.
+geography:india|2|The Western Ghats are also called what?|Sahyadri|Aravalli|Vindhya|Satpura|They run along India's west coast.
+geography:india|2|Which is the oldest fold mountain range in India?|Aravalli|Himalaya|Western Ghats|Satpura|The Aravallis are very old and worn down.
+geography:india|2|Which river forms the Hogenakkal falls?|Kaveri|Krishna|Godavari|Tungabhadra|On the Tamil Nadu–Karnataka border.
+geography:world|2|Which is the largest ocean?|Pacific|Atlantic|Indian|Southern|It covers about a third of Earth's surface.
+geography:world|2|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia|Africa's highest peak.
+geography:world|2|The Andes mountains are on which continent?|South America|North America|Europe|Asia|The world's longest continental mountain range.

@@ -1,0 +1,109 @@
+geography:physical|1|Which layer of the atmosphere contains the ozone layer?|Stratosphere|Troposphere|Mesosphere|Thermosphere|Ozone is concentrated in the lower stratosphere.
+geography:physical|1|In which layer of the atmosphere does almost all weather occur?|Troposphere|Stratosphere|Ionosphere|Exosphere|The troposphere holds most water vapour.
+geography:physical|2|Which layer reflects radio waves back to Earth?|Ionosphere|Stratosphere|Troposphere|Mesosphere|The ionosphere lies within the thermosphere.
+geography:physical|2|What causes the Coriolis force?|The Earth's rotation|The Earth's revolution|Differences in pressure|The Moon's gravity|It deflects winds right in the north and left in the south.
+geography:physical|2|What is the deepest point of the world's oceans?|Challenger Deep, Mariana Trench|Puerto Rico Trench|Java Trench|Tonga Trench|In the western Pacific.
+geography:physical|2|What are the 'Roaring Forties'?|Strong westerly winds in the Southern Hemisphere|Trade winds near the equator|Monsoon winds of India|Polar easterlies|Around 40°S, with little land to slow them.
+geography:physical|2|Which ocean current is warm?|Gulf Stream|Labrador Current|Humboldt Current|Canary Current|The Gulf Stream warms north-western Europe.
+geography:physical|3|The Humboldt (Peru) Current is cold. What effect does it have?|It helps form the Atacama Desert|It causes heavy rain in Peru|It warms the Pacific coast|It brings cyclones to Chile|Cold currents stabilise the air and reduce rainfall.
+geography:physical|2|What is a 'rift valley'?|A valley formed by land sinking between two faults|A valley carved by glaciers|A river valley shaped like a V|A valley formed by wind erosion|The Narmada flows through a rift valley.
+geography:physical|2|Which type of rock is formed by the cooling of magma?|Igneous|Sedimentary|Metamorphic|Organic|Granite and basalt are igneous.
+geography:physical|2|Marble is a metamorphic form of which rock?|Limestone|Sandstone|Granite|Shale|Limestone recrystallises into marble.
+geography:physical|3|Which type of plate boundary forms mid-ocean ridges?|Divergent|Convergent|Transform|Subduction|Plates move apart and new crust forms.
+geography:physical|2|What are the isobars on a weather map?|Lines joining places of equal pressure|Lines of equal temperature|Lines of equal rainfall|Lines of equal height|Isotherms are for temperature; isohyets for rainfall.
+geography:physical|2|What is El Niño?|Unusual warming of the eastern tropical Pacific|Cooling of the Indian Ocean|A cyclone in the Bay of Bengal|A cold current off Africa|El Niño is often linked with weaker Indian monsoons.
+geography:physical|3|What is the Indian Ocean Dipole?|A difference in sea-surface temperature between the western and eastern Indian Ocean|A pressure belt over the Himalayas|A cold current near Australia|A jet stream over India|A positive IOD tends to help the Indian monsoon.
+geography:physical|2|Which line separates the dates on either side of the Pacific?|International Date Line|Prime Meridian|Tropic of Cancer|Equator|It roughly follows 180° longitude.
+geography:physical|1|Through which Indian state does the Tropic of Cancer not pass?|Odisha|Gujarat|Mizoram|Jharkhand|It passes through 8 states, including Gujarat, MP, Jharkhand and Mizoram, but not Odisha.
+geography:india|1|What is the highest peak in India?|Kangchenjunga|Nanda Devi|K2|Anamudi|K2 is in Pakistan-administered territory; Kangchenjunga is the highest within India.
+geography:india|2|What is the highest peak in the Western Ghats?|Anamudi|Doddabetta|Mahendragiri|Kalsubai|Anamudi in Kerala.
+geography:india|2|Which pass connects Kashmir valley and Ladakh?|Zoji La|Shipki La|Nathu La|Bomdi La|Zoji La on the Srinagar–Leh road.
+geography:india|2|Nathu La pass connects Sikkim with which region?|Tibet|Bhutan|Nepal|Myanmar|It links Sikkim with Tibet (China).
+geography:india|2|Which Indian river flows through a rift valley westward into the Arabian Sea?|Narmada|Godavari|Krishna|Mahanadi|The Narmada and Tapi flow west through rift valleys.
+geography:india|2|Which is the longest river of peninsular India?|Godavari|Krishna|Narmada|Kaveri|It is often called the Dakshin Ganga.
+geography:india|2|The Brahmaputra is known by what name in Tibet?|Tsangpo|Dihang|Siang|Jamuna|It becomes the Siang/Dihang in Arunachal and the Jamuna in Bangladesh.
+geography:india|2|Majuli, one of the largest river islands, is in which river?|Brahmaputra|Ganga|Godavari|Mahanadi|Majuli is in Assam.
+geography:india|2|Which Indian river is called the 'Sorrow of Bihar'?|Kosi|Gandak|Son|Damodar|The Damodar was called the 'Sorrow of Bengal'.
+geography:india|3|The Indira Gandhi Canal draws water from which river system?|Sutlej and Beas (Harike barrage)|Yamuna|Chambal|Mahi|It irrigates western Rajasthan.
+geography:india|2|Which soil is best for growing cotton?|Black (regur) soil|Alluvial soil|Laterite soil|Red soil|Black soil holds moisture well.
+geography:india|2|Laterite soil forms in which conditions?|High temperature and heavy rainfall with leaching|Dry desert conditions|Cold mountain areas|River deltas|Leaching removes lime and silica, leaving iron and aluminium.
+geography:india|2|Which part of India receives rain mainly from the north-east (retreating) monsoon?|Tamil Nadu coast|Kerala|Punjab|Rajasthan|The Coromandel coast gets much of its rain in October–December.
+geography:india|2|Which place in India receives some of the highest rainfall in the world?|Mawsynram|Cherrapunji alone|Agumbe|Shillong|Mawsynram in Meghalaya, near Cherrapunji (Sohra).
+geography:india|2|The 'Mango showers' are pre-monsoon showers in which states?|Kerala and Karnataka|Punjab and Haryana|West Bengal and Assam|Gujarat and Rajasthan|They help mangoes ripen.
+geography:india|2|What are the 'Kal Baisakhi' storms?|Evening thunderstorms in Bengal and Assam in spring|Cold waves in Punjab|Dust storms in Rajasthan|Cyclones on the west coast|Also called 'Nor'westers'.
+geography:india|2|Which is the largest state of India by area?|Rajasthan|Madhya Pradesh|Maharashtra|Uttar Pradesh|Rajasthan, then Madhya Pradesh.
+geography:india|2|Which Indian state has the longest coastline?|Gujarat|Andhra Pradesh|Tamil Nadu|Maharashtra|Gujarat has the longest mainland coastline.
+geography:india|2|The Palk Strait separates India from which country?|Sri Lanka|Maldives|Myanmar|Indonesia|Between Tamil Nadu and Sri Lanka.
+geography:india|2|Which channel separates the Andaman and Nicobar groups of islands?|Ten Degree Channel|Nine Degree Channel|Eight Degree Channel|Palk Strait|The Nine Degree Channel separates Lakshadweep's Kalpeni from Minicoy.
+geography:india|3|India's only active volcano is on which island?|Barren Island|Narcondam Island|Havelock Island|Great Nicobar|Barren Island in the Andaman Sea; Narcondam is dormant.
+geography:india|2|Which is the largest freshwater lake in India?|Wular Lake|Dal Lake|Loktak Lake|Chilika Lake|Wular is in Jammu and Kashmir; Chilika is a brackish lagoon.
+geography:india|2|The floating 'phumdis' are found in which lake?|Loktak Lake|Wular Lake|Chilika Lake|Sambhar Lake|Loktak in Manipur, home to Keibul Lamjao National Park.
+geography:india|2|Sambhar Lake, India's largest inland saline lake, is in which state?|Rajasthan|Gujarat|Odisha|Haryana|Sambhar is in Rajasthan.
+geography:resources|2|Which state is the largest producer of coal in India?|Jharkhand / Odisha / Chhattisgarh belt|Kerala|Punjab|Goa|Coal reserves are concentrated in Jharkhand, Odisha and Chhattisgarh.
+geography:resources|2|The Damodar valley is important for which mineral?|Coal|Iron ore|Bauxite|Mica|It has Gondwana coal fields like Jharia and Raniganj.
+geography:resources|2|Which is the oldest oil field in India?|Digboi|Mumbai High|Ankleshwar|Barmer|Digboi in Assam, from 1901.
+geography:resources|2|Bauxite is the ore of which metal?|Aluminium|Iron|Copper|Zinc|Odisha has large bauxite deposits.
+geography:resources|3|Which rabi crop is grown mainly in winter in north India?|Wheat|Rice|Cotton|Jowar|Rabi crops are sown in winter and harvested in spring.
+geography:resources|2|Which is a kharif crop?|Rice|Wheat|Mustard|Gram|Kharif crops are sown with the monsoon.
+geography:resources|2|Which crop needs a frost-free climate and well-drained slopes, and is grown in Assam?|Tea|Wheat|Cotton|Jute|Tea grows on well-drained hill slopes.
+geography:resources|2|Jute is grown mainly in which region?|The Ganga–Brahmaputra delta|The Deccan plateau|The Thar desert|The western Himalayas|West Bengal is the largest jute producer.
+geography:world|2|Which is the longest river in the world, by most measures?|Nile|Amazon|Yangtze|Mississippi|The Nile is usually listed as longest; the Amazon carries the most water.
+geography:world|2|The Strait of Gibraltar connects which two water bodies?|Atlantic Ocean and Mediterranean Sea|Red Sea and Mediterranean|Black Sea and Mediterranean|Arabian Sea and Red Sea|It separates Spain and Morocco.
+geography:world|2|The Strait of Malacca separates which two land masses?|Malay Peninsula and Sumatra|Java and Sumatra|Sri Lanka and India|Borneo and Malaysia|A major shipping lane.
+geography:world|2|The Strait of Hormuz connects the Persian Gulf with which sea?|Gulf of Oman / Arabian Sea|Red Sea|Caspian Sea|Mediterranean|A key route for oil exports.
+geography:world|2|Bab-el-Mandeb strait connects the Red Sea with which water body?|Gulf of Aden|Persian Gulf|Mediterranean Sea|Caspian Sea|It lies between Yemen and Djibouti.
+geography:world|2|Which desert is the largest hot desert in the world?|Sahara|Arabian|Kalahari|Thar|The Sahara in North Africa.
+geography:world|2|The 'Pampas' grasslands are in which continent?|South America|North America|Africa|Australia|In Argentina; the 'Prairies' are in North America.
+geography:world|2|The 'Steppes' are temperate grasslands of which region?|Eurasia|Australia|South America|Africa|The 'Veld' is in South Africa and the 'Downs' in Australia.
+geography:world|3|Which river crosses the Equator twice?|Congo|Amazon|Nile|Niger|The Congo crosses the Equator twice.
+geography:world|2|Which country has the most time zones, counting overseas territories?|France|Russia|USA|China|France spans 12 time zones with its territories.
+geography:world|2|The Great Barrier Reef lies off the coast of which country?|Australia|Indonesia|Philippines|New Zealand|Off Queensland.
+geography:world|2|Which is the largest island in the world?|Greenland|Australia|New Guinea|Borneo|Australia is counted as a continent.
+geography:world|3|The Caspian Sea is bordered by how many countries?|Five|Four|Six|Three|Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.
+geography:world|2|Which line divides Pakistan and Afghanistan?|Durand Line|McMahon Line|Radcliffe Line|Line of Control|Drawn in 1893.
+geography:world|2|The McMahon Line is the border between India and which country?|China|Pakistan|Nepal|Bhutan|In the eastern sector (Arunachal Pradesh).
+economy:basics|1|What does GDP measure?|Market value of all final goods and services produced within a country in a period|Total exports of a country|Government income|Money supply|Only final goods are counted to avoid double counting.
+economy:basics|2|GNP equals GDP plus what?|Net factor income from abroad|Depreciation|Indirect taxes|Subsidies|GNP adds incomes earned abroad by residents minus those earned here by foreigners.
+economy:basics|2|Net Domestic Product equals GDP minus what?|Depreciation|Indirect taxes|Subsidies|Net factor income|Depreciation is the consumption of fixed capital.
+economy:basics|2|What is 'stagflation'?|High inflation together with slow growth and high unemployment|Falling prices with high growth|Rising prices with full employment|A fall in money supply|It combines stagnation and inflation.
+economy:basics|2|What is 'deflation'?|A sustained fall in the general price level|A fall in the rate of inflation|A rise in prices|A rise in the exchange rate|A fall in the inflation rate while prices still rise is 'disinflation'.
+economy:basics|2|Which inflation measure does the RBI use as its target?|CPI (Combined)|WPI|GDP deflator|Core inflation|India adopted a CPI-based target in 2016.
+economy:basics|3|Under flexible inflation targeting, what is India's target and band?|4% with a band of 2% to 6%|2% with a band of 1% to 3%|5% with a band of 3% to 7%|6% fixed|Set under the amended RBI Act.
+economy:banking|2|Who decides the repo rate in India?|Monetary Policy Committee|Finance Ministry|Parliament|SEBI|The six-member MPC.
+economy:banking|2|What is the repo rate?|The rate at which the RBI lends to banks against securities|The rate at which banks lend to customers|The rate at which the RBI borrows from banks|The rate on savings accounts|Reverse repo is when the RBI absorbs funds.
+economy:banking|2|What does CRR stand for?|Cash Reserve Ratio|Credit Reserve Rate|Capital Requirement Ratio|Current Reserve Rate|The share of deposits banks must keep with the RBI.
+economy:banking|2|SLR requires banks to keep a share of deposits in what form?|Liquid assets such as cash, gold and government securities|Deposits with the RBI only|Loans to priority sectors|Foreign currency|The Statutory Liquidity Ratio.
+economy:banking|2|If the RBI raises the CRR, what is the likely effect?|Less money available for banks to lend|More money for loans|Lower interest rates|Higher bank profits|A higher CRR locks up more deposits.
+economy:banking|2|What does an 'open market operation' mean?|The RBI buying or selling government securities|Banks opening branches abroad|The government selling shares of PSUs|Foreign investors buying shares|Buying securities injects money; selling absorbs it.
+economy:banking|2|When was the Reserve Bank of India set up?|1935|1949|1947|1969|It was nationalised in 1949.
+economy:banking|2|In which year were 14 major banks nationalised?|1969|1980|1955|1991|Six more were nationalised in 1980.
+economy:banking|3|What is a 'Non-Performing Asset'?|A loan whose interest or principal is overdue for more than 90 days|Any loan to a farmer|A loan to the government|A deposit not withdrawn for a year|The 90-day norm is the standard.
+economy:banking|2|Which body regulates the securities market in India?|SEBI|RBI|IRDAI|PFRDA|SEBI was made statutory in 1992.
+economy:fiscal|2|What is the fiscal deficit?|Total expenditure minus total receipts excluding borrowings|Revenue expenditure minus revenue receipts|Imports minus exports|Interest payments only|It shows the government's total borrowing need.
+economy:fiscal|2|What is the primary deficit?|Fiscal deficit minus interest payments|Revenue deficit minus grants|Fiscal deficit plus interest|Revenue deficit only|It shows borrowing excluding past interest.
+economy:fiscal|2|Which of these is a direct tax?|Income tax|GST|Customs duty|Excise duty|Direct taxes fall on the person who pays them.
+economy:fiscal|2|GST is what kind of tax?|A destination-based tax on consumption|An origin-based tax on production|A direct tax on income|A tax on wealth|It is collected where goods or services are consumed.
+economy:fiscal|2|Who chairs the GST Council?|The Union Finance Minister|The Prime Minister|The RBI Governor|The President|State Finance Ministers are members.
+economy:fiscal|3|A 'progressive' tax system is one where what happens?|The tax rate rises as income rises|Everyone pays the same rate|The poor pay a higher share|Only companies pay tax|India's income tax slabs are progressive.
+economy:external|2|What does the 'current account' of the balance of payments record?|Trade in goods and services, income and transfers|Foreign direct investment|Loans from the IMF|Foreign portfolio investment|FDI and loans are in the capital account.
+economy:external|2|If the rupee depreciates, what tends to happen?|Exports become cheaper for foreign buyers|Imports become cheaper|Foreign debt becomes cheaper to repay|Inflation always falls|Depreciation helps exporters and makes imports dearer.
+economy:external|2|The balance of payments crisis that led to India's economic reforms happened in which year?|1991|1985|1997|2008|Liberalisation, privatisation and globalisation followed.
+economy:external|2|What is a 'current account deficit'?|When payments for imports, income and transfers exceed receipts|When the government spends more than it earns|When exports exceed imports|When foreign investment falls|It must be financed by capital inflows or reserves.
+economy:external|3|Which international body was set up to give short-term balance-of-payments help to countries?|IMF|World Bank|WTO|Asian Development Bank|The World Bank funds long-term development.
+economy:planning|2|Which body replaced the Planning Commission in 2015?|NITI Aayog|National Development Council|Finance Commission|Economic Advisory Council|NITI Aayog was set up on 1 January 2015.
+economy:planning|2|Who chairs NITI Aayog?|The Prime Minister|The Finance Minister|The President|The Vice-Chairman|The Vice-Chairman runs it day to day.
+economy:planning|2|The 'Bombay Plan' of 1944 was prepared by whom?|Leading industrialists|The Congress Working Committee|The British government|The Communist Party|Including J. R. D. Tata and G. D. Birla.
+economy:planning|3|Which Five Year Plan was based on the Mahalanobis model, focusing on heavy industry?|Second Plan|First Plan|Third Plan|Fourth Plan|The Second Plan (1956–61).
+economy:agri|2|The Green Revolution in India first relied mainly on high-yield varieties of which crop?|Wheat|Rice|Pulses|Cotton|It began in Punjab, Haryana and western UP in the mid-1960s.
+economy:agri|2|Minimum Support Prices are recommended by which body?|Commission for Agricultural Costs and Prices|NABARD|Food Corporation of India|NITI Aayog|The CACP recommends; the government announces.
+economy:agri|2|Which institution is the apex bank for rural development in India?|NABARD|SIDBI|EXIM Bank|RBI|Set up in 1982.
+economy:agri|3|The 'White Revolution' (Operation Flood) is associated with whom?|Verghese Kurien|M. S. Swaminathan|Norman Borlaug|C. Subramaniam|It made India a top milk producer.
+economy:agri|3|The 'Yellow Revolution' refers to increased production of what?|Oilseeds|Eggs|Pulses|Fish|Blue revolution is fisheries; golden is horticulture.
+economy:misc|2|What is the 'Gini coefficient' used to measure?|Income inequality|Inflation|Unemployment|Growth|0 means perfect equality, 1 maximum inequality.
+economy:misc|2|Which body publishes the Human Development Index?|UNDP|World Bank|IMF|WTO|The UN Development Programme.
+economy:misc|2|What are the three dimensions of the Human Development Index?|Health, education and standard of living|Income, savings and wealth|Literacy, employment and housing|GDP, exports and inflation|Life expectancy, schooling and GNI per capita.
+economy:misc|3|What is 'disguised unemployment'?|More people working on a job than needed, so their marginal output is near zero|People without any work|Seasonal lack of work|Unemployment due to technology|Common in Indian agriculture.
+economy:misc|3|What does a 'Laffer curve' show?|The link between tax rates and tax revenue|The link between inflation and unemployment|The link between income and inequality|The link between savings and growth|Beyond a point, higher rates can reduce revenue.
+economy:misc|3|The Phillips curve shows a short-run trade-off between which two things?|Inflation and unemployment|Taxes and revenue|Savings and investment|Exports and imports|Lower unemployment tends to come with higher inflation.
+economy:misc|2|Which ministry releases India's official GDP estimates?|Ministry of Statistics and Programme Implementation|Finance Ministry|RBI|NITI Aayog|Through the National Statistics Office.
+economy:misc|3|What is a 'Special Drawing Right'?|An international reserve asset created by the IMF|A World Bank loan|A type of bond issued by RBI|A trade agreement|Its value is based on a basket of major currencies.
