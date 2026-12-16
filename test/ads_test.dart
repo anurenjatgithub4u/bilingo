@@ -52,6 +52,25 @@ void main() {
     expect(r.extraReels, 0);
   });
 
+  test('retries back off from 30 seconds to eight minutes', () {
+    expect([
+      for (var fails = 1; fails <= 7; fails++) AdService.retryDelay(fails),
+    ], [30, 60, 120, 240, 480, 480, 480].map((s) => Duration(seconds: s)));
+  });
+
+  test('a loaded ad is replaced before its hour is up', () {
+    final now = DateTime(2026, 12, 16, 12);
+    expect(AdService.expired(null, now), isFalse);
+    expect(
+      AdService.expired(now.subtract(const Duration(minutes: 54)), now),
+      isFalse,
+    );
+    expect(
+      AdService.expired(now.subtract(const Duration(minutes: 55)), now),
+      isTrue,
+    );
+  });
+
   test('without the ad SDK, no rewarded ad and no feed cards', () async {
     expect(await AdService.instance.showRewarded(), isFalse);
     expect(AdService.instance.cardsEnabled, isFalse);

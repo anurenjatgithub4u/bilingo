@@ -14,6 +14,7 @@ import '../services/ad_service.dart';
 import '../services/answer_check.dart';
 import '../services/goals_store.dart';
 import '../services/hearts_store.dart';
+import '../services/rating_service.dart';
 import '../services/sound_service.dart';
 import 'app_theme.dart';
 import 'lesson_celebration.dart';
@@ -522,8 +523,13 @@ class _LessonScreenState extends State<LessonScreen> {
             FadeTransition(opacity: a, child: child),
       ),
     );
-    // A natural break: the lesson and its celebration are done.
-    await AdService.instance.showAt(AdMoment.lessonDone);
+    // A natural break: the lesson and its celebration are done. After a
+    // lesson that went really well a rating may be asked for, and then no ad.
+    RatingService.instance.recordLesson();
+    final wentWell =
+        widget.test || _correct == _answered || (streakGrew && streak >= 3);
+    final asked = wentWell && await RatingService.instance.ask();
+    if (!asked) await AdService.instance.showAt(AdMoment.lessonDone);
     if (mounted) Navigator.pop(context, true);
   }
 

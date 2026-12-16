@@ -3,12 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/ad_service.dart';
 import '../services/content_packs.dart';
 import '../services/missed_questions.dart';
 import '../services/premium_gates.dart';
 import '../services/premium_store.dart';
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
+import '../services/rating_service.dart';
 import '../services/reels.dart'
     show kExamNames, kExamSections, examSection, mathsSaveId;
 import '../services/streak.dart';
@@ -457,6 +459,7 @@ class _ExamLessonScreenState extends State<ExamLessonScreen> {
   int? _picked;
   late _Shown _shown = _show(_queue.first);
   bool _finished = false;
+  bool _leaving = false;
 
   _Shown _show(ContentItem item) {
     final ml = widget.malayalam && item.hasMalayalam;
@@ -506,7 +509,19 @@ class _ExamLessonScreenState extends State<ExamLessonScreen> {
     }
     await ProfileStore.instance.markLearned(widget.lesson.items.map(examKey));
     countLearningDay(widget.lesson.items.first.subject);
+    RatingService.instance.recordLesson();
     if (mounted) setState(() => _finished = true);
+  }
+
+  /// Continue on the result: a natural break, so a full-screen ad may show
+  /// (the app-wide limits apply). After a lesson with every question right
+  /// first time a rating may be asked for instead.
+  Future<void> _leave() async {
+    if (_leaving) return;
+    _leaving = true;
+    final asked = _missed.isEmpty && await RatingService.instance.ask();
+    if (!asked) await AdService.instance.showAt(AdMoment.lessonDone);
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -561,7 +576,7 @@ class _ExamLessonScreenState extends State<ExamLessonScreen> {
               backgroundColor: widget.color,
               minimumSize: const Size.fromHeight(52),
             ),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: _leave,
             child: const Text('Continue'),
           ),
         ],

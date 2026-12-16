@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -72,6 +73,43 @@ class AdService {
   DateTime? _lastFullScreen;
   SharedPreferences? _prefs;
 
+  /// When the loaded ads arrived: Google's ads can't earn after an hour.
+  DateTime? _interstitialAt;
+  DateTime? _rewardedAt;
+
+  /// Failures in a row, which space out the retries.
+  int _interstitialFails = 0;
+  int _rewardedFails = 0;
+  int _startFails = 0;
+  Timer? _interstitialRetry;
+  Timer? _rewardedRetry;
+  Timer? _startRetry;
+  bool _starting = false;
+  AppLifecycleListener? _lifecycle;
+
+  /// Loaded ads are replaced a little before Google's hour is up.
+  static const adLife = Duration(minutes: 55);
+
+  @visibleForTesting
+  static bool expired(DateTime? loadedAt, DateTime now) =>
+      loadedAt != null && now.difference(loadedAt) >= adLife;
+
+  /// The wait after [fails] failures in a row: 30 seconds, doubling to
+  /// eight minutes, so an ad shortage or no connection isn't hammered.
+  @visibleForTesting
+  static Duration retryDelay(int fails) =>
+      Duration(seconds: 30 * (1 << (fails - 1).clamp(0, 4)));
+
+  /// A full-screen or rewarded ad is on screen.
+  bool get showing => _showing;
+
+  /// Ads only load while the app is open: the word service keeps the process
+  /// alive long after the learner has left.
+  static bool get _inFront {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == null || state == AppLifecycleState.resumed;
+  }
+
   static bool get _premium => PremiumStore.instance.isPremium;
 
   /// Whether feed and word-detail ad cards may show right now.
@@ -88,13 +126,67 @@ class AdService {
     _prefs = await SharedPreferences.getInstance();
     // The session that starts with onboarding stays ad-free.
     _firstSession = !ProfileStore.instance.onboarded;
-    if (_premium) return;
-    if (!await _gatherConsent()) return;
-    await MobileAds.instance.initialize();
-    _ready = true;
-    if (!lowMemory) {
-      _loadInterstitial();
-      _loadRewarded();
+    // Back in the app: try again if ads never started, and swap ads that
+    // went stale while it was away.
+    _lifecycle ??= AppLifecycleListener(onResume: _onResume);
+    // Premium ran out (or an invite week ended): ads start then.
+    PremiumStore.instance.addListener(() => _start(showForm: false));
+    await _start();
+  }
+
+  void _onResume() {
+    if (!_ready) {
+      unawaited(_start());
+      return;
+    }
+    _dropExpired();
+    if (_lowMemory || _premium) return;
+    _loadInterstitial();
+    _loadRewarded();
+  }
+
+  /// Gets consent and starts the ad SDK. Without a connection (or an answer
+  /// to the form) it tries again later, so one bad start doesn't cost the
+  /// whole session.
+  Future<void> _start({bool showForm = true}) async {
+    if (_ready || _starting || _premium) return;
+    _starting = true;
+    _startRetry?.cancel();
+    try {
+      if (await _gatherConsent(showForm: showForm)) {
+        await MobileAds.instance.initialize();
+        _ready = true;
+      }
+    } catch (_) {
+      // No ad SDK (tests).
+    } finally {
+      _starting = false;
+    }
+    if (_ready) {
+      _startFails = 0;
+      if (!_lowMemory) {
+        _loadInterstitial();
+        _loadRewarded();
+      }
+      return;
+    }
+    _startFails++;
+    // Never with the form: it must not pop up in the middle of a lesson. It
+    // comes back when the app is next opened.
+    _startRetry = Timer(retryDelay(_startFails), () {
+      if (_inFront) unawaited(_start(showForm: false));
+    });
+  }
+
+  void _dropExpired() {
+    final now = DateTime.now();
+    if (_interstitial != null && expired(_interstitialAt, now)) {
+      _interstitial!.dispose();
+      _interstitial = null;
+    }
+    if (_rewarded != null && expired(_rewardedAt, now)) {
+      _rewarded!.dispose();
+      _rewarded = null;
     }
   }
 
@@ -104,25 +196,53 @@ class AdService {
     if (!_premium) _loadRewarded();
   }
 
-  /// Shows Google's consent form where it is required (EU, UK, some US
-  /// states); elsewhere it returns at once. False when ads can't be requested.
-  Future<bool> _gatherConsent() async {
-    final done = Completer<void>();
+  /// Asks Google whether consent is needed here (EU, UK, some US states) and,
+  /// with [showForm], shows its form if so; elsewhere it returns at once.
+  /// False when ads can't be requested.
+  Future<bool> _gatherConsent({required bool showForm}) async {
+    final consent = ConsentInformation.instance;
     try {
-      ConsentInformation.instance.requestConsentInfoUpdate(
+      final updated = Completer<void>();
+      void done() {
+        if (!updated.isCompleted) updated.complete();
+      }
+
+      consent.requestConsentInfoUpdate(
         ConsentRequestParameters(),
-        () async {
-          await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-          if (!done.isCompleted) done.complete();
-        },
-        (_) {
-          if (!done.isCompleted) done.complete();
-        },
+        done,
+        (_) => done(),
       );
-      await done.future.timeout(const Duration(seconds: 12), onTimeout: () {});
-      return await ConsentInformation.instance.canRequestAds();
+      // Only the lookup is timed: reading the form takes as long as it takes.
+      await updated.future.timeout(
+        const Duration(seconds: 12),
+        onTimeout: done,
+      );
+      if (showForm) await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+      return await consent.canRequestAds();
     } catch (_) {
       // No consent SDK (tests): no ads.
+      return false;
+    }
+  }
+
+  /// Whether the learner must be offered a way to change their ad consent.
+  Future<bool> privacyChoicesRequired() async {
+    try {
+      return await ConsentInformation.instance
+              .getPrivacyOptionsRequirementStatus() ==
+          PrivacyOptionsRequirementStatus.required;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Google's form to change ad consent. False when it couldn't be shown.
+  Future<bool> showPrivacyChoices() async {
+    try {
+      FormError? error;
+      await ConsentForm.showPrivacyOptionsForm((e) => error = e);
+      return error == null;
+    } catch (_) {
       return false;
     }
   }
@@ -148,6 +268,7 @@ class AdService {
   /// Call when the learner swipes to another reel.
   void onReelSwiped() {
     if (_premium) return;
+    _dropExpired();
     _swipes++;
     // Low memory: the ad loads a few reels before it may show.
     if (_lowMemory && _swipes >= swipesPerAd - 3) _loadInterstitial();
@@ -165,6 +286,7 @@ class AdService {
   /// A full-screen ad at [moment] if one is ready and the rules allow it.
   /// Completes once the ad is closed (or at once when none shows).
   Future<void> showAt(AdMoment moment) async {
+    _dropExpired();
     if (!_mayShowFullScreen || _interstitial == null) {
       _loadInterstitial();
       return;
@@ -174,6 +296,7 @@ class AdService {
 
   void _loadInterstitial() {
     if (!_ready || _loadingInterstitial || _interstitial != null) return;
+    _interstitialRetry?.cancel();
     _loadingInterstitial = true;
     InterstitialAd.load(
       adUnitId: _interstitialUnitId,
@@ -182,8 +305,18 @@ class AdService {
         onAdLoaded: (ad) {
           _loadingInterstitial = false;
           _interstitial = ad;
+          _interstitialAt = DateTime.now();
+          _interstitialFails = 0;
         },
-        onAdFailedToLoad: (_) => _loadingInterstitial = false,
+        onAdFailedToLoad: (_) {
+          _loadingInterstitial = false;
+          _interstitialFails++;
+          // Low memory: it loads again when it is nearly due.
+          if (_lowMemory) return;
+          _interstitialRetry = Timer(retryDelay(_interstitialFails), () {
+            if (_inFront && !_premium) _loadInterstitial();
+          });
+        },
       ),
     );
   }
@@ -226,6 +359,7 @@ class AdService {
   Future<bool> showRewarded() async {
     if (_premium) return true;
     if (!_ready || _rewardedUnitId.isEmpty) return false;
+    _dropExpired();
     if (_rewarded == null) {
       _loadRewarded();
       // A short wait for one that is on its way.
@@ -259,6 +393,7 @@ class AdService {
   void _loadRewarded() {
     if (!_ready || _loadingRewarded || _rewarded != null) return;
     if (_rewardedUnitId.isEmpty) return;
+    _rewardedRetry?.cancel();
     _loadingRewarded = true;
     RewardedAd.load(
       adUnitId: _rewardedUnitId,
@@ -267,8 +402,18 @@ class AdService {
         onAdLoaded: (ad) {
           _loadingRewarded = false;
           _rewarded = ad;
+          _rewardedAt = DateTime.now();
+          _rewardedFails = 0;
         },
-        onAdFailedToLoad: (_) => _loadingRewarded = false,
+        onAdFailedToLoad: (_) {
+          _loadingRewarded = false;
+          _rewardedFails++;
+          // Low memory: it loads again when it is next offered.
+          if (_lowMemory) return;
+          _rewardedRetry = Timer(retryDelay(_rewardedFails), () {
+            if (_inFront && !_premium) _loadRewarded();
+          });
+        },
       ),
     );
   }

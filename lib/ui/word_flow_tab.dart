@@ -35,7 +35,6 @@ import 'path_tab.dart';
 import 'premium_screen.dart';
 import 'mistakes_review.dart';
 import 'patrol.dart';
-import 'rating_sheet.dart';
 import 'topics.dart';
 import 'word_share.dart';
 
@@ -516,7 +515,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
   void _onReward(Reward reward) {
     TasteStore.instance.signalCurrent(TasteStore.answered);
     _reward.value = reward;
-    unawaited(RatingService.instance.recordReelAnswered());
+    RatingService.instance.recordReelAnswered();
     if (reward.leveledUp && mounted) {
       _showLevelUp(reward.level);
     } else {
@@ -587,20 +586,18 @@ class _WordFlowTabState extends State<WordFlowTab> {
     }
   }
 
+  /// The tenth reel ever, or today's goal reached: a good moment to ask for
+  /// a rating, once the answer has been seen and nothing else is on screen.
   void _checkRatingMilestone() {
     final rating = RatingService.instance;
-    final progress = ProgressStore.instance;
-    final goal = ProfileStore.instance.dailyGoal;
-    RatingTrigger? trigger;
-    if (rating.totalReelsAnswered == RatingService.minReelsBeforePrompt) {
-      trigger = RatingTrigger.firstTenReels;
-    } else if (progress.answeredToday == goal) {
-      trigger = RatingTrigger.dailyGoal;
-    }
-    if (trigger == null || !rating.shouldPrompt()) return;
+    final reached =
+        rating.totalReelsAnswered == RatingService.minReels ||
+        ProgressStore.instance.answeredToday == ProfileStore.instance.dailyGoal;
+    if (!reached || !rating.mayAsk) return;
     Future.delayed(const Duration(milliseconds: 1400), () async {
-      if (!mounted) return;
-      await rating.promptIfEligible(context, trigger: trigger!);
+      if (!mounted || AdService.instance.showing) return;
+      if (ModalRoute.of(context)?.isCurrent == false) return;
+      await rating.ask();
     });
   }
 
@@ -609,12 +606,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
     final xp = ArrestStore.instance.bailReward;
     _reward.value = ProgressStore.instance.addXp(_feed ?? _feedKey, xp);
     if (mounted) await showReleased(context, xp);
-    if (mounted) {
-      await RatingService.instance.promptIfEligible(
-        context,
-        trigger: RatingTrigger.bailPaid,
-      );
-    }
+    if (mounted) await RatingService.instance.ask();
   }
 
   Future<void> _showLevelUp(int level) async {
@@ -665,12 +657,7 @@ class _WordFlowTabState extends State<WordFlowTab> {
         );
       },
     );
-    if (mounted) {
-      await RatingService.instance.promptIfEligible(
-        context,
-        trigger: RatingTrigger.levelUp,
-      );
-    }
+    if (mounted) await RatingService.instance.ask();
   }
 
   /// One picker sheet; returns the chosen code. [selected] gets the tick,

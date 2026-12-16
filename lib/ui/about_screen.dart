@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_info.dart';
+import '../services/ad_service.dart';
 import '../services/rating_service.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
@@ -20,10 +21,25 @@ class AboutScreen extends StatefulWidget {
 class _AboutScreenState extends State<AboutScreen> {
   String? _version;
 
+  /// The learner must be able to change their ad consent (EU, UK and some
+  /// US states).
+  bool _privacyChoices = false;
+
   @override
   void initState() {
     super.initState();
     _loadVersion();
+    AdService.instance.privacyChoicesRequired().then((required) {
+      if (mounted && required) setState(() => _privacyChoices = true);
+    });
+  }
+
+  Future<void> _showPrivacyChoices() async {
+    final shown = await AdService.instance.showPrivacyChoices();
+    if (shown || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Couldn’t open that. Please try again.')),
+    );
   }
 
   Future<void> _loadVersion() async {
@@ -225,7 +241,7 @@ class _AboutScreenState extends State<AboutScreen> {
                     color: const Color(0xFFFFB627),
                     title: 'Rate $kAppName',
                     onTap: () {
-                      RatingService.instance.markRated();
+                      RatingService.instance.storeOpened();
                       _open(kPlayStoreAppUrl, fallback: kPlayStoreUrl);
                     },
                   ),
@@ -241,6 +257,13 @@ class _AboutScreenState extends State<AboutScreen> {
                       color: const Color(0xFF2F80FF),
                       title: 'Privacy policy',
                       onTap: () => _open(kPrivacyPolicyUrl),
+                    ),
+                  if (_privacyChoices)
+                    _Action(
+                      icon: Icons.tune_rounded,
+                      color: const Color(0xFF2EC4B6),
+                      title: 'Ad privacy choices',
+                      onTap: _showPrivacyChoices,
                     ),
                   if (kSupportEmail.isNotEmpty)
                     _Action(
