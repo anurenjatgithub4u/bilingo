@@ -131,6 +131,7 @@ void main() {
         for (var i = 0; i < 3; i++) {
           g.lessonDone(xp: 40, words: 5, perfect: true, bestRun: 12);
           g.spoke();
+          g.chatRoundDone(xp: 0, bestRun: 0);
         }
         g.revisionDone(xp: 10);
         final saved = g.toCloud();

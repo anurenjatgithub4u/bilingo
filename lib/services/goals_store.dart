@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// What a daily quest counts.
-enum QuestKind { xp, lessons, combo, perfect, revision, words, speak }
+enum QuestKind { xp, lessons, combo, perfect, revision, words, speak, chat }
 
 /// One daily quest: [kind] reaching [target] today.
 class Quest {
@@ -23,6 +23,8 @@ class Quest {
     QuestKind.revision => 'Finish a revision',
     QuestKind.words => 'Learn $target new words',
     QuestKind.speak => 'Say $target words aloud',
+    QuestKind.chat =>
+      target == 1 ? 'Play a Word Boo round' : 'Play $target Word Boo rounds',
   };
 }
 
@@ -83,6 +85,8 @@ class GoalsStore extends ChangeNotifier {
     Quest(QuestKind.revision, 1),
     Quest(QuestKind.words, 10),
     Quest(QuestKind.speak, 3),
+    Quest(QuestKind.chat, 1),
+    Quest(QuestKind.chat, 2),
   ];
 
   static const achievements = [
@@ -127,6 +131,13 @@ class GoalsStore extends ChangeNotifier {
       what: 'words said aloud',
       one: 'word said aloud',
       tiers: [10, 100, 500],
+    ),
+    Achievement(
+      id: 'chat',
+      name: 'Chatterbox',
+      what: 'Word Boo rounds played',
+      one: 'Word Boo round played',
+      tiers: [1, 10, 50, 200],
     ),
     Achievement(
       id: 'quests',
@@ -256,6 +267,17 @@ class GoalsStore extends ChangeNotifier {
     final before = _levels();
     _add(QuestKind.revision, 1);
     _add(QuestKind.xp, xp, total: 'xp');
+    _settle(before);
+  }
+
+  /// A finished Word Boo chat round earning [xp], with [bestRun] the most
+  /// right answers in a row.
+  void chatRoundDone({required int xp, required int bestRun}) {
+    _rollDay();
+    final before = _levels();
+    _add(QuestKind.chat, 1, total: 'chat');
+    _add(QuestKind.xp, xp, total: 'xp');
+    _today[QuestKind.combo] = math.max(_today[QuestKind.combo] ?? 0, bestRun);
     _settle(before);
   }
 

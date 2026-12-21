@@ -15,6 +15,7 @@ IconData achievementIcon(String id) => switch (id) {
   'perfect' => Icons.gps_fixed_rounded,
   'xp' => Icons.bolt_rounded,
   'speak' => Icons.record_voice_over_rounded,
+  'chat' => Icons.chat_bubble_rounded,
   _ => Icons.emoji_events_rounded,
 };
 
@@ -25,6 +26,7 @@ Color achievementColor(String id) => switch (id) {
   'perfect' => const Color(0xFF2EC4B6),
   'xp' => _gold,
   'speak' => const Color(0xFFFF4B8B),
+  'chat' => const Color(0xFF00A6D6),
   _ => const Color(0xFF58CC02),
 };
 
@@ -36,6 +38,7 @@ IconData _questIcon(QuestKind k) => switch (k) {
   QuestKind.revision => Icons.replay_rounded,
   QuestKind.words => Icons.menu_book_rounded,
   QuestKind.speak => Icons.mic_rounded,
+  QuestKind.chat => Icons.chat_bubble_rounded,
 };
 
 /// Shows what was just earned (quests done, badges), one after another.

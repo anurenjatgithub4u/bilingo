@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../services/analytics.dart';
+import '../services/premium_store.dart';
+import '../services/profile_store.dart';
+import '../services/vocab.dart';
 import 'app_theme.dart';
 import 'life_clock_view.dart';
 import 'patrol.dart';
 import 'profile_tab.dart';
-import 'time_tab.dart';
+import 'tutor_chat_screen.dart';
 import 'word_flow_tab.dart';
 import 'word_links.dart';
 import '../services/goals_store.dart';
 import 'goals_ui.dart';
 
-/// Holds WordFlow (Reels), Your Time and Profile with a floating pill navigation bar.
+/// Holds WordFlow (Reels), the tutor chat and Profile with a floating pill
+/// navigation bar.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -83,8 +88,21 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
             // Keyed so Profile reloads its stats each time the tab is opened.
             children: [
               const WordFlowTab(),
-              // Keyed so its figures refresh and animate in each time it opens.
-              TimeTab(key: ValueKey(_index == 1)),
+              // The tutor, in the language the path follows; a new language
+              // starts a new chat.
+              ListenableBuilder(
+                listenable: ProfileStore.instance,
+                builder: (context, _) {
+                  final lang = ProfileStore.instance.language;
+                  final tutorLang = kLanguageNames.containsKey(lang)
+                      ? lang
+                      : 'en';
+                  return TutorChatScreen(
+                    key: ValueKey(tutorLang),
+                    lang: tutorLang,
+                  );
+                },
+              ),
               ProfileTab(
                 key: ValueKey(_index == 2),
                 onBack: () => setState(() => _index = 1),
@@ -95,17 +113,20 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: ValueListenableBuilder<bool>(
-              valueListenable: lifeClockShowing,
-              builder: (context, life, _) => _PillNav(
-                index: _index,
-                // The feed is only dark in the dark theme.
-                onReels:
-                    _index == 0 &&
-                    Theme.of(context).brightness == Brightness.dark,
-                onLife: _index == 1 && life,
-                onChanged: (i) => setState(() => _index = i),
-              ),
+            child: _PillNav(
+              index: _index,
+              // The feed is only dark in the dark theme.
+              onReels:
+                  _index == 0 &&
+                  Theme.of(context).brightness == Brightness.dark,
+              onChanged: (i) {
+                if (i == 1 && _index != 1) {
+                  Analytics.log('word_boo_open', {
+                    'premium': PremiumStore.instance.isPremium ? 1 : 0,
+                  });
+                }
+                setState(() => _index = i);
+              },
             ),
           ),
         ),
@@ -119,11 +140,7 @@ class _PillNav extends StatelessWidget {
     required this.index,
     required this.onReels,
     required this.onChanged,
-    this.onLife = false,
   });
-
-  /// Over the Life Clock: a deep wine bar with a coral button.
-  final bool onLife;
 
   /// Over the dark-theme reel feed: a dark bar.
   final bool onReels;
@@ -211,13 +228,13 @@ class _PillNav extends StatelessWidget {
                 ],
               ),
             ),
-            // Your Time: a raised round button in the middle.
+            // The tutor chat: a raised round button in the middle.
             Positioned(
               top: 0,
               child: Semantics(
                 button: true,
                 selected: index == 1,
-                label: 'Your Time',
+                label: 'Chat with Word Boo',
                 excludeSemantics: true,
                 child: GestureDetector(
                   onTap: () => onChanged(1),
@@ -244,7 +261,7 @@ class _PillNav extends StatelessWidget {
                       ],
                     ),
                     child: const Icon(
-                      Icons.hourglass_bottom_rounded,
+                      Icons.chat_bubble_rounded,
                       color: Colors.white,
                       size: 28,
                     ),

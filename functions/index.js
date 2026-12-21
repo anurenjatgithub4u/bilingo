@@ -1,6 +1,8 @@
 // Weekly job: asks OpenAI for new BiLingo questions, checks every one, and
 // publishes those that pass to Firestore `contentPacks`, shared by all users.
-// Phones only read packs. Nothing in the app can call OpenAI or start this.
+// Phones only read packs and can't start this. The one place the app reaches
+// OpenAI is the Premium tutor chat in tutor.js, behind a Premium check and
+// a daily cap.
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { defineSecret, defineString, defineInt } = require('firebase-functions/params');
 const { logger } = require('firebase-functions');
@@ -211,3 +213,6 @@ const social = require('./social');
 exports.onUserLeague = social.onUserLeague;
 exports.onFriendRequest = social.onFriendRequest;
 exports.weeklyLeagues = social.weeklyLeagues;
+
+// The Premium tutor chat.
+exports.tutorChat = require('./tutor').tutorChat;

@@ -114,7 +114,7 @@ void main() {
   // outside each test's fake clock.
   setUpAll(() => AppBlockStore.instance);
 
-  testWidgets('steps: welcome, name, language, usage, apps, limit, permissions', (
+  testWidgets('steps: welcome, name, language, apps, limit, permissions', (
     tester,
   ) async {
     _phone(tester);
@@ -123,7 +123,7 @@ void main() {
     await _settle(tester);
 
     // 1. Welcome
-    expect(find.text('Focus, uninterrupted.'), findsOneWidget);
+    expect(find.text('Chat with Word Boo every day.'), findsOneWidget);
     expect(find.text('SCROLLING'), findsOneWidget);
     expect(find.text('BILINGO'), findsOneWidget);
     await _tapContinue(tester);
@@ -145,23 +145,6 @@ void main() {
     await tester.tap(find.text('English').hitTestable());
     await _settle(tester);
     expect(_enabled(tester, _continue), isTrue);
-    await _tapContinue(tester);
-
-    // 3. Usage: a locked preview to measure real usage, and chips to guess.
-    expect(find.text('Your phone, by the numbers'), findsOneWidget);
-    expect(find.text('Measure my real usage'), findsOneWidget);
-    expect(find.text('Not now? Guess instead'), findsOneWidget);
-    expect(find.text('3 hours a day is 46 days a year'), findsOneWidget);
-    expect(
-      find.text('Cut 1 hour a day and win back 15 days every year.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('6h+'));
-    await _settle(tester);
-    expect(find.text('6 hours a day is 91 days a year'), findsOneWidget);
-    await tester.tap(find.text('1h'));
-    await _settle(tester);
-    expect(find.text('1 hour a day is 15 days a year'), findsOneWidget);
     await _tapContinue(tester);
 
     // No "how it works" step: straight on to the apps.
@@ -207,7 +190,8 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_back));
       await _settle(tester);
     }
-    expect(find.text('1 hour a day is 15 days a year'), findsOneWidget);
+    expect(find.text('What do you want to learn?'), findsOneWidget);
+    expect(_enabled(tester, _continue), isTrue);
     await tester.tap(find.byIcon(Icons.arrow_back));
     await _settle(tester);
     expect(_enabled(tester, _continue), isTrue);
@@ -238,7 +222,7 @@ void main() {
     expect(store.name, 'Anu');
     expect(store.topics, {'en'});
     expect(store.flowMaths, isFalse);
-    expect(store.scrollHoursEstimate, 1);
+    expect(store.scrollHoursEstimate, isNull);
     expect(store.onboardingSetup['appMonitoring'], isFalse);
     expect(store.onboardingSetup['unlockLearning'], isTrue);
     expect(store.onboardingSetup['notificationsGranted'], isTrue);
@@ -267,10 +251,7 @@ void main() {
     await _settle(tester);
     expect(find.textContaining('Reels start with French'), findsOneWidget);
     await _tapContinue(tester);
-    expect(find.text('Measure my real usage'), findsOneWidget);
-    for (var i = 0; i < 2; i++) {
-      await _tapContinue(tester);
-    }
+    await _tapContinue(tester);
     await _getStarted(tester);
     final store = ProfileStore.instance;
     expect(store.topics, {'fr', 'ja'});
@@ -343,9 +324,7 @@ void main() {
     expect(find.text('Kerala PSC questions in Malayalam'), findsOneWidget);
     expect(_enabled(tester, _continue), isTrue);
     await _tapContinue(tester);
-    for (var i = 0; i < 2; i++) {
-      await _tapContinue(tester);
-    }
+    await _tapContinue(tester);
     await _getStarted(tester);
     final store = ProfileStore.instance;
     expect(store.flowCode, 'psc');
@@ -367,7 +346,7 @@ void main() {
     await tester.tap(_continue, warnIfMissed: false);
     await _settle(tester);
     expect(find.text('What should I call you?'), findsOneWidget);
-    expect(find.text('Measure my real usage').hitTestable(), findsNothing);
+    expect(find.text('What do you want to learn?').hitTestable(), findsNothing);
   });
 
   testWidgets('setup with no reminders needs no permissions', (tester) async {
@@ -381,7 +360,6 @@ void main() {
     await _tapContinue(tester);
     await tester.tap(find.text('English').hitTestable());
     await _settle(tester);
-    await _tapContinue(tester);
     await _tapContinue(tester);
     expect(tester.takeException(), isNull);
     await _tapContinue(tester);
@@ -399,7 +377,8 @@ void main() {
     expect(store.language, 'en');
     expect(store.topics, {'en'});
     expect(store.flowMaths, isFalse);
-    expect(store.scrollHoursEstimate, 3);
+    // The scrolling guess left with the step that asked for it.
+    expect(store.scrollHoursEstimate, isNull);
     expect(store.onboardingSetup['unlockLearning'], isFalse);
   });
 }

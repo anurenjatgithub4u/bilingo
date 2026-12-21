@@ -45,6 +45,8 @@ dependencies:
   in_app_purchase_android: ^0.5.5
   google_fonts: ^8.1.0
   in_app_review: ^2.0.12
+  cloud_functions: ^6.5.1
+  firebase_analytics: ^12.6.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

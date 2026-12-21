@@ -1,12 +1,9 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/malayalam_meanings.dart';
 import '../services/premium_store.dart';
 import '../services/profile_store.dart';
-import '../services/usage_summary.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
 import 'main_shell.dart';
@@ -31,14 +28,13 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen>
     with WidgetsBindingObserver {
-  static const _pageCount = 7;
+  static const _pageCount = 6;
   static const _welcomeIndex = 0;
   static const _nameIndex = 1;
   static const _languageIndex = 2;
-  static const _usageIndex = 3;
-  static const _setupIndex = 4;
-  static const _reminderIndex = 5;
-  static const _permissionsIndex = 6;
+  static const _setupIndex = 3;
+  static const _reminderIndex = 4;
+  static const _permissionsIndex = 5;
 
   /// Popular scrolling apps, picked for the user up front if installed.
   static const _timeSinks = {
@@ -83,28 +79,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// What the learner picked: languages and exams.
   Set<String> get _topicCodes => {..._subjects, ..._exams};
-
-  /// The learner's own estimate of daily scrolling, in hours.
-  int _scrollHours = 3;
-
-  /// Whether real usage data was successfully detected via usage access.
-  bool _usageDetected = false;
-
-  /// Whether we're currently loading usage data after permission grant.
-  bool _usageLoading = false;
-
-  /// Whether the user chose to enter manually (skipped auto-detect).
-  bool _usageManual = false;
-
-  /// Usage access is on but the phone has no app time yet (a new phone,
-  /// or early in the day): nothing worth showing as measured.
-  bool _usageEmpty = false;
-
-  /// The real detected daily average in milliseconds, if available.
-  int _realDailyMs = 0;
-
-  /// Top apps from real usage data.
-  List<AppUsage> _realApps = const [];
 
   /// Words from the first chosen language, for the notification preview.
   List<ShownWord> _samples = const [];
@@ -215,11 +189,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _refreshPermissions();
-      // If we sent them to usage access settings from the usage step,
-      // try to fetch the data now.
-      if (_usageLoading && _page == _usageIndex) {
-        _tryFetchUsageData();
-      }
     }
   }
 
@@ -324,24 +293,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     await _finish();
   }
 
-  /// Ghost face for an estimated number of scrolling hours a day.
-  static GhostMood _usageMood(int hours) => switch (hours) {
-    1 => GhostMood.happy,
-    2 => GhostMood.concerned,
-    3 || 4 => GhostMood.surprised,
-    5 || 6 => GhostMood.shocked,
-    _ => GhostMood.worried,
-  };
-
   /// The ghost reacts to where you are and what you pick.
   GhostMood? get _mood => switch (_page) {
     _welcomeIndex => GhostMood.happy,
     _languageIndex =>
       _pickedLanguages.isEmpty ? GhostMood.thinking : GhostMood.love,
-    _usageIndex =>
-      _usageDetected
-          ? _usageMood((_realDailyMs / 3600000).round().clamp(1, 8))
-          : (_usageManual ? _usageMood(_scrollHours) : GhostMood.thinking),
     _setupIndex => _monitoring ? GhostMood.surprised : GhostMood.thinking,
     _reminderIndex => switch (_limit) {
       <= 2 => GhostMood.surprised,
@@ -375,7 +331,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     } else {
       await store.setFlowMaths(false);
     }
-    await store.setScrollHoursEstimate(_scrollHours);
     await store.saveSetup({
       'subjects': _topicCodes.toList(),
       'appMonitoring': _monitoring,
@@ -487,8 +442,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         body: SafeArea(
           child: Column(
             children: [
-              // The orb is large on the welcome and usage steps, where the
-              // ghost is the star, and eases smaller elsewhere as you swipe.
+              // The orb is large on the welcome step, where the ghost is the
+              // star, and eases smaller elsewhere as you swipe.
               AnimatedBuilder(
                 animation: _pages,
                 builder: (context, child) {
@@ -497,13 +452,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     0.0,
                     1.0,
                   );
-                  final usageRatio = (1 - (p - _usageIndex).abs()).clamp(
-                    0.0,
-                    1.0,
-                  );
                   final height = keyboardOpen
                       ? 70.0
-                      : 90.0 + 30.0 * welcomeRatio + 10.0 * usageRatio;
+                      : 90.0 + 30.0 * welcomeRatio;
                   return Padding(
                     padding: EdgeInsets.only(
                       top: keyboardOpen ? 8 : (welcomeRatio > 0.5 ? 12 : 24),
@@ -517,15 +468,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 child: PageView(
                   controller: _pages,
                   physics: const NeverScrollableScrollPhysics(),
-                  onPageChanged: (i) {
-                    setState(() => _page = i);
-                    if (i == _usageIndex &&
-                        _usageOk &&
-                        !_usageDetected &&
-                        !_usageManual) {
-                      _tryFetchUsageData();
-                    }
-                  },
+                  onPageChanged: (i) => setState(() => _page = i),
                   children: [
                     _PageFx(
                       controller: _pages,
@@ -541,11 +484,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       controller: _pages,
                       index: _languageIndex,
                       child: _languagePage(theme),
-                    ),
-                    _PageFx(
-                      controller: _pages,
-                      index: _usageIndex,
-                      child: _usagePage(theme),
                     ),
                     _PageFx(
                       controller: _pages,
@@ -710,22 +648,22 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   static const _valueProps = [
     (
-      Icons.laptop_chromebook_rounded,
-      'Focus, uninterrupted.',
-      'Finally do your best work yet.',
-      Color(0xFF6366F1),
-    ),
-    (
-      Icons.hourglass_bottom_rounded,
-      'Own your time.',
-      'And fill your days with more intention.',
+      Icons.notifications_active_rounded,
+      'A new word when you scroll too long.',
+      'Instagram, YouTube or games: I pop in with a word to learn.',
       Color(0xFFF59E0B),
     ),
     (
-      Icons.self_improvement_rounded,
-      'Be fully present.',
-      "Because life isn't happening on your screen.",
+      Icons.chat_bubble_rounded,
+      'Chat with Word Boo every day.',
+      'Quick questions and games, right in a chat.',
       Color(0xFF2F80FF),
+    ),
+    (
+      Icons.bolt_rounded,
+      'Learn in a few minutes a day.',
+      'Short lessons that fit between everything else.',
+      Color(0xFF6366F1),
     ),
   ];
 
@@ -1363,473 +1301,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     ),
     child: Icon(icon, color: kBrandBlue),
   );
-
-  void _setScrollHours(int hours) {
-    if (hours == _scrollHours) return;
-    HapticFeedback.selectionClick();
-    setState(() {
-      _scrollHours = hours;
-      _usageManual = true;
-    });
-  }
-
-  /// Ask for usage access, then fetch actual screen time data.
-  Future<void> _detectUsage() async {
-    setState(() => _usageLoading = true);
-    try {
-      // Already allowed: measure straight away, no Settings trip.
-      if (!_usageOk) await _allowUsage();
-      if (_usageOk) {
-        // Long enough for "Checking screen time…" to be seen.
-        await Future.wait([
-          _tryFetchUsageData(),
-          Future<void>.delayed(const Duration(milliseconds: 600)),
-        ]);
-        if (mounted && _usageEmpty) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Still no app time today. Use your phone a little, then '
-                  'check again.',
-                ),
-              ),
-            );
-        }
-      } else {
-        if (mounted) {
-          setState(() {
-            _usageLoading = false;
-            // Fall back to manual if user backed out/denied
-            _usageManual = true;
-          });
-        }
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _usageLoading = false;
-          _usageManual = true;
-        });
-      }
-    }
-  }
-
-  /// Called when the app resumes after the user granted (or denied) usage access.
-  Future<void> _tryFetchUsageData() async {
-    try {
-      final summary = await _service.usageSummary();
-      if (!mounted) return;
-      if (summary.granted) {
-        final dailyMs = summary.averageMs ?? summary.todayMs;
-        if (dailyMs < 60000) {
-          // Nothing measured yet: keep the guess, and offer to try again.
-          setState(() {
-            _usageOk = true;
-            _usageDetected = false;
-            _usageEmpty = true;
-            _usageLoading = false;
-            _usageManual = true;
-          });
-          return;
-        }
-        final hours = (dailyMs / 3600000).round().clamp(1, 8);
-        setState(() {
-          _usageOk = true;
-          _usageEmpty = false;
-          _usageDetected = true;
-          _usageLoading = false;
-          _usageManual = false;
-          _realDailyMs = dailyMs;
-          _scrollHours = hours;
-          _realApps = [
-            for (final a in summary.apps)
-              if (a.todayMs >= 60000) a,
-          ].take(6).toList();
-        });
-      } else {
-        setState(() {
-          _usageLoading = false;
-          _usageManual = true;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _usageLoading = false;
-          _usageManual = true;
-        });
-      }
-    }
-  }
-
-  /// One step for both ways in. Before measuring: a blurred, locked peek at
-  /// the per-app breakdown with "Measure my real usage" on top, and hour
-  /// chips to guess instead. After: the real figure and apps. Either way, a
-  /// year of days shows how many go to the phone.
-  Widget _usagePage(ThemeData theme) {
-    final hours = _scrollHours;
-    final days = (hours * 365 / 24).round();
-    final muted = theme.colorScheme.onSurfaceVariant;
-    final longest = _realApps.isEmpty ? 1 : _realApps.first.todayMs;
-
-    Widget appRow(String label, double share, Widget icon, String? time) =>
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(7),
-                child: SizedBox.square(dimension: 28, child: icon),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: share,
-                        minHeight: 6,
-                        color: kBrandBlue,
-                        backgroundColor: kBrandBlue.withValues(alpha: 0.12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (time != null) ...[
-                const SizedBox(width: 10),
-                Text(
-                  time,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        );
-
-    final Widget top = _usageDetected
-        ? GlassCard(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.verified_rounded,
-                      color: kBrandBlue,
-                      size: 18,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Measured on your phone',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: kBrandBlue,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${formatDuration(_realDailyMs)} a day',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                    color: kBrandBlue,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                if (_realApps.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      'No social, video or game time found yet today.',
-                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                    ),
-                  )
-                else
-                  for (final app in _realApps)
-                    appRow(
-                      app.label,
-                      app.todayMs / longest,
-                      app.icon == null
-                          ? const Icon(Icons.apps_rounded, size: 20)
-                          : Image.memory(app.icon!, gaplessPlayback: true),
-                      formatDuration(app.todayMs),
-                    ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton.icon(
-                    onPressed: _usageLoading ? null : _detectUsage,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: const Text('Measure again'),
-                  ),
-                ),
-              ],
-            ),
-          )
-        : GlassCard(
-            padding: EdgeInsets.zero,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(22),
-              child: Stack(
-                children: [
-                  // A blurred peek at what measuring shows; not real data.
-                  ExcludeSemantics(
-                    child: ImageFiltered(
-                      imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '?h ??m',
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.w900,
-                                color: kBrandBlue,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            for (final (label, share) in const [
-                              ('Instagram', 1.0),
-                              ('YouTube', 0.7),
-                              ('Games', 0.45),
-                              ('Others', 0.3),
-                            ])
-                              appRow(
-                                label,
-                                share,
-                                ColoredBox(
-                                  color: kBrandBlue.withValues(alpha: 0.25),
-                                ),
-                                null,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned.fill(
-                    child: ColoredBox(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const CircleAvatar(
-                              radius: 20,
-                              backgroundColor: kBrandBlue,
-                              child: Icon(
-                                Icons.lock_open_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              _usageEmpty
-                                  ? 'No app time yet today'
-                                  : 'See your real numbers',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(0, 44),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                ),
-                              ),
-                              onPressed: _usageLoading ? null : _detectUsage,
-                              icon: _usageLoading
-                                  ? const SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : const Icon(
-                                      Icons.bar_chart_rounded,
-                                      size: 20,
-                                    ),
-                              label: Text(
-                                _usageLoading
-                                    ? 'Checking screen time…'
-                                    : _usageEmpty
-                                    ? 'Measure again'
-                                    : 'Measure my real usage',
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              _usageEmpty
-                                  ? 'Usage access is on. Guess for now and '
-                                        'I’ll measure as you use your phone.'
-                                  : 'Only time is counted, never what you do.',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: muted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-
-    Widget chip(int h) {
-      final on = h == 6 ? hours >= 6 : h == hours;
-      return Semantics(
-        button: true,
-        selected: on,
-        label: h == 6
-            ? '6 hours or more a day'
-            : '$h ${h == 1 ? 'hour' : 'hours'} a day',
-        excludeSemantics: true,
-        child: Material(
-          color: on ? kBrandBlue : Colors.white,
-          shape: const StadiumBorder(),
-          child: InkWell(
-            customBorder: const StadiumBorder(),
-            onTap: () => _setScrollHours(h),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 42),
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    h == 6 ? '6h+' : '${h}h',
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: on ? Colors.white : const Color(0xFF16131F),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-      child: Column(
-        children: [
-          _heading(
-            theme,
-            _usageIndex,
-            'Your phone, by the numbers',
-            _usageDetected
-                ? 'Here’s what your phone measured. Adjust it if it looks off.'
-                : 'See your real numbers, or guess for now.',
-          ),
-          const SizedBox(height: 14),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 100),
-            child: top,
-          ),
-          const SizedBox(height: 14),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 140),
-            child: Column(
-              children: [
-                Text(
-                  _usageDetected
-                      ? 'Your daily figure'
-                      : 'Not now? Guess instead',
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: muted,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    for (var h = 1; h <= 6; h++) ...[
-                      if (h > 1) const SizedBox(width: 6),
-                      Expanded(child: chip(h)),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          _FadeSlide(
-            play: _page == _usageIndex,
-            delay: const Duration(milliseconds: 180),
-            child: GlassCard(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '$hours ${hours == 1 ? 'hour' : 'hours'} a day is '
-                    '$days days a year',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Each square is a day. Blue ones go to your phone.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                  ),
-                  const SizedBox(height: 8),
-                  Semantics(
-                    image: true,
-                    label: '$days of 365 days go to your phone',
-                    excludeSemantics: true,
-                    child: AspectRatio(
-                      aspectRatio: 26 / 15,
-                      child: CustomPaint(painter: _YearPainter(days)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Cut 1 hour a day and win back 15 days every year.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
-      ),
-    );
-  }
 
   /// The picked apps' names, for copy like "Instagram and 2 more".
   List<String> get _pickedLabels => [
@@ -2701,33 +2172,4 @@ class _FadeSlideState extends State<_FadeSlide>
       ),
     );
   }
-}
-
-/// A year as 365 small squares, 26 to a row; the first [days] are blue.
-class _YearPainter extends CustomPainter {
-  const _YearPainter(this.days);
-
-  final int days;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const cols = 26, gap = 2.0;
-    final cell = (size.width - gap * (cols - 1)) / cols;
-    final on = Paint()..color = kBrandBlue;
-    final off = Paint()..color = const Color(0xFFDCE7F7);
-    for (var i = 0; i < 365; i++) {
-      final x = (i % cols) * (cell + gap);
-      final y = (i ~/ cols) * (cell + gap);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x, y, cell, cell),
-          Radius.circular(cell * 0.25),
-        ),
-        i < days ? on : off,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_YearPainter old) => old.days != days;
 }
