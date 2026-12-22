@@ -7,9 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Google Play subscription ids. Create subscriptions with exactly these
 /// ids in Play Console → Monetize → Subscriptions.
+const kPremiumWeekly = 'bilingo_premium_weekly';
 const kPremiumMonthly = 'bilingo_premium_monthly';
 const kPremiumYearly = 'bilingo_premium_yearly';
-const kPremiumProducts = {kPremiumMonthly, kPremiumYearly};
+const kPremiumProducts = {kPremiumWeekly, kPremiumMonthly, kPremiumYearly};
 
 /// What the free version allows.
 const kFreeTrackedApps = 3;
@@ -220,7 +221,8 @@ class PremiumStore extends ChangeNotifier {
       }
     }
     _plans = [
-      for (final id in [kPremiumMonthly, kPremiumYearly]) ?byId[id],
+      for (final id in [kPremiumYearly, kPremiumMonthly, kPremiumWeekly])
+        ?byId[id],
     ];
     notifyListeners();
   }
@@ -306,7 +308,12 @@ class PremiumStore extends ChangeNotifier {
   }
 
   /// Kept with the learner's profile, for support and counting subscribers.
-  Map<String, Object?> toCloud() => {'active': _active, 'product': _product};
+  /// The developer switch counts too, so Boo's server lets a debug build
+  /// chat; it can't be on in a release build.
+  Map<String, Object?> toCloud() => {
+    'active': _active || _test,
+    'product': _test && !_active ? 'developer-test' : _product,
+  };
 
   @override
   void dispose() {

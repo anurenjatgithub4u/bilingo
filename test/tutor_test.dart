@@ -50,9 +50,24 @@ class _Ai extends TutorAi {
   }
 }
 
+class _Reports extends TutorReports {
+  final sent = <(TutorReportReason, String, String, String)>[];
+
+  @override
+  Future<void> send({
+    required TutorMessage reply,
+    required String asked,
+    required String lang,
+    required TutorReportReason reason,
+    String? scenario,
+    String note = '',
+  }) async => sent.add((reason, note, reply.text, asked));
+}
+
 Future<void> _open(
   WidgetTester tester, {
   TutorAi ai = const TutorAi(),
+  TutorReports reports = const TutorReports(),
   double height = 2340,
 }) async {
   tester.view.physicalSize = Size(1080, height);
@@ -61,7 +76,12 @@ Future<void> _open(
   await tester.pumpWidget(
     MaterialApp(
       theme: buildTheme(Brightness.light),
-      home: TutorChatScreen(lang: 'de', service: const _Words(), ai: ai),
+      home: TutorChatScreen(
+        lang: 'de',
+        service: const _Words(),
+        ai: ai,
+        reports: reports,
+      ),
     ),
   );
   await _settle(tester);
@@ -315,6 +335,45 @@ void main() {
       expect(find.text('ONE SMALL FIX'), findsOneWidget);
       expect(find.text('Ich bin müde'), findsOneWidget);
       expect(TutorStore.instance.chats('de'), hasLength(1));
+    });
+
+    testWidgets('premium: an AI reply can be reported, app lines cannot', (
+      tester,
+    ) async {
+      PremiumStore.instance.resetForTest(premium: true);
+      final reports = _Reports();
+      final ai = _Ai(
+        (chat) async => const TutorMessage(mine: false, text: 'Na und?'),
+      );
+      await _open(tester, ai: ai, reports: reports);
+      // The greeting and topic cards are the app's own: nothing to report.
+      expect(find.byTooltip('Report this reply'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'Hallo Boo');
+      await tester.pump();
+      await tester.tap(find.byTooltip('Send'));
+      await _settle(tester);
+      await tester.tap(find.byTooltip('Report this reply'));
+      await _settle(tester);
+      expect(find.text('Report this reply'), findsOneWidget);
+      // A reason first; the note is optional.
+      final send = find.widgetWithText(FilledButton, 'Send report');
+      expect(tester.widget<FilledButton>(send).onPressed, isNull);
+      await tester.tap(find.text('Offensive or harmful'));
+      await tester.pump();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Tell us more (optional)'),
+        'Rude',
+      );
+      await tester.tap(send);
+      // The thanks shows for a few seconds, so look before it goes.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(reports.sent, [
+        (TutorReportReason.harmful, 'Rude', 'Na und?', 'Hallo Boo'),
+      ]);
+      expect(find.textContaining('Thanks for telling us'), findsOneWidget);
+      final events = [for (final (name, _) in Analytics.logged!) name];
+      expect(events, contains('word_boo_report'));
     });
 
     testWidgets('premium: a failed reply can be sent again, once', (

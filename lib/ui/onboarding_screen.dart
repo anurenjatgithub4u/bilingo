@@ -655,7 +655,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     ),
     (
       Icons.chat_bubble_rounded,
-      'Chat with Word Boo every day.',
+      'Chat with Boo every day.',
       'Quick questions and games, right in a chat.',
       Color(0xFF2F80FF),
     ),

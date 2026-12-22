@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -274,6 +277,7 @@ class TutorAi {
         wordMeaning: s('wordMeaning'),
       );
     } on FirebaseFunctionsException catch (e) {
+      debugPrint('tutorChat failed: ${e.code} ${e.message} ${e.details}');
       throw switch (e.code) {
         'permission-denied' => TutorError.notPremium,
         'resource-exhausted' => TutorError.dailyLimit,
@@ -282,6 +286,62 @@ class TutorAi {
       };
     } on TutorError {
       rethrow;
+    } catch (e) {
+      debugPrint('tutorChat failed: $e');
+      throw TutorError.failed;
+    }
+  }
+}
+
+/// Why a learner reported one of the tutor's AI replies.
+enum TutorReportReason {
+  harmful('Offensive or harmful'),
+  inappropriate('Sexual or not suitable'),
+  wrong('Wrong or misleading'),
+  other('Something else');
+
+  const TutorReportReason(this.label);
+
+  final String label;
+}
+
+/// Sends a learner's report of an AI reply, for review in the Firebase
+/// console (Firestore, tutorReports). Google Play asks apps with AI chat to
+/// let people flag what the AI says.
+class TutorReports {
+  const TutorReports();
+
+  static String _cut(String s, int max) =>
+      s.length > max ? s.substring(0, max) : s;
+
+  /// Files the report; throws a [TutorError] when it can't be sent. Offline,
+  /// Firestore keeps it and sends it later, so a slow answer counts as sent.
+  Future<void> send({
+    required TutorMessage reply,
+    required String asked,
+    required String lang,
+    required TutorReportReason reason,
+    String? scenario,
+    String note = '',
+  }) async {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) throw TutorError.failed;
+    try {
+      await FirebaseFirestore.instance
+          .collection('tutorReports')
+          .add({
+            'uid': uid,
+            'lang': _cut(lang, 10),
+            'scenario': scenario == null ? null : _cut(scenario, 40),
+            'reason': reason.name,
+            'note': _cut(note.trim(), 500),
+            'reply': _cut(reply.fullText, 4000),
+            'asked': _cut(asked, 1000),
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .timeout(const Duration(seconds: 10));
+    } on TimeoutException {
+      return;
     } catch (_) {
       throw TutorError.failed;
     }

@@ -35,7 +35,7 @@ function systemPrompt(lang, level, scenario) {
   const lvl = LEVELS[level] ?? LEVELS[1];
   const role = SCENARIOS[scenario];
   return [
-    `You are Word Boo, BiLingo's friendly ${language} tutor, a little ghost. The learner is ${lvl}.`,
+    `You are Boo, BiLingo's friendly ${language} tutor, a little ghost. The learner is ${lvl}.`,
     role
       ? `Roleplay: ${role} Stay in character and reply in ${language} at the learner's level, then add a short English hint in brackets if they may struggle.`
       : `Chat naturally. Reply mostly in ${language} at the learner's level, explaining in simple English when they ask or seem stuck.`,

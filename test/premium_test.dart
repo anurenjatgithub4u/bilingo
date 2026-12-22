@@ -91,15 +91,20 @@ void main() {
       expect(find.textContaining('Pass sooner.'), findsOneWidget);
       expect(find.text('Free covers up to 3 tracked apps.'), findsOneWidget);
       // Sample plans in tests; yearly picked, with the real saving.
-      expect(find.text('Save 50%'), findsOneWidget);
-      expect(find.text('₹50 a month'), findsOneWidget);
+      expect(find.text('Save 44%'), findsOneWidget);
+      expect(find.text('₹83 a month'), findsOneWidget);
       expect(find.text('Billed every month'), findsOneWidget);
+      expect(find.text('Billed every week'), findsOneWidget);
       // No trial offer: a plain buy button with the yearly price.
       expect(find.text('Get Premium'), findsOneWidget);
-      expect(find.text('₹599 for the year'), findsOneWidget);
+      expect(find.text('₹999 for the year'), findsOneWidget);
       await tester.tap(find.text('Monthly'));
       await tester.pump();
-      expect(find.text('₹99 a month'), findsOneWidget);
+      expect(find.text('₹149 a month'), findsOneWidget);
+      await tester.ensureVisible(find.text('Weekly'));
+      await tester.tap(find.text('Weekly'));
+      await tester.pump();
+      expect(find.text('₹49 a week'), findsOneWidget);
       // The perks, the learning ones first.
       expect(
         find.textContaining('Practise your past mistakes'),
@@ -111,10 +116,10 @@ void main() {
       );
       expect(find.text('No ads, ever'), findsOneWidget);
       expect(find.text('Limit every app, not just 3'), findsOneWidget);
-      // What it costs: about ₹1.6 a day beside a chai and coaching.
+      // What it costs: about ₹2.7 a day beside a chai and coaching.
       await tester.scrollUntilVisible(find.text('Coaching'), 200);
       expect(find.text('What it costs'), findsOneWidget);
-      expect(find.text('₹1.6'), findsOneWidget);
+      expect(find.text('₹2.7'), findsOneWidget);
       expect(find.text('Chai'), findsOneWidget);
       // Questions open to their answers.
       await tester.scrollUntilVisible(find.text('What stays free?'), 200);

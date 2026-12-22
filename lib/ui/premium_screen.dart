@@ -75,6 +75,15 @@ class _Plan {
   final int? trialDays;
 
   bool get yearly => id == kPremiumYearly;
+  bool get weekly => id == kPremiumWeekly;
+
+  /// Where the plan goes in the list: yearly, monthly, then weekly.
+  int get rank => yearly ? 0 : (weekly ? 2 : 1);
+
+  String get name => yearly ? 'Yearly' : (weekly ? 'Weekly' : 'Monthly');
+
+  /// "year", "month" or "week", for "a year" and "per month".
+  String get period => yearly ? 'year' : (weekly ? 'week' : 'month');
 }
 
 /// BiLingo Premium: the learner's progress, the plans, what Premium adds,
@@ -124,15 +133,16 @@ class _PremiumScreenState extends State<PremiumScreen> {
     setState(() {});
   }
 
-  /// Google Play's plans, yearly first; samples in debug builds without
-  /// Play so the screen can be tried.
+  /// Google Play's plans, yearly first and weekly last; samples in debug
+  /// builds without Play so the screen can be tried.
   List<_Plan> get _plans {
     final real = [for (final p in _store.plans) _Plan.of(p)]
-      ..sort((a, b) => (a.yearly ? 0 : 1).compareTo(b.yearly ? 0 : 1));
+      ..sort((a, b) => a.rank.compareTo(b.rank));
     if (real.isNotEmpty || kReleaseMode) return real;
     return const [
-      _Plan(kPremiumYearly, 599, '₹599', '₹'),
-      _Plan(kPremiumMonthly, 99, '₹99', '₹'),
+      _Plan(kPremiumYearly, 999, '₹999', '₹'),
+      _Plan(kPremiumMonthly, 149, '₹149', '₹'),
+      _Plan(kPremiumWeekly, 49, '₹49', '₹'),
     ];
   }
 
@@ -157,7 +167,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   int? get _savePercent {
     final plans = _plans;
     final year = plans.where((p) => p.yearly).firstOrNull;
-    final month = plans.where((p) => !p.yearly).firstOrNull;
+    final month = plans.where((p) => p.id == kPremiumMonthly).firstOrNull;
     if (year == null || month == null || month.raw <= 0) return null;
     final save = (1 - year.raw / (month.raw * 12)) * 100;
     return save >= 5 ? save.round() : null;
@@ -718,10 +728,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
     final priceLine = plan == null
         ? ''
         : trial != null
-        ? 'Then ${plan.price} ${plan.yearly ? 'a year' : 'a month'}'
+        ? 'Then ${plan.price} a ${plan.period}'
         : plan.yearly
         ? '${plan.price} for the year'
-        : '${plan.price} a month';
+        : '${plan.price} a ${plan.period}';
     final label = trial == null
         ? 'Get Premium'
         : trial == 7
@@ -878,7 +888,7 @@ class _PlanRow extends StatelessWidget {
       if (plan.yearly)
         '${plan.symbol}${(plan.raw / 12).round()} a month'
       else
-        'Billed every month',
+        'Billed every ${plan.period}',
       if (plan.trialDays case final days?) '$days-day free trial',
     ].join(' · ');
     TextStyle t(double size, Color color, [FontWeight w = FontWeight.w900]) =>
@@ -934,10 +944,7 @@ class _PlanRow extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            plan.yearly ? 'Yearly' : 'Monthly',
-                            style: t(16, c.ink),
-                          ),
+                          Text(plan.name, style: t(16, c.ink)),
                           Text(note, style: t(12, c.muted, FontWeight.w700)),
                         ],
                       ),
@@ -947,7 +954,7 @@ class _PlanRow extends StatelessWidget {
                       children: [
                         Text(plan.price, style: t(18, c.ink)),
                         Text(
-                          plan.yearly ? 'per year' : 'per month',
+                          'per ${plan.period}',
                           style: t(11, c.muted, FontWeight.w700),
                         ),
                       ],

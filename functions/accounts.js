@@ -10,7 +10,7 @@ const { logger } = require('firebase-functions');
 const admin = require('firebase-admin');
 
 const onAccountDeleted = auth.user().onDelete(async (user) => {
-  if (!admin.apps.length) admin.initializeApp();
+  if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
   const db = admin.firestore();
   const uid = user.uid;
   const { FieldValue } = admin.firestore;

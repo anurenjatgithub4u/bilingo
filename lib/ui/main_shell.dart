@@ -234,7 +234,7 @@ class _PillNav extends StatelessWidget {
               child: Semantics(
                 button: true,
                 selected: index == 1,
-                label: 'Chat with Word Boo',
+                label: 'Chat with Boo',
                 excludeSemantics: true,
                 child: GestureDetector(
                   onTap: () => onChanged(1),

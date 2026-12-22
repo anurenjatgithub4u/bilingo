@@ -631,33 +631,6 @@ class _ProfileTabState extends State<ProfileTab> {
           onTap: () => _open(const TrackedAppsScreen()),
         ),
         _Row(
-          icon: Icons.cake_outlined,
-          label: 'Age',
-          value: _store.age == null ? 'Not set' : '${_store.age}',
-          onTap: () => _pickNumber(
-            'Your age',
-            'Life Clock counts from it. It never leaves your phone.',
-            _store.age ?? 24,
-            kMinAge,
-            kMaxAge,
-            _store.setAge,
-          ),
-        ),
-        _Row(
-          icon: Icons.hourglass_bottom_rounded,
-          label: 'Life expectancy',
-          value: '${_store.lifeExpectancy}',
-          onTap: () => _pickNumber(
-            'Life expectancy',
-            'Life Clock counts to this age. About $kDefaultLifeExpectancy is '
-                'the average in India.',
-            _store.lifeExpectancy,
-            kMinLifeExpectancy,
-            kMaxLifeExpectancy,
-            _store.setLifeExpectancy,
-          ),
-        ),
-        _Row(
           icon: Icons.lock_open_rounded,
           label: 'Word on unlock',
           on: _wordsOn,
@@ -704,27 +677,6 @@ class _ProfileTabState extends State<ProfileTab> {
         ),
       ],
     );
-  }
-
-  Future<void> _pickNumber(
-    String title,
-    String note,
-    int start,
-    int min,
-    int max,
-    Future<void> Function(int) save,
-  ) async {
-    final value = await showDialog<int>(
-      context: context,
-      builder: (_) => _NumberDialog(
-        title: title,
-        note: note,
-        start: start,
-        min: min,
-        max: max,
-      ),
-    );
-    if (value != null) await save(value);
   }
 
   Widget _group(String title, BoldPalette c) => Padding(
@@ -774,81 +726,6 @@ class _NameDialogState extends State<_NameDialog> {
       FilledButton(
         style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
         onPressed: () => Navigator.pop(context, _controller.text),
-        child: const Text('Save'),
-      ),
-    ],
-  );
-}
-
-/// A number with minus and plus, for age and life expectancy.
-class _NumberDialog extends StatefulWidget {
-  const _NumberDialog({
-    required this.title,
-    required this.note,
-    required this.start,
-    required this.min,
-    required this.max,
-  });
-
-  final String title;
-  final String note;
-  final int start;
-  final int min;
-  final int max;
-
-  @override
-  State<_NumberDialog> createState() => _NumberDialogState();
-}
-
-class _NumberDialogState extends State<_NumberDialog> {
-  late int _value = widget.start;
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.title),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton.filledTonal(
-              tooltip: 'One less',
-              onPressed: _value > widget.min
-                  ? () => setState(() => _value--)
-                  : null,
-              icon: const Icon(Icons.remove_rounded),
-            ),
-            SizedBox(
-              width: 80,
-              child: Text(
-                '$_value',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displaySmall
-                    ?.copyWith(fontWeight: FontWeight.w900),
-              ),
-            ),
-            IconButton.filledTonal(
-              tooltip: 'One more',
-              onPressed: _value < widget.max
-                  ? () => setState(() => _value++)
-                  : null,
-              icon: const Icon(Icons.add_rounded),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Text(widget.note, textAlign: TextAlign.center),
-      ],
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
-      ),
-      FilledButton(
-        style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-        onPressed: () => Navigator.pop(context, _value),
         child: const Text('Save'),
       ),
     ],

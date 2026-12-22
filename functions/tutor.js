@@ -30,7 +30,7 @@ exports.tutorChat = onCall(
   async (request) => {
     const uid = request.auth?.uid;
     if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
-    if (!admin.apps.length) admin.initializeApp();
+    if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
     const db = admin.firestore();
 
     const user = await db.collection('users').doc(uid).get();

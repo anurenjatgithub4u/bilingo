@@ -24,7 +24,7 @@ class Quest {
     QuestKind.words => 'Learn $target new words',
     QuestKind.speak => 'Say $target words aloud',
     QuestKind.chat =>
-      target == 1 ? 'Play a Word Boo round' : 'Play $target Word Boo rounds',
+      target == 1 ? 'Play a Boo round' : 'Play $target Boo rounds',
   };
 }
 
@@ -135,8 +135,8 @@ class GoalsStore extends ChangeNotifier {
     Achievement(
       id: 'chat',
       name: 'Chatterbox',
-      what: 'Word Boo rounds played',
-      one: 'Word Boo round played',
+      what: 'Boo rounds played',
+      one: 'Boo round played',
       tiers: [1, 10, 50, 200],
     ),
     Achievement(
@@ -270,7 +270,7 @@ class GoalsStore extends ChangeNotifier {
     _settle(before);
   }
 
-  /// A finished Word Boo chat round earning [xp], with [bestRun] the most
+  /// A finished Boo chat round earning [xp], with [bestRun] the most
   /// right answers in a row.
   void chatRoundDone({required int xp, required int bestRun}) {
     _rollDay();

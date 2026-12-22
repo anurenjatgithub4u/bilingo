@@ -156,7 +156,7 @@ async function recentPrompts(db, subject, difficulty) {
 }
 
 async function generateAll() {
-  if (!admin.apps.length) admin.initializeApp();
+  if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
   const db = admin.firestore();
   const summary = [];
   for (const subject of SUBJECTS) {

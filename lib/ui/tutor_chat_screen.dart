@@ -116,11 +116,13 @@ class TutorChatScreen extends StatefulWidget {
     required this.lang,
     this.service = const WordService(),
     this.ai = const TutorAi(),
+    this.reports = const TutorReports(),
   });
 
   final String lang;
   final WordService service;
   final TutorAi ai;
+  final TutorReports reports;
 
   @override
   State<TutorChatScreen> createState() => _TutorChatScreenState();
@@ -599,14 +601,14 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const ExcludeSemantics(child: Mascot(size: 34)),
+              const _BooAvatar(size: 38),
               const SizedBox(width: 8),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Word Boo',
+                    'Boo',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
@@ -766,6 +768,51 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
     );
   }
 
+  /// Asks why the AI reply at [i] is a problem and files the report.
+  Future<void> _report(int i) async {
+    final reply = _lines[i].message;
+    if (reply == null) return;
+    var asked = '';
+    for (var j = i - 1; j >= 0; j--) {
+      if (_lines[j].mine) {
+        asked = _lines[j].text;
+        break;
+      }
+    }
+    final picked = await showModalBottomSheet<(TutorReportReason, String)>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => const _ReportSheet(),
+    );
+    if (picked == null || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    unawaited(Analytics.log('word_boo_report', {'reason': picked.$1.name}));
+    try {
+      await widget.reports.send(
+        reply: reply,
+        asked: asked,
+        lang: widget.lang,
+        scenario: _chat?.scenario,
+        reason: picked.$1,
+        note: picked.$2,
+      );
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Thanks for telling us. We\u2019ll look at this reply.',
+          ),
+        ),
+      );
+    } on TutorError {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Couldn\u2019t send your report. Try again?'),
+        ),
+      );
+    }
+  }
+
   Widget _thread(ThemeData theme) => ListView.builder(
     controller: _scroll,
     padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -784,6 +831,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
                 lang: widget.lang,
                 service: widget.service,
                 card: _card(context),
+                onReport: line.message == null ? null : () => _report(i),
               ),
       );
     },
@@ -866,7 +914,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
                                       ? 'Tap the words in order…'
                                       : built)
                                 : _typing
-                                ? 'Word Boo is writing…'
+                                ? 'Boo is writing…'
                                 : _step == _Step.home
                                 ? 'Pick a topic to start'
                                 : 'Tap a reply above',
@@ -1063,10 +1111,10 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
           children: [
             Row(
               children: [
-                const ExcludeSemantics(child: Mascot(size: 36)),
+                const _BooAvatar(size: 40),
                 const SizedBox(width: 10),
                 Text(
-                  'Word Boo',
+                  'Boo',
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w900,
                   ),
@@ -1178,7 +1226,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
                     ),
                   ),
                   subtitle: const Text(
-                    'Chat freely with Word Boo',
+                    'Chat freely with Boo',
                     style: TextStyle(color: Color(0xFF4B5468)),
                   ),
                   trailing: badge(),
@@ -1239,6 +1287,7 @@ class _TutorLine extends StatelessWidget {
     required this.lang,
     required this.service,
     required this.card,
+    this.onReport,
   });
 
   final _Line line;
@@ -1246,6 +1295,9 @@ class _TutorLine extends StatelessWidget {
   final String lang;
   final WordService service;
   final Color card;
+
+  /// Reports this AI reply; null for the app's own lines.
+  final VoidCallback? onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -1258,9 +1310,7 @@ class _TutorLine extends StatelessWidget {
       children: [
         SizedBox(
           width: 30,
-          child: showGhost
-              ? const ExcludeSemantics(child: Mascot(size: 28))
-              : null,
+          child: showGhost ? const _BooAvatar(size: 30) : null,
         ),
         const SizedBox(width: 8),
         Expanded(
@@ -1396,6 +1446,13 @@ class _TutorLine extends StatelessWidget {
                       },
                       icon: const Icon(Icons.copy_rounded, size: 18),
                     ),
+                    if (onReport != null)
+                      IconButton(
+                        tooltip: 'Report this reply',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: onReport,
+                        icon: const Icon(Icons.flag_outlined, size: 19),
+                      ),
                   ],
                 ),
             ],
@@ -1541,12 +1598,12 @@ class _TypingDotsState extends State<_TypingDots>
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Word Boo is typing',
+    label: 'Boo is typing',
     child: Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
         children: [
-          const ExcludeSemantics(child: Mascot(size: 28)),
+          const _BooAvatar(size: 30),
           const SizedBox(width: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
@@ -1586,4 +1643,120 @@ class _TypingDotsState extends State<_TypingDots>
       ),
     ),
   );
+}
+
+/// Boo inside a soft round badge, like a chat app's avatar.
+class _BooAvatar extends StatelessWidget {
+  const _BooAvatar({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: dark
+              ? Colors.white.withValues(alpha: 0.10)
+              : const Color(0xFFCFE6F0).withValues(alpha: 0.55),
+        ),
+        child: Mascot(size: size * 0.78),
+      ),
+    );
+  }
+}
+
+/// Why an AI reply is being reported, with an optional note. Pops the
+/// reason and the note.
+class _ReportSheet extends StatefulWidget {
+  const _ReportSheet();
+
+  @override
+  State<_ReportSheet> createState() => _ReportSheetState();
+}
+
+class _ReportSheetState extends State<_ReportSheet> {
+  TutorReportReason? _reason;
+  final _note = TextEditingController();
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = brandAccent(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Report this reply',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Boo\u2019s replies are written by AI and can be wrong. '
+              'Tell us what went wrong and we\u2019ll look at it.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 8),
+            for (final r in TutorReportReason.values)
+              Semantics(
+                selected: _reason == r,
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    _reason == r
+                        ? Icons.radio_button_checked_rounded
+                        : Icons.radio_button_unchecked_rounded,
+                    color: _reason == r ? accent : null,
+                  ),
+                  title: Text(r.label),
+                  onTap: () => setState(() => _reason = r),
+                ),
+              ),
+            const SizedBox(height: 4),
+            TextField(
+              controller: _note,
+              maxLength: 500,
+              minLines: 1,
+              maxLines: 4,
+              decoration: const InputDecoration(
+                labelText: 'Tell us more (optional)',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: accent,
+                minimumSize: const Size.fromHeight(52),
+              ),
+              onPressed: _reason == null
+                  ? null
+                  : () => Navigator.pop(context, (_reason!, _note.text)),
+              child: const Text('Send report'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

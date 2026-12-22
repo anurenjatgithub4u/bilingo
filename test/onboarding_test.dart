@@ -123,7 +123,7 @@ void main() {
     await _settle(tester);
 
     // 1. Welcome
-    expect(find.text('Chat with Word Boo every day.'), findsOneWidget);
+    expect(find.text('Chat with Boo every day.'), findsOneWidget);
     expect(find.text('SCROLLING'), findsOneWidget);
     expect(find.text('BILINGO'), findsOneWidget);
     await _tapContinue(tester);

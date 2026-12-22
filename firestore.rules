@@ -73,6 +73,31 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // A learner's report of one of Boo's AI replies, for review in the
+    // console. Anyone signed in can file one about themselves, with only
+    // these fields and sizes; nobody can read, change or delete them here.
+    match /tutorReports/{report} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'lang', 'scenario',
+              'reason', 'note', 'reply', 'asked', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.reason
+              in ['harmful', 'inappropriate', 'wrong', 'other']
+        && request.resource.data.lang is string
+        && request.resource.data.lang.size() <= 10
+        && (request.resource.data.scenario == null
+            || (request.resource.data.scenario is string
+                && request.resource.data.scenario.size() <= 40))
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.reply is string
+        && request.resource.data.reply.size() <= 4000
+        && request.resource.data.asked is string
+        && request.resource.data.asked.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+    }
+
     // Fields only the server writes: the invite code, friends who joined and
     // Premium weeks earned. A learner names the code they were invited with
     // once (referredBy) and can't change it afterwards.

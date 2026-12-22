@@ -12,7 +12,7 @@ const admin = require('firebase-admin');
 const { TIERS, GROUP_SIZE, weekId, tierChange, ranked, cleanName } = require('./league_rules');
 
 function db() {
-  if (!admin.apps.length) admin.initializeApp();
+  if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
   return admin.firestore();
 }
 

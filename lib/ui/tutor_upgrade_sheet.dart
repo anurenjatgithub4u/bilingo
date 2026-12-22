@@ -75,7 +75,7 @@ class _TutorUpgrade extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Chat freely with Word Boo in Premium.',
+                        'Chat freely with Boo in Premium.',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: muted,
                         ),
@@ -131,9 +131,8 @@ class _TutorUpgrade extends StatelessWidget {
                 final nav = Navigator.of(context)..pop();
                 nav.push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const PremiumScreen(
-                      reason: 'Chat freely with Word Boo',
-                    ),
+                    builder: (_) =>
+                        const PremiumScreen(reason: 'Chat freely with Boo'),
                   ),
                 );
               },

@@ -76,7 +76,7 @@ const onUserWritten = onDocumentWritten('users/{uid}', async (event) => {
   const after = event.data && event.data.after;
   if (!after || !after.exists) return;
   const uid = event.params.uid;
-  if (!admin.apps.length) admin.initializeApp();
+  if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
   const db = admin.firestore();
   const data = after.data();
   if (data.wantsInviteCode === true && !data.inviteCode) {
