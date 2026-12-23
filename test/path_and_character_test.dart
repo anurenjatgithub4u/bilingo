@@ -105,9 +105,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('every screen shares one streak', () {
-    expect(sharedStreak(4), 4);
-    ProgressStore.instance.record('math', correct: true);
+  test('every screen shares one streak: the selected subject\'s', () {
+    // Unlock words and reels answers don't grow it; a revision or lesson does.
+    expect(sharedStreak(4), 0);
+    ProgressStore.instance.record('en', correct: true);
+    expect(sharedStreak(0), 0);
+    ProgressStore.instance.countStreakDay(ProfileStore.instance.language);
     expect(sharedStreak(0), 1);
     expect(subjectName('javascript'), 'JavaScript');
     expect(subjectName('math'), 'Maths');

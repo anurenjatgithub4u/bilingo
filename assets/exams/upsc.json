@@ -1,0 +1,7787 @@
+[
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Environment",
+"prompt": "What is an ecosystem?",
+"options": [
+"Living organisms interacting with each other and their physical environment",
+"Only the plants of an area",
+"A group of the same species",
+"The non-living parts of nature"
+],
+"answer": 0,
+"explanation": "It includes biotic and abiotic parts.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "In a food chain, which organisms are the primary producers?",
+"options": [
+"Green plants",
+"Herbivores",
+"Carnivores",
+"Decomposers"
+],
+"answer": 0,
+"explanation": "They make food by photosynthesis.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "About what share of energy passes from one trophic level to the next?",
+"options": [
+"About 10%",
+"About 50%",
+"About 90%",
+"About 1%"
+],
+"answer": 0,
+"explanation": "Lindeman's ten per cent law.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which pyramid is always upright?",
+"options": [
+"Pyramid of energy",
+"Pyramid of numbers",
+"Pyramid of biomass",
+"Pyramid of age"
+],
+"answer": 0,
+"explanation": "Energy decreases at each trophic level.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'biomagnification'?",
+"options": [
+"Increasing concentration of toxins at higher trophic levels",
+"Growth of algae in lakes",
+"Increase in species numbers",
+"Spread of invasive species"
+],
+"answer": 0,
+"explanation": "DDT and mercury biomagnify.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'eutrophication'?",
+"options": [
+"Excess nutrients in water causing algal blooms and low oxygen",
+"Drying of lakes",
+"Acid rain",
+"Increase of fish in rivers"
+],
+"answer": 0,
+"explanation": "Fertiliser run-off is a main cause.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What does BOD (Biochemical Oxygen Demand) indicate?",
+"options": [
+"The level of organic pollution in water",
+"The amount of salt in water",
+"The temperature of water",
+"The hardness of water"
+],
+"answer": 0,
+"explanation": "Higher BOD means more organic waste.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is an 'ecotone'?",
+"options": [
+"A transition zone between two ecosystems",
+"A protected forest",
+"A type of soil",
+"A coral reef"
+],
+"answer": 0,
+"explanation": "For example, a mangrove between land and sea.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "What is the 'edge effect'?",
+"options": [
+"Greater species diversity in an ecotone",
+"Erosion of coastlines",
+"Warming of cities",
+"Loss of species at borders"
+],
+"answer": 0,
+"explanation": "Ecotones often have more species.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is a 'keystone species'?",
+"options": [
+"A species with an outsized effect on its ecosystem",
+"The most numerous species",
+"A species found only in one area",
+"An introduced species"
+],
+"answer": 0,
+"explanation": "Removing it changes the ecosystem greatly.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is an 'endemic species'?",
+"options": [
+"A species found naturally only in one area",
+"A species found everywhere",
+"An extinct species",
+"A migratory species"
+],
+"answer": 0,
+"explanation": "The Nilgiri tahr is endemic to the Western Ghats.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which body publishes the Red List of threatened species?",
+"options": [
+"IUCN",
+"WWF",
+"UNEP",
+"CITES"
+],
+"answer": 0,
+"explanation": "The International Union for Conservation of Nature.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "CITES regulates what?",
+"options": [
+"International trade in endangered species",
+"Climate emissions",
+"Wetland conservation",
+"Ozone-depleting substances"
+],
+"answer": 0,
+"explanation": "The Convention on International Trade in Endangered Species.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Ramsar Convention is about the conservation of what?",
+"options": [
+"Wetlands",
+"Migratory birds only",
+"Forests",
+"Deserts"
+],
+"answer": 0,
+"explanation": "Signed at Ramsar, Iran, in 1971.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Montreal Protocol aims to protect what?",
+"options": [
+"The ozone layer",
+"Wetlands",
+"Biodiversity",
+"Forests"
+],
+"answer": 0,
+"explanation": "It phases out ozone-depleting substances such as CFCs.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The Kigali Amendment to the Montreal Protocol targets what?",
+"options": [
+"Hydrofluorocarbons (HFCs)",
+"CFCs",
+"Carbon dioxide",
+"Methane"
+],
+"answer": 0,
+"explanation": "HFCs do not harm ozone but are strong greenhouse gases.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Kyoto Protocol is linked to which convention?",
+"options": [
+"UNFCCC",
+"CBD",
+"UNCCD",
+"Ramsar"
+],
+"answer": 0,
+"explanation": "It set binding emission targets for developed countries.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Paris Agreement aims to limit global warming to well below what?",
+"options": [
+"2°C above pre-industrial levels",
+"1°C",
+"3°C",
+"4°C"
+],
+"answer": 0,
+"explanation": "And to pursue efforts to limit it to 1.5°C.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The Nagoya Protocol under the CBD deals with what?",
+"options": [
+"Access to genetic resources and fair sharing of benefits",
+"Biosafety of GM organisms",
+"Trade in wildlife",
+"Desertification"
+],
+"answer": 0,
+"explanation": "The Cartagena Protocol deals with biosafety.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "Which of India's biodiversity hotspots includes Sri Lanka?",
+"options": [
+"Western Ghats and Sri Lanka",
+"Himalaya",
+"Indo-Burma",
+"Sundaland"
+],
+"answer": 0,
+"explanation": "India has four hotspots: Himalaya, Indo-Burma, Western Ghats–Sri Lanka and Sundaland.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'in-situ' conservation?",
+"options": [
+"Protecting species in their natural habitat",
+"Protecting species in zoos",
+"Seed banks",
+"Botanical gardens"
+],
+"answer": 0,
+"explanation": "National parks and sanctuaries are in-situ.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which of these is 'ex-situ' conservation?",
+"options": [
+"Seed bank",
+"National park",
+"Biosphere reserve",
+"Wildlife sanctuary"
+],
+"answer": 0,
+"explanation": "Ex-situ means outside the natural habitat.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which was India's first national park?",
+"options": [
+"Jim Corbett National Park",
+"Kaziranga",
+"Gir",
+"Bandipur"
+],
+"answer": 0,
+"explanation": "Established in 1936 as Hailey National Park.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Kaziranga National Park is famous for which animal?",
+"options": [
+"One-horned rhinoceros",
+"Asiatic lion",
+"Snow leopard",
+"Nilgiri tahr"
+],
+"answer": 0,
+"explanation": "It is in Assam.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Gir forest in Gujarat is the only natural home of which animal?",
+"options": [
+"Asiatic lion",
+"Bengal tiger",
+"One-horned rhino",
+"Wild ass"
+],
+"answer": 0,
+"explanation": "Asiatic lions live wild only in the Gir landscape.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which national park is a floating park on Loktak Lake?",
+"options": [
+"Keibul Lamjao",
+"Kaziranga",
+"Manas",
+"Dibru-Saikhowa"
+],
+"answer": 0,
+"explanation": "Home of the Sangai (brow-antlered deer).",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Rann of Kutch is home to which animal?",
+"options": [
+"Indian wild ass",
+"One-horned rhino",
+"Snow leopard",
+"Red panda"
+],
+"answer": 0,
+"explanation": "The Wild Ass Sanctuary is in the Little Rann.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Project Tiger was launched in which year?",
+"options": [
+"1973",
+"1972",
+"1980",
+"1992"
+],
+"answer": 0,
+"explanation": "It is run by the National Tiger Conservation Authority.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which law provides for wildlife sanctuaries and national parks in India?",
+"options": [
+"Wild Life (Protection) Act, 1972",
+"Forest Conservation Act, 1980",
+"Environment Protection Act, 1986",
+"Biological Diversity Act, 2002"
+],
+"answer": 0,
+"explanation": "Its Schedules list protected species.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Biosphere reserves in India are set up under which UNESCO programme?",
+"options": [
+"Man and the Biosphere (MAB)",
+"World Heritage",
+"Ramsar",
+"Global Geoparks"
+],
+"answer": 0,
+"explanation": "Several Indian reserves are in the MAB network.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "Which is India's first biosphere reserve?",
+"options": [
+"Nilgiri",
+"Sundarbans",
+"Nanda Devi",
+"Gulf of Mannar"
+],
+"answer": 0,
+"explanation": "Nilgiri Biosphere Reserve, 1986.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Sundarbans are known for what?",
+"options": [
+"Mangrove forests and the Bengal tiger",
+"Coral reefs",
+"Alpine meadows",
+"Desert wildlife"
+],
+"answer": 0,
+"explanation": "The world's largest mangrove forest.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which gas is mainly responsible for acid rain?",
+"options": [
+"Sulphur dioxide",
+"Carbon dioxide",
+"Methane",
+"Ozone"
+],
+"answer": 0,
+"explanation": "SO2 and nitrogen oxides form acids.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which gas is the most abundant greenhouse gas emitted by humans?",
+"options": [
+"Carbon dioxide",
+"Methane",
+"Nitrous oxide",
+"Ozone"
+],
+"answer": 0,
+"explanation": "Methane is stronger per molecule but less abundant.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "PM2.5 refers to what?",
+"options": [
+"Particles 2.5 micrometres or smaller in diameter",
+"Particles larger than 2.5 mm",
+"Pollution index of 2.5",
+"Ozone at 2.5 ppm"
+],
+"answer": 0,
+"explanation": "They reach deep into the lungs.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What causes the 'ozone hole' over Antarctica?",
+"options": [
+"Chlorine and bromine from CFCs and halons",
+"Carbon dioxide",
+"Volcanic dust",
+"Methane"
+],
+"answer": 0,
+"explanation": "Polar stratospheric clouds speed up ozone loss.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is the main cause of 'Minamata disease'?",
+"options": [
+"Mercury poisoning",
+"Cadmium poisoning",
+"Arsenic poisoning",
+"Lead poisoning"
+],
+"answer": 0,
+"explanation": "First seen in Minamata, Japan.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "'Itai-itai' disease is caused by which metal?",
+"options": [
+"Cadmium",
+"Mercury",
+"Lead",
+"Arsenic"
+],
+"answer": 0,
+"explanation": "It causes bone and kidney damage.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'fly ash'?",
+"options": [
+"Fine ash left after burning coal in power plants",
+"Dust from deserts",
+"Smoke from vehicles",
+"Volcanic ash"
+],
+"answer": 0,
+"explanation": "It is used in bricks and cement.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "Which of these greenhouse gases has the longest atmospheric lifetime?",
+"options": [
+"Sulphur hexafluoride (SF6)",
+"Methane",
+"Water vapour",
+"Carbon monoxide"
+],
+"answer": 0,
+"explanation": "SF6 lasts for thousands of years.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'smog'?",
+"options": [
+"Smoke and fog mixed with pollutants",
+"Pure fog",
+"Dust storms",
+"Rain with acids"
+],
+"answer": 0,
+"explanation": "Photochemical smog forms from vehicle emissions in sunlight.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is a 'carbon sink'?",
+"options": [
+"Something that absorbs more carbon than it releases",
+"A factory emitting carbon",
+"A carbon tax",
+"A coal mine"
+],
+"answer": 0,
+"explanation": "Forests, oceans and soil are carbon sinks.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What does 'carbon sequestration' mean?",
+"options": [
+"Capturing and storing carbon dioxide",
+"Releasing carbon into air",
+"Burning fossil fuels",
+"Measuring emissions"
+],
+"answer": 0,
+"explanation": "Natural or artificial storage of carbon.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "What is 'ocean acidification' caused by?",
+"options": [
+"Oceans absorbing more carbon dioxide",
+"Oil spills",
+"Plastic waste",
+"Acid rain only"
+],
+"answer": 0,
+"explanation": "Dissolved CO2 forms carbonic acid, harming corals and shellfish.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'coral bleaching'?",
+"options": [
+"Corals expelling their algae under stress such as warm water",
+"Corals turning green",
+"Coral growth after storms",
+"Corals being mined"
+],
+"answer": 0,
+"explanation": "Without the algae, corals lose colour and food.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What does 'net zero' emissions mean?",
+"options": [
+"Emissions balanced by removals",
+"No use of fossil fuels anywhere",
+"Only renewable energy",
+"Zero industries"
+],
+"answer": 0,
+"explanation": "Remaining emissions are offset by removals.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which Act set up the National Green Tribunal?",
+"options": [
+"NGT Act, 2010",
+"Environment Protection Act, 1986",
+"Water Act, 1974",
+"Air Act, 1981"
+],
+"answer": 0,
+"explanation": "It deals with environmental cases quickly.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Environment (Protection) Act was passed after which disaster?",
+"options": [
+"Bhopal gas tragedy",
+"Chernobyl",
+"Minamata",
+"Kosi floods"
+],
+"answer": 0,
+"explanation": "It was passed in 1986.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The Forest Rights Act, 2006 recognises rights of whom?",
+"options": [
+"Forest-dwelling Scheduled Tribes and other traditional forest dwellers",
+"Timber companies",
+"Only state forest departments",
+"Urban residents"
+],
+"answer": 0,
+"explanation": "It covers individual and community forest rights.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The 'Chipko Movement' was started to protect what?",
+"options": [
+"Trees",
+"Rivers",
+"Wildlife",
+"Grasslands"
+],
+"answer": 0,
+"explanation": "It began in the 1970s in the Garhwal Himalaya.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The 'Appiko Movement' was a forest-protection movement in which state?",
+"options": [
+"Karnataka",
+"Uttarakhand",
+"Kerala",
+"Odisha"
+],
+"answer": 0,
+"explanation": "It was inspired by Chipko.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The Silent Valley movement was to save forests in which state?",
+"options": [
+"Kerala",
+"Karnataka",
+"Tamil Nadu",
+"Goa"
+],
+"answer": 0,
+"explanation": "It stopped a hydroelectric project in the 1980s.",
+"topic": "environment:laws"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Science & Tech",
+"prompt": "What is the 'powerhouse of the cell'?",
+"options": [
+"Mitochondria",
+"Nucleus",
+"Ribosome",
+"Golgi body"
+],
+"answer": 0,
+"explanation": "Mitochondria produce ATP.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which vitamin is made in the skin when it is exposed to sunlight?",
+"options": [
+"Vitamin D",
+"Vitamin A",
+"Vitamin C",
+"Vitamin K"
+],
+"answer": 0,
+"explanation": "Its deficiency causes rickets.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Deficiency of vitamin C causes which disease?",
+"options": [
+"Scurvy",
+"Rickets",
+"Beriberi",
+"Night blindness"
+],
+"answer": 0,
+"explanation": "Vitamin C is found in citrus fruit.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which vitamin's deficiency causes night blindness?",
+"options": [
+"Vitamin A",
+"Vitamin B1",
+"Vitamin D",
+"Vitamin E"
+],
+"answer": 0,
+"explanation": "Vitamin A is needed for the retina.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which vitamin helps blood clotting?",
+"options": [
+"Vitamin K",
+"Vitamin A",
+"Vitamin C",
+"Vitamin B12"
+],
+"answer": 0,
+"explanation": "Vitamin K is needed for clotting factors.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which blood group is called the universal donor?",
+"options": [
+"O negative",
+"AB positive",
+"A positive",
+"B negative"
+],
+"answer": 0,
+"explanation": "AB positive is the universal recipient.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which disease is caused by a virus?",
+"options": [
+"Measles",
+"Tuberculosis",
+"Cholera",
+"Typhoid"
+],
+"answer": 0,
+"explanation": "TB, cholera and typhoid are bacterial.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Malaria is caused by which organism?",
+"options": [
+"Plasmodium, a protozoan",
+"A virus",
+"A bacterium",
+"A fungus"
+],
+"answer": 0,
+"explanation": "It spreads through female Anopheles mosquitoes.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Dengue is spread by which mosquito?",
+"options": [
+"Aedes",
+"Anopheles",
+"Culex",
+"Mansonia"
+],
+"answer": 0,
+"explanation": "Aedes aegypti also spreads chikungunya and Zika.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which organ produces insulin?",
+"options": [
+"Pancreas",
+"Liver",
+"Kidney",
+"Thyroid"
+],
+"answer": 0,
+"explanation": "Beta cells of the islets of Langerhans.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What is the role of 'CRISPR-Cas9'?",
+"options": [
+"Editing genes at precise locations",
+"Making vaccines from plants",
+"Measuring DNA amount",
+"Cloning whole animals"
+],
+"answer": 0,
+"explanation": "It cuts DNA at a chosen spot.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What is a 'monoclonal antibody'?",
+"options": [
+"An antibody made by identical immune cells to target one specific antigen",
+"A vaccine with weakened virus",
+"An antibiotic",
+"A hormone"
+],
+"answer": 0,
+"explanation": "Used in treating cancers and infections.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Penicillin was discovered by whom?",
+"options": [
+"Alexander Fleming",
+"Louis Pasteur",
+"Edward Jenner",
+"Robert Koch"
+],
+"answer": 0,
+"explanation": "In 1928.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Who developed the first vaccine, against smallpox?",
+"options": [
+"Edward Jenner",
+"Louis Pasteur",
+"Robert Koch",
+"Jonas Salk"
+],
+"answer": 0,
+"explanation": "In 1796, using cowpox.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Science & Tech",
+"prompt": "What is the SI unit of force?",
+"options": [
+"Newton",
+"Joule",
+"Watt",
+"Pascal"
+],
+"answer": 0,
+"explanation": "1 N = 1 kg m/s².",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Why does the sky look blue?",
+"options": [
+"Air scatters shorter (blue) wavelengths of sunlight more",
+"Oceans reflect blue light",
+"The Sun gives out mostly blue light",
+"Ozone is blue"
+],
+"answer": 0,
+"explanation": "Rayleigh scattering is stronger for shorter wavelengths.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which type of lens is used to correct short-sightedness (myopia)?",
+"options": [
+"Concave lens",
+"Convex lens",
+"Bifocal lens",
+"Cylindrical lens"
+],
+"answer": 0,
+"explanation": "A diverging lens moves the image back onto the retina.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Sound cannot travel through what?",
+"options": [
+"A vacuum",
+"Water",
+"Steel",
+"Air"
+],
+"answer": 0,
+"explanation": "Sound needs a medium.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which electromagnetic waves are used in TV remote controls?",
+"options": [
+"Infrared",
+"Ultraviolet",
+"X-rays",
+"Gamma rays"
+],
+"answer": 0,
+"explanation": "Most remotes use infrared LEDs.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What does an LED's colour depend on?",
+"options": [
+"The band gap of its semiconductor",
+"The voltage supplied only",
+"The size of the LED",
+"The glass colour only"
+],
+"answer": 0,
+"explanation": "A wider band gap gives shorter wavelength light.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Nuclear power plants in India mainly use which process?",
+"options": [
+"Nuclear fission",
+"Nuclear fusion",
+"Radioactive decay only",
+"Chemical burning"
+],
+"answer": 0,
+"explanation": "Uranium nuclei split to release energy.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What is the main fuel in the third stage of India's nuclear programme?",
+"options": [
+"Thorium",
+"Uranium-235",
+"Plutonium only",
+"Hydrogen"
+],
+"answer": 0,
+"explanation": "India has large thorium reserves.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is the chemical name of baking soda?",
+"options": [
+"Sodium bicarbonate",
+"Sodium carbonate",
+"Calcium carbonate",
+"Sodium chloride"
+],
+"answer": 0,
+"explanation": "NaHCO3; washing soda is sodium carbonate.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which gas is used in fire extinguishers?",
+"options": [
+"Carbon dioxide",
+"Oxygen",
+"Hydrogen",
+"Nitrogen dioxide"
+],
+"answer": 0,
+"explanation": "CO2 cuts off oxygen supply.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is the main component of natural gas?",
+"options": [
+"Methane",
+"Ethane",
+"Propane",
+"Butane"
+],
+"answer": 0,
+"explanation": "LPG is mainly propane and butane.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which gas leaked in the Bhopal gas tragedy?",
+"options": [
+"Methyl isocyanate",
+"Chlorine",
+"Ammonia",
+"Hydrogen sulphide"
+],
+"answer": 0,
+"explanation": "It leaked from the Union Carbide plant in 1984.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Hard water contains salts of which metals?",
+"options": [
+"Calcium and magnesium",
+"Sodium and potassium",
+"Iron and copper",
+"Zinc and lead"
+],
+"answer": 0,
+"explanation": "They stop soap from lathering.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which was India's first satellite?",
+"options": [
+"Aryabhata",
+"Bhaskara",
+"Rohini",
+"INSAT-1A"
+],
+"answer": 0,
+"explanation": "Launched in 1975 with Soviet help.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Chandrayaan-3 landed near which region of the Moon?",
+"options": [
+"The south pole region",
+"The north pole",
+"The equator",
+"The far side's centre"
+],
+"answer": 0,
+"explanation": "It landed in August 2023.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which mission was India's first to Mars?",
+"options": [
+"Mangalyaan (Mars Orbiter Mission)",
+"Chandrayaan-1",
+"Aditya-L1",
+"Gaganyaan"
+],
+"answer": 0,
+"explanation": "Launched in 2013; reached Mars orbit in 2014.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "Aditya-L1 studies which object?",
+"options": [
+"The Sun",
+"The Moon",
+"Mars",
+"Venus"
+],
+"answer": 0,
+"explanation": "It is placed near the L1 Lagrange point.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What is a geostationary orbit?",
+"options": [
+"An orbit about 36,000 km up where a satellite keeps pace with Earth's rotation",
+"A low orbit about 500 km up",
+"An orbit over the poles",
+"An orbit around the Moon"
+],
+"answer": 0,
+"explanation": "The satellite seems fixed over one place.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which Indian navigation satellite system gives regional positioning?",
+"options": [
+"NavIC",
+"GAGAN only",
+"GPS",
+"GLONASS"
+],
+"answer": 0,
+"explanation": "NavIC (IRNSS) covers India and nearby regions.",
+"topic": "science:space"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What does 'AI' stand for in technology?",
+"options": [
+"Artificial intelligence",
+"Automated internet",
+"Advanced integration",
+"Applied information"
+],
+"answer": 0,
+"explanation": "Machines doing tasks that need human-like intelligence.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What is 'blockchain'?",
+"options": [
+"A shared, tamper-resistant digital ledger",
+"A computer virus",
+"A type of hard disk",
+"A kind of mobile network"
+],
+"answer": 0,
+"explanation": "Records are linked in blocks with cryptography.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is 'quantum computing' based on?",
+"options": [
+"Qubits that can be in superposition",
+"Faster silicon transistors only",
+"Optical fibres only",
+"Larger hard disks"
+],
+"answer": 0,
+"explanation": "Qubits use superposition and entanglement.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What does 5G mainly offer compared to 4G?",
+"options": [
+"Higher speed and lower latency",
+"Only better voice quality",
+"Longer battery life only",
+"Satellite TV"
+],
+"answer": 0,
+"explanation": "It also supports far more connected devices.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Which temple is called the 'Black Pagoda'?",
+"options": [
+"Konark Sun Temple",
+"Jagannath Temple",
+"Lingaraja Temple",
+"Brihadeeswara Temple"
+],
+"answer": 0,
+"explanation": "Built by Narasimhadeva I of the Eastern Ganga dynasty.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The Khajuraho temples were built by which dynasty?",
+"options": [
+"Chandelas",
+"Paramaras",
+"Pratiharas",
+"Solankis"
+],
+"answer": 0,
+"explanation": "In Madhya Pradesh, 10th–11th centuries.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Which temple style is common in north India, with a curved tower (shikhara)?",
+"options": [
+"Nagara",
+"Dravida",
+"Vesara",
+"Hoysala"
+],
+"answer": 0,
+"explanation": "Dravida temples have a pyramid-like vimana.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The 'gopuram', a tall gateway tower, is a feature of which temple style?",
+"options": [
+"Dravida",
+"Nagara",
+"Vesara",
+"Kalinga"
+],
+"answer": 0,
+"explanation": "South Indian temples have large gopurams.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The Ajanta caves are mainly associated with which religion?",
+"options": [
+"Buddhism",
+"Jainism",
+"Hinduism",
+"Islam"
+],
+"answer": 0,
+"explanation": "They contain Buddhist paintings and sculptures.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Ellora caves contain monuments of which religions?",
+"options": [
+"Buddhist, Hindu and Jain",
+"Only Buddhist",
+"Only Hindu",
+"Hindu and Islamic"
+],
+"answer": 0,
+"explanation": "Ellora has 34 caves of three faiths.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The Sanchi Stupa was originally commissioned by whom?",
+"options": [
+"Ashoka",
+"Kanishka",
+"Harsha",
+"Chandragupta II"
+],
+"answer": 0,
+"explanation": "Later expanded under the Shungas and Satavahanas.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Who built the Qutub Minar's first storey?",
+"options": [
+"Qutb-ud-din Aibak",
+"Iltutmish",
+"Alauddin Khalji",
+"Firoz Shah Tughlaq"
+],
+"answer": 0,
+"explanation": "Iltutmish completed more storeys.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Fatehpur Sikri, with the Buland Darwaza, was built by whom?",
+"options": [
+"Akbar",
+"Shah Jahan",
+"Jahangir",
+"Humayun"
+],
+"answer": 0,
+"explanation": "The Buland Darwaza celebrated Akbar's Gujarat victory.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The Hampi monuments belong to which empire?",
+"options": [
+"Vijayanagara",
+"Chola",
+"Chalukya",
+"Hoysala"
+],
+"answer": 0,
+"explanation": "Hampi was the Vijayanagara capital.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Which dynasty built the Hoysaleswara temple at Halebidu?",
+"options": [
+"Hoysalas",
+"Kakatiyas",
+"Chalukyas",
+"Gangas"
+],
+"answer": 0,
+"explanation": "Known for intricate soapstone carving.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "The Gandhara school of art shows a strong influence of which culture?",
+"options": [
+"Greek (Hellenistic)",
+"Persian only",
+"Chinese",
+"Egyptian"
+],
+"answer": 0,
+"explanation": "It made Buddha images in a Greco-Buddhist style.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "The Mathura school of art mainly used which material?",
+"options": [
+"Spotted red sandstone",
+"Grey schist",
+"White marble",
+"Granite"
+],
+"answer": 0,
+"explanation": "Gandhara used grey-blue schist.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "Which of these is a rock-cut temple built by the Pallavas?",
+"options": [
+"Pancha Rathas at Mahabalipuram",
+"Kailasa at Ellora",
+"Brihadeeswara at Thanjavur",
+"Virupaksha at Pattadakal"
+],
+"answer": 0,
+"explanation": "The five rathas are monolithic.",
+"topic": "culture:arch"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Art & Culture",
+"prompt": "Bharatanatyam originates from which state?",
+"options": [
+"Tamil Nadu",
+"Kerala",
+"Andhra Pradesh",
+"Odisha"
+],
+"answer": 0,
+"explanation": "One of India's classical dances.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Kathakali is a classical dance of which state?",
+"options": [
+"Kerala",
+"Karnataka",
+"Tamil Nadu",
+"Manipur"
+],
+"answer": 0,
+"explanation": "Known for elaborate make-up and costume.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Kuchipudi is from which state?",
+"options": [
+"Andhra Pradesh",
+"Tamil Nadu",
+"Odisha",
+"Assam"
+],
+"answer": 0,
+"explanation": "Named after a village in Andhra Pradesh.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Sattriya is the classical dance of which state?",
+"options": [
+"Assam",
+"Manipur",
+"Odisha",
+"West Bengal"
+],
+"answer": 0,
+"explanation": "Introduced by Srimanta Sankardev.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Mohiniyattam is a classical dance from which state?",
+"options": [
+"Kerala",
+"Tamil Nadu",
+"Karnataka",
+"Goa"
+],
+"answer": 0,
+"explanation": "A graceful solo dance.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Which classical dance comes from Uttar Pradesh and the courts of north India?",
+"options": [
+"Kathak",
+"Odissi",
+"Manipuri",
+"Kuchipudi"
+],
+"answer": 0,
+"explanation": "Kathak means storyteller.",
+"topic": "culture:dance"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Who is called the 'father of Carnatic music'?",
+"options": [
+"Purandara Dasa",
+"Tyagaraja",
+"Muthuswami Dikshitar",
+"Annamacharya"
+],
+"answer": 0,
+"explanation": "He set up its basic lessons.",
+"topic": "culture:music"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The Carnatic 'Trinity' includes Tyagaraja, Dikshitar and whom?",
+"options": [
+"Syama Sastri",
+"Purandara Dasa",
+"Swati Tirunal",
+"Annamacharya"
+],
+"answer": 0,
+"explanation": "All three lived in the 18th–19th centuries.",
+"topic": "culture:music"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "Which instrument is Ustad Bismillah Khan famous for?",
+"options": [
+"Shehnai",
+"Sitar",
+"Sarod",
+"Tabla"
+],
+"answer": 0,
+"explanation": "He played the shehnai at the Red Fort in 1947.",
+"topic": "culture:music"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "Dhrupad is a form of which music tradition?",
+"options": [
+"Hindustani",
+"Carnatic",
+"Folk music of Bengal",
+"Sufi qawwali"
+],
+"answer": 0,
+"explanation": "One of the oldest forms of Hindustani music.",
+"topic": "culture:music"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Madhubani painting comes from which state?",
+"options": [
+"Bihar",
+"Odisha",
+"Rajasthan",
+"Maharashtra"
+],
+"answer": 0,
+"explanation": "From the Mithila region.",
+"topic": "culture:painting"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Warli painting is the art of a tribe from which state?",
+"options": [
+"Maharashtra",
+"Gujarat",
+"Madhya Pradesh",
+"Jharkhand"
+],
+"answer": 0,
+"explanation": "It uses simple geometric figures.",
+"topic": "culture:painting"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Pattachitra is a traditional painting style from which states?",
+"options": [
+"Odisha and West Bengal",
+"Kerala and Tamil Nadu",
+"Punjab and Haryana",
+"Gujarat and Rajasthan"
+],
+"answer": 0,
+"explanation": "Painted on cloth.",
+"topic": "culture:painting"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "Kalamkari, painting with a pen on fabric, is associated with which state?",
+"options": [
+"Andhra Pradesh",
+"Bihar",
+"Assam",
+"Punjab"
+],
+"answer": 0,
+"explanation": "Srikalahasti and Machilipatnam styles.",
+"topic": "culture:painting"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Hornbill Festival is celebrated in which state?",
+"options": [
+"Nagaland",
+"Assam",
+"Mizoram",
+"Meghalaya"
+],
+"answer": 0,
+"explanation": "Held in December at Kisama.",
+"topic": "culture:festivals"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Onam is a harvest festival of which state?",
+"options": [
+"Kerala",
+"Tamil Nadu",
+"Karnataka",
+"Goa"
+],
+"answer": 0,
+"explanation": "It honours King Mahabali.",
+"topic": "culture:festivals"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Bihu is celebrated in which state?",
+"options": [
+"Assam",
+"West Bengal",
+"Odisha",
+"Tripura"
+],
+"answer": 0,
+"explanation": "There are three Bihus a year.",
+"topic": "culture:festivals"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "Who wrote 'Abhijnanashakuntalam'?",
+"options": [
+"Kalidasa",
+"Bhasa",
+"Shudraka",
+"Bhavabhuti"
+],
+"answer": 0,
+"explanation": "A Sanskrit play.",
+"topic": "culture:literature"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The 'Silappatikaram' is a classic epic in which language?",
+"options": [
+"Tamil",
+"Kannada",
+"Telugu",
+"Malayalam"
+],
+"answer": 0,
+"explanation": "By Ilango Adigal.",
+"topic": "culture:literature"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Art & Culture",
+"prompt": "Who wrote 'Gitanjali', for which he won the Nobel Prize in 1913?",
+"options": [
+"Rabindranath Tagore",
+"Bankim Chandra",
+"Sarojini Naidu",
+"Sri Aurobindo"
+],
+"answer": 0,
+"explanation": "The first Asian Nobel laureate.",
+"topic": "culture:literature"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Art & Culture",
+"prompt": "The national song 'Vande Mataram' was written by whom?",
+"options": [
+"Bankim Chandra Chattopadhyay",
+"Rabindranath Tagore",
+"Muhammad Iqbal",
+"Sarojini Naidu"
+],
+"answer": 0,
+"explanation": "It appears in his novel Anandamath.",
+"topic": "culture:literature"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Consider: 1. The RBI is the banker to the Government. 2. The RBI issues all currency notes and coins in India. 3. The RBI is the lender of last resort. How many of the above are correct?",
+"options": [
+"Only two",
+"Only one",
+"All three",
+"None"
+],
+"answer": 0,
+"explanation": "Coins are issued by the Government of India; the RBI only distributes them. Statements 1 and 3 are correct.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Which of these is not a quantitative tool of monetary policy?",
+"options": [
+"Moral suasion",
+"Repo rate",
+"Cash Reserve Ratio",
+"Open market operations"
+],
+"answer": 0,
+"explanation": "Moral suasion is a qualitative tool.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the 'bank rate'?",
+"options": [
+"The rate at which the RBI lends long-term to banks without collateral of securities",
+"The rate on fixed deposits",
+"The repo rate's other name",
+"The rate for priority loans"
+],
+"answer": 0,
+"explanation": "It is also used to set penalty rates.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Small Finance Banks are mainly meant to serve whom?",
+"options": [
+"Small businesses, farmers and unorganised-sector workers",
+"Large corporates",
+"Foreign investors",
+"Only government employees"
+],
+"answer": 0,
+"explanation": "They promote financial inclusion.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Payments Banks cannot do which of the following?",
+"options": [
+"Give loans",
+"Accept deposits",
+"Issue debit cards",
+"Offer remittance services"
+],
+"answer": 0,
+"explanation": "They can take deposits but not lend.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is 'priority sector lending'?",
+"options": [
+"A share of bank credit that must go to sectors like agriculture and small enterprises",
+"Loans only to the government",
+"Loans to big industries first",
+"Lending in foreign currency"
+],
+"answer": 0,
+"explanation": "The RBI sets targets for banks.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Consider: 1. Revenue deficit is revenue expenditure minus revenue receipts. 2. Fiscal deficit includes borrowings as receipts. 3. Primary deficit excludes interest payments. How many are correct?",
+"options": [
+"Only two",
+"Only one",
+"All three",
+"None"
+],
+"answer": 0,
+"explanation": "Statement 2 is wrong: fiscal deficit excludes borrowings from receipts.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which of these is a capital receipt of the government?",
+"options": [
+"Disinvestment proceeds",
+"Income tax",
+"GST collections",
+"Dividends from PSUs"
+],
+"answer": 0,
+"explanation": "Dividends are revenue receipts; disinvestment is a capital receipt.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'disinvestment'?",
+"options": [
+"The government selling its stake in public sector enterprises",
+"The government investing in new firms",
+"Foreign companies leaving India",
+"Reducing tax rates"
+],
+"answer": 0,
+"explanation": "It raises capital receipts.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The Union Budget is called what in the Constitution?",
+"options": [
+"Annual Financial Statement",
+"Finance Bill",
+"Appropriation Statement",
+"Budget Paper"
+],
+"answer": 0,
+"explanation": "Article 112.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which Article requires an Appropriation Act to withdraw money from the Consolidated Fund?",
+"options": [
+"Article 114",
+"Article 112",
+"Article 110",
+"Article 266"
+],
+"answer": 0,
+"explanation": "No money can be withdrawn without it.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The Contingency Fund of India is placed at whose disposal?",
+"options": [
+"The President",
+"The Finance Minister",
+"Parliament",
+"The CAG"
+],
+"answer": 0,
+"explanation": "Article 267; spending is approved by Parliament later.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'Foreign Direct Investment'?",
+"options": [
+"Investment that gives lasting interest and control in a business",
+"Buying a few shares on the stock market",
+"Foreign aid grants",
+"Loans from the World Bank"
+],
+"answer": 0,
+"explanation": "Portfolio investment does not involve control.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What does 'convertibility on current account' mean?",
+"options": [
+"Free exchange of currency for trade and current transactions",
+"Free movement of capital",
+"Fixed exchange rate",
+"A ban on imports"
+],
+"answer": 0,
+"explanation": "India allowed current-account convertibility in 1994.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The World Trade Organization came into being in which year?",
+"options": [
+"1995",
+"1947",
+"1991",
+"2001"
+],
+"answer": 0,
+"explanation": "It replaced GATT.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is 'dumping' in international trade?",
+"options": [
+"Selling goods abroad below their normal home price",
+"Banning imports",
+"Exporting waste",
+"Giving export subsidies"
+],
+"answer": 0,
+"explanation": "Countries can impose anti-dumping duty.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Foreign exchange reserves of India are managed by whom?",
+"options": [
+"Reserve Bank of India",
+"Ministry of Commerce",
+"SEBI",
+"NITI Aayog"
+],
+"answer": 0,
+"explanation": "The RBI is the custodian.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which index measures India's industrial output?",
+"options": [
+"Index of Industrial Production",
+"Consumer Price Index",
+"Wholesale Price Index",
+"Sensex"
+],
+"answer": 0,
+"explanation": "IIP is released monthly.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What are the 'eight core industries'?",
+"options": [
+"Coal, crude oil, natural gas, refinery products, fertilisers, steel, cement and electricity",
+"Textiles and IT only",
+"Agriculture and fisheries",
+"Automobile and pharma only"
+],
+"answer": 0,
+"explanation": "They carry a large weight in the IIP.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the 'demographic dividend'?",
+"options": [
+"Growth potential from a large working-age population",
+"Money paid to large families",
+"A tax on population",
+"Fall in population"
+],
+"answer": 0,
+"explanation": "India has a young workforce.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Sensex is the index of which stock exchange?",
+"options": [
+"Bombay Stock Exchange",
+"National Stock Exchange",
+"Calcutta Stock Exchange",
+"NSE IFSC"
+],
+"answer": 0,
+"explanation": "Nifty 50 belongs to the NSE.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is a 'bear market'?",
+"options": [
+"A market where prices are falling",
+"A market where prices are rising",
+"A market with no trading",
+"A market for commodities"
+],
+"answer": 0,
+"explanation": "A rising market is a bull market.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'financial inclusion'?",
+"options": [
+"Access to affordable financial services for all",
+"Merging banks",
+"Raising interest rates",
+"Closing rural branches"
+],
+"answer": 0,
+"explanation": "Jan Dhan accounts aim at this.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What does a 'cooperative society' operate on?",
+"options": [
+"Voluntary membership and democratic control",
+"Profit for a single owner",
+"Government ownership",
+"Foreign investment"
+],
+"answer": 0,
+"explanation": "The 97th Amendment gave cooperatives constitutional status.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'crop diversification'?",
+"options": [
+"Growing a wider variety of crops instead of one",
+"Growing only cash crops",
+"Using one variety everywhere",
+"Leaving land fallow"
+],
+"answer": 0,
+"explanation": "It reduces risk and improves soil.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which body procures food grains for the public distribution system?",
+"options": [
+"Food Corporation of India",
+"NABARD",
+"CACP",
+"APEDA"
+],
+"answer": 0,
+"explanation": "Set up in 1965.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "Consider: 1. Mangroves protect coasts from storms. 2. Mangroves grow only in fresh water. 3. Mangroves store large amounts of carbon. How many are correct?",
+"options": [
+"Only two",
+"Only one",
+"All three",
+"None"
+],
+"answer": 0,
+"explanation": "Mangroves grow in salty or brackish water; 1 and 3 are correct.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which plants are adapted to salty coastal soils with breathing roots?",
+"options": [
+"Mangroves",
+"Cacti",
+"Ferns",
+"Mosses"
+],
+"answer": 0,
+"explanation": "Pneumatophores help them breathe.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'ecological succession'?",
+"options": [
+"The gradual change of species in an area over time",
+"Migration of birds",
+"Extinction of species",
+"Flow of energy"
+],
+"answer": 0,
+"explanation": "Pioneer species give way to a climax community.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Lichens are a partnership between which organisms?",
+"options": [
+"Fungi and algae",
+"Bacteria and plants",
+"Mosses and ferns",
+"Fungi and animals"
+],
+"answer": 0,
+"explanation": "They are early colonisers of bare rock.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'symbiosis'?",
+"options": [
+"A close relationship between two species",
+"Competition between species",
+"Predation",
+"Decay of organic matter"
+],
+"answer": 0,
+"explanation": "Mutualism, commensalism and parasitism are types.",
+"topic": "environment:ecology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which Indian law provides for the National Biodiversity Authority?",
+"options": [
+"Biological Diversity Act, 2002",
+"Wild Life (Protection) Act, 1972",
+"Forest Conservation Act, 1980",
+"Environment Protection Act, 1986"
+],
+"answer": 0,
+"explanation": "The Act implements the CBD.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Convention on Biological Diversity was opened for signature at which summit?",
+"options": [
+"Rio Earth Summit, 1992",
+"Stockholm Conference, 1972",
+"Kyoto, 1997",
+"Johannesburg, 2002"
+],
+"answer": 0,
+"explanation": "It has three goals: conservation, sustainable use and benefit sharing.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The UN Convention to Combat Desertification deals mainly with what?",
+"options": [
+"Land degradation in drylands",
+"Ozone depletion",
+"Wetlands",
+"Marine pollution"
+],
+"answer": 0,
+"explanation": "UNCCD was adopted in 1994.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "The Bonn Convention protects which species?",
+"options": [
+"Migratory species of wild animals",
+"Endangered plants only",
+"Marine mammals only",
+"Wetland birds only"
+],
+"answer": 0,
+"explanation": "The Convention on Migratory Species.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is a 'gene bank'?",
+"options": [
+"A facility storing seeds or genetic material for conservation",
+"A bank funding biotech firms",
+"A list of endangered species",
+"A DNA test centre"
+],
+"answer": 0,
+"explanation": "A form of ex-situ conservation.",
+"topic": "environment:biodiversity"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is the main difference between a national park and a wildlife sanctuary?",
+"options": [
+"National parks allow fewer human activities, such as no grazing",
+"Sanctuaries are larger always",
+"National parks are only for birds",
+"Sanctuaries are run by UNESCO"
+],
+"answer": 0,
+"explanation": "National parks have stricter protection.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which animal is protected under 'Project Elephant'?",
+"options": [
+"Asian elephant",
+"African elephant",
+"Indian rhinoceros",
+"Gaur"
+],
+"answer": 0,
+"explanation": "Launched in 1992.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Great Indian Bustard is found mainly in which habitat?",
+"options": [
+"Dry grasslands of Rajasthan and Gujarat",
+"Mangroves of Sundarbans",
+"Himalayan forests",
+"Western Ghats rainforests"
+],
+"answer": 0,
+"explanation": "It is critically endangered; power lines are a big threat.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The Olive Ridley turtles nest in large numbers on which coast?",
+"options": [
+"Odisha",
+"Gujarat",
+"Kerala",
+"Konkan"
+],
+"answer": 0,
+"explanation": "Mass nesting called 'arribada' at Gahirmatha and Rushikulya.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "The red panda is found mainly in which region of India?",
+"options": [
+"Eastern Himalayas",
+"Western Ghats",
+"Thar Desert",
+"Deccan Plateau"
+],
+"answer": 0,
+"explanation": "In Sikkim, Arunachal and northern Bengal.",
+"topic": "environment:protected"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'e-waste'?",
+"options": [
+"Discarded electronic and electrical devices",
+"Organic kitchen waste",
+"Industrial smoke",
+"Sewage water"
+],
+"answer": 0,
+"explanation": "It contains toxic metals like lead and mercury.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'bioremediation'?",
+"options": [
+"Using microbes to clean up pollutants",
+"Burning waste",
+"Burying plastic",
+"Adding chemicals to soil"
+],
+"answer": 0,
+"explanation": "Oil-eating bacteria are an example.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Environment",
+"prompt": "Consider: 1. Ground-level ozone is a pollutant. 2. Stratospheric ozone protects life from UV rays. 3. Ozone is made of three oxygen atoms. How many are correct?",
+"options": [
+"All three",
+"Only one",
+"Only two",
+"None"
+],
+"answer": 0,
+"explanation": "All three statements are correct.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "Which is the main source of methane from agriculture?",
+"options": [
+"Paddy fields and livestock",
+"Wheat fields",
+"Orchards",
+"Tea gardens"
+],
+"answer": 0,
+"explanation": "Flooded rice fields and cattle digestion produce methane.",
+"topic": "environment:pollution"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is 'albedo'?",
+"options": [
+"The share of sunlight a surface reflects",
+"The heat stored by oceans",
+"Wind speed",
+"Rainfall intensity"
+],
+"answer": 0,
+"explanation": "Ice has a high albedo.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is the 'urban heat island' effect?",
+"options": [
+"Cities being warmer than surrounding rural areas",
+"Islands getting hotter",
+"Heat waves at sea",
+"Cooling of cities at night"
+],
+"answer": 0,
+"explanation": "Concrete and fewer trees trap heat.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Environment",
+"prompt": "What is a 'carbon credit'?",
+"options": [
+"A permit representing one tonne of CO2 reduced or removed",
+"A bank loan for green projects",
+"A tax on cars",
+"A coal mining licence"
+],
+"answer": 0,
+"explanation": "It can be traded in carbon markets.",
+"topic": "environment:climate"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which part of the brain controls balance and posture?",
+"options": [
+"Cerebellum",
+"Cerebrum",
+"Medulla",
+"Hypothalamus"
+],
+"answer": 0,
+"explanation": "The cerebellum coordinates movement.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which blood cells fight infection?",
+"options": [
+"White blood cells",
+"Red blood cells",
+"Platelets",
+"Plasma cells only"
+],
+"answer": 0,
+"explanation": "WBCs are part of the immune system.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which gland is called the 'master gland'?",
+"options": [
+"Pituitary",
+"Thyroid",
+"Adrenal",
+"Pancreas"
+],
+"answer": 0,
+"explanation": "It controls other endocrine glands.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Iodine deficiency causes which condition?",
+"options": [
+"Goitre",
+"Anaemia",
+"Rickets",
+"Scurvy"
+],
+"answer": 0,
+"explanation": "Iodine is needed for thyroid hormones.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Science & Tech",
+"prompt": "What does a 'genetically modified' crop like Bt cotton contain?",
+"options": [
+"A gene from the bacterium Bacillus thuringiensis",
+"Extra chromosomes",
+"A virus gene for growth",
+"A gene from cotton weeds"
+],
+"answer": 0,
+"explanation": "It makes a protein toxic to bollworms.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is 'antimicrobial resistance'?",
+"options": [
+"Microbes becoming resistant to medicines that used to kill them",
+"Immunity from vaccines",
+"Allergy to antibiotics",
+"Viruses dying in heat"
+],
+"answer": 0,
+"explanation": "Overuse of antibiotics speeds it up.",
+"topic": "science:biology"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Why do we see lightning before hearing thunder?",
+"options": [
+"Light travels faster than sound",
+"Sound travels faster than light",
+"Thunder happens later",
+"Our ears are slower"
+],
+"answer": 0,
+"explanation": "Light is about a million times faster.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is the SI unit of electric current?",
+"options": [
+"Ampere",
+"Volt",
+"Ohm",
+"Coulomb"
+],
+"answer": 0,
+"explanation": "One of the seven SI base units.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Optical fibres work on which principle?",
+"options": [
+"Total internal reflection",
+"Refraction only",
+"Diffraction",
+"Polarisation"
+],
+"answer": 0,
+"explanation": "Light stays trapped inside the fibre.",
+"topic": "science:physics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which gas makes up most of the Earth's atmosphere?",
+"options": [
+"Nitrogen",
+"Oxygen",
+"Carbon dioxide",
+"Argon"
+],
+"answer": 0,
+"explanation": "About 78% nitrogen.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "Which metal is liquid at room temperature?",
+"options": [
+"Mercury",
+"Sodium",
+"Aluminium",
+"Tin"
+],
+"answer": 0,
+"explanation": "Mercury is used in old thermometers.",
+"topic": "science:chemistry"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is 'Internet of Things'?",
+"options": [
+"Everyday devices connected to the internet to share data",
+"A faster internet cable",
+"A social network",
+"A type of computer virus"
+],
+"answer": 0,
+"explanation": "Smart meters and wearables are examples.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Science & Tech",
+"prompt": "What is 'cloud computing'?",
+"options": [
+"Using computing resources over the internet on demand",
+"Weather forecasting",
+"Computing with satellites only",
+"Storing files only on a pen drive"
+],
+"answer": 0,
+"explanation": "Servers in data centres provide storage and processing.",
+"topic": "science:tech"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Western Ghats are also called what?",
+"options": [
+"Sahyadri",
+"Aravalli",
+"Vindhya",
+"Satpura"
+],
+"answer": 0,
+"explanation": "They run along India's west coast.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the oldest fold mountain range in India?",
+"options": [
+"Aravalli",
+"Himalaya",
+"Western Ghats",
+"Satpura"
+],
+"answer": 0,
+"explanation": "The Aravallis are very old and worn down.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which river forms the Hogenakkal falls?",
+"options": [
+"Kaveri",
+"Krishna",
+"Godavari",
+"Tungabhadra"
+],
+"answer": 0,
+"explanation": "On the Tamil Nadu–Karnataka border.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the largest ocean?",
+"options": [
+"Pacific",
+"Atlantic",
+"Indian",
+"Southern"
+],
+"answer": 0,
+"explanation": "It covers about a third of Earth's surface.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Mount Kilimanjaro is in which country?",
+"options": [
+"Tanzania",
+"Kenya",
+"Uganda",
+"Ethiopia"
+],
+"answer": 0,
+"explanation": "Africa's highest peak.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Andes mountains are on which continent?",
+"options": [
+"South America",
+"North America",
+"Europe",
+"Asia"
+],
+"answer": 0,
+"explanation": "The world's longest continental mountain range.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Geography",
+"prompt": "Which layer of the atmosphere contains the ozone layer?",
+"options": [
+"Stratosphere",
+"Troposphere",
+"Mesosphere",
+"Thermosphere"
+],
+"answer": 0,
+"explanation": "Ozone is concentrated in the lower stratosphere.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Geography",
+"prompt": "In which layer of the atmosphere does almost all weather occur?",
+"options": [
+"Troposphere",
+"Stratosphere",
+"Ionosphere",
+"Exosphere"
+],
+"answer": 0,
+"explanation": "The troposphere holds most water vapour.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which layer reflects radio waves back to Earth?",
+"options": [
+"Ionosphere",
+"Stratosphere",
+"Troposphere",
+"Mesosphere"
+],
+"answer": 0,
+"explanation": "The ionosphere lies within the thermosphere.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What causes the Coriolis force?",
+"options": [
+"The Earth's rotation",
+"The Earth's revolution",
+"Differences in pressure",
+"The Moon's gravity"
+],
+"answer": 0,
+"explanation": "It deflects winds right in the north and left in the south.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What is the deepest point of the world's oceans?",
+"options": [
+"Challenger Deep, Mariana Trench",
+"Puerto Rico Trench",
+"Java Trench",
+"Tonga Trench"
+],
+"answer": 0,
+"explanation": "In the western Pacific.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What are the 'Roaring Forties'?",
+"options": [
+"Strong westerly winds in the Southern Hemisphere",
+"Trade winds near the equator",
+"Monsoon winds of India",
+"Polar easterlies"
+],
+"answer": 0,
+"explanation": "Around 40°S, with little land to slow them.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which ocean current is warm?",
+"options": [
+"Gulf Stream",
+"Labrador Current",
+"Humboldt Current",
+"Canary Current"
+],
+"answer": 0,
+"explanation": "The Gulf Stream warms north-western Europe.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "The Humboldt (Peru) Current is cold. What effect does it have?",
+"options": [
+"It helps form the Atacama Desert",
+"It causes heavy rain in Peru",
+"It warms the Pacific coast",
+"It brings cyclones to Chile"
+],
+"answer": 0,
+"explanation": "Cold currents stabilise the air and reduce rainfall.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What is a 'rift valley'?",
+"options": [
+"A valley formed by land sinking between two faults",
+"A valley carved by glaciers",
+"A river valley shaped like a V",
+"A valley formed by wind erosion"
+],
+"answer": 0,
+"explanation": "The Narmada flows through a rift valley.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which type of rock is formed by the cooling of magma?",
+"options": [
+"Igneous",
+"Sedimentary",
+"Metamorphic",
+"Organic"
+],
+"answer": 0,
+"explanation": "Granite and basalt are igneous.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Marble is a metamorphic form of which rock?",
+"options": [
+"Limestone",
+"Sandstone",
+"Granite",
+"Shale"
+],
+"answer": 0,
+"explanation": "Limestone recrystallises into marble.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "Which type of plate boundary forms mid-ocean ridges?",
+"options": [
+"Divergent",
+"Convergent",
+"Transform",
+"Subduction"
+],
+"answer": 0,
+"explanation": "Plates move apart and new crust forms.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What are the isobars on a weather map?",
+"options": [
+"Lines joining places of equal pressure",
+"Lines of equal temperature",
+"Lines of equal rainfall",
+"Lines of equal height"
+],
+"answer": 0,
+"explanation": "Isotherms are for temperature; isohyets for rainfall.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What is El Niño?",
+"options": [
+"Unusual warming of the eastern tropical Pacific",
+"Cooling of the Indian Ocean",
+"A cyclone in the Bay of Bengal",
+"A cold current off Africa"
+],
+"answer": 0,
+"explanation": "El Niño is often linked with weaker Indian monsoons.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "What is the Indian Ocean Dipole?",
+"options": [
+"A difference in sea-surface temperature between the western and eastern Indian Ocean",
+"A pressure belt over the Himalayas",
+"A cold current near Australia",
+"A jet stream over India"
+],
+"answer": 0,
+"explanation": "A positive IOD tends to help the Indian monsoon.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which line separates the dates on either side of the Pacific?",
+"options": [
+"International Date Line",
+"Prime Meridian",
+"Tropic of Cancer",
+"Equator"
+],
+"answer": 0,
+"explanation": "It roughly follows 180° longitude.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Geography",
+"prompt": "Through which Indian state does the Tropic of Cancer not pass?",
+"options": [
+"Odisha",
+"Gujarat",
+"Mizoram",
+"Jharkhand"
+],
+"answer": 0,
+"explanation": "It passes through 8 states, including Gujarat, MP, Jharkhand and Mizoram, but not Odisha.",
+"topic": "geography:physical"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Geography",
+"prompt": "What is the highest peak in India?",
+"options": [
+"Kangchenjunga",
+"Nanda Devi",
+"K2",
+"Anamudi"
+],
+"answer": 0,
+"explanation": "K2 is in Pakistan-administered territory; Kangchenjunga is the highest within India.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What is the highest peak in the Western Ghats?",
+"options": [
+"Anamudi",
+"Doddabetta",
+"Mahendragiri",
+"Kalsubai"
+],
+"answer": 0,
+"explanation": "Anamudi in Kerala.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which pass connects Kashmir valley and Ladakh?",
+"options": [
+"Zoji La",
+"Shipki La",
+"Nathu La",
+"Bomdi La"
+],
+"answer": 0,
+"explanation": "Zoji La on the Srinagar–Leh road.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Nathu La pass connects Sikkim with which region?",
+"options": [
+"Tibet",
+"Bhutan",
+"Nepal",
+"Myanmar"
+],
+"answer": 0,
+"explanation": "It links Sikkim with Tibet (China).",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which Indian river flows through a rift valley westward into the Arabian Sea?",
+"options": [
+"Narmada",
+"Godavari",
+"Krishna",
+"Mahanadi"
+],
+"answer": 0,
+"explanation": "The Narmada and Tapi flow west through rift valleys.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the longest river of peninsular India?",
+"options": [
+"Godavari",
+"Krishna",
+"Narmada",
+"Kaveri"
+],
+"answer": 0,
+"explanation": "It is often called the Dakshin Ganga.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Brahmaputra is known by what name in Tibet?",
+"options": [
+"Tsangpo",
+"Dihang",
+"Siang",
+"Jamuna"
+],
+"answer": 0,
+"explanation": "It becomes the Siang/Dihang in Arunachal and the Jamuna in Bangladesh.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Majuli, one of the largest river islands, is in which river?",
+"options": [
+"Brahmaputra",
+"Ganga",
+"Godavari",
+"Mahanadi"
+],
+"answer": 0,
+"explanation": "Majuli is in Assam.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which Indian river is called the 'Sorrow of Bihar'?",
+"options": [
+"Kosi",
+"Gandak",
+"Son",
+"Damodar"
+],
+"answer": 0,
+"explanation": "The Damodar was called the 'Sorrow of Bengal'.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "The Indira Gandhi Canal draws water from which river system?",
+"options": [
+"Sutlej and Beas (Harike barrage)",
+"Yamuna",
+"Chambal",
+"Mahi"
+],
+"answer": 0,
+"explanation": "It irrigates western Rajasthan.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which soil is best for growing cotton?",
+"options": [
+"Black (regur) soil",
+"Alluvial soil",
+"Laterite soil",
+"Red soil"
+],
+"answer": 0,
+"explanation": "Black soil holds moisture well.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Laterite soil forms in which conditions?",
+"options": [
+"High temperature and heavy rainfall with leaching",
+"Dry desert conditions",
+"Cold mountain areas",
+"River deltas"
+],
+"answer": 0,
+"explanation": "Leaching removes lime and silica, leaving iron and aluminium.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which part of India receives rain mainly from the north-east (retreating) monsoon?",
+"options": [
+"Tamil Nadu coast",
+"Kerala",
+"Punjab",
+"Rajasthan"
+],
+"answer": 0,
+"explanation": "The Coromandel coast gets much of its rain in October–December.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which place in India receives some of the highest rainfall in the world?",
+"options": [
+"Mawsynram",
+"Cherrapunji alone",
+"Agumbe",
+"Shillong"
+],
+"answer": 0,
+"explanation": "Mawsynram in Meghalaya, near Cherrapunji (Sohra).",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The 'Mango showers' are pre-monsoon showers in which states?",
+"options": [
+"Kerala and Karnataka",
+"Punjab and Haryana",
+"West Bengal and Assam",
+"Gujarat and Rajasthan"
+],
+"answer": 0,
+"explanation": "They help mangoes ripen.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "What are the 'Kal Baisakhi' storms?",
+"options": [
+"Evening thunderstorms in Bengal and Assam in spring",
+"Cold waves in Punjab",
+"Dust storms in Rajasthan",
+"Cyclones on the west coast"
+],
+"answer": 0,
+"explanation": "Also called 'Nor'westers'.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the largest state of India by area?",
+"options": [
+"Rajasthan",
+"Madhya Pradesh",
+"Maharashtra",
+"Uttar Pradesh"
+],
+"answer": 0,
+"explanation": "Rajasthan, then Madhya Pradesh.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which Indian state has the longest coastline?",
+"options": [
+"Gujarat",
+"Andhra Pradesh",
+"Tamil Nadu",
+"Maharashtra"
+],
+"answer": 0,
+"explanation": "Gujarat has the longest mainland coastline.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Palk Strait separates India from which country?",
+"options": [
+"Sri Lanka",
+"Maldives",
+"Myanmar",
+"Indonesia"
+],
+"answer": 0,
+"explanation": "Between Tamil Nadu and Sri Lanka.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which channel separates the Andaman and Nicobar groups of islands?",
+"options": [
+"Ten Degree Channel",
+"Nine Degree Channel",
+"Eight Degree Channel",
+"Palk Strait"
+],
+"answer": 0,
+"explanation": "The Nine Degree Channel separates Lakshadweep's Kalpeni from Minicoy.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "India's only active volcano is on which island?",
+"options": [
+"Barren Island",
+"Narcondam Island",
+"Havelock Island",
+"Great Nicobar"
+],
+"answer": 0,
+"explanation": "Barren Island in the Andaman Sea; Narcondam is dormant.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the largest freshwater lake in India?",
+"options": [
+"Wular Lake",
+"Dal Lake",
+"Loktak Lake",
+"Chilika Lake"
+],
+"answer": 0,
+"explanation": "Wular is in Jammu and Kashmir; Chilika is a brackish lagoon.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The floating 'phumdis' are found in which lake?",
+"options": [
+"Loktak Lake",
+"Wular Lake",
+"Chilika Lake",
+"Sambhar Lake"
+],
+"answer": 0,
+"explanation": "Loktak in Manipur, home to Keibul Lamjao National Park.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Sambhar Lake, India's largest inland saline lake, is in which state?",
+"options": [
+"Rajasthan",
+"Gujarat",
+"Odisha",
+"Haryana"
+],
+"answer": 0,
+"explanation": "Sambhar is in Rajasthan.",
+"topic": "geography:india"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which state is the largest producer of coal in India?",
+"options": [
+"Jharkhand / Odisha / Chhattisgarh belt",
+"Kerala",
+"Punjab",
+"Goa"
+],
+"answer": 0,
+"explanation": "Coal reserves are concentrated in Jharkhand, Odisha and Chhattisgarh.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Damodar valley is important for which mineral?",
+"options": [
+"Coal",
+"Iron ore",
+"Bauxite",
+"Mica"
+],
+"answer": 0,
+"explanation": "It has Gondwana coal fields like Jharia and Raniganj.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the oldest oil field in India?",
+"options": [
+"Digboi",
+"Mumbai High",
+"Ankleshwar",
+"Barmer"
+],
+"answer": 0,
+"explanation": "Digboi in Assam, from 1901.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Bauxite is the ore of which metal?",
+"options": [
+"Aluminium",
+"Iron",
+"Copper",
+"Zinc"
+],
+"answer": 0,
+"explanation": "Odisha has large bauxite deposits.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "Which rabi crop is grown mainly in winter in north India?",
+"options": [
+"Wheat",
+"Rice",
+"Cotton",
+"Jowar"
+],
+"answer": 0,
+"explanation": "Rabi crops are sown in winter and harvested in spring.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is a kharif crop?",
+"options": [
+"Rice",
+"Wheat",
+"Mustard",
+"Gram"
+],
+"answer": 0,
+"explanation": "Kharif crops are sown with the monsoon.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which crop needs a frost-free climate and well-drained slopes, and is grown in Assam?",
+"options": [
+"Tea",
+"Wheat",
+"Cotton",
+"Jute"
+],
+"answer": 0,
+"explanation": "Tea grows on well-drained hill slopes.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Jute is grown mainly in which region?",
+"options": [
+"The Ganga–Brahmaputra delta",
+"The Deccan plateau",
+"The Thar desert",
+"The western Himalayas"
+],
+"answer": 0,
+"explanation": "West Bengal is the largest jute producer.",
+"topic": "geography:resources"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the longest river in the world, by most measures?",
+"options": [
+"Nile",
+"Amazon",
+"Yangtze",
+"Mississippi"
+],
+"answer": 0,
+"explanation": "The Nile is usually listed as longest; the Amazon carries the most water.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Strait of Gibraltar connects which two water bodies?",
+"options": [
+"Atlantic Ocean and Mediterranean Sea",
+"Red Sea and Mediterranean",
+"Black Sea and Mediterranean",
+"Arabian Sea and Red Sea"
+],
+"answer": 0,
+"explanation": "It separates Spain and Morocco.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Strait of Malacca separates which two land masses?",
+"options": [
+"Malay Peninsula and Sumatra",
+"Java and Sumatra",
+"Sri Lanka and India",
+"Borneo and Malaysia"
+],
+"answer": 0,
+"explanation": "A major shipping lane.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Strait of Hormuz connects the Persian Gulf with which sea?",
+"options": [
+"Gulf of Oman / Arabian Sea",
+"Red Sea",
+"Caspian Sea",
+"Mediterranean"
+],
+"answer": 0,
+"explanation": "A key route for oil exports.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Bab-el-Mandeb strait connects the Red Sea with which water body?",
+"options": [
+"Gulf of Aden",
+"Persian Gulf",
+"Mediterranean Sea",
+"Caspian Sea"
+],
+"answer": 0,
+"explanation": "It lies between Yemen and Djibouti.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which desert is the largest hot desert in the world?",
+"options": [
+"Sahara",
+"Arabian",
+"Kalahari",
+"Thar"
+],
+"answer": 0,
+"explanation": "The Sahara in North Africa.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The 'Pampas' grasslands are in which continent?",
+"options": [
+"South America",
+"North America",
+"Africa",
+"Australia"
+],
+"answer": 0,
+"explanation": "In Argentina; the 'Prairies' are in North America.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The 'Steppes' are temperate grasslands of which region?",
+"options": [
+"Eurasia",
+"Australia",
+"South America",
+"Africa"
+],
+"answer": 0,
+"explanation": "The 'Veld' is in South Africa and the 'Downs' in Australia.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "Which river crosses the Equator twice?",
+"options": [
+"Congo",
+"Amazon",
+"Nile",
+"Niger"
+],
+"answer": 0,
+"explanation": "The Congo crosses the Equator twice.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which country has the most time zones, counting overseas territories?",
+"options": [
+"France",
+"Russia",
+"USA",
+"China"
+],
+"answer": 0,
+"explanation": "France spans 12 time zones with its territories.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The Great Barrier Reef lies off the coast of which country?",
+"options": [
+"Australia",
+"Indonesia",
+"Philippines",
+"New Zealand"
+],
+"answer": 0,
+"explanation": "Off Queensland.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which is the largest island in the world?",
+"options": [
+"Greenland",
+"Australia",
+"New Guinea",
+"Borneo"
+],
+"answer": 0,
+"explanation": "Australia is counted as a continent.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Geography",
+"prompt": "The Caspian Sea is bordered by how many countries?",
+"options": [
+"Five",
+"Four",
+"Six",
+"Three"
+],
+"answer": 0,
+"explanation": "Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "Which line divides Pakistan and Afghanistan?",
+"options": [
+"Durand Line",
+"McMahon Line",
+"Radcliffe Line",
+"Line of Control"
+],
+"answer": 0,
+"explanation": "Drawn in 1893.",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Geography",
+"prompt": "The McMahon Line is the border between India and which country?",
+"options": [
+"China",
+"Pakistan",
+"Nepal",
+"Bhutan"
+],
+"answer": 0,
+"explanation": "In the eastern sector (Arunachal Pradesh).",
+"topic": "geography:world"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Economy",
+"prompt": "What does GDP measure?",
+"options": [
+"Market value of all final goods and services produced within a country in a period",
+"Total exports of a country",
+"Government income",
+"Money supply"
+],
+"answer": 0,
+"explanation": "Only final goods are counted to avoid double counting.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "GNP equals GDP plus what?",
+"options": [
+"Net factor income from abroad",
+"Depreciation",
+"Indirect taxes",
+"Subsidies"
+],
+"answer": 0,
+"explanation": "GNP adds incomes earned abroad by residents minus those earned here by foreigners.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Net Domestic Product equals GDP minus what?",
+"options": [
+"Depreciation",
+"Indirect taxes",
+"Subsidies",
+"Net factor income"
+],
+"answer": 0,
+"explanation": "Depreciation is the consumption of fixed capital.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'stagflation'?",
+"options": [
+"High inflation together with slow growth and high unemployment",
+"Falling prices with high growth",
+"Rising prices with full employment",
+"A fall in money supply"
+],
+"answer": 0,
+"explanation": "It combines stagnation and inflation.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is 'deflation'?",
+"options": [
+"A sustained fall in the general price level",
+"A fall in the rate of inflation",
+"A rise in prices",
+"A rise in the exchange rate"
+],
+"answer": 0,
+"explanation": "A fall in the inflation rate while prices still rise is 'disinflation'.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which inflation measure does the RBI use as its target?",
+"options": [
+"CPI (Combined)",
+"WPI",
+"GDP deflator",
+"Core inflation"
+],
+"answer": 0,
+"explanation": "India adopted a CPI-based target in 2016.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Under flexible inflation targeting, what is India's target and band?",
+"options": [
+"4% with a band of 2% to 6%",
+"2% with a band of 1% to 3%",
+"5% with a band of 3% to 7%",
+"6% fixed"
+],
+"answer": 0,
+"explanation": "Set under the amended RBI Act.",
+"topic": "economy:basics"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Who decides the repo rate in India?",
+"options": [
+"Monetary Policy Committee",
+"Finance Ministry",
+"Parliament",
+"SEBI"
+],
+"answer": 0,
+"explanation": "The six-member MPC.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the repo rate?",
+"options": [
+"The rate at which the RBI lends to banks against securities",
+"The rate at which banks lend to customers",
+"The rate at which the RBI borrows from banks",
+"The rate on savings accounts"
+],
+"answer": 0,
+"explanation": "Reverse repo is when the RBI absorbs funds.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What does CRR stand for?",
+"options": [
+"Cash Reserve Ratio",
+"Credit Reserve Rate",
+"Capital Requirement Ratio",
+"Current Reserve Rate"
+],
+"answer": 0,
+"explanation": "The share of deposits banks must keep with the RBI.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "SLR requires banks to keep a share of deposits in what form?",
+"options": [
+"Liquid assets such as cash, gold and government securities",
+"Deposits with the RBI only",
+"Loans to priority sectors",
+"Foreign currency"
+],
+"answer": 0,
+"explanation": "The Statutory Liquidity Ratio.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "If the RBI raises the CRR, what is the likely effect?",
+"options": [
+"Less money available for banks to lend",
+"More money for loans",
+"Lower interest rates",
+"Higher bank profits"
+],
+"answer": 0,
+"explanation": "A higher CRR locks up more deposits.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What does an 'open market operation' mean?",
+"options": [
+"The RBI buying or selling government securities",
+"Banks opening branches abroad",
+"The government selling shares of PSUs",
+"Foreign investors buying shares"
+],
+"answer": 0,
+"explanation": "Buying securities injects money; selling absorbs it.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "When was the Reserve Bank of India set up?",
+"options": [
+"1935",
+"1949",
+"1947",
+"1969"
+],
+"answer": 0,
+"explanation": "It was nationalised in 1949.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "In which year were 14 major banks nationalised?",
+"options": [
+"1969",
+"1980",
+"1955",
+"1991"
+],
+"answer": 0,
+"explanation": "Six more were nationalised in 1980.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is a 'Non-Performing Asset'?",
+"options": [
+"A loan whose interest or principal is overdue for more than 90 days",
+"Any loan to a farmer",
+"A loan to the government",
+"A deposit not withdrawn for a year"
+],
+"answer": 0,
+"explanation": "The 90-day norm is the standard.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which body regulates the securities market in India?",
+"options": [
+"SEBI",
+"RBI",
+"IRDAI",
+"PFRDA"
+],
+"answer": 0,
+"explanation": "SEBI was made statutory in 1992.",
+"topic": "economy:banking"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the fiscal deficit?",
+"options": [
+"Total expenditure minus total receipts excluding borrowings",
+"Revenue expenditure minus revenue receipts",
+"Imports minus exports",
+"Interest payments only"
+],
+"answer": 0,
+"explanation": "It shows the government's total borrowing need.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the primary deficit?",
+"options": [
+"Fiscal deficit minus interest payments",
+"Revenue deficit minus grants",
+"Fiscal deficit plus interest",
+"Revenue deficit only"
+],
+"answer": 0,
+"explanation": "It shows borrowing excluding past interest.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which of these is a direct tax?",
+"options": [
+"Income tax",
+"GST",
+"Customs duty",
+"Excise duty"
+],
+"answer": 0,
+"explanation": "Direct taxes fall on the person who pays them.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "GST is what kind of tax?",
+"options": [
+"A destination-based tax on consumption",
+"An origin-based tax on production",
+"A direct tax on income",
+"A tax on wealth"
+],
+"answer": 0,
+"explanation": "It is collected where goods or services are consumed.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Who chairs the GST Council?",
+"options": [
+"The Union Finance Minister",
+"The Prime Minister",
+"The RBI Governor",
+"The President"
+],
+"answer": 0,
+"explanation": "State Finance Ministers are members.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "A 'progressive' tax system is one where what happens?",
+"options": [
+"The tax rate rises as income rises",
+"Everyone pays the same rate",
+"The poor pay a higher share",
+"Only companies pay tax"
+],
+"answer": 0,
+"explanation": "India's income tax slabs are progressive.",
+"topic": "economy:fiscal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What does the 'current account' of the balance of payments record?",
+"options": [
+"Trade in goods and services, income and transfers",
+"Foreign direct investment",
+"Loans from the IMF",
+"Foreign portfolio investment"
+],
+"answer": 0,
+"explanation": "FDI and loans are in the capital account.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "If the rupee depreciates, what tends to happen?",
+"options": [
+"Exports become cheaper for foreign buyers",
+"Imports become cheaper",
+"Foreign debt becomes cheaper to repay",
+"Inflation always falls"
+],
+"answer": 0,
+"explanation": "Depreciation helps exporters and makes imports dearer.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The balance of payments crisis that led to India's economic reforms happened in which year?",
+"options": [
+"1991",
+"1985",
+"1997",
+"2008"
+],
+"answer": 0,
+"explanation": "Liberalisation, privatisation and globalisation followed.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is a 'current account deficit'?",
+"options": [
+"When payments for imports, income and transfers exceed receipts",
+"When the government spends more than it earns",
+"When exports exceed imports",
+"When foreign investment falls"
+],
+"answer": 0,
+"explanation": "It must be financed by capital inflows or reserves.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Which international body was set up to give short-term balance-of-payments help to countries?",
+"options": [
+"IMF",
+"World Bank",
+"WTO",
+"Asian Development Bank"
+],
+"answer": 0,
+"explanation": "The World Bank funds long-term development.",
+"topic": "economy:external"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which body replaced the Planning Commission in 2015?",
+"options": [
+"NITI Aayog",
+"National Development Council",
+"Finance Commission",
+"Economic Advisory Council"
+],
+"answer": 0,
+"explanation": "NITI Aayog was set up on 1 January 2015.",
+"topic": "economy:planning"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Who chairs NITI Aayog?",
+"options": [
+"The Prime Minister",
+"The Finance Minister",
+"The President",
+"The Vice-Chairman"
+],
+"answer": 0,
+"explanation": "The Vice-Chairman runs it day to day.",
+"topic": "economy:planning"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The 'Bombay Plan' of 1944 was prepared by whom?",
+"options": [
+"Leading industrialists",
+"The Congress Working Committee",
+"The British government",
+"The Communist Party"
+],
+"answer": 0,
+"explanation": "Including J. R. D. Tata and G. D. Birla.",
+"topic": "economy:planning"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "Which Five Year Plan was based on the Mahalanobis model, focusing on heavy industry?",
+"options": [
+"Second Plan",
+"First Plan",
+"Third Plan",
+"Fourth Plan"
+],
+"answer": 0,
+"explanation": "The Second Plan (1956–61).",
+"topic": "economy:planning"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "The Green Revolution in India first relied mainly on high-yield varieties of which crop?",
+"options": [
+"Wheat",
+"Rice",
+"Pulses",
+"Cotton"
+],
+"answer": 0,
+"explanation": "It began in Punjab, Haryana and western UP in the mid-1960s.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Minimum Support Prices are recommended by which body?",
+"options": [
+"Commission for Agricultural Costs and Prices",
+"NABARD",
+"Food Corporation of India",
+"NITI Aayog"
+],
+"answer": 0,
+"explanation": "The CACP recommends; the government announces.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which institution is the apex bank for rural development in India?",
+"options": [
+"NABARD",
+"SIDBI",
+"EXIM Bank",
+"RBI"
+],
+"answer": 0,
+"explanation": "Set up in 1982.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "The 'White Revolution' (Operation Flood) is associated with whom?",
+"options": [
+"Verghese Kurien",
+"M. S. Swaminathan",
+"Norman Borlaug",
+"C. Subramaniam"
+],
+"answer": 0,
+"explanation": "It made India a top milk producer.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "The 'Yellow Revolution' refers to increased production of what?",
+"options": [
+"Oilseeds",
+"Eggs",
+"Pulses",
+"Fish"
+],
+"answer": 0,
+"explanation": "Blue revolution is fisheries; golden is horticulture.",
+"topic": "economy:agri"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What is the 'Gini coefficient' used to measure?",
+"options": [
+"Income inequality",
+"Inflation",
+"Unemployment",
+"Growth"
+],
+"answer": 0,
+"explanation": "0 means perfect equality, 1 maximum inequality.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which body publishes the Human Development Index?",
+"options": [
+"UNDP",
+"World Bank",
+"IMF",
+"WTO"
+],
+"answer": 0,
+"explanation": "The UN Development Programme.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "What are the three dimensions of the Human Development Index?",
+"options": [
+"Health, education and standard of living",
+"Income, savings and wealth",
+"Literacy, employment and housing",
+"GDP, exports and inflation"
+],
+"answer": 0,
+"explanation": "Life expectancy, schooling and GNI per capita.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is 'disguised unemployment'?",
+"options": [
+"More people working on a job than needed, so their marginal output is near zero",
+"People without any work",
+"Seasonal lack of work",
+"Unemployment due to technology"
+],
+"answer": 0,
+"explanation": "Common in Indian agriculture.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What does a 'Laffer curve' show?",
+"options": [
+"The link between tax rates and tax revenue",
+"The link between inflation and unemployment",
+"The link between income and inequality",
+"The link between savings and growth"
+],
+"answer": 0,
+"explanation": "Beyond a point, higher rates can reduce revenue.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "The Phillips curve shows a short-run trade-off between which two things?",
+"options": [
+"Inflation and unemployment",
+"Taxes and revenue",
+"Savings and investment",
+"Exports and imports"
+],
+"answer": 0,
+"explanation": "Lower unemployment tends to come with higher inflation.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Economy",
+"prompt": "Which ministry releases India's official GDP estimates?",
+"options": [
+"Ministry of Statistics and Programme Implementation",
+"Finance Ministry",
+"RBI",
+"NITI Aayog"
+],
+"answer": 0,
+"explanation": "Through the National Statistics Office.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Economy",
+"prompt": "What is a 'Special Drawing Right'?",
+"options": [
+"An international reserve asset created by the IMF",
+"A World Bank loan",
+"A type of bond issued by RBI",
+"A trade agreement"
+],
+"answer": 0,
+"explanation": "Its value is based on a basket of major currencies.",
+"topic": "economy:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "Which Harappan site is known for its dockyard?",
+"options": [
+"Lothal",
+"Kalibangan",
+"Dholavira",
+"Mohenjo-daro"
+],
+"answer": 0,
+"explanation": "Lothal in Gujarat had a brick dockyard.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Great Bath was found at which Harappan site?",
+"options": [
+"Mohenjo-daro",
+"Harappa",
+"Lothal",
+"Banawali"
+],
+"answer": 0,
+"explanation": "Mohenjo-daro, in Sindh.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Evidence of ploughed fields has been found at which Harappan site?",
+"options": [
+"Kalibangan",
+"Lothal",
+"Chanhudaro",
+"Rakhigarhi"
+],
+"answer": 0,
+"explanation": "Kalibangan in Rajasthan shows a ploughed field.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Harappan site is noted for its water reservoirs and a large signboard?",
+"options": [
+"Dholavira",
+"Lothal",
+"Ropar",
+"Alamgirpur"
+],
+"answer": 0,
+"explanation": "Dholavira in Kutch is also a UNESCO World Heritage Site.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Harappan site of Chanhudaro is known for what?",
+"options": [
+"Bead-making workshops",
+"A dockyard",
+"Fire altars",
+"The Great Granary"
+],
+"answer": 0,
+"explanation": "Chanhudaro was a bead-making centre and had no citadel.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which metal was not known to the Harappans?",
+"options": [
+"Iron",
+"Copper",
+"Bronze",
+"Gold"
+],
+"answer": 0,
+"explanation": "The Harappans used copper, bronze, gold and silver; iron came later.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "On which river is Harappa located?",
+"options": [
+"Ravi",
+"Indus",
+"Sutlej",
+"Ghaggar"
+],
+"answer": 0,
+"explanation": "Harappa lies on the Ravi in Punjab, Pakistan.",
+"topic": "history:harappan"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "What is the oldest Veda?",
+"options": [
+"Rigveda",
+"Samaveda",
+"Yajurveda",
+"Atharvaveda"
+],
+"answer": 0,
+"explanation": "The Rigveda is the earliest.",
+"topic": "history:vedic"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Gayatri Mantra appears in which text?",
+"options": [
+"Rigveda",
+"Samaveda",
+"Atharvaveda",
+"Upanishads"
+],
+"answer": 0,
+"explanation": "It is in the Rigveda, Mandala III.",
+"topic": "history:vedic"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Veda deals with charms, spells and folk medicine?",
+"options": [
+"Atharvaveda",
+"Rigveda",
+"Samaveda",
+"Yajurveda"
+],
+"answer": 0,
+"explanation": "The Atharvaveda covers spells and remedies.",
+"topic": "history:vedic"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "India's national motto 'Satyameva Jayate' is taken from which text?",
+"options": [
+"Mundaka Upanishad",
+"Rigveda",
+"Bhagavad Gita",
+"Katha Upanishad"
+],
+"answer": 0,
+"explanation": "It comes from the Mundaka Upanishad.",
+"topic": "history:vedic"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "In the Rigvedic period, which river is most frequently mentioned?",
+"options": [
+"Indus",
+"Ganga",
+"Yamuna",
+"Saraswati"
+],
+"answer": 0,
+"explanation": "The Indus (Sindhu) is mentioned most often; the Saraswati is the most praised.",
+"topic": "history:vedic"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "Where did Gautama Buddha attain enlightenment?",
+"options": [
+"Bodh Gaya",
+"Sarnath",
+"Kushinagar",
+"Lumbini"
+],
+"answer": 0,
+"explanation": "Under the Bodhi tree at Bodh Gaya.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "Where did the Buddha give his first sermon?",
+"options": [
+"Sarnath",
+"Bodh Gaya",
+"Rajgir",
+"Vaishali"
+],
+"answer": 0,
+"explanation": "At the Deer Park, Sarnath, known as Dharmachakra Pravartana.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Where was the Fourth Buddhist Council held, under Kanishka?",
+"options": [
+"Kashmir (Kundalvana)",
+"Rajgir",
+"Vaishali",
+"Pataliputra"
+],
+"answer": 0,
+"explanation": "It was held in Kashmir; Mahayana and Hinayana divided around this time.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Third Buddhist Council was held during whose reign?",
+"options": [
+"Ashoka",
+"Kanishka",
+"Ajatashatru",
+"Kalashoka"
+],
+"answer": 0,
+"explanation": "At Pataliputra under Ashoka, presided over by Moggaliputta Tissa.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Tripitakas are written in which language?",
+"options": [
+"Pali",
+"Sanskrit",
+"Prakrit",
+"Magadhi"
+],
+"answer": 0,
+"explanation": "Pali is the language of the Theravada canon.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Where did the Buddha attain mahaparinirvana?",
+"options": [
+"Kushinagar",
+"Sarnath",
+"Lumbini",
+"Shravasti"
+],
+"answer": 0,
+"explanation": "Kushinagar in Uttar Pradesh.",
+"topic": "history:buddhism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who is regarded as the first Tirthankara of Jainism?",
+"options": [
+"Rishabhanatha",
+"Parshvanatha",
+"Mahavira",
+"Neminatha"
+],
+"answer": 0,
+"explanation": "Rishabhanatha (Adinatha); Mahavira was the 24th.",
+"topic": "history:jainism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "What are the 'Triratna' of Jainism?",
+"options": [
+"Right faith, right knowledge and right conduct",
+"Truth, non-violence and non-stealing",
+"Buddha, Dhamma and Sangha",
+"Karma, dharma and moksha"
+],
+"answer": 0,
+"explanation": "The three jewels lead to liberation.",
+"topic": "history:jainism"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Jain sect of 'Shvetambaras' took shape after a famine in Magadha during whose reign?",
+"options": [
+"Chandragupta Maurya",
+"Ashoka",
+"Bimbisara",
+"Harsha"
+],
+"answer": 0,
+"explanation": "Bhadrabahu went south with Chandragupta; Sthulabhadra's followers became Shvetambaras.",
+"topic": "history:jainism"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which was the most powerful of the sixteen Mahajanapadas?",
+"options": [
+"Magadha",
+"Kosala",
+"Avanti",
+"Vatsa"
+],
+"answer": 0,
+"explanation": "Magadha became the dominant kingdom.",
+"topic": "history:mahajanapadas"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Haryanka dynasty of Magadha?",
+"options": [
+"Bimbisara",
+"Ajatashatru",
+"Udayin",
+"Shishunaga"
+],
+"answer": 0,
+"explanation": "Bimbisara, a contemporary of the Buddha.",
+"topic": "history:mahajanapadas"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who shifted the capital of Magadha from Rajgir to Pataliputra?",
+"options": [
+"Udayin",
+"Ajatashatru",
+"Bimbisara",
+"Mahapadma Nanda"
+],
+"answer": 0,
+"explanation": "Udayin founded Pataliputra at the confluence of the Ganga and Son.",
+"topic": "history:mahajanapadas"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "Who founded the Maurya Empire?",
+"options": [
+"Chandragupta Maurya",
+"Ashoka",
+"Bindusara",
+"Bimbisara"
+],
+"answer": 0,
+"explanation": "Chandragupta Maurya, helped by Chanakya.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who wrote the 'Indica', describing Mauryan India?",
+"options": [
+"Megasthenes",
+"Fa-Hien",
+"Hiuen Tsang",
+"Ptolemy"
+],
+"answer": 0,
+"explanation": "Megasthenes was the Seleucid envoy at Chandragupta's court.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which war led Ashoka to adopt Dhamma?",
+"options": [
+"Kalinga War",
+"Battle of Hydaspes",
+"Battle of Tarain",
+"Battle of Takkolam"
+],
+"answer": 0,
+"explanation": "Ashoka describes the Kalinga war's suffering in Rock Edict XIII.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Most Ashokan inscriptions are written in which script?",
+"options": [
+"Brahmi",
+"Kharosthi",
+"Greek",
+"Devanagari"
+],
+"answer": 0,
+"explanation": "Most use Brahmi; north-western ones use Kharosthi.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who first deciphered the Brahmi script of Ashoka's edicts?",
+"options": [
+"James Prinsep",
+"Alexander Cunningham",
+"William Jones",
+"John Marshall"
+],
+"answer": 0,
+"explanation": "James Prinsep deciphered it in 1837.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Arthashastra, on statecraft, is attributed to whom?",
+"options": [
+"Kautilya",
+"Kalidasa",
+"Banabhatta",
+"Vishakhadatta"
+],
+"answer": 0,
+"explanation": "Kautilya, also called Chanakya.",
+"topic": "history:maurya"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Gupta ruler is called the 'Napoleon of India'?",
+"options": [
+"Samudragupta",
+"Chandragupta II",
+"Skandagupta",
+"Kumaragupta"
+],
+"answer": 0,
+"explanation": "V. A. Smith called him that for his conquests.",
+"topic": "history:gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Allahabad Pillar inscription praising Samudragupta was composed by whom?",
+"options": [
+"Harisena",
+"Kalidasa",
+"Banabhatta",
+"Ravikirti"
+],
+"answer": 0,
+"explanation": "Harisena, his court poet.",
+"topic": "history:gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Chinese pilgrim visited India during the reign of Chandragupta II?",
+"options": [
+"Fa-Hien",
+"Hiuen Tsang",
+"I-Tsing",
+"Sung Yun"
+],
+"answer": 0,
+"explanation": "Fa-Hien visited in the early 5th century.",
+"topic": "history:gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Nalanda University was founded during the rule of which dynasty?",
+"options": [
+"Gupta",
+"Maurya",
+"Pala",
+"Kushan"
+],
+"answer": 0,
+"explanation": "Kumaragupta I is credited with founding it.",
+"topic": "history:gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who wrote the 'Aryabhatiya'?",
+"options": [
+"Aryabhata",
+"Varahamihira",
+"Brahmagupta",
+"Bhaskara I"
+],
+"answer": 0,
+"explanation": "Aryabhata wrote it in 499 CE.",
+"topic": "history:gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Hiuen Tsang visited India during the reign of which king?",
+"options": [
+"Harshavardhana",
+"Chandragupta II",
+"Pulakeshin II",
+"Dharmapala"
+],
+"answer": 0,
+"explanation": "He stayed at Harsha's court and studied at Nalanda.",
+"topic": "history:post_gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who wrote the 'Harshacharita'?",
+"options": [
+"Banabhatta",
+"Harsha",
+"Kalidasa",
+"Bilhana"
+],
+"answer": 0,
+"explanation": "Banabhatta was Harsha's court poet.",
+"topic": "history:post_gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which Chalukya king defeated Harshavardhana on the Narmada?",
+"options": [
+"Pulakeshin II",
+"Pulakeshin I",
+"Vikramaditya II",
+"Kirtivarman"
+],
+"answer": 0,
+"explanation": "The Aihole inscription by Ravikirti records this.",
+"topic": "history:post_gupta"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Sangam assemblies were held under the patronage of which dynasty?",
+"options": [
+"Pandyas",
+"Cholas",
+"Cheras",
+"Pallavas"
+],
+"answer": 0,
+"explanation": "The Pandyas of Madurai.",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Shore Temple at Mahabalipuram was built by which dynasty?",
+"options": [
+"Pallavas",
+"Cholas",
+"Chalukyas",
+"Rashtrakutas"
+],
+"answer": 0,
+"explanation": "Built under Narasimhavarman II (Rajasimha).",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Chola ruler built the Brihadeeswara Temple at Thanjavur?",
+"options": [
+"Rajaraja I",
+"Rajendra I",
+"Karikala",
+"Kulottunga I"
+],
+"answer": 0,
+"explanation": "Rajaraja I, completed around 1010 CE.",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Chola king led a naval expedition to Southeast Asia and took the title 'Gangaikonda'?",
+"options": [
+"Rajendra I",
+"Rajaraja I",
+"Parantaka I",
+"Rajadhiraja"
+],
+"answer": 0,
+"explanation": "Rajendra I built Gangaikonda Cholapuram.",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Kailasa temple at Ellora was built by which dynasty?",
+"options": [
+"Rashtrakutas",
+"Chalukyas",
+"Pallavas",
+"Cholas"
+],
+"answer": 0,
+"explanation": "Krishna I of the Rashtrakutas built it from a single rock.",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Uttaramerur inscriptions describe what?",
+"options": [
+"Village assemblies and elections under the Cholas",
+"Ashoka's Dhamma",
+"Gupta land grants",
+"Pallava naval trade"
+],
+"answer": 0,
+"explanation": "They describe the sabha's election by lot.",
+"topic": "history:south"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "In which battle did Muhammad Ghori defeat Prithviraj Chauhan?",
+"options": [
+"Second Battle of Tarain, 1192",
+"First Battle of Tarain, 1191",
+"Battle of Chandawar, 1194",
+"First Battle of Panipat, 1526"
+],
+"answer": 0,
+"explanation": "Prithviraj won in 1191 but lost in 1192.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Slave (Mamluk) dynasty of Delhi?",
+"options": [
+"Qutb-ud-din Aibak",
+"Iltutmish",
+"Balban",
+"Razia Sultan"
+],
+"answer": 0,
+"explanation": "Aibak ruled from 1206.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who introduced the 'iqta' system on a large scale and the coins 'tanka' and 'jital'?",
+"options": [
+"Iltutmish",
+"Balban",
+"Alauddin Khalji",
+"Aibak"
+],
+"answer": 0,
+"explanation": "Iltutmish organised the iqta and coinage.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Delhi Sultan introduced market-price control?",
+"options": [
+"Alauddin Khalji",
+"Muhammad bin Tughlaq",
+"Firoz Shah Tughlaq",
+"Balban"
+],
+"answer": 0,
+"explanation": "Alauddin fixed prices to maintain a large army.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Sultan shifted the capital from Delhi to Daulatabad?",
+"options": [
+"Muhammad bin Tughlaq",
+"Firoz Shah Tughlaq",
+"Alauddin Khalji",
+"Ghiyasuddin Tughlaq"
+],
+"answer": 0,
+"explanation": "Muhammad bin Tughlaq moved it to Daulatabad (Devagiri).",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which Sultan introduced token currency of copper and brass?",
+"options": [
+"Muhammad bin Tughlaq",
+"Alauddin Khalji",
+"Iltutmish",
+"Sikandar Lodi"
+],
+"answer": 0,
+"explanation": "The experiment failed because of forgery.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Vijayanagara Empire?",
+"options": [
+"Harihara and Bukka",
+"Krishnadevaraya",
+"Devaraya II",
+"Rama Raya"
+],
+"answer": 0,
+"explanation": "Harihara and Bukka of the Sangama dynasty, 1336.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who wrote 'Amuktamalyada' in Telugu?",
+"options": [
+"Krishnadevaraya",
+"Allasani Peddana",
+"Tenali Rama",
+"Harihara"
+],
+"answer": 0,
+"explanation": "Krishnadevaraya of the Tuluva dynasty.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "In which battle was Vijayanagara defeated in 1565?",
+"options": [
+"Battle of Talikota",
+"Battle of Raichur",
+"Battle of Khanwa",
+"Battle of Haldighati"
+],
+"answer": 0,
+"explanation": "Also called Rakshasa-Tangadi.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Bahmani Sultanate?",
+"options": [
+"Alauddin Hasan Bahman Shah",
+"Mahmud Gawan",
+"Firoz Shah Bahmani",
+"Yusuf Adil Shah"
+],
+"answer": 0,
+"explanation": "Founded in 1347 at Gulbarga.",
+"topic": "history:medieval"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "Which battle founded Mughal rule in India in 1526?",
+"options": [
+"First Battle of Panipat",
+"Battle of Khanwa",
+"Battle of Ghaghra",
+"Second Battle of Panipat"
+],
+"answer": 0,
+"explanation": "Babur defeated Ibrahim Lodi.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "In the Battle of Khanwa (1527), Babur defeated whom?",
+"options": [
+"Rana Sanga",
+"Ibrahim Lodi",
+"Hemu",
+"Sher Shah"
+],
+"answer": 0,
+"explanation": "Rana Sanga of Mewar.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who introduced the 'Mansabdari' system?",
+"options": [
+"Akbar",
+"Babur",
+"Humayun",
+"Shah Jahan"
+],
+"answer": 0,
+"explanation": "Akbar graded officials by mansab rank.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who introduced the rupiya silver coin and built the Grand Trunk Road's predecessor?",
+"options": [
+"Sher Shah Suri",
+"Akbar",
+"Islam Shah",
+"Babur"
+],
+"answer": 0,
+"explanation": "Sher Shah Suri issued the rupiya and improved the road network.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Akbar's land revenue system, devised with Todar Mal, is called what?",
+"options": [
+"Zabti (dahsala)",
+"Iqta",
+"Ryotwari",
+"Mahalwari"
+],
+"answer": 0,
+"explanation": "The dahsala system averaged ten years of produce and prices.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who wrote the 'Akbarnama'?",
+"options": [
+"Abul Fazl",
+"Badauni",
+"Faizi",
+"Nizamuddin Ahmad"
+],
+"answer": 0,
+"explanation": "Abul Fazl; its third volume is the Ain-i-Akbari.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "In which year was the Second Battle of Panipat fought?",
+"options": [
+"1556",
+"1526",
+"1761",
+"1576"
+],
+"answer": 0,
+"explanation": "Akbar's forces under Bairam Khan defeated Hemu.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which Mughal emperor wrote his memoirs 'Tuzuk-i-Jahangiri'?",
+"options": [
+"Jahangir",
+"Babur",
+"Shah Jahan",
+"Aurangzeb"
+],
+"answer": 0,
+"explanation": "Babur wrote the Baburnama; Jahangir wrote the Tuzuk.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which Mughal emperor built the Taj Mahal?",
+"options": [
+"Shah Jahan",
+"Akbar",
+"Jahangir",
+"Aurangzeb"
+],
+"answer": 0,
+"explanation": "Built in memory of Mumtaz Mahal.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Sikh Guru executed on Aurangzeb's orders in 1675 was whom?",
+"options": [
+"Guru Tegh Bahadur",
+"Guru Arjan Dev",
+"Guru Gobind Singh",
+"Guru Har Rai"
+],
+"answer": 0,
+"explanation": "Guru Arjan Dev was executed in 1606 under Jahangir.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Khalsa in 1699?",
+"options": [
+"Guru Gobind Singh",
+"Guru Nanak",
+"Guru Tegh Bahadur",
+"Banda Bahadur"
+],
+"answer": 0,
+"explanation": "At Anandpur Sahib on Baisakhi.",
+"topic": "history:mughal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Shivaji was crowned Chhatrapati in which year?",
+"options": [
+"1674",
+"1664",
+"1680",
+"1707"
+],
+"answer": 0,
+"explanation": "At Raigad in 1674.",
+"topic": "history:maratha"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "In Shivaji's administration, what was the 'Peshwa'?",
+"options": [
+"The chief minister",
+"The finance minister",
+"The army commander",
+"The foreign minister"
+],
+"answer": 0,
+"explanation": "The Ashtapradhan's head was the Peshwa.",
+"topic": "history:maratha"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Third Battle of Panipat (1761) was fought between the Marathas and whom?",
+"options": [
+"Ahmad Shah Abdali",
+"Nadir Shah",
+"The British",
+"The Mughals"
+],
+"answer": 0,
+"explanation": "The Marathas lost to Ahmad Shah Abdali.",
+"topic": "history:maratha"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Vishishtadvaita philosophy?",
+"options": [
+"Ramanuja",
+"Shankaracharya",
+"Madhvacharya",
+"Nimbarka"
+],
+"answer": 0,
+"explanation": "Ramanuja's qualified non-dualism.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Kabir was a disciple of which saint, according to tradition?",
+"options": [
+"Ramananda",
+"Ramanuja",
+"Chaitanya",
+"Vallabhacharya"
+],
+"answer": 0,
+"explanation": "Tradition names Ramananda as his guru.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who composed the 'Ramcharitmanas'?",
+"options": [
+"Tulsidas",
+"Surdas",
+"Valmiki",
+"Kabir"
+],
+"answer": 0,
+"explanation": "Tulsidas wrote it in Awadhi.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Alvars and Nayanars were devotees of which deities respectively?",
+"options": [
+"Vishnu and Shiva",
+"Shiva and Vishnu",
+"Vishnu and Devi",
+"Krishna and Rama"
+],
+"answer": 0,
+"explanation": "The Alvars were Vaishnava, the Nayanars Shaiva.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which saint is associated with the Varkari tradition of Pandharpur?",
+"options": [
+"Namdev",
+"Chaitanya",
+"Shankaradeva",
+"Basavanna"
+],
+"answer": 0,
+"explanation": "The Varkaris worship Vithoba at Pandharpur; Namdev, Jnaneshwar and Tukaram belong to it.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Basavanna is associated with which movement?",
+"options": [
+"Lingayat (Virashaiva)",
+"Varkari",
+"Sufi Chishti",
+"Gaudiya Vaishnava"
+],
+"answer": 0,
+"explanation": "Basavanna was a 12th-century Lingayat reformer in Karnataka.",
+"topic": "history:bhakti"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who reached Calicut by sea in 1498?",
+"options": [
+"Vasco da Gama",
+"Francisco de Almeida",
+"Afonso de Albuquerque",
+"Bartolomeu Dias"
+],
+"answer": 0,
+"explanation": "He landed at Kappad near Calicut.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Battle of Plassey in 1757 was fought between the East India Company and whom?",
+"options": [
+"Siraj-ud-Daulah",
+"Mir Qasim",
+"Tipu Sultan",
+"Shuja-ud-Daulah"
+],
+"answer": 0,
+"explanation": "Clive won through Mir Jafar's betrayal.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Battle of Buxar (1764) ended with which treaty?",
+"options": [
+"Treaty of Allahabad, 1765",
+"Treaty of Salbai",
+"Treaty of Srirangapatna",
+"Treaty of Bassein"
+],
+"answer": 0,
+"explanation": "The Company received the Diwani of Bengal, Bihar and Odisha.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who introduced the 'Subsidiary Alliance'?",
+"options": [
+"Lord Wellesley",
+"Lord Dalhousie",
+"Lord Cornwallis",
+"Warren Hastings"
+],
+"answer": 0,
+"explanation": "Hyderabad was the first state to accept it, in 1798.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who applied the 'Doctrine of Lapse'?",
+"options": [
+"Lord Dalhousie",
+"Lord Wellesley",
+"Lord Canning",
+"Lord Bentinck"
+],
+"answer": 0,
+"explanation": "Satara, Jhansi and Nagpur were annexed under it.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Permanent Settlement of Bengal (1793) was introduced by whom?",
+"options": [
+"Lord Cornwallis",
+"Warren Hastings",
+"Lord Wellesley",
+"Thomas Munro"
+],
+"answer": 0,
+"explanation": "It fixed revenue permanently with the zamindars.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Ryotwari system was associated mainly with whom?",
+"options": [
+"Thomas Munro",
+"Lord Cornwallis",
+"Holt Mackenzie",
+"Lord Dalhousie"
+],
+"answer": 0,
+"explanation": "Introduced in Madras and Bombay presidencies.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Mahalwari system was introduced in which region?",
+"options": [
+"North-Western Provinces and Punjab",
+"Bengal",
+"Madras",
+"Bombay"
+],
+"answer": 0,
+"explanation": "Holt Mackenzie devised it; revenue was settled with the village community.",
+"topic": "history:european"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Brahmo Samaj?",
+"options": [
+"Raja Ram Mohan Roy",
+"Debendranath Tagore",
+"Keshab Chandra Sen",
+"Ishwar Chandra Vidyasagar"
+],
+"answer": 0,
+"explanation": "Founded in 1828 as the Brahmo Sabha.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Sati was abolished in 1829 by which Governor-General?",
+"options": [
+"Lord William Bentinck",
+"Lord Dalhousie",
+"Lord Canning",
+"Lord Ripon"
+],
+"answer": 0,
+"explanation": "Supported by Raja Ram Mohan Roy's campaign.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Hindu Widows' Remarriage Act of 1856 owes much to whose efforts?",
+"options": [
+"Ishwar Chandra Vidyasagar",
+"Raja Ram Mohan Roy",
+"Jyotiba Phule",
+"Dayanand Saraswati"
+],
+"answer": 0,
+"explanation": "Vidyasagar campaigned for it.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Arya Samaj?",
+"options": [
+"Swami Dayanand Saraswati",
+"Swami Vivekananda",
+"Ramakrishna",
+"Keshab Chandra Sen"
+],
+"answer": 0,
+"explanation": "Founded in Bombay in 1875; slogan 'Go back to the Vedas'.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Satyashodhak Samaj?",
+"options": [
+"Jyotiba Phule",
+"B. R. Ambedkar",
+"Narayana Guru",
+"E. V. Ramasamy"
+],
+"answer": 0,
+"explanation": "Founded in 1873 in Pune.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Ramakrishna Mission?",
+"options": [
+"Swami Vivekananda",
+"Ramakrishna Paramahamsa",
+"Dayanand Saraswati",
+"Aurobindo Ghosh"
+],
+"answer": 0,
+"explanation": "Founded in 1897.",
+"topic": "history:reform"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Revolt of 1857 began at which place?",
+"options": [
+"Meerut",
+"Delhi",
+"Kanpur",
+"Lucknow"
+],
+"answer": 0,
+"explanation": "Sepoys rose at Meerut on 10 May 1857.",
+"topic": "history:revolt1857"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who led the 1857 revolt at Kanpur?",
+"options": [
+"Nana Saheb",
+"Kunwar Singh",
+"Begum Hazrat Mahal",
+"Tatya Tope alone"
+],
+"answer": 0,
+"explanation": "Nana Saheb, with Tatya Tope.",
+"topic": "history:revolt1857"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who led the revolt in Bihar in 1857?",
+"options": [
+"Kunwar Singh",
+"Maulvi Ahmadullah",
+"Khan Bahadur Khan",
+"Nana Saheb"
+],
+"answer": 0,
+"explanation": "Kunwar Singh of Jagdishpur.",
+"topic": "history:revolt1857"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who was the Governor-General during the Revolt of 1857?",
+"options": [
+"Lord Canning",
+"Lord Dalhousie",
+"Lord Elgin",
+"Lord Lytton"
+],
+"answer": 0,
+"explanation": "He became the first Viceroy in 1858.",
+"topic": "history:revolt1857"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "The Indian National Congress was founded in which year?",
+"options": [
+"1885",
+"1857",
+"1905",
+"1920"
+],
+"answer": 0,
+"explanation": "In Bombay, with A. O. Hume's help.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who presided over the first session of the Indian National Congress?",
+"options": [
+"W. C. Bonnerjee",
+"Dadabhai Naoroji",
+"A. O. Hume",
+"Surendranath Banerjee"
+],
+"answer": 0,
+"explanation": "W. C. Bonnerjee presided in Bombay, 1885.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The 'drain of wealth' theory is associated with whom?",
+"options": [
+"Dadabhai Naoroji",
+"Bal Gangadhar Tilak",
+"Gopal Krishna Gokhale",
+"R. C. Dutt only"
+],
+"answer": 0,
+"explanation": "Naoroji wrote 'Poverty and Un-British Rule in India'.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Partition of Bengal (1905) was carried out under which Viceroy?",
+"options": [
+"Lord Curzon",
+"Lord Minto",
+"Lord Ripon",
+"Lord Hardinge"
+],
+"answer": 0,
+"explanation": "It was annulled in 1911.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Muslim League was founded in which year?",
+"options": [
+"1906",
+"1909",
+"1916",
+"1919"
+],
+"answer": 0,
+"explanation": "At Dacca in 1906.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Separate electorates for Muslims were introduced by which reform?",
+"options": [
+"Morley-Minto Reforms, 1909",
+"Montagu-Chelmsford Reforms, 1919",
+"Government of India Act, 1935",
+"Indian Councils Act, 1892"
+],
+"answer": 0,
+"explanation": "The Indian Councils Act 1909.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Lucknow Pact of 1916 was between which two organisations?",
+"options": [
+"Congress and the Muslim League",
+"Congress and the Swaraj Party",
+"Moderates and Extremists only",
+"The Muslim League and the British"
+],
+"answer": 0,
+"explanation": "It also reunited the Moderates and Extremists.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Gandhi's first satyagraha in India was at which place?",
+"options": [
+"Champaran, 1917",
+"Kheda, 1918",
+"Ahmedabad, 1918",
+"Bardoli, 1928"
+],
+"answer": 0,
+"explanation": "Against the tinkathia system of indigo cultivation.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Jallianwala Bagh massacre took place in which year?",
+"options": [
+"1919",
+"1920",
+"1922",
+"1918"
+],
+"answer": 0,
+"explanation": "On 13 April 1919 at Amritsar.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Non-Cooperation Movement was withdrawn after which incident?",
+"options": [
+"Chauri Chaura",
+"Jallianwala Bagh",
+"Kakori",
+"Moplah uprising"
+],
+"answer": 0,
+"explanation": "Gandhi called it off in February 1922.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Why was the Simon Commission (1927) boycotted?",
+"options": [
+"It had no Indian members",
+"It recommended partition",
+"It abolished dyarchy",
+"It was led by Indians loyal to Britain"
+],
+"answer": 0,
+"explanation": "It was an all-white commission.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "At which Congress session was 'Purna Swaraj' adopted as the goal?",
+"options": [
+"Lahore, 1929",
+"Karachi, 1931",
+"Calcutta, 1928",
+"Haripura, 1938"
+],
+"answer": 0,
+"explanation": "Presided over by Jawaharlal Nehru.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "History",
+"prompt": "The Dandi March of 1930 was against what?",
+"options": [
+"The salt law",
+"Land revenue",
+"The Rowlatt Act",
+"The partition of Bengal"
+],
+"answer": 0,
+"explanation": "It launched the Civil Disobedience Movement.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Poona Pact (1932) was between Gandhi and whom?",
+"options": [
+"B. R. Ambedkar",
+"Muhammad Ali Jinnah",
+"Lord Irwin",
+"Ramsay MacDonald"
+],
+"answer": 0,
+"explanation": "It replaced separate electorates for depressed classes with reserved seats.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Quit India Movement was launched in which year?",
+"options": [
+"1942",
+"1940",
+"1930",
+"1945"
+],
+"answer": 0,
+"explanation": "On 8 August 1942 in Bombay; 'Do or Die'.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who founded the Indian National Army's 'Azad Hind Government'?",
+"options": [
+"Subhas Chandra Bose",
+"Rash Behari Bose",
+"Mohan Singh",
+"Bhagat Singh"
+],
+"answer": 0,
+"explanation": "Proclaimed in Singapore in 1943.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which Act introduced 'provincial autonomy'?",
+"options": [
+"Government of India Act, 1935",
+"Government of India Act, 1919",
+"Indian Councils Act, 1909",
+"Indian Independence Act, 1947"
+],
+"answer": 0,
+"explanation": "The 1919 Act had introduced dyarchy in provinces.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who was the President of the Indian National Congress at the time of Independence?",
+"options": [
+"J. B. Kripalani",
+"Jawaharlal Nehru",
+"Maulana Azad",
+"Rajendra Prasad"
+],
+"answer": 0,
+"explanation": "Acharya J. B. Kripalani was President in 1947.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Which revolutionary group carried out the Kakori train action of 1925?",
+"options": [
+"Hindustan Republican Association",
+"Ghadar Party",
+"Anushilan Samiti",
+"Abhinav Bharat"
+],
+"answer": 0,
+"explanation": "Ram Prasad Bismil and others of the HRA.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The Ghadar Party was founded in which country?",
+"options": [
+"USA",
+"Canada",
+"Germany",
+"Japan"
+],
+"answer": 0,
+"explanation": "Founded in 1913 at San Francisco, led by Lala Har Dayal.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who started the newspaper 'Kesari'?",
+"options": [
+"Bal Gangadhar Tilak",
+"Gopal Krishna Gokhale",
+"Lala Lajpat Rai",
+"Bipin Chandra Pal"
+],
+"answer": 0,
+"explanation": "Tilak published Kesari (Marathi) and Mahratta (English).",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "Who led the Bardoli Satyagraha of 1928?",
+"options": [
+"Vallabhbhai Patel",
+"Mahatma Gandhi",
+"Jawaharlal Nehru",
+"Rajendra Prasad"
+],
+"answer": 0,
+"explanation": "The women of Bardoli gave him the title 'Sardar'.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Cripps Mission came to India in which year?",
+"options": [
+"1942",
+"1946",
+"1940",
+"1945"
+],
+"answer": 0,
+"explanation": "It offered dominion status after the war; Congress rejected it.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Who was the last Governor-General of independent India?",
+"options": [
+"C. Rajagopalachari",
+"Lord Mountbatten",
+"Rajendra Prasad",
+"Lord Wavell"
+],
+"answer": 0,
+"explanation": "Rajagopalachari succeeded Mountbatten in 1948.",
+"topic": "history:national"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "The States Reorganisation Commission of 1953 was headed by whom?",
+"options": [
+"Fazl Ali",
+"K. M. Panikkar",
+"H. N. Kunzru",
+"S. K. Dhar"
+],
+"answer": 0,
+"explanation": "States were reorganised on linguistic lines in 1956.",
+"topic": "history:post"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "History",
+"prompt": "Which was the first state formed on a linguistic basis?",
+"options": [
+"Andhra State",
+"Kerala",
+"Gujarat",
+"Maharashtra"
+],
+"answer": 0,
+"explanation": "Formed in 1953 after Potti Sriramulu's fast.",
+"topic": "history:post"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "History",
+"prompt": "The Panchsheel Agreement was signed between India and which country?",
+"options": [
+"China",
+"Nepal",
+"Pakistan",
+"Sri Lanka"
+],
+"answer": 0,
+"explanation": "Signed in 1954.",
+"topic": "history:post"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Which words were added to the Preamble by the 42nd Amendment, 1976?",
+"options": [
+"Socialist, Secular and Integrity",
+"Sovereign, Democratic and Republic",
+"Justice, Liberty and Equality",
+"Fraternity, Dignity and Unity"
+],
+"answer": 0,
+"explanation": "The 42nd Amendment added 'Socialist', 'Secular' and 'Integrity'.",
+"topic": "polity:preamble"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "In which case did the Supreme Court hold that the Preamble is a part of the Constitution?",
+"options": [
+"Kesavananda Bharati (1973)",
+"Berubari Union (1960)",
+"Golaknath (1967)",
+"Minerva Mills (1980)"
+],
+"answer": 0,
+"explanation": "Berubari (1960) said it was not a part; Kesavananda Bharati (1973) reversed this.",
+"topic": "polity:preamble"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "The Preamble declares India to be a Sovereign, Socialist, Secular, Democratic ___.",
+"options": [
+"Republic",
+"Federation",
+"Union",
+"Commonwealth"
+],
+"answer": 0,
+"explanation": "The head of state is elected, so India is a Republic.",
+"topic": "polity:preamble"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "From which source does the Preamble say the Constitution derives its authority?",
+"options": [
+"The people of India",
+"The Parliament of India",
+"The Constituent Assembly",
+"The British Crown"
+],
+"answer": 0,
+"explanation": "It opens with 'We, the people of India'.",
+"topic": "polity:preamble"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Who was the Chairman of the Drafting Committee of the Constituent Assembly?",
+"options": [
+"B. R. Ambedkar",
+"Rajendra Prasad",
+"Jawaharlal Nehru",
+"Sardar Patel"
+],
+"answer": 0,
+"explanation": "Dr B. R. Ambedkar chaired the Drafting Committee; Rajendra Prasad was President of the Assembly.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Who was the permanent President of the Constituent Assembly?",
+"options": [
+"Rajendra Prasad",
+"Sachchidananda Sinha",
+"B. R. Ambedkar",
+"H. C. Mukherjee"
+],
+"answer": 0,
+"explanation": "Sachchidananda Sinha was temporary President; Rajendra Prasad was elected permanent President.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Constituent Assembly was set up under which plan?",
+"options": [
+"Cabinet Mission Plan, 1946",
+"Mountbatten Plan, 1947",
+"Cripps Mission, 1942",
+"Wavell Plan, 1945"
+],
+"answer": 0,
+"explanation": "The Cabinet Mission Plan of 1946 provided for a Constituent Assembly.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "On which date did the Constitution of India come into force?",
+"options": [
+"26 January 1950",
+"26 November 1949",
+"15 August 1947",
+"26 January 1930"
+],
+"answer": 0,
+"explanation": "It was adopted on 26 November 1949 and came into force on 26 January 1950.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The idea of Directive Principles of State Policy was borrowed from the constitution of which country?",
+"options": [
+"Ireland",
+"USA",
+"Canada",
+"Australia"
+],
+"answer": 0,
+"explanation": "DPSPs were inspired by the Irish Constitution.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The procedure for amending the Constitution was borrowed from which country?",
+"options": [
+"South Africa",
+"USA",
+"Ireland",
+"Japan"
+],
+"answer": 0,
+"explanation": "The amendment procedure and election of Rajya Sabha members draw on South Africa.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The concept of the 'Concurrent List' was borrowed from which constitution?",
+"options": [
+"Australia",
+"Canada",
+"USA",
+"Germany"
+],
+"answer": 0,
+"explanation": "The Concurrent List and freedom of trade come from Australia.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The idea of a federation with a strong Centre and residuary powers with the Centre comes from which country?",
+"options": [
+"Canada",
+"USA",
+"Australia",
+"Switzerland"
+],
+"answer": 0,
+"explanation": "Canada's model: strong Centre, residuary powers with the Union.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Fundamental Rights in the Indian Constitution were largely inspired by the constitution of which country?",
+"options": [
+"USA",
+"UK",
+"Ireland",
+"Japan"
+],
+"answer": 0,
+"explanation": "The US Bill of Rights inspired Part III.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The suspension of Fundamental Rights during Emergency was borrowed from which country?",
+"options": [
+"Germany (Weimar)",
+"France",
+"USSR",
+"Japan"
+],
+"answer": 0,
+"explanation": "The Weimar Constitution of Germany is the source.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Fundamental Duties were inspired by the constitution of which country?",
+"options": [
+"Former USSR",
+"USA",
+"Ireland",
+"Canada"
+],
+"answer": 0,
+"explanation": "Fundamental Duties follow the former USSR's constitution.",
+"topic": "polity:framing"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Fundamental Rights are contained in which Part of the Constitution?",
+"options": [
+"Part III",
+"Part IV",
+"Part II",
+"Part IVA"
+],
+"answer": 0,
+"explanation": "Part III (Articles 12–35) contains Fundamental Rights.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Which Article abolishes untouchability?",
+"options": [
+"Article 17",
+"Article 14",
+"Article 15",
+"Article 21"
+],
+"answer": 0,
+"explanation": "Article 17 abolishes untouchability and forbids its practice.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Which Article guarantees protection of life and personal liberty?",
+"options": [
+"Article 21",
+"Article 19",
+"Article 22",
+"Article 20"
+],
+"answer": 0,
+"explanation": "Article 21: no one shall be deprived of life or personal liberty except by procedure established by law.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Right to Education for children aged 6 to 14 is in which Article?",
+"options": [
+"Article 21A",
+"Article 45",
+"Article 51A",
+"Article 24"
+],
+"answer": 0,
+"explanation": "Article 21A was inserted by the 86th Amendment, 2002.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Which Article did Ambedkar call the 'heart and soul' of the Constitution?",
+"options": [
+"Article 32",
+"Article 21",
+"Article 14",
+"Article 226"
+],
+"answer": 0,
+"explanation": "Article 32, the right to constitutional remedies.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Right to Property was removed from the list of Fundamental Rights by which amendment?",
+"options": [
+"44th Amendment, 1978",
+"42nd Amendment, 1976",
+"24th Amendment, 1971",
+"52nd Amendment, 1985"
+],
+"answer": 0,
+"explanation": "The 44th Amendment made it a legal right under Article 300A.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Right to property is now a constitutional right under which Article?",
+"options": [
+"Article 300A",
+"Article 31",
+"Article 19(1)(f)",
+"Article 265"
+],
+"answer": 0,
+"explanation": "Article 300A: no person shall be deprived of property save by authority of law.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article prohibits employment of children below 14 in factories, mines and hazardous work?",
+"options": [
+"Article 24",
+"Article 23",
+"Article 21A",
+"Article 39"
+],
+"answer": 0,
+"explanation": "Article 24 prohibits child labour in hazardous employment.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Traffic in human beings and forced labour are prohibited by which Article?",
+"options": [
+"Article 23",
+"Article 24",
+"Article 17",
+"Article 21"
+],
+"answer": 0,
+"explanation": "Article 23 prohibits trafficking and begar.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which writ is issued to an authority to produce a detained person before the court?",
+"options": [
+"Habeas corpus",
+"Mandamus",
+"Certiorari",
+"Quo warranto"
+],
+"answer": 0,
+"explanation": "Habeas corpus means 'to have the body'.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which writ commands a public official to perform a duty they have failed to perform?",
+"options": [
+"Mandamus",
+"Prohibition",
+"Certiorari",
+"Habeas corpus"
+],
+"answer": 0,
+"explanation": "Mandamus means 'we command'.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which writ asks a person by what authority they hold a public office?",
+"options": [
+"Quo warranto",
+"Mandamus",
+"Prohibition",
+"Certiorari"
+],
+"answer": 0,
+"explanation": "Quo warranto means 'by what warrant'.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which writ is issued by a higher court to a lower court to stop proceedings in a case beyond its jurisdiction?",
+"options": [
+"Prohibition",
+"Certiorari",
+"Mandamus",
+"Quo warranto"
+],
+"answer": 0,
+"explanation": "Prohibition stops pending proceedings; certiorari quashes an order already passed.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Fundamental Rights cannot be suspended even during a National Emergency?",
+"options": [
+"Articles 20 and 21",
+"Articles 19 and 21",
+"Articles 14 and 19",
+"Articles 32 and 226"
+],
+"answer": 0,
+"explanation": "The 44th Amendment made Articles 20 and 21 non-suspendable.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Protection against double jeopardy is provided under which Article?",
+"options": [
+"Article 20",
+"Article 21",
+"Article 22",
+"Article 14"
+],
+"answer": 0,
+"explanation": "Article 20(2): no person shall be prosecuted and punished for the same offence more than once.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article provides for equality of opportunity in public employment?",
+"options": [
+"Article 16",
+"Article 15",
+"Article 14",
+"Article 18"
+],
+"answer": 0,
+"explanation": "Article 16 deals with equality of opportunity in public employment.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Which Article abolishes titles, except military and academic distinctions?",
+"options": [
+"Article 18",
+"Article 17",
+"Article 16",
+"Article 14"
+],
+"answer": 0,
+"explanation": "Article 18 abolishes titles.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Article 19 originally guaranteed seven freedoms. How many does it guarantee now?",
+"options": [
+"Six",
+"Seven",
+"Five",
+"Eight"
+],
+"answer": 0,
+"explanation": "The right to property, 19(1)(f), was deleted in 1978, leaving six.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which case held that the 'procedure established by law' under Article 21 must be just, fair and reasonable?",
+"options": [
+"Maneka Gandhi (1978)",
+"A. K. Gopalan (1950)",
+"Kesavananda Bharati (1973)",
+"Golaknath (1967)"
+],
+"answer": 0,
+"explanation": "Maneka Gandhi widened Article 21 beyond A. K. Gopalan's narrow reading.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "In which case did a nine-judge bench declare privacy a fundamental right?",
+"options": [
+"K. S. Puttaswamy (2017)",
+"Navtej Singh Johar (2018)",
+"Shreya Singhal (2015)",
+"Indra Sawhney (1992)"
+],
+"answer": 0,
+"explanation": "Puttaswamy (2017) held privacy is protected under Article 21 and Part III.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Articles protect the rights of minorities to conserve their culture and set up educational institutions?",
+"options": [
+"Articles 29 and 30",
+"Articles 25 and 26",
+"Articles 27 and 28",
+"Articles 15 and 16"
+],
+"answer": 0,
+"explanation": "Articles 29–30 are the cultural and educational rights.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Freedom to manage religious affairs is guaranteed by which Article?",
+"options": [
+"Article 26",
+"Article 25",
+"Article 27",
+"Article 28"
+],
+"answer": 0,
+"explanation": "Article 26 gives religious denominations the right to manage their affairs.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "The 'creamy layer' concept for OBC reservation came from which case?",
+"options": [
+"Indra Sawhney (1992)",
+"M. Nagaraj (2006)",
+"Champakam Dorairajan (1951)",
+"Minerva Mills (1980)"
+],
+"answer": 0,
+"explanation": "Indra Sawhney (Mandal case) capped reservation at 50% and excluded the creamy layer.",
+"topic": "polity:fr"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Directive Principles of State Policy are in which Part of the Constitution?",
+"options": [
+"Part IV",
+"Part III",
+"Part IVA",
+"Part V"
+],
+"answer": 0,
+"explanation": "Part IV, Articles 36–51.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article directs the State to organise village panchayats?",
+"options": [
+"Article 40",
+"Article 39",
+"Article 43",
+"Article 48"
+],
+"answer": 0,
+"explanation": "Article 40 asks the State to organise village panchayats.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article directs the State to secure a Uniform Civil Code?",
+"options": [
+"Article 44",
+"Article 45",
+"Article 39A",
+"Article 48A"
+],
+"answer": 0,
+"explanation": "Article 44 deals with a Uniform Civil Code.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Equal pay for equal work for men and women is a Directive Principle under which Article?",
+"options": [
+"Article 39(d)",
+"Article 41",
+"Article 42",
+"Article 43"
+],
+"answer": 0,
+"explanation": "Article 39(d) directs equal pay for equal work.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Protection of the environment and wildlife is a Directive Principle under which Article?",
+"options": [
+"Article 48A",
+"Article 51A(g)",
+"Article 47",
+"Article 49"
+],
+"answer": 0,
+"explanation": "Article 48A was added by the 42nd Amendment; 51A(g) is the matching duty.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article directs the State to separate the judiciary from the executive?",
+"options": [
+"Article 50",
+"Article 49",
+"Article 51",
+"Article 44"
+],
+"answer": 0,
+"explanation": "Article 50 covers separation of judiciary from executive.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which statement about Directive Principles is correct?",
+"options": [
+"They are not enforceable by any court",
+"They can be enforced through Article 32",
+"They override Fundamental Rights in all cases",
+"They were added by the 42nd Amendment"
+],
+"answer": 0,
+"explanation": "Article 37: they are fundamental in governance but not justiciable.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Free legal aid as a Directive Principle is in which Article?",
+"options": [
+"Article 39A",
+"Article 38",
+"Article 41",
+"Article 46"
+],
+"answer": 0,
+"explanation": "Article 39A was added by the 42nd Amendment.",
+"topic": "polity:dpsp"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Fundamental Duties are in which Article?",
+"options": [
+"Article 51A",
+"Article 51",
+"Article 50",
+"Article 52"
+],
+"answer": 0,
+"explanation": "Article 51A, Part IVA.",
+"topic": "polity:fd"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "On whose recommendation were Fundamental Duties added?",
+"options": [
+"Swaran Singh Committee",
+"Sarkaria Commission",
+"Balwant Rai Mehta Committee",
+"Ashok Mehta Committee"
+],
+"answer": 0,
+"explanation": "The Swaran Singh Committee (1976) recommended them.",
+"topic": "polity:fd"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "How many Fundamental Duties are there now?",
+"options": [
+"11",
+"10",
+"12",
+"9"
+],
+"answer": 0,
+"explanation": "Ten were added in 1976; the 86th Amendment (2002) added the 11th.",
+"topic": "polity:fd"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The 11th Fundamental Duty concerns what?",
+"options": [
+"Providing opportunities for education to children aged 6–14",
+"Protecting public property",
+"Paying taxes",
+"Voting in elections"
+],
+"answer": 0,
+"explanation": "Parents or guardians must provide education opportunities to children aged 6–14.",
+"topic": "polity:fd"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Who administers the oath of office to the President of India?",
+"options": [
+"Chief Justice of India",
+"Vice-President",
+"Speaker of Lok Sabha",
+"Prime Minister"
+],
+"answer": 0,
+"explanation": "The CJI, or in their absence the senior-most Supreme Court judge.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which body elects the President of India?",
+"options": [
+"Elected members of both Houses of Parliament and of State Legislative Assemblies",
+"All members of Parliament only",
+"Members of Lok Sabha and Rajya Sabha including nominated members",
+"People directly"
+],
+"answer": 0,
+"explanation": "Nominated members do not vote; elected MLAs of states and of Delhi and Puducherry do.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "To whom does the President address their resignation?",
+"options": [
+"Vice-President",
+"Chief Justice of India",
+"Speaker of Lok Sabha",
+"Prime Minister"
+],
+"answer": 0,
+"explanation": "The President writes to the Vice-President.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article empowers the President to grant pardons?",
+"options": [
+"Article 72",
+"Article 161",
+"Article 123",
+"Article 74"
+],
+"answer": 0,
+"explanation": "Article 72; Governors have similar powers under Article 161.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article empowers the President to promulgate ordinances?",
+"options": [
+"Article 123",
+"Article 213",
+"Article 72",
+"Article 356"
+],
+"answer": 0,
+"explanation": "Article 123; Governors use Article 213.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "An ordinance must be approved by Parliament within how long after it reassembles?",
+"options": [
+"Six weeks",
+"Six months",
+"Three months",
+"30 days"
+],
+"answer": 0,
+"explanation": "It lapses six weeks after Parliament reassembles unless approved.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "A National Emergency can be declared on which grounds?",
+"options": [
+"War, external aggression or armed rebellion",
+"Internal disturbance only",
+"Financial crisis",
+"Failure of constitutional machinery in a state"
+],
+"answer": 0,
+"explanation": "Article 352; 'armed rebellion' replaced 'internal disturbance' in 1978.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "President's Rule in a state is imposed under which Article?",
+"options": [
+"Article 356",
+"Article 352",
+"Article 360",
+"Article 365"
+],
+"answer": 0,
+"explanation": "Article 356 deals with failure of constitutional machinery in states.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Financial Emergency is provided for in which Article?",
+"options": [
+"Article 360",
+"Article 352",
+"Article 356",
+"Article 280"
+],
+"answer": 0,
+"explanation": "Article 360; it has never been declared.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "What is the 'pocket veto' of the President?",
+"options": [
+"Keeping a bill pending indefinitely without a decision",
+"Returning a bill for reconsideration",
+"Rejecting a bill outright",
+"Sending a bill to the Supreme Court"
+],
+"answer": 0,
+"explanation": "India's Constitution sets no time limit for assent to ordinary bills.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which bill can the President not return to Parliament for reconsideration?",
+"options": [
+"Money bill",
+"Ordinary bill",
+"Private member's bill",
+"State bill reserved for the President"
+],
+"answer": 0,
+"explanation": "A money bill can only be assented to or withheld, not returned.",
+"topic": "polity:president"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Vice-President of India is the ex-officio Chairman of which body?",
+"options": [
+"Rajya Sabha",
+"Lok Sabha",
+"NITI Aayog",
+"Inter-State Council"
+],
+"answer": 0,
+"explanation": "The VP presides over the Rajya Sabha.",
+"topic": "polity:vp"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Who elects the Vice-President of India?",
+"options": [
+"All members of both Houses of Parliament",
+"Elected members of Parliament and State Assemblies",
+"Members of Rajya Sabha only",
+"Lok Sabha members only"
+],
+"answer": 0,
+"explanation": "The electoral college is all MPs, including nominated ones, with no MLAs.",
+"topic": "polity:vp"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "The Council of Ministers is collectively responsible to which House?",
+"options": [
+"Lok Sabha",
+"Rajya Sabha",
+"Both Houses equally",
+"The President"
+],
+"answer": 0,
+"explanation": "Article 75(3).",
+"topic": "polity:pm"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The size of the Council of Ministers is capped at 15% of the Lok Sabha's strength by which amendment?",
+"options": [
+"91st Amendment, 2003",
+"73rd Amendment",
+"61st Amendment",
+"52nd Amendment"
+],
+"answer": 0,
+"explanation": "The 91st Amendment also tightened the anti-defection law.",
+"topic": "polity:pm"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "What is the maximum gap allowed between two sessions of Parliament?",
+"options": [
+"Six months",
+"Three months",
+"Four months",
+"One year"
+],
+"answer": 0,
+"explanation": "Article 85.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Who presides over a joint sitting of the two Houses of Parliament?",
+"options": [
+"Speaker of Lok Sabha",
+"Vice-President",
+"President",
+"Deputy Chairman of Rajya Sabha"
+],
+"answer": 0,
+"explanation": "Article 108; the Speaker presides.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "A joint sitting cannot be called for which kind of bill?",
+"options": [
+"Constitutional amendment bill",
+"Ordinary bill",
+"Financial bill",
+"Bill on the Concurrent List"
+],
+"answer": 0,
+"explanation": "Money bills and constitutional amendment bills cannot go to a joint sitting.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Who decides whether a bill is a money bill?",
+"options": [
+"Speaker of Lok Sabha",
+"President",
+"Chairman of Rajya Sabha",
+"Finance Minister"
+],
+"answer": 0,
+"explanation": "Article 110(3): the Speaker's decision is final.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "For how many days can the Rajya Sabha hold a money bill?",
+"options": [
+"14 days",
+"30 days",
+"6 months",
+"7 days"
+],
+"answer": 0,
+"explanation": "After 14 days it is deemed passed in the form the Lok Sabha passed it.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "What is the minimum age to be a member of the Rajya Sabha?",
+"options": [
+"30 years",
+"25 years",
+"35 years",
+"21 years"
+],
+"answer": 0,
+"explanation": "25 for the Lok Sabha, 30 for the Rajya Sabha.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "How many members can the President nominate to the Rajya Sabha?",
+"options": [
+"12",
+"2",
+"10",
+"14"
+],
+"answer": 0,
+"explanation": "Article 80: 12 persons with special knowledge of literature, science, art and social service.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "What is the 'Zero Hour' in Parliament?",
+"options": [
+"An informal time after Question Hour for raising urgent matters",
+"The first hour of a sitting for questions",
+"Time set for private members' bills",
+"The budget discussion period"
+],
+"answer": 0,
+"explanation": "Zero Hour is an Indian parliamentary innovation, not mentioned in the rules.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which committee examines the reports of the Comptroller and Auditor General?",
+"options": [
+"Public Accounts Committee",
+"Estimates Committee",
+"Committee on Public Undertakings",
+"Business Advisory Committee"
+],
+"answer": 0,
+"explanation": "The PAC is traditionally chaired by an Opposition member.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The anti-defection law is in which Schedule?",
+"options": [
+"Tenth Schedule",
+"Ninth Schedule",
+"Eighth Schedule",
+"Seventh Schedule"
+],
+"answer": 0,
+"explanation": "Added by the 52nd Amendment, 1985.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Schedule distributes powers between the Union and the states?",
+"options": [
+"Seventh Schedule",
+"Fifth Schedule",
+"Sixth Schedule",
+"Eleventh Schedule"
+],
+"answer": 0,
+"explanation": "The Union, State and Concurrent Lists.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Eighth Schedule lists what?",
+"options": [
+"Official languages",
+"Forms of oaths",
+"Panchayat subjects",
+"Tribal areas of the North-East"
+],
+"answer": 0,
+"explanation": "It lists the languages recognised by the Constitution.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "The Sixth Schedule provides for tribal-area administration in which states?",
+"options": [
+"Assam, Meghalaya, Tripura and Mizoram",
+"All north-eastern states",
+"Jharkhand, Odisha and Chhattisgarh",
+"Nagaland and Manipur only"
+],
+"answer": 0,
+"explanation": "Autonomous district councils exist in these four states.",
+"topic": "polity:parliament"
+},
+{
+"subject": "upsc",
+"difficulty": 1,
+"kind": "Polity",
+"prompt": "Who appoints the judges of the Supreme Court?",
+"options": [
+"The President",
+"The Prime Minister",
+"Parliament",
+"The Law Minister"
+],
+"answer": 0,
+"explanation": "Article 124, after the collegium process.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "What is the retirement age of a Supreme Court judge?",
+"options": [
+"65 years",
+"62 years",
+"60 years",
+"70 years"
+],
+"answer": 0,
+"explanation": "High Court judges retire at 62.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Under which Article can the President seek the Supreme Court's advice?",
+"options": [
+"Article 143",
+"Article 141",
+"Article 137",
+"Article 129"
+],
+"answer": 0,
+"explanation": "Article 143: advisory jurisdiction.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which case laid down the 'basic structure' doctrine?",
+"options": [
+"Kesavananda Bharati (1973)",
+"Golaknath (1967)",
+"Minerva Mills (1980)",
+"S. R. Bommai (1994)"
+],
+"answer": 0,
+"explanation": "Parliament cannot alter the basic structure of the Constitution.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which case set limits on the use of Article 356 and allowed judicial review of President's Rule?",
+"options": [
+"S. R. Bommai (1994)",
+"Kesavananda Bharati (1973)",
+"Indra Sawhney (1992)",
+"Shah Bano (1985)"
+],
+"answer": 0,
+"explanation": "Bommai also held that secularism is part of the basic structure.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article says the Supreme Court is a court of record?",
+"options": [
+"Article 129",
+"Article 141",
+"Article 32",
+"Article 136"
+],
+"answer": 0,
+"explanation": "Article 129; Article 215 does the same for High Courts.",
+"topic": "polity:judiciary"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which body recommends how central taxes are shared with the states?",
+"options": [
+"Finance Commission",
+"NITI Aayog",
+"GST Council",
+"Inter-State Council"
+],
+"answer": 0,
+"explanation": "Article 280; it is set up every five years.",
+"topic": "polity:federal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The 73rd Amendment, 1992, deals with what?",
+"options": [
+"Panchayati Raj institutions",
+"Urban local bodies",
+"Cooperative societies",
+"Anti-defection"
+],
+"answer": 0,
+"explanation": "It added Part IX and the Eleventh Schedule.",
+"topic": "polity:federal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "How many subjects are in the Eleventh Schedule for panchayats?",
+"options": [
+"29",
+"18",
+"25",
+"12"
+],
+"answer": 0,
+"explanation": "Urban local bodies have 18 subjects in the Twelfth Schedule.",
+"topic": "polity:federal"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which committee recommended the three-tier Panchayati Raj system?",
+"options": [
+"Balwant Rai Mehta Committee",
+"Ashok Mehta Committee",
+"G. V. K. Rao Committee",
+"L. M. Singhvi Committee"
+],
+"answer": 0,
+"explanation": "Its 1957 report led to Rajasthan's first panchayat system in 1959.",
+"topic": "polity:federal"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Who appoints the Comptroller and Auditor General of India?",
+"options": [
+"The President",
+"Parliament",
+"The Prime Minister",
+"The Chief Justice"
+],
+"answer": 0,
+"explanation": "Article 148; the CAG can be removed only like a Supreme Court judge.",
+"topic": "polity:bodies"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article provides for the Election Commission?",
+"options": [
+"Article 324",
+"Article 315",
+"Article 280",
+"Article 148"
+],
+"answer": 0,
+"explanation": "Article 324 vests superintendence of elections in the Election Commission.",
+"topic": "polity:bodies"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "The Union Public Service Commission is provided for under which Article?",
+"options": [
+"Article 315",
+"Article 324",
+"Article 312",
+"Article 320"
+],
+"answer": 0,
+"explanation": "Articles 315–323 deal with public service commissions.",
+"topic": "polity:bodies"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which of these is a statutory body, not a constitutional one?",
+"options": [
+"National Human Rights Commission",
+"Finance Commission",
+"Election Commission",
+"UPSC"
+],
+"answer": 0,
+"explanation": "The NHRC was set up under the Protection of Human Rights Act, 1993.",
+"topic": "polity:bodies"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which body is constitutional after the 102nd Amendment, 2018?",
+"options": [
+"National Commission for Backward Classes",
+"National Commission for Women",
+"National Human Rights Commission",
+"Central Vigilance Commission"
+],
+"answer": 0,
+"explanation": "Article 338B made the NCBC constitutional.",
+"topic": "polity:bodies"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Amending the Constitution is covered by which Article?",
+"options": [
+"Article 368",
+"Article 356",
+"Article 370",
+"Article 352"
+],
+"answer": 0,
+"explanation": "Article 368, Part XX.",
+"topic": "polity:amend"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which amendment lowered the voting age from 21 to 18?",
+"options": [
+"61st Amendment, 1988",
+"42nd Amendment, 1976",
+"44th Amendment, 1978",
+"52nd Amendment, 1985"
+],
+"answer": 0,
+"explanation": "It took effect in 1989.",
+"topic": "polity:amend"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "The Goods and Services Tax was introduced by which constitutional amendment?",
+"options": [
+"101st Amendment, 2016",
+"100th Amendment, 2015",
+"99th Amendment, 2014",
+"103rd Amendment, 2019"
+],
+"answer": 0,
+"explanation": "It added Article 246A and the GST Council (Article 279A).",
+"topic": "polity:amend"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which amendment provided 10% reservation for economically weaker sections?",
+"options": [
+"103rd Amendment, 2019",
+"102nd Amendment, 2018",
+"101st Amendment, 2016",
+"104th Amendment, 2020"
+],
+"answer": 0,
+"explanation": "Articles 15(6) and 16(6).",
+"topic": "polity:amend"
+},
+{
+"subject": "upsc",
+"difficulty": 2,
+"kind": "Polity",
+"prompt": "Which Article deals with the official language of the Union?",
+"options": [
+"Article 343",
+"Article 345",
+"Article 351",
+"Article 348"
+],
+"answer": 0,
+"explanation": "Article 343: Hindi in Devanagari script.",
+"topic": "polity:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Inter-State Councils are set up under which Article?",
+"options": [
+"Article 263",
+"Article 262",
+"Article 280",
+"Article 249"
+],
+"answer": 0,
+"explanation": "Article 263; the Sarkaria Commission recommended a permanent council.",
+"topic": "polity:misc"
+},
+{
+"subject": "upsc",
+"difficulty": 3,
+"kind": "Polity",
+"prompt": "Which Article lets Parliament legislate on a State List subject in the national interest after a Rajya Sabha resolution?",
+"options": [
+"Article 249",
+"Article 250",
+"Article 252",
+"Article 253"
+],
+"answer": 0,
+"explanation": "A two-thirds Rajya Sabha resolution is needed; it lasts one year at a time.",
+"topic": "polity:misc"
+}
+]

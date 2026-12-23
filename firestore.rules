@@ -53,8 +53,70 @@ service cloud.firestore {
       }
     }
 
+    // Invite codes map to their owner. Only the server (Cloud Functions,
+    // functions/referrals.js) reads or writes them.
+    match /referralCodes/{code} {
+      allow read, write: if false;
+    }
+
+    // A league group: members see each other's name and week's XP. Only
+    // the server (functions/social.js) writes groups.
+    match /leagues/{group} {
+      allow read: if request.auth != null
+        && request.auth.uid in resource.data.memberIds;
+      allow write: if false;
+    }
+
+    // Name, streak, week's XP and tier, kept by the server for friends.
+    match /publicProfiles/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // A learner's report of one of Boo's AI replies, for review in the
+    // console. Anyone signed in can file one about themselves, with only
+    // these fields and sizes; nobody can read, change or delete them here.
+    match /tutorReports/{report} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'lang', 'scenario',
+              'reason', 'note', 'reply', 'asked', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.reason
+              in ['harmful', 'inappropriate', 'wrong', 'other']
+        && request.resource.data.lang is string
+        && request.resource.data.lang.size() <= 10
+        && (request.resource.data.scenario == null
+            || (request.resource.data.scenario is string
+                && request.resource.data.scenario.size() <= 40))
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.reply is string
+        && request.resource.data.reply.size() <= 4000
+        && request.resource.data.asked is string
+        && request.resource.data.asked.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // Fields only the server writes: the invite code, friends who joined and
+    // Premium weeks earned. A learner names the code they were invited with
+    // once (referredBy) and can't change it afterwards.
+    function serverFields() {
+      return ['inviteCode', 'referrals', 'bonusPremiumUntil',
+              'referralRewarded', 'referralResult',
+              'leagueTier', 'leagueId', 'leagueResult'];
+    }
+
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny(serverFields());
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(serverFields())
+        && (!request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['referredBy'])
+            || !('referredBy' in resource.data));
 
       // readingSessions, daily and anything added later under the user.
       match /{subcollection=**} {

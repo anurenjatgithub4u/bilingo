@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .hk-shot { position: absolute; inset: 0; }
+    #hk-head { position: absolute; left: 150px; right: 190px; top: 320px; text-align: center; color: #FFF4EE; font-size: 92px; font-weight: 800; line-height: 1.18; }
+    #hk-head b { color: #FFCE00; font-weight: 800; }
+    #hk-disc { position: absolute; left: 230px; top: 690px; width: 620px; height: 620px; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(255, 244, 238, 0.12); }
+    .hk-stripe { position: absolute; left: 0; width: 620px; height: 207px; transform-origin: 0 50%; }
+    #hk-s1 { top: 0; background: #1C1B22; }
+    #hk-s2 { top: 207px; background: #DD0000; }
+    #hk-s3 { top: 413px; height: 207px; background: #FFCE00; }
+    #hk-ghostw { position: absolute; left: 290px; top: 640px; width: 500px; height: 500px; }
+    #hk-ghost { width: 500px; height: 500px; }
+    #hk-bubble { position: absolute; left: 640px; top: 640px; padding: 18px 34px 22px; border-radius: 40px; background: #FFFFFF; color: #3D091B; font-family: "Nunito Local", sans-serif; font-size: 64px; font-weight: 900; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+    #hk-bubble::after { content: ""; position: absolute; left: 34px; bottom: -26px; border: 18px solid transparent; border-top: 22px solid #FFFFFF; border-left: 6px solid transparent; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-main" class="clip hk-shot" data-start="0" data-duration="2.3" data-track-index="0">
+      <div id="hk-head" data-var-text="hook_line">Want to learn<br /><b>German</b>?</div>
+      <div id="hk-disc"><div id="hk-s1" class="hk-stripe"></div><div id="hk-s2" class="hk-stripe"></div><div id="hk-s3" class="hk-stripe"></div></div>
+      <div id="hk-ghostw"><img id="hk-ghost" src="assets/img/ghost.png" alt="BiLingo ghost" /></div>
+      <div id="hk-bubble">Hallo!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Frame 0 already carries the line and the flag; they settle in the first beat.
+      tl.fromTo("#hk-head", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hk-disc", { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hk-ghostw", { y: 70, scale: 0.88 }, { y: 0, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 0);
+      tl.to("#hk-ghostw", { y: -18, duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.9);
+      tl.fromTo("#hk-bubble", { scale: 0, opacity: 0, transformOrigin: "10% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.6)" }, 0.75);
+      tl.to("#hk-ghost", { rotation: -6, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "50% 90%" }, 0.8);
+      tl.to("#hk-disc", { rotation: 4, duration: 2.0, ease: "none" }, 0.2);
+      tl.set({}, {}, 2.3);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

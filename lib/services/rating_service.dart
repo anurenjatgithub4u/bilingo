@@ -1,124 +1,107 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../app_info.dart';
-import '../ui/rating_sheet.dart';
-import 'word_service.dart';
-
-/// Tracks learner milestones and prompts for a Play Store rating only after
-/// positive "Good News" achievements (e.g. 10 reels completed, daily goal hit,
-/// level up, or arrest bail paid).
-class RatingService extends ChangeNotifier {
+/// Asks for a store rating with the store's own in-app dialog, right after
+/// something went well (a perfect lesson, a streak, a level up).
+///
+/// The dialog is shown as it is, with no question of ours before it and no
+/// mention of stars: the stores' review rules ask for that. The store decides
+/// whether the dialog really appears and never says if a rating was left, so
+/// nothing here claims to know. A button must not call [ask]; it opens the
+/// store page instead.
+class RatingService {
   RatingService._();
 
   static final RatingService instance = RatingService._();
 
-  static const _hasRatedKey = 'rating_has_rated';
+  /// Set by "Don't ask again" in earlier versions; still respected.
   static const _dontAskKey = 'rating_dont_ask';
   static const _lastPromptKey = 'rating_last_prompt_epoch';
   static const _totalReelsKey = 'rating_total_reels';
+  static const _lessonsKey = 'rating_lessons';
 
-  /// Minimum answered reels before first prompt.
-  static const minReelsBeforePrompt = 10;
+  /// Use before the first ask: this many reels, or this many lessons.
+  static const minReels = 10;
+  static const minLessons = 3;
 
-  /// Minimum time between snoozed prompts.
-  static const snoozeDuration = Duration(days: 14);
+  /// Least time between asks.
+  static const askGap = Duration(days: 30);
 
-  SharedPreferences? _prefs;
-  bool _hasRated = false;
-  bool _dontAskAgain = false;
-  int _lastPromptEpoch = 0;
-  int _totalReelsAnswered = 0;
-  bool _promptedThisSession = false;
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
 
-  bool get hasRated => _hasRated;
-  bool get dontAskAgain => _dontAskAgain;
-  int get totalReelsAnswered => _totalReelsAnswered;
+  /// Shows the store's dialog; false when it isn't available.
+  @visibleForTesting
+  static Future<bool> Function() requestReview = _requestReview;
 
-  Future<void> load() async {
-    _prefs = await SharedPreferences.getInstance();
-    _hasRated = _prefs?.getBool(_hasRatedKey) ?? false;
-    _dontAskAgain = _prefs?.getBool(_dontAskKey) ?? false;
-    _lastPromptEpoch = _prefs?.getInt(_lastPromptKey) ?? 0;
-    _totalReelsAnswered = _prefs?.getInt(_totalReelsKey) ?? 0;
-    notifyListeners();
-  }
-
-  /// Increments total reels answered counter.
-  Future<void> recordReelAnswered() async {
-    _totalReelsAnswered++;
-    await _prefs?.setInt(_totalReelsKey, _totalReelsAnswered);
-    notifyListeners();
-  }
-
-  /// Whether the app should present a rating prompt right now.
-  bool shouldPrompt() {
-    if (_hasRated || _dontAskAgain || _promptedThisSession) return false;
-    if (_totalReelsAnswered < minReelsBeforePrompt) return false;
-    if (_lastPromptEpoch > 0) {
-      final lastPrompt = DateTime.fromMillisecondsSinceEpoch(_lastPromptEpoch);
-      if (DateTime.now().difference(lastPrompt) < snoozeDuration) return false;
-    }
+  static Future<bool> _requestReview() async {
+    final review = InAppReview.instance;
+    if (!await review.isAvailable()) return false;
+    await review.requestReview();
     return true;
   }
 
-  /// Checks eligibility and shows the celebratory rating sheet if appropriate.
-  Future<void> promptIfEligible(
-    BuildContext context, {
-    required RatingTrigger trigger,
-  }) async {
-    if (!shouldPrompt()) return;
-    _promptedThisSession = true;
-    _lastPromptEpoch = DateTime.now().millisecondsSinceEpoch;
-    await _prefs?.setInt(_lastPromptKey, _lastPromptEpoch);
+  SharedPreferences? _prefs;
+  bool _dontAskAgain = false;
+  int _lastPromptEpoch = 0;
+  int _reels = 0;
+  int _lessons = 0;
+  bool _askedThisSession = false;
 
-    if (!context.mounted) return;
-    await showRatingSheet(context, trigger: trigger);
+  int get totalReelsAnswered => _reels;
+
+  /// The store was asked to show its dialog since the app opened.
+  bool get askedThisSession => _askedThisSession;
+
+  Future<void> load() async {
+    _prefs = await SharedPreferences.getInstance();
+    _dontAskAgain = _prefs!.getBool(_dontAskKey) ?? false;
+    _lastPromptEpoch = _prefs!.getInt(_lastPromptKey) ?? 0;
+    _reels = _prefs!.getInt(_totalReelsKey) ?? 0;
+    _lessons = _prefs!.getInt(_lessonsKey) ?? 0;
+    _askedThisSession = false;
   }
 
-  /// Opens the Play Store page and marks the user as rated (never prompts again).
-  Future<void> markRated() async {
-    _hasRated = true;
-    await _prefs?.setBool(_hasRatedKey, true);
-    notifyListeners();
+  void recordReelAnswered() {
+    _reels++;
+    _prefs?.setInt(_totalReelsKey, _reels);
+  }
+
+  /// A path or exam lesson finished.
+  void recordLesson() {
+    _lessons++;
+    _prefs?.setInt(_lessonsKey, _lessons);
+  }
+
+  /// Whether asking now is fair: enough use, and not asked lately.
+  bool get mayAsk {
+    if (_dontAskAgain || _askedThisSession) return false;
+    if (_reels < minReels && _lessons < minLessons) return false;
+    final last = DateTime.fromMillisecondsSinceEpoch(_lastPromptEpoch);
+    return clock().difference(last) >= askGap;
+  }
+
+  /// Asks for a rating if [mayAsk]. Completes when the dialog is done with;
+  /// true when the store was asked, so no ad should follow straight away.
+  Future<bool> ask() async {
+    if (!mayAsk) return false;
+    _askedThisSession = true;
     try {
-      await const WordService().openUrl(
-        kPlayStoreAppUrl,
-        fallback: kPlayStoreUrl,
-      );
+      if (!await requestReview()) return false;
     } catch (_) {
-      // Native side fallback.
+      // No store on this phone, or no native side (tests).
+      return false;
     }
+    await _noteAsked();
+    return true;
   }
 
-  /// Snoozes rating prompts for [snoozeDuration].
-  Future<void> snooze() async {
-    _promptedThisSession = true;
-    _lastPromptEpoch = DateTime.now().millisecondsSinceEpoch;
+  /// The learner opened the store page themselves: don't ask again soon.
+  Future<void> storeOpened() => _noteAsked();
+
+  Future<void> _noteAsked() async {
+    _lastPromptEpoch = clock().millisecondsSinceEpoch;
     await _prefs?.setInt(_lastPromptKey, _lastPromptEpoch);
-    notifyListeners();
-  }
-
-  /// User declined permanently; never ask again.
-  Future<void> optOut() async {
-    _dontAskAgain = true;
-    await _prefs?.setBool(_dontAskKey, true);
-    notifyListeners();
-  }
-
-  @visibleForTesting
-  void resetForTest({
-    bool hasRated = false,
-    bool dontAsk = false,
-    int lastPromptEpoch = 0,
-    int totalReels = 0,
-  }) {
-    _hasRated = hasRated;
-    _dontAskAgain = dontAsk;
-    _lastPromptEpoch = lastPromptEpoch;
-    _totalReelsAnswered = totalReels;
-    _promptedThisSession = false;
   }
 }

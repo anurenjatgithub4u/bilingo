@@ -156,7 +156,7 @@ void main() {
       expect(find.text('WANTED'), findsOneWidget);
       expect(find.text('ANU'), findsOneWidget);
       expect(
-        find.text('For skipping study: 3 of 10 reels today'),
+        find.text('For skipping study: 3 of 10 questions today'),
         findsOneWidget,
       );
       await tester.tap(find.text('Turn myself in'));
@@ -164,66 +164,9 @@ void main() {
       expect(store.current?.offence, Offence.goal);
       expect(store.bailLeft, ArrestStore.maxWantedBail);
       expect(store.bailReward, ArrestStore.wantedXp);
-      expect(shellTabRequest.value, 0);
+      expect(shellTabRequest.value, 1);
       expect(tester.takeException(), isNull);
     });
-  });
-
-  testWidgets('the arrest screen shows the charge and sends you to pay', (
-    tester,
-  ) async {
-    _phone(tester);
-    final arrest = store.book(
-      offence: Offence.scrolling,
-      app: 'Instagram',
-      minutes: 12,
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: Center(
-              child: FilledButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ArrestScreen(arrest: arrest),
-                  ),
-                ),
-                child: const Text('open'),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.tap(find.text('open'));
-    await _settle(tester);
-    expect(find.text('BUSTED!'), findsOneWidget);
-    expect(
-      find.text('Kept scrolling Instagram after a warning: 12 minutes'),
-      findsOneWidget,
-    );
-    expect(find.text('You’re under arrest!'), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (w) => w is Semantics && w.properties.label == 'You, behind bars',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Answer 3 more reels to walk free'), findsOneWidget);
-    // Bail paid while it's open: out of jail.
-    for (var i = 0; i < ArrestStore.bailReels; i++) {
-      store.onAnswered();
-    }
-    await _settle(tester);
-    expect(find.text('You’re free to go!'), findsOneWidget);
-    expect(find.text('RELEASED'), findsOneWidget);
-    await tester.tap(find.text('Pay bail now'));
-    await _settle(tester);
-    expect(find.text('BUSTED!'), findsNothing);
-    expect(shellTabRequest.value, 0);
-    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the bail banner counts down, and hides when free', (
@@ -235,11 +178,11 @@ void main() {
     expect(find.textContaining('Bail'), findsNothing);
     store.book(offence: Offence.scrolling, app: 'X', minutes: 5);
     await tester.pump();
-    expect(find.text('Bail: answer 3 more reels'), findsOneWidget);
+    expect(find.text('Bail: answer 3 more questions'), findsOneWidget);
     store.onAnswered();
     store.onAnswered();
     await tester.pump();
-    expect(find.text('Bail: answer 1 more reel'), findsOneWidget);
+    expect(find.text('Bail: answer 1 more question'), findsOneWidget);
     store.onAnswered();
     await tester.pump();
     expect(find.textContaining('Bail'), findsNothing);
@@ -347,38 +290,52 @@ void main() {
       expect(store.totalArrests, 7);
     });
 
+    test('winning the trial clears every charge, once', () {
+      store.book(offence: Offence.scrolling, app: 'X', minutes: 5);
+      store.book(offence: Offence.scrolling, app: 'Y', minutes: 5);
+      expect(store.release(), ArrestStore.bailXp);
+      expect(store.serving, isFalse);
+      expect(store.totalPaid, 2);
+      expect(store.release(), 0);
+    });
+
+    test('the app to lock survives a restart', () async {
+      store.book(
+        offence: Offence.scrolling,
+        app: 'X',
+        package: 'com.x',
+        minutes: 5,
+      );
+      await Future<void>.delayed(Duration.zero);
+      store.resetForTest();
+      await store.load();
+      expect(store.arrests.single.package, 'com.x');
+    });
+
     testWidgets('Profile shows the record, and the history behind it', (
       tester,
     ) async {
       _phone(tester);
-      var paying = false;
       await tester.pumpWidget(
         MaterialApp(
           theme: buildTheme(Brightness.light),
-          home: Scaffold(
-            body: PatrolRecordCard(onPayBail: () => paying = true),
-          ),
+          home: const Scaffold(body: RapSheetCard()),
         ),
       );
       expect(find.text('Clean record'), findsOneWidget);
       store.book(offence: Offence.scrolling, app: 'Instagram', minutes: 12);
       store.setWarnings(3, 2);
       await tester.pump();
-      expect(find.text('In jail now · 3 reels to bail'), findsOneWidget);
-      expect(find.text('Times in jail'), findsOneWidget);
-      expect(find.text('Stopped in time'), findsOneWidget);
-      await tester.tap(find.text('Pay bail'));
-      expect(paying, isTrue);
-
-      await tester.tap(find.text('Arrest record'));
+      expect(find.text('Serving time'), findsOneWidget);
+      expect(find.text('Last arrest: 12m on Instagram'), findsOneWidget);
+      await tester.tap(find.text('Serving time'));
       await _settle(tester);
       expect(find.text('Arrest history'), findsOneWidget);
-      expect(
-        find.text('1 time in jail · 2 of 3 warnings heeded'),
-        findsOneWidget,
-      );
       expect(find.text('12 min on Instagram'), findsOneWidget);
-      expect(find.text('In jail'), findsOneWidget);
+      store.release();
+      await tester.pump();
+      expect(find.text('Arrested today'), findsOneWidget);
+      expect(find.text('1 bail paid, 2 stops in time'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

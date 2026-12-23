@@ -144,5 +144,18 @@ class BlockActivity : Activity() {
     companion object {
         const val EXTRA_APP_LABEL = "app_label"
         const val EXTRA_REMAINING = "remaining"
+
+        /** "24m left", "1h 30m left", "2h left": as the app's own block list says it. */
+        fun remainingText(leftMs: Long): String {
+            val minutes = leftMs / 60_000
+            if (minutes <= 0) return "ending soon"
+            val h = minutes / 60
+            val m = minutes % 60
+            return when {
+                h == 0L -> "${m}m left"
+                m == 0L -> "${h}h left"
+                else -> "${h}h ${m}m left"
+            }
+        }
     }
 }

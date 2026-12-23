@@ -1,0 +1,48 @@
+See how much of your life your phone is really taking, and take it back.
+
+BiLingo is a screen time tracker and app blocker that turns your daily phone use into something you can't ignore: years of your life. Set daily limits, block the apps that eat your day, and get caught (playfully) when you keep scrolling.
+
+⏳ LIFE CLOCK: YOUR SCREEN TIME IN YEARS
+• See how many of the years you have left could go to your phone at your current pace
+• A live hourglass shows your life outside the phone and the share your phone takes
+• Find out which app takes the most: "Instagram alone could take 3.2 years"
+• Try "What if?": see how many years one hour less a day could win back
+• Estimates, not predictions. You choose your age and life expectancy, and they never leave your phone
+
+⏱️ KNOW WHERE YOUR TIME GOES
+• Today's screen time at a glance, with the time you have left before your limit
+• Every app you use, sorted by time, with a bar for each
+• Insights for your week, month and year: days over your limit, time won back, and your trend
+• Compare today with yesterday and with your usual day
+
+🎯 DAILY LIMITS THAT WORK
+• Set one daily limit, change it just for today, or plan a different limit for each weekday
+• Alerts at 80% and 100% of your limit
+• A screen that changes with your day: green when you're on track, amber when you're close, red when you're over
+
+🔒 BLOCK DISTRACTING APPS
+• Block any app for 30 minutes, an hour, two hours or until midnight, in one tap
+• See every blocked app with a countdown, and add time or unblock whenever you choose
+• When you open a blocked app, BiLingo sends you back to your home screen
+
+🚨 SCROLL PATROL: GET CAUGHT SCROLLING
+• Scroll past your limit and you get a warning, right while you scroll
+• Keep going and the ghost cop arrests you: "BUSTED"
+• Stand trial: answer 2 quick questions to walk free, or lose and the app stays locked for 30 minutes
+• Get your mugshot and share your "crime" with friends
+• Nothing is ever taken away: no lost streaks, just a nudge to stop
+
+🔔 GENTLE NUDGES, NOT NAGGING
+• A heads-up when one app has had your attention for too long
+• An optional evening recap of your day
+• Snooze for 30 minutes, or turn on quiet hours at night
+
+📚 A HEALTHIER THING TO SCROLL
+When you want to stop scrolling but keep your thumbs busy, swipe through quick reels in English, Maths and Coding instead. 30 a day: enough to learn something, not enough to get lost.
+
+🔐 YOUR PRIVACY
+BiLingo only measures how long your apps are open. It never reads what you do inside them. Your usage, history and age stay on your phone. Notifications that mention an app are hidden on your lock screen.
+
+BiLingo needs Usage Access to measure screen time, and "Display over other apps" to show the block screen. Both are optional, and you can turn them off at any time in Settings.
+
+Stop losing years to your feed. Download BiLingo, see your Life Clock, and win back your time.

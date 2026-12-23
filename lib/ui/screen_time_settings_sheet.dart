@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/screen_time_store.dart';
+import '../services/word_service.dart';
 import 'app_theme.dart';
 
 /// Modal bottom sheet to manage flexible screen-time settings:
@@ -12,25 +13,59 @@ class ScreenTimeSettingsSheet extends StatefulWidget {
   const ScreenTimeSettingsSheet({super.key});
 
   static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => const ScreenTimeSettingsSheet(),
-      );
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const ScreenTimeSettingsSheet(),
+  );
 
   @override
-  State<ScreenTimeSettingsSheet> createState() => _ScreenTimeSettingsSheetState();
+  State<ScreenTimeSettingsSheet> createState() =>
+      _ScreenTimeSettingsSheetState();
 }
 
 class _ScreenTimeSettingsSheetState extends State<ScreenTimeSettingsSheet>
     with SingleTickerProviderStateMixin {
   late final TabController _tabCtrl = TabController(length: 3, vsync: this);
   final store = ScreenTimeStore.instance;
+  static const _words = WordService();
+
+  /// Nudge settings kept by the native service; null until read.
+  bool? _quietHours;
+  bool? _eveningSummary;
 
   @override
   void initState() {
     super.initState();
     store.addListener(_onStoreChanged);
+    _loadNudges();
+  }
+
+  Future<void> _loadNudges() async {
+    try {
+      final s = await _words.getState();
+      if (!mounted) return;
+      setState(() {
+        _quietHours = s.quietHours;
+        _eveningSummary = s.eveningSummary;
+      });
+    } catch (_) {
+      // No native side (tests): the switches stay hidden.
+    }
+  }
+
+  Future<void> _setNudges({bool? quietHours, bool? eveningSummary}) async {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _quietHours = quietHours ?? _quietHours;
+      _eveningSummary = eveningSummary ?? _eveningSummary;
+    });
+    try {
+      await _words.update(
+        quietHours: quietHours,
+        eveningSummary: eveningSummary,
+      );
+    } catch (_) {}
   }
 
   @override
@@ -91,7 +126,10 @@ class _ScreenTimeSettingsSheetState extends State<ScreenTimeSettingsSheet>
                     children: [
                       const Text(
                         'Screen-Time Limits',
-                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -117,7 +155,10 @@ class _ScreenTimeSettingsSheetState extends State<ScreenTimeSettingsSheet>
             labelColor: kBrandBlue,
             unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
             indicatorColor: kBrandBlue,
-            labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            labelStyle: const TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
             tabs: const [
               Tab(text: "Today's Limit"),
               Tab(text: 'Default Limit'),
@@ -134,6 +175,30 @@ class _ScreenTimeSettingsSheetState extends State<ScreenTimeSettingsSheet>
               ],
             ),
           ),
+          if (_quietHours != null && _eveningSummary != null) ...[
+            const Divider(height: 1),
+            SwitchListTile(
+              dense: true,
+              value: _quietHours!,
+              onChanged: (v) => _setNudges(quietHours: v),
+              title: const Text(
+                'Quiet hours',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('No usage nudges from 10 pm to 7 am'),
+            ),
+            SwitchListTile(
+              dense: true,
+              value: _eveningSummary!,
+              onChanged: (v) => _setNudges(eveningSummary: v),
+              title: const Text(
+                'Evening recap',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('One short summary of your day at 9 pm'),
+            ),
+            SizedBox(height: MediaQuery.of(context).padding.bottom + 8),
+          ],
         ],
       ),
     );
@@ -199,12 +264,19 @@ class _TodayLimitTab extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.info_outline_rounded, size: 18, color: kBrandBlue),
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 18,
+                  color: kBrandBlue,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Custom limit active: ${_ScreenTimeSettingsSheetState._formatMinutes(custom)} today',
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
                 TextButton(
@@ -223,7 +295,11 @@ class _TodayLimitTab extends StatelessWidget {
             ),
             child: const Row(
               children: [
-                Icon(Icons.check_circle_outline_rounded, size: 18, color: Colors.grey),
+                Icon(
+                  Icons.check_circle_outline_rounded,
+                  size: 18,
+                  color: Colors.grey,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -350,7 +426,8 @@ class _WeeklyScheduleTab extends StatelessWidget {
           for (final (dayCode, dayName) in _days) ...[
             _WeekdayLimitRow(
               dayName: dayName,
-              currentMinutes: schedule[dayCode] ?? store.defaultDailyLimitMinutes,
+              currentMinutes:
+                  schedule[dayCode] ?? store.defaultDailyLimitMinutes,
               onChanged: (newMin) => store.setWeekdayLimit(dayCode, newMin),
             ),
             const Divider(height: 12),
@@ -379,7 +456,10 @@ class _WeekdayLimitRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 100,
-            child: Text(dayName, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+            child: Text(
+              dayName,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+            ),
           ),
           const Spacer(),
           DropdownButton<int>(
@@ -391,7 +471,10 @@ class _WeekdayLimitRow extends StatelessWidget {
                   value: m,
                   child: Text(
                     _ScreenTimeSettingsSheetState._formatMinutes(m),
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
             ],

@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070D; font-family: "Baloo ML", sans-serif; }
+    .qs-shot { position: absolute; inset: 0; }
+    .qs-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="question" data-width="1080" data-height="1920">
+    <!-- A: 50 unlocks, only the same apps -->
+    <div id="qs-apps" class="clip qs-shot" data-start="0.0" data-duration="3.6" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#0B0D1C" />
+        <text x="540" y="380" text-anchor="middle" font-size="62" font-weight="800" fill="#FFFFFF">ഇതിൽ എത്ര തവണ</text>
+        <text x="540" y="465" text-anchor="middle" font-size="62" font-weight="800" fill="#FFFFFF">എന്തെങ്കിലും പഠിച്ചു?</text>
+        <g id="qs-icons"></g>
+        <g id="qs-zero">
+          <text x="540" y="1300" text-anchor="middle" font-size="56" font-weight="800" fill="#FFFFFF" opacity="0.75">പഠിച്ചത്</text>
+          <text id="qs-0" x="540" y="1460" text-anchor="middle" font-size="150" font-weight="900" fill="#FF4D63" font-family="Nunito Local, sans-serif">0</text>
+        </g>
+      </svg>
+    </div>
+    <!-- B: the music stops. a second of nothing -->
+    <div id="qs-quiet" class="clip qs-shot" data-start="3.6" data-duration="2.25" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#000000" />
+        <text id="qs-nothing" x="540" y="980" text-anchor="middle" font-size="96" font-weight="800" fill="#FFFFFF" opacity="0">ഒന്നുമില്ല, അല്ലേ?</text>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const el = (t, a, p) => { const n = document.createElementNS("http://www.w3.org/2000/svg", t); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+      const tl = gsap.timeline({ paused: true });
+      const r = FX.rnd(13);
+      // Generic chat, photo, video and feed icons (not real brands).
+      const kinds = [
+        ["#25D366", "chat"], ["#FF9500", "photo"], ["#FF3B30", "play"], ["#4C6EF5", "feed"],
+        ["#34A0A4", "photo"], ["#25D366", "chat"], ["#FF3B30", "play"], ["#FF5C8A", "feed"], ["#4C6EF5", "chat"],
+      ];
+      const icons = document.getElementById("qs-icons"), all = [];
+      kinds.forEach(([col, kind], i) => {
+        const cx = 300 + (i % 3) * 240, cy = 650 + Math.floor(i / 3) * 240;
+        const g = el("g", { opacity: 0 }, icons);
+        el("rect", { x: cx - 90, y: cy - 90, width: 180, height: 180, rx: 48, fill: col }, g);
+        if (kind === "chat") el("path", { d: `M${cx - 46},${cy - 36} h92 a20,20 0 0 1 20,20 v52 a20,20 0 0 1 -20,20 h-50 l-30,26 v-26 h-12 a20,20 0 0 1 -20,-20 v-52 a20,20 0 0 1 20,-20 z`, fill: "#FFFFFF" }, g);
+        if (kind === "photo") { el("path", { d: `M${cx - 56},${cy + 40} L${cx - 16},${cy - 10} L${cx + 10},${cy + 18} L${cx + 26},${cy} L${cx + 56},${cy + 40} Z`, fill: "#FFFFFF" }, g); el("circle", { cx: cx + 26, cy: cy - 30, r: 14, fill: "#FFFFFF" }, g); }
+        if (kind === "play") el("path", { d: `M${cx - 28},${cy - 44} L${cx + 46},${cy} L${cx - 28},${cy + 44} Z`, fill: "#FFFFFF" }, g);
+        if (kind === "feed") for (let k = 0; k < 3; k++) el("rect", { x: cx - 52, y: cy - 46 + k * 34, width: 104 - k * 20, height: 18, rx: 9, fill: "#FFFFFF" }, g);
+        all.push({ g, on: r() * 0.4, period: 0.35 + r() * 0.45 });
+      });
+      gsap.set("#qs-zero", { svgOrigin: "540 1350" });
+      tl.fromTo("#qs-zero", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 2.2);
+      tl.to("#qs-nothing", { opacity: 1, duration: 0.5, ease: "power2.out" }, 4.0);
+
+      function draw() {
+        const t = tl.time();
+        if (t >= 3.6) return;
+        for (const a of all) {
+          const phase = ((t + a.on) % a.period) / a.period;
+          a.g.setAttribute("opacity", phase < 0.55 ? "1" : "0.12");
+        }
+      }
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      tl.set({}, {}, 5);
+      window.__timelines["question"] = WARP.wrap(tl, "question");
+    })();
+  </script>
+</template>

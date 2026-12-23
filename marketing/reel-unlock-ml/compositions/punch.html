@@ -1,0 +1,114 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #160B2E; font-family: "Baloo ML", sans-serif; }
+    .pn-shot { position: absolute; inset: 0; }
+    .pn-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="punch" data-width="1080" data-height="1920">
+    <!-- A: day by day, the words add up -->
+    <div id="pn-count" class="clip pn-shot" data-start="0.0" data-duration="2.8" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="pn-bg" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#3A1E78" /><stop offset="1" stop-color="#120826" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#pn-bg)" />
+        <text x="540" y="380" text-anchor="middle" font-size="72" font-weight="800" fill="#FFFFFF">ദിവസം 50 വേഡ്</text>
+        <g id="pn-cal">
+          <rect x="360" y="460" width="360" height="400" rx="40" fill="#F4F6FA" />
+          <rect x="360" y="460" width="360" height="110" rx="40" fill="#FF4D63" />
+          <rect x="360" y="520" width="360" height="50" fill="#FF4D63" />
+          <text x="540" y="545" text-anchor="middle" font-size="58" font-weight="900" fill="#FFFFFF" font-family="Nunito Local, sans-serif">DAY</text>
+          <text id="pn-day" x="540" y="790" text-anchor="middle" font-size="200" font-weight="900" fill="#1E2028" font-family="Nunito Local, sans-serif">1</text>
+        </g>
+        <g id="pn-flip"></g>
+        <text id="pn-words" x="540" y="1090" text-anchor="middle" font-size="210" font-weight="900" fill="#FFE066" font-family="Nunito Local, sans-serif">50</text>
+        <text x="540" y="1180" text-anchor="middle" font-size="58" font-weight="800" fill="#FFFFFF" opacity="0.85">വേഡ്സ്</text>
+      </svg>
+    </div>
+    <!-- B: 50 x 30 = 1500 -->
+    <div id="pn-eq" class="clip pn-shot" data-start="2.8" data-duration="6.53" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="pn-bg2" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#4A2A8E" /><stop offset="1" stop-color="#120826" /></radialGradient>
+          <radialGradient id="pn-gold" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD43B" stop-opacity="0.55" /><stop offset="1" stop-color="#FFD43B" stop-opacity="0" /></radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#pn-bg2)" />
+        <circle id="pn-glow" cx="540" cy="950" r="520" fill="url(#pn-gold)" opacity="0" />
+        <g id="pn-camw">
+          <text id="pn-sum" x="540" y="760" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" font-family="Nunito Local, sans-serif">50 × 30</text>
+          <g id="pn-totw"><text id="pn-total" x="540" y="1010" text-anchor="middle" font-size="200" font-weight="900" fill="#FFC24A" font-family="Nunito Local, sans-serif">= 1500</text></g>
+          <text id="pn-sub1" x="540" y="1180" text-anchor="middle" font-size="56" font-weight="800" fill="#FFFFFF">ഒരു മാസം കൊണ്ട്,</text>
+          <text id="pn-sub2" x="540" y="1260" text-anchor="middle" font-size="56" font-weight="800" fill="#FFFFFF">ഒരു അധിക സമയവും ഇല്ലാതെ!</text>
+        </g>
+        <g id="pn-confetti"></g>
+        <rect id="pn-flash" width="1080" height="1920" fill="#FFF3C4" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const el = (t, a, p) => { const n = document.createElementNS("http://www.w3.org/2000/svg", t); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+      const tl = gsap.timeline({ paused: true });
+      const r = FX.rnd(17);
+      // A: days flip 1 to 30 from 1.4 s to 4.2 s; the words follow, 50 a day.
+      const day = { v: 1 };
+      tl.to(day, { v: 30, duration: 2.8, ease: "power1.in" }, 1.4);
+      gsap.set("#pn-cal", { svgOrigin: "540 660" });
+      tl.fromTo("#pn-cal", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 0.9);
+      // Torn-off pages fly away as the days go by.
+      const flip = document.getElementById("pn-flip"), pages = [];
+      for (let i = 0; i < 14; i++) {
+        const g = el("g", { opacity: 0 }, flip);
+        el("rect", { x: -180, y: -200, width: 360, height: 400, rx: 40, fill: "#FFFFFF" }, g);
+        el("rect", { x: -180, y: -200, width: 360, height: 110, rx: 40, fill: "#FF4D63" }, g);
+        pages.push({ g, at: 1.45 + i * 0.19, dx: (r() * 2 - 1) * 500, rot: (r() * 2 - 1) * 70 });
+      }
+      // B: the sum lands.
+      gsap.set("#pn-totw", { svgOrigin: "540 940" });
+      tl.fromTo("#pn-sum", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 4.7);
+      tl.fromTo("#pn-totw", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 5.95);
+      FX.flash(tl, "#pn-flash", 6.2, 0.7, 0.35);
+      FX.shake(tl, "#pn-camw", 6.2, 0.35, 22, 9);
+      tl.fromTo("#pn-glow", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 6.2);
+      tl.fromTo("#pn-sub1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.0);
+      tl.fromTo("#pn-sub2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.5);
+      // Confetti from the top, from 6.2 s.
+      const conf = document.getElementById("pn-confetti"), bits = [];
+      const cols = ["#FFC24A", "#FF4D63", "#5BE37D", "#7FB2FF", "#C08BFF"];
+      for (let i = 0; i < 60; i++) {
+        bits.push({ q: el("rect", { width: 14 + r() * 10, height: 8 + r() * 6, rx: 3, fill: cols[i % cols.length], opacity: 0 }, conf), x: r() * 1080, vy: 500 + r() * 700, sway: r() * 6, delay: r() * 0.5, spin: r() * 600 });
+      }
+      let shownDay = 0;
+      function draw() {
+        const t = tl.time();
+        if (t < 4.6) {
+          const d = Math.max(1, Math.min(30, Math.floor(day.v)));
+          if (d !== shownDay) {
+            shownDay = d;
+            document.getElementById("pn-day").textContent = String(d);
+            document.getElementById("pn-words").textContent = String(d * 50);
+          }
+          for (const p of pages) {
+            const k = (t - p.at) / 0.6;
+            if (k < 0 || k > 1) { p.g.setAttribute("opacity", 0); continue; }
+            p.g.setAttribute("opacity", (1 - k).toFixed(2));
+            p.g.setAttribute("transform", `translate(${(540 + p.dx * k).toFixed(1)} ${(660 - 200 * k + 900 * k * k).toFixed(1)}) rotate(${(p.rot * k).toFixed(1)})`);
+          }
+        } else {
+          const u = t - 6.2;
+          for (const b of bits) {
+            const k = u - b.delay;
+            if (k < 0) { b.q.setAttribute("opacity", 0); continue; }
+            const y = -40 + b.vy * k, x = b.x + Math.sin(k * 3 + b.sway) * 40;
+            b.q.setAttribute("opacity", Math.max(0, 1 - k / 3.2).toFixed(2));
+            b.q.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(b.spin * k).toFixed(1)})`);
+          }
+        }
+      }
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      tl.set({}, {}, 10);
+      window.__timelines["punch"] = WARP.wrap(tl, "punch");
+    })();
+  </script>
+</template>

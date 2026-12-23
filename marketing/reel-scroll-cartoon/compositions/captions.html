@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    @font-face { font-family: "Nunito XB"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 400 800; }
+
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 150px; right: 192px; top: 300px; display: flex; justify-content: center; }
+    .cap span { display: inline-block; padding: 14px 30px 18px; border-radius: 30px; background: rgba(16, 12, 30, 0.82); color: #FFFFFF; font-family: "Baloo ML", sans-serif; font-weight: 700; font-size: 43px; line-height: 1.28; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .cap b { color: #FFCE00; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+      <div id="cp0" class="clip cap" data-start="0.22" data-duration="2.3" data-track-index="1"><span>അവന് ഒരുപാട് <b>Dreams</b> ഉണ്ട്...</span></div>
+      <div id="cp1" class="clip cap" data-start="2.54" data-duration="3.54" data-track-index="2"><span><b>Life</b>-ൽ എന്തെങ്കിലുമൊക്കെ <b>Achieve</b> ചെയ്യണം എന്നൊക്കെ ആഗ്രഹമുണ്ട്.</span></div>
+      <div id="cp2" class="clip cap" data-start="6.1" data-duration="5.4" data-track-index="1"><span>പക്ഷേ, ദിവസത്തിന്റെ വലിയൊരു ഭാഗം പോകുന്നത് ഈ <b>Reels Scroll</b> ചെയ്താണ്!</span></div>
+      <div id="cp3" class="clip cap" data-start="11.52" data-duration="1.89" data-track-index="2"><span>ഒരു <b>Reel</b> കഴിഞ്ഞാൽ അടുത്ത <b>Reel</b>...</span></div>
+      <div id="cp4" class="clip cap" data-start="13.43" data-duration="1.02" data-track-index="1"><span>പിന്നെ അടുത്തത്...</span></div>
+      <div id="cp5" class="clip cap" data-start="14.47" data-duration="3.67" data-track-index="2"><span>അങ്ങനെ മണിക്കൂറുകൾ പോകുന്നത് പോലും അവൻ അറിയുന്നില്ല.</span></div>
+      <div id="cp6" class="clip cap" data-start="18.52" data-duration="4.39" data-track-index="1"><span>അങ്ങനെയിരിക്കെ ഒരു ദിവസം അവന്റെ ഫോണിൽ ഒരു <b>Notification</b> വന്നു...</span></div>
+      <div id="cp7" class="clip cap" data-start="26.12" data-duration="2.9" data-track-index="2"><span>അപ്പോഴാണ് അവൻ <b>BiLingo</b>-യെക്കുറിച്ച് അറിയുന്നത്!</span></div>
+      <div id="cp8" class="clip cap" data-start="29.04" data-duration="4.54" data-track-index="1"><span>നമ്മൾ സമയം കൂടുതൽ ചെലവഴിക്കുന്ന <b>Apps</b>-ന് ഒരു <b>Usage Limit</b> സെറ്റ് ചെയ്യാം.</span></div>
+      <div id="cp9" class="clip cap" data-start="33.6" data-duration="2.94" data-track-index="2"><span><b>Limit</b> കഴിഞ്ഞാൽ <b>BiLingo</b> ഒരു <b>Reminder</b> നൽകും.</span></div>
+      <div id="cp10" class="clip cap" data-start="36.56" data-duration="3.29" data-track-index="1"><span>ഒപ്പം ആ സമയം പുതിയ കാര്യങ്ങൾ പഠിക്കാനും അവസരം!</span></div>
+      <div id="cp11" class="clip cap" data-start="39.87" data-duration="6.67" data-track-index="2"><span><b>English, German Vocabulary</b> മുതൽ <b>PSC, UPSC, JEE</b> പോലുള്ള <b>Competitive Exam Learning</b> വരെ...</span></div>
+      <div id="cp12" class="clip cap" data-start="46.56" data-duration="2.19" data-track-index="1"><span>ഒരുപാട് കാര്യങ്ങൾ പഠിക്കാം.</span></div>
+      <div id="cp13" class="clip cap" data-start="51.92" data-duration="4.32" data-track-index="2"><span>ഇനി ഓരോ ദിവസവും കുറച്ച് സമയം നമുക്കായി മാറ്റിവെച്ചാലോ?</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cp0 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 0.22);
+      tl.fromTo("#cp1 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 2.54);
+      tl.fromTo("#cp2 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 6.1);
+      tl.fromTo("#cp3 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 11.52);
+      tl.fromTo("#cp4 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 13.43);
+      tl.fromTo("#cp5 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 14.47);
+      tl.fromTo("#cp6 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 18.52);
+      tl.fromTo("#cp7 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 26.12);
+      tl.fromTo("#cp8 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 29.04);
+      tl.fromTo("#cp9 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 33.6);
+      tl.fromTo("#cp10 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 36.56);
+      tl.fromTo("#cp11 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 39.87);
+      tl.fromTo("#cp12 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 46.56);
+      tl.fromTo("#cp13 span", { y: 26, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 51.92);
+      tl.set({}, {}, 62.0);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

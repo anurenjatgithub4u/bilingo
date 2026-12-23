@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1F5FD0; font-family: "Baloo ML", sans-serif; }
+    .ct-shot { position: absolute; inset: 0; }
+    .ct-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #ct-head { position: absolute; left: 120px; right: 120px; top: 320px; text-align: center; color: #FFFFFF; font-size: 54px; font-weight: 800; line-height: 1.25; }
+    #ct-head b { color: #FFE066; }
+    #ct-card { position: absolute; left: 340px; width: 400px; top: 740px; height: 580px; border-radius: 40px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding-top: 50px; box-sizing: border-box; }
+    #ct-card img { width: 150px; height: 150px; border-radius: 38px; }
+    .ct-name { font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 54px; color: #1E2028; margin-top: 14px; }
+    .ct-tag { text-align: center; padding: 0 20px; font-size: 30px; font-weight: 800; color: #6B7280; margin-top: 2px; }
+    #ct-btn { position: relative; margin-top: 30px; width: 330px; height: 96px; border-radius: 48px; background: #2F80FF; color: #FFFFFF; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 40px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #ct-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 330px; background: #1846A8; transform-origin: 0 50%; }
+    #ct-label { position: relative; }
+    #ct-end { background: radial-gradient(circle at 50% 40%, #4A8DFF 0%, #1F5FD0 55%, #0E2C6E 100%); }
+    #ct-icon { position: absolute; left: 415px; top: 440px; width: 250px; height: 250px; border-radius: 66px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4); }
+    #ct-title { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 116px; color: #FFFFFF; }
+    #ct-dl { position: absolute; left: 120px; right: 120px; top: 880px; text-align: center; line-height: 1.25; font-size: 60px; font-weight: 800; color: #FFE066; }
+    #ct-play { position: absolute; left: 260px; width: 560px; top: 1080px; height: 120px; border-radius: 60px; background: #FFFFFF; color: #1F5FD0; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: "Nunito Local", sans-serif; font-weight: 900; font-size: 46px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+    #ct-play svg { position: static; width: 54px; height: 54px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <!-- A: install -->
+    <div id="ct-install" class="clip ct-shot" data-start="0.0" data-duration="4.0" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="ct-bg" cx="0.5" cy="0.5" r="0.75"><stop offset="0" stop-color="#5CA0FF" /><stop offset="1" stop-color="#1846A8" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#ct-bg)" />
+        <g id="ct-phone" transform="translate(540 1040) scale(1.02)"></g>
+        <circle id="ct-ripple" cx="540" cy="1178" r="20" fill="#FFFFFF" opacity="0" />
+        <g id="ct-thumbw"><g id="ct-thumb" transform="translate(600 1500) scale(0.85)"></g></g>
+      </svg>
+      <div id="ct-head">ഫോൺ നോക്കുന്ന ശീലം മാറ്റണ്ട,<br /><b>പഠിക്കുന്ന ശീലമാക്കൂ</b></div>
+      <div id="ct-card">
+        <img src="assets/img/icon.png" alt="BiLingo icon" />
+        <div class="ct-name">BiLingo</div>
+        <div class="ct-tag">ഓരോ അൺലോക്കിലും ഒരു വാക്ക്</div>
+        <div id="ct-btn"><div id="ct-bar"></div><span id="ct-label">Install</span></div>
+      </div>
+    </div>
+    <!-- B: the end card -->
+    <div id="ct-end" class="clip ct-shot" data-start="4.0" data-duration="5.72" data-track-index="0">
+      <img id="ct-icon" src="assets/img/icon.png" alt="BiLingo icon" />
+      <div id="ct-title">BiLingo</div>
+      <div id="ct-dl">പ്ലേ സ്റ്റോറിൽ<br />ഡൗൺലോഡ് ചെയ്യൂ</div>
+      <div id="ct-play">
+        <svg viewBox="0 0 54 54"><path d="M12,8 L44,27 L12,46 Z" fill="#1F5FD0" /></svg>
+        <span>Google Play</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ph = Phone.mount(document.getElementById("ct-phone"), { id: "ctp", wallTop: "#EEF3FF", wallBottom: "#DCE7FF" });
+      // An app page, not the lock screen: a plain light screen.
+      Phone.unlock(ph, 1);
+      Phone.el("rect", { x: -Phone.W / 2, y: -Phone.H / 2, width: Phone.W, height: Phone.H, fill: "#EEF3FF" }, ph.screen);
+      Phone.thumb(document.getElementById("ct-thumb"));
+      tl.fromTo("#ct-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ct-card", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.3);
+      // The thumb taps Install; the button fills, then says Open.
+      tl.fromTo("#ct-thumbw", { y: 260 }, { y: 0, duration: 0.45, ease: "power3.out" }, 1.0);
+      tl.fromTo("#ct-ripple", { attr: { r: 20 }, opacity: 0.7 }, { attr: { r: 140 }, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.55);
+      tl.to("#ct-thumbw", { y: 300, duration: 0.4, ease: "power2.in" }, 1.85);
+      tl.fromTo("#ct-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power1.inOut" }, 1.6);
+      tl.set("#ct-label", { textContent: "Installing…" }, 1.6);
+      tl.set("#ct-label", { textContent: "Open" }, 2.9);
+      tl.set("#ct-bar", { scaleX: 0 }, 2.9);
+      tl.fromTo("#ct-btn", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.9);
+      // B
+      tl.fromTo("#ct-icon", { scale: 0.4, opacity: 0, y: 80 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, 4.45);
+      tl.fromTo("#ct-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.7);
+      tl.fromTo("#ct-dl", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.9);
+      tl.fromTo("#ct-play", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 5.15);
+      tl.set({}, {}, 8);
+      window.__timelines["cta"] = WARP.wrap(tl, "cta");
+    })();
+  </script>
+</template>

@@ -1,0 +1,7982 @@
+[
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Botany",
+"prompt": "Who proposed the binomial system of nomenclature?",
+"options": [
+"Carolus Linnaeus",
+"Charles Darwin",
+"R. H. Whittaker",
+"Aristotle"
+],
+"answer": 0,
+"explanation": "Each organism gets a genus and a species name.",
+"topic": "botany:living"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Botany",
+"prompt": "In a scientific name, which part is written with a capital letter?",
+"options": [
+"The genus",
+"The species epithet",
+"Both parts",
+"Neither part"
+],
+"answer": 0,
+"explanation": "E.g. Mangifera indica.",
+"topic": "botany:living"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the basic unit of classification?",
+"options": [
+"Species",
+"Genus",
+"Family",
+"Order"
+],
+"answer": 0,
+"explanation": "Species is the lowest taxonomic category.",
+"topic": "botany:living"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which is the correct order of taxonomic categories from lowest to highest?",
+"options": [
+"Species, genus, family, order, class, division",
+"Genus, species, order, family, class",
+"Species, family, genus, class, order",
+"Class, order, family, genus, species"
+],
+"answer": 0,
+"explanation": "Categories ascend from species to kingdom.",
+"topic": "botany:living"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is a herbarium?",
+"options": [
+"A store of dried, pressed and preserved plant specimens on sheets",
+"A garden of living plants",
+"A museum of animals",
+"A zoo for plants"
+],
+"answer": 0,
+"explanation": "Specimens are labelled and arranged by classification.",
+"topic": "botany:living"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Botany",
+"prompt": "Who proposed the five-kingdom classification?",
+"options": [
+"R. H. Whittaker",
+"Linnaeus",
+"Haeckel",
+"Copeland"
+],
+"answer": 0,
+"explanation": "In 1969.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In the five-kingdom system, bacteria belong to which kingdom?",
+"options": [
+"Monera",
+"Protista",
+"Fungi",
+"Plantae"
+],
+"answer": 0,
+"explanation": "Monera includes all prokaryotes.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Cell walls of fungi are made of what?",
+"options": [
+"Chitin",
+"Cellulose",
+"Peptidoglycan",
+"Pectin only"
+],
+"answer": 0,
+"explanation": "Plant walls are mainly cellulose.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which organisms cause 'red tides'?",
+"options": [
+"Dinoflagellates",
+"Diatoms",
+"Euglenoids",
+"Slime moulds"
+],
+"answer": 0,
+"explanation": "Red dinoflagellates such as Gonyaulax.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Diatoms have cell walls rich in what?",
+"options": [
+"Silica",
+"Chitin",
+"Cellulose only",
+"Calcium carbonate"
+],
+"answer": 0,
+"explanation": "Their deposits form diatomaceous earth.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which group of organisms has no cell wall and is the smallest living cell known?",
+"options": [
+"Mycoplasma",
+"Cyanobacteria",
+"Archaebacteria",
+"Actinomycetes"
+],
+"answer": 0,
+"explanation": "Mycoplasma can survive without oxygen.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which bacteria live in extreme salty areas?",
+"options": [
+"Halophiles",
+"Thermoacidophiles",
+"Methanogens",
+"Cyanobacteria"
+],
+"answer": 0,
+"explanation": "A group of archaebacteria.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Methanogens are found in the gut of which animals, producing biogas?",
+"options": [
+"Ruminants such as cows",
+"Birds",
+"Fish",
+"Insects"
+],
+"answer": 0,
+"explanation": "They make methane from dung.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "What causes the 'potato spindle tuber' disease?",
+"options": [
+"A viroid",
+"A virus",
+"A prion",
+"A bacterium"
+],
+"answer": 0,
+"explanation": "Viroids are free RNA without a protein coat.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which fungus is used to make bread?",
+"options": [
+"Saccharomyces (yeast)",
+"Penicillium",
+"Puccinia",
+"Albugo"
+],
+"answer": 0,
+"explanation": "Yeast ferments sugar to CO2.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Lichens are good indicators of what?",
+"options": [
+"Air pollution",
+"Soil fertility",
+"Water depth",
+"Temperature only"
+],
+"answer": 0,
+"explanation": "They do not grow in polluted areas.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which class of fungi includes mushrooms and rusts?",
+"options": [
+"Basidiomycetes",
+"Ascomycetes",
+"Phycomycetes",
+"Deuteromycetes"
+],
+"answer": 0,
+"explanation": "Basidiospores form on basidia.",
+"topic": "botany:kingdoms"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which plant group is called the 'amphibians of the plant kingdom'?",
+"options": [
+"Bryophytes",
+"Pteridophytes",
+"Gymnosperms",
+"Algae"
+],
+"answer": 0,
+"explanation": "They need water for fertilisation.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In bryophytes, the main plant body is which generation?",
+"options": [
+"Gametophyte",
+"Sporophyte",
+"Both equally",
+"Neither"
+],
+"answer": 0,
+"explanation": "The sporophyte depends on the gametophyte.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which were the first terrestrial plants to have vascular tissues?",
+"options": [
+"Pteridophytes",
+"Bryophytes",
+"Gymnosperms",
+"Angiosperms"
+],
+"answer": 0,
+"explanation": "Ferns and their relatives.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In gymnosperms, the ovules are what?",
+"options": [
+"Naked, not enclosed in an ovary",
+"Inside an ovary",
+"Absent",
+"Inside a fruit"
+],
+"answer": 0,
+"explanation": "Gymnosperm means 'naked seed'.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which alga is used to make agar?",
+"options": [
+"Gelidium and Gracilaria",
+"Chlorella",
+"Spirogyra",
+"Volvox"
+],
+"answer": 0,
+"explanation": "Agar is a red-algal product.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which is the dominant phase in the life cycle of a fern?",
+"options": [
+"Sporophyte",
+"Gametophyte",
+"Protonema",
+"Prothallus only"
+],
+"answer": 0,
+"explanation": "The fern plant is the sporophyte.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which gymnosperm has coralloid roots associated with cyanobacteria?",
+"options": [
+"Cycas",
+"Pinus",
+"Ginkgo",
+"Gnetum"
+],
+"answer": 0,
+"explanation": "The cyanobacteria fix nitrogen.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which life-cycle pattern is shown by most algae like Chlamydomonas?",
+"options": [
+"Haplontic",
+"Diplontic",
+"Haplo-diplontic",
+"Polyploid"
+],
+"answer": 0,
+"explanation": "The zygote is the only diploid stage.",
+"topic": "botany:plants"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Tap roots develop from which part of the embryo?",
+"options": [
+"Radicle",
+"Plumule",
+"Cotyledon",
+"Hypocotyl"
+],
+"answer": 0,
+"explanation": "Dicots usually have a tap root.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Sweet potato is a modified what?",
+"options": [
+"Root",
+"Stem",
+"Leaf",
+"Fruit"
+],
+"answer": 0,
+"explanation": "Potato is a modified stem.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Potato is a modified stem because it has what?",
+"options": [
+"Nodes with buds (eyes)",
+"Root hairs",
+"A root cap",
+"Veins"
+],
+"answer": 0,
+"explanation": "Eyes are axillary buds.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which plant has phylloclades, flattened green stems?",
+"options": [
+"Opuntia",
+"Potato",
+"Ginger",
+"Pea"
+],
+"answer": 0,
+"explanation": "Leaves are reduced to spines.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Tendrils in pea plants are modified what?",
+"options": [
+"Leaflets",
+"Stems",
+"Roots",
+"Flowers"
+],
+"answer": 0,
+"explanation": "In grapevines, tendrils are modified stems.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Pneumatophores are roots that help in what?",
+"options": [
+"Breathing (gaseous exchange)",
+"Storage of food",
+"Support",
+"Absorbing water from air"
+],
+"answer": 0,
+"explanation": "Found in mangroves like Rhizophora.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What type of placentation is found in pea?",
+"options": [
+"Marginal",
+"Axile",
+"Parietal",
+"Free central"
+],
+"answer": 0,
+"explanation": "Ovules are along one edge.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the fruit type of mango?",
+"options": [
+"Drupe",
+"Berry",
+"Pome",
+"Legume"
+],
+"answer": 0,
+"explanation": "A stony endocarp with fleshy mesocarp.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "The edible part of coconut is what?",
+"options": [
+"Endosperm",
+"Mesocarp",
+"Cotyledon",
+"Pericarp"
+],
+"answer": 0,
+"explanation": "Coconut water is liquid endosperm.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which family do pea, gram and soybean belong to?",
+"options": [
+"Fabaceae",
+"Solanaceae",
+"Liliaceae",
+"Poaceae"
+],
+"answer": 0,
+"explanation": "The legume family.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which family has flowers with a fused tubular corolla and includes potato and tomato?",
+"options": [
+"Solanaceae",
+"Fabaceae",
+"Liliaceae",
+"Brassicaceae"
+],
+"answer": 0,
+"explanation": "Also brinjal and chilli.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which family includes onion and aloe, usually with trimerous flowers?",
+"options": [
+"Liliaceae",
+"Solanaceae",
+"Fabaceae",
+"Asteraceae"
+],
+"answer": 0,
+"explanation": "A monocot family.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the arrangement of leaves when one leaf grows at each node alternately?",
+"options": [
+"Alternate",
+"Opposite",
+"Whorled",
+"Decussate"
+],
+"answer": 0,
+"explanation": "E.g. china rose, mustard.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "A flower whose ovary sits above other floral parts is called what?",
+"options": [
+"Hypogynous",
+"Epigynous",
+"Perigynous",
+"Unisexual"
+],
+"answer": 0,
+"explanation": "E.g. mustard, brinjal.",
+"topic": "botany:morphology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which tissue helps plants grow in girth?",
+"options": [
+"Lateral meristem (cambium)",
+"Apical meristem",
+"Intercalary meristem",
+"Permanent tissue"
+],
+"answer": 0,
+"explanation": "Vascular and cork cambium.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which tissue transports water in plants?",
+"options": [
+"Xylem",
+"Phloem",
+"Cambium",
+"Cortex"
+],
+"answer": 0,
+"explanation": "Phloem carries food.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Sieve tubes and companion cells are part of which tissue?",
+"options": [
+"Phloem",
+"Xylem",
+"Sclerenchyma",
+"Collenchyma"
+],
+"answer": 0,
+"explanation": "They carry sugars.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In dicot stems, vascular bundles are arranged how?",
+"options": [
+"In a ring",
+"Scattered",
+"Radially alternating only",
+"In two rows"
+],
+"answer": 0,
+"explanation": "Monocot stems have scattered bundles.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What are 'annual rings' formed by?",
+"options": [
+"Different activity of cambium in spring and autumn",
+"Yearly leaf fall",
+"Bark layers",
+"Root growth"
+],
+"answer": 0,
+"explanation": "Spring wood is lighter; autumn wood is darker.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the function of stomata?",
+"options": [
+"Gas exchange and transpiration",
+"Water absorption",
+"Food storage",
+"Support"
+],
+"answer": 0,
+"explanation": "Guard cells open and close them.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which tissue has thick corners of cellulose and pectin, giving flexible support?",
+"options": [
+"Collenchyma",
+"Sclerenchyma",
+"Parenchyma",
+"Xylem"
+],
+"answer": 0,
+"explanation": "Found below the epidermis in dicot stems.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "What is heartwood?",
+"options": [
+"The dark central wood that no longer conducts water",
+"The living outer wood",
+"The bark",
+"The cambium layer"
+],
+"answer": 0,
+"explanation": "Sapwood conducts water.",
+"topic": "botany:anatomy"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Botany",
+"prompt": "Who first saw and named the cell?",
+"options": [
+"Robert Hooke",
+"Leeuwenhoek",
+"Schleiden",
+"Schwann"
+],
+"answer": 0,
+"explanation": "In cork, in 1665.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Who stated that all cells come from pre-existing cells?",
+"options": [
+"Rudolf Virchow",
+"Schleiden",
+"Schwann",
+"Hooke"
+],
+"answer": 0,
+"explanation": "'Omnis cellula e cellula'.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Ribosomes in prokaryotes are of which type?",
+"options": [
+"70S",
+"80S",
+"60S",
+"90S"
+],
+"answer": 0,
+"explanation": "Eukaryotic cytoplasmic ribosomes are 80S.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which organelle is the site of protein synthesis?",
+"options": [
+"Ribosome",
+"Lysosome",
+"Golgi body",
+"Vacuole"
+],
+"answer": 0,
+"explanation": "They read mRNA.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which organelle is the site of photosynthesis?",
+"options": [
+"Chloroplast",
+"Mitochondrion",
+"Ribosome",
+"Nucleus"
+],
+"answer": 0,
+"explanation": "Contains chlorophyll in the thylakoids.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which organelles are called 'suicidal bags'?",
+"options": [
+"Lysosomes",
+"Ribosomes",
+"Peroxisomes",
+"Centrosomes"
+],
+"answer": 0,
+"explanation": "They contain hydrolytic enzymes.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "The fluid mosaic model of the cell membrane was proposed by whom?",
+"options": [
+"Singer and Nicolson",
+"Watson and Crick",
+"Schleiden and Schwann",
+"Robertson"
+],
+"answer": 0,
+"explanation": "In 1972.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which organelle packages and modifies proteins for secretion?",
+"options": [
+"Golgi apparatus",
+"Ribosome",
+"Mitochondrion",
+"Nucleolus"
+],
+"answer": 0,
+"explanation": "It forms secretory vesicles.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which organelles have their own DNA in a eukaryotic cell?",
+"options": [
+"Mitochondria and chloroplasts",
+"Golgi and ER",
+"Lysosomes and vacuoles",
+"Ribosomes and centrioles"
+],
+"answer": 0,
+"explanation": "They are semi-autonomous.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the site of ribosomal RNA synthesis?",
+"options": [
+"Nucleolus",
+"Golgi body",
+"Mitochondrion",
+"Centrosome"
+],
+"answer": 0,
+"explanation": "The nucleolus is in the nucleus.",
+"topic": "botany:cell"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In which phase of the cell cycle does DNA replicate?",
+"options": [
+"S phase",
+"G1 phase",
+"G2 phase",
+"M phase"
+],
+"answer": 0,
+"explanation": "S stands for synthesis.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In which stage of mitosis do chromosomes line up at the equator?",
+"options": [
+"Metaphase",
+"Prophase",
+"Anaphase",
+"Telophase"
+],
+"answer": 0,
+"explanation": "They form the metaphase plate.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Crossing over occurs in which stage of meiosis?",
+"options": [
+"Pachytene",
+"Leptotene",
+"Zygotene",
+"Diakinesis"
+],
+"answer": 0,
+"explanation": "Of prophase I.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Synapsis of homologous chromosomes happens in which stage?",
+"options": [
+"Zygotene",
+"Pachytene",
+"Diplotene",
+"Leptotene"
+],
+"answer": 0,
+"explanation": "The synaptonemal complex forms.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Chiasmata become visible in which stage of prophase I?",
+"options": [
+"Diplotene",
+"Zygotene",
+"Leptotene",
+"Pachytene"
+],
+"answer": 0,
+"explanation": "Homologues begin to separate except at chiasmata.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Meiosis results in how many daughter cells from one cell?",
+"options": [
+"Four haploid cells",
+"Two diploid cells",
+"Two haploid cells",
+"Four diploid cells"
+],
+"answer": 0,
+"explanation": "Mitosis gives two identical diploid cells.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In anaphase of mitosis, what happens?",
+"options": [
+"Sister chromatids separate and move to opposite poles",
+"Chromosomes condense",
+"Nuclear envelope forms",
+"DNA replicates"
+],
+"answer": 0,
+"explanation": "Centromeres split.",
+"topic": "botany:cellcycle"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Botany",
+"prompt": "Where does the light reaction of photosynthesis occur?",
+"options": [
+"Thylakoid membranes",
+"Stroma",
+"Cytoplasm",
+"Mitochondria"
+],
+"answer": 0,
+"explanation": "The Calvin cycle runs in the stroma.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Oxygen released in photosynthesis comes from what?",
+"options": [
+"Water",
+"Carbon dioxide",
+"Glucose",
+"Chlorophyll"
+],
+"answer": 0,
+"explanation": "Shown with isotope studies.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the first stable product of the C3 cycle?",
+"options": [
+"3-phosphoglyceric acid",
+"Oxaloacetic acid",
+"Malic acid",
+"Glucose"
+],
+"answer": 0,
+"explanation": "PGA is a 3-carbon compound.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the first stable product of the C4 pathway?",
+"options": [
+"Oxaloacetic acid",
+"3-PGA",
+"RuBP",
+"Pyruvate"
+],
+"answer": 0,
+"explanation": "A 4-carbon acid.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which enzyme fixes CO2 in the Calvin cycle?",
+"options": [
+"RuBisCO",
+"PEP carboxylase",
+"ATP synthase",
+"Hexokinase"
+],
+"answer": 0,
+"explanation": "The most abundant enzyme on Earth.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In C4 plants, what is the primary CO2 acceptor in mesophyll cells?",
+"options": [
+"Phosphoenolpyruvate (PEP)",
+"RuBP",
+"PGA",
+"Oxaloacetate"
+],
+"answer": 0,
+"explanation": "PEP carboxylase fixes CO2.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "'Kranz anatomy' is a feature of which plants?",
+"options": [
+"C4 plants",
+"C3 plants",
+"CAM plants only",
+"Algae"
+],
+"answer": 0,
+"explanation": "Bundle sheath cells are large and rich in chloroplasts.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which wavelengths are most used in photosynthesis?",
+"options": [
+"Blue and red",
+"Green",
+"Yellow",
+"Infrared"
+],
+"answer": 0,
+"explanation": "Chlorophyll reflects green.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Photorespiration is a wasteful process mainly in which plants?",
+"options": [
+"C3 plants",
+"C4 plants",
+"CAM plants",
+"All equally"
+],
+"answer": 0,
+"explanation": "RuBisCO binds O2 instead of CO2.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "How many ATP and NADPH are used to fix one CO2 in the Calvin cycle?",
+"options": [
+"3 ATP and 2 NADPH",
+"2 ATP and 3 NADPH",
+"1 ATP and 1 NADPH",
+"6 ATP and 6 NADPH"
+],
+"answer": 0,
+"explanation": "So 18 ATP and 12 NADPH for one glucose.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which photosystem has P680 as its reaction centre?",
+"options": [
+"Photosystem II",
+"Photosystem I",
+"Both",
+"Neither"
+],
+"answer": 0,
+"explanation": "PS I has P700.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Who showed that plants restore air spoiled by a burning candle?",
+"options": [
+"Joseph Priestley",
+"Jan Ingenhousz",
+"Julius von Sachs",
+"Melvin Calvin"
+],
+"answer": 0,
+"explanation": "In 1770, using a bell jar and mint plant.",
+"topic": "botany:photosynthesis"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Where does glycolysis take place?",
+"options": [
+"Cytoplasm",
+"Mitochondrial matrix",
+"Inner mitochondrial membrane",
+"Chloroplast"
+],
+"answer": 0,
+"explanation": "It splits glucose into pyruvate.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "How many net ATP are produced in glycolysis per glucose?",
+"options": [
+"2",
+"4",
+"36",
+"8"
+],
+"answer": 0,
+"explanation": "4 are made but 2 are used.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Where does the Krebs cycle take place?",
+"options": [
+"Mitochondrial matrix",
+"Cytoplasm",
+"Outer membrane",
+"Thylakoid"
+],
+"answer": 0,
+"explanation": "Also called the citric acid cycle.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the final electron acceptor in aerobic respiration?",
+"options": [
+"Oxygen",
+"NAD+",
+"FAD",
+"Water"
+],
+"answer": 0,
+"explanation": "Oxygen is reduced to water.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the respiratory quotient (RQ) for carbohydrates?",
+"options": [
+"1",
+"0.7",
+"0.9",
+"More than 1"
+],
+"answer": 0,
+"explanation": "CO2 released equals O2 used.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Approximately what is the RQ of fats?",
+"options": [
+"About 0.7",
+"1",
+"About 1.3",
+"Zero"
+],
+"answer": 0,
+"explanation": "Fats need more oxygen.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In yeast fermentation, pyruvate is converted to what?",
+"options": [
+"Ethanol and CO2",
+"Lactic acid",
+"Acetyl CoA",
+"Citric acid"
+],
+"answer": 0,
+"explanation": "Muscles make lactic acid instead.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which complex of the electron transport chain is cytochrome c oxidase?",
+"options": [
+"Complex IV",
+"Complex I",
+"Complex II",
+"Complex III"
+],
+"answer": 0,
+"explanation": "It passes electrons to oxygen.",
+"topic": "botany:respiration"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which plant hormone promotes cell elongation and apical dominance?",
+"options": [
+"Auxin",
+"Cytokinin",
+"Abscisic acid",
+"Ethylene"
+],
+"answer": 0,
+"explanation": "IAA is a natural auxin.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which plant hormone helps fruit ripening?",
+"options": [
+"Ethylene",
+"Auxin",
+"Gibberellin",
+"Cytokinin"
+],
+"answer": 0,
+"explanation": "A gaseous hormone.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which hormone is known as the 'stress hormone' and closes stomata?",
+"options": [
+"Abscisic acid",
+"Auxin",
+"Gibberellin",
+"Cytokinin"
+],
+"answer": 0,
+"explanation": "It also induces dormancy.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which hormone causes bolting in cabbage and increases stem length?",
+"options": [
+"Gibberellin",
+"Auxin",
+"Cytokinin",
+"Ethylene"
+],
+"answer": 0,
+"explanation": "Gibberellins also break seed dormancy.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which hormone delays leaf senescence and promotes cell division?",
+"options": [
+"Cytokinin",
+"Auxin",
+"Abscisic acid",
+"Ethylene"
+],
+"answer": 0,
+"explanation": "First found as kinetin.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "The 'foolish seedling' disease of rice led to the discovery of which hormone?",
+"options": [
+"Gibberellin",
+"Auxin",
+"Cytokinin",
+"Ethylene"
+],
+"answer": 0,
+"explanation": "Caused by the fungus Gibberella fujikuroi.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "The selective weedicide 2,4-D is which type of hormone?",
+"options": [
+"A synthetic auxin",
+"A gibberellin",
+"A cytokinin",
+"An ethylene source"
+],
+"answer": 0,
+"explanation": "It kills broad-leaved dicot weeds.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is 'photoperiodism'?",
+"options": [
+"A plant's response to the relative lengths of day and night",
+"Bending towards light",
+"Photosynthesis rate",
+"Leaf colour change"
+],
+"answer": 0,
+"explanation": "It controls flowering in many plants.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is 'vernalisation'?",
+"options": [
+"Promoting flowering by exposure to low temperature",
+"Breaking dormancy by light",
+"Fruit ripening",
+"Seed germination by water"
+],
+"answer": 0,
+"explanation": "Used for winter wheat varieties.",
+"topic": "botany:growth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "In angiosperms, the male gametophyte is what?",
+"options": [
+"Pollen grain",
+"Ovule",
+"Embryo sac",
+"Anther wall"
+],
+"answer": 0,
+"explanation": "It forms two male gametes.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "How many cells and nuclei does a typical angiosperm embryo sac have?",
+"options": [
+"7 cells and 8 nuclei",
+"8 cells and 8 nuclei",
+"7 cells and 7 nuclei",
+"6 cells and 8 nuclei"
+],
+"answer": 0,
+"explanation": "The central cell has two polar nuclei.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Double fertilisation is a feature of which plants?",
+"options": [
+"Angiosperms",
+"Gymnosperms",
+"Pteridophytes",
+"Bryophytes"
+],
+"answer": 0,
+"explanation": "One male gamete fuses with the egg, the other with the polar nuclei.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "The endosperm in angiosperms is usually what ploidy?",
+"options": [
+"Triploid (3n)",
+"Diploid",
+"Haploid",
+"Tetraploid"
+],
+"answer": 0,
+"explanation": "Formed by triple fusion.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which layer of the anther wall nourishes pollen grains?",
+"options": [
+"Tapetum",
+"Endothecium",
+"Epidermis",
+"Middle layer"
+],
+"answer": 0,
+"explanation": "Its cells are multinucleate.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "The outer wall of pollen is made of which highly resistant substance?",
+"options": [
+"Sporopollenin",
+"Cellulose",
+"Lignin",
+"Pectin"
+],
+"answer": 0,
+"explanation": "It survives acids and high temperatures.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is 'apomixis'?",
+"options": [
+"Formation of seeds without fertilisation",
+"Fertilisation without pollination",
+"Self-pollination",
+"Seedless fruit formation"
+],
+"answer": 0,
+"explanation": "It is a form of asexual reproduction.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is 'parthenocarpy'?",
+"options": [
+"Development of fruit without fertilisation",
+"Seed without fertilisation",
+"Cross-pollination",
+"Fruit with many seeds"
+],
+"answer": 0,
+"explanation": "Banana is an example.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Pollination by water occurs in which plant?",
+"options": [
+"Vallisneria",
+"Maize",
+"Rose",
+"Sunflower"
+],
+"answer": 0,
+"explanation": "Zostera is another example.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which pollination happens between flowers of the same plant?",
+"options": [
+"Geitonogamy",
+"Autogamy",
+"Xenogamy",
+"Cleistogamy"
+],
+"answer": 0,
+"explanation": "It is genetically like self-pollination.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which is the female gametophyte formation pattern in most flowering plants?",
+"options": [
+"Monosporic",
+"Bisporic",
+"Tetrasporic",
+"Polysporic"
+],
+"answer": 0,
+"explanation": "Only one megaspore is functional.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "What is 'polyembryony'?",
+"options": [
+"More than one embryo in a seed",
+"Many seeds in a fruit",
+"Many flowers on a stalk",
+"Many ovaries"
+],
+"answer": 0,
+"explanation": "Common in citrus and mango.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which part of the seed stores food in dicots like pea?",
+"options": [
+"Cotyledons",
+"Endosperm",
+"Radicle",
+"Testa"
+],
+"answer": 0,
+"explanation": "Pea seeds are non-endospermic.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Wind-pollinated flowers usually have what feature?",
+"options": [
+"Light, dry pollen and feathery stigma",
+"Bright petals and nectar",
+"Strong scent",
+"Sticky pollen"
+],
+"answer": 0,
+"explanation": "E.g. maize and grasses.",
+"topic": "botany:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Mendel worked on which plant?",
+"options": [
+"Garden pea",
+"Sweet pea",
+"Maize",
+"Snapdragon"
+],
+"answer": 0,
+"explanation": "Pisum sativum.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "The monohybrid F2 phenotypic ratio is what?",
+"options": [
+"3:1",
+"9:3:3:1",
+"1:2:1",
+"1:1"
+],
+"answer": 0,
+"explanation": "With complete dominance.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "The dihybrid F2 phenotypic ratio is what?",
+"options": [
+"9:3:3:1",
+"3:1",
+"1:2:1",
+"1:1:1:1"
+],
+"answer": 0,
+"explanation": "For two independently assorting genes.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Incomplete dominance in snapdragon flower colour gives what F2 ratio?",
+"options": [
+"1:2:1",
+"3:1",
+"9:3:3:1",
+"1:1"
+],
+"answer": 0,
+"explanation": "Red, pink and white.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "A test cross is a cross with which kind of parent?",
+"options": [
+"Homozygous recessive",
+"Homozygous dominant",
+"Heterozygous",
+"Any F1 plant"
+],
+"answer": 0,
+"explanation": "It reveals the unknown genotype.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "ABO blood groups show which pattern of inheritance?",
+"options": [
+"Multiple alleles and co-dominance",
+"Incomplete dominance",
+"Polygenic inheritance",
+"Sex linkage"
+],
+"answer": 0,
+"explanation": "IA and IB are co-dominant.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Which law of Mendel is seen only with a dihybrid cross?",
+"options": [
+"Law of independent assortment",
+"Law of dominance",
+"Law of segregation",
+"Law of purity of gametes"
+],
+"answer": 0,
+"explanation": "Two traits sort independently.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Who coined the term 'linkage' after work on Drosophila?",
+"options": [
+"Thomas Hunt Morgan",
+"Gregor Mendel",
+"Sutton",
+"Bateson"
+],
+"answer": 0,
+"explanation": "Linked genes are inherited together.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "What is 'pleiotropy'?",
+"options": [
+"One gene affecting several traits",
+"Many genes affecting one trait",
+"Genes on sex chromosomes",
+"Gene interaction"
+],
+"answer": 0,
+"explanation": "Phenylketonuria is an example.",
+"topic": "botany:genetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is a 'population'?",
+"options": [
+"All the individuals of one species in an area",
+"All species in an area",
+"All life on Earth",
+"A food chain"
+],
+"answer": 0,
+"explanation": "Studied by birth, death and migration rates.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Logistic growth gives which shape of curve?",
+"options": [
+"Sigmoid (S-shaped)",
+"J-shaped",
+"Straight line",
+"Bell-shaped"
+],
+"answer": 0,
+"explanation": "It levels off at carrying capacity.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What does 'K' mean in population growth models?",
+"options": [
+"Carrying capacity",
+"Growth rate",
+"Birth rate",
+"Death rate"
+],
+"answer": 0,
+"explanation": "The maximum population the habitat can support.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "An interaction where one species benefits and the other is neither harmed nor helped is what?",
+"options": [
+"Commensalism",
+"Mutualism",
+"Parasitism",
+"Competition"
+],
+"answer": 0,
+"explanation": "E.g. an orchid on a mango branch.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "An interaction where both species benefit is what?",
+"options": [
+"Mutualism",
+"Commensalism",
+"Amensalism",
+"Predation"
+],
+"answer": 0,
+"explanation": "E.g. lichens and mycorrhiza.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "Gause's 'competitive exclusion principle' says what?",
+"options": [
+"Two species competing for the same resource cannot coexist indefinitely",
+"All species compete equally",
+"Predators exclude prey",
+"Species never compete"
+],
+"answer": 0,
+"explanation": "The weaker competitor is eliminated.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Who proposed the 'rivet popper' hypothesis on biodiversity?",
+"options": [
+"Paul Ehrlich",
+"David Tilman",
+"Alexander von Humboldt",
+"E. O. Wilson"
+],
+"answer": 0,
+"explanation": "Losing species weakens ecosystems like losing rivets weakens a plane.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Where is species diversity highest on Earth?",
+"options": [
+"Tropical rainforests",
+"Deserts",
+"Temperate forests",
+"Tundra"
+],
+"answer": 0,
+"explanation": "Diversity increases towards the equator.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is the 'Evil Quartet' of biodiversity loss?",
+"options": [
+"Habitat loss, over-exploitation, alien species invasion, co-extinctions",
+"Floods, fires, droughts, storms",
+"Hunting, fishing, farming, mining",
+"Air, water, soil and noise pollution"
+],
+"answer": 0,
+"explanation": "Habitat loss is the main cause.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Botany",
+"prompt": "What is the decomposition step where water-soluble nutrients go down into the soil?",
+"options": [
+"Leaching",
+"Fragmentation",
+"Catabolism",
+"Humification"
+],
+"answer": 0,
+"explanation": "Fragmentation is done by detritivores like earthworms.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "What is 'net primary productivity'?",
+"options": [
+"Gross primary productivity minus respiration losses",
+"Total sunlight received",
+"Biomass of herbivores",
+"Rate of decomposition"
+],
+"answer": 0,
+"explanation": "It is available to consumers.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Botany",
+"prompt": "Which ecological pyramid can be inverted in a tree ecosystem?",
+"options": [
+"Pyramid of numbers",
+"Pyramid of energy",
+"Pyramid of biomass in all cases",
+"None"
+],
+"answer": 0,
+"explanation": "One tree supports many insects.",
+"topic": "botany:ecology"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Chemistry",
+"prompt": "How many particles are in one mole of a substance?",
+"options": [
+"6.022 × 10^23",
+"6.022 × 10^22",
+"3.011 × 10^23",
+"1.6 × 10^-19"
+],
+"answer": 0,
+"explanation": "Avogadro's number.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the molar mass of water (H2O)?",
+"options": [
+"18 g/mol",
+"16 g/mol",
+"20 g/mol",
+"10 g/mol"
+],
+"answer": 0,
+"explanation": "2 × 1 + 16 = 18.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "How many moles are in 44 g of CO2?",
+"options": [
+"1",
+"2",
+"0.5",
+"44"
+],
+"answer": 0,
+"explanation": "Molar mass of CO2 is 44 g/mol.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What volume does one mole of an ideal gas occupy at STP (273 K, 1 atm)?",
+"options": [
+"22.4 L",
+"11.2 L",
+"24.8 L",
+"1 L"
+],
+"answer": 0,
+"explanation": "At 1 bar and 273 K it is 22.7 L.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Molarity is defined as what?",
+"options": [
+"Moles of solute per litre of solution",
+"Moles of solute per kg of solvent",
+"Grams of solute per litre",
+"Moles of solvent per litre"
+],
+"answer": 0,
+"explanation": "Molality uses kg of solvent.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the molarity of a solution with 4 g NaOH in 500 mL of solution?",
+"options": [
+"0.2 M",
+"0.1 M",
+"0.4 M",
+"2 M"
+],
+"answer": 0,
+"explanation": "4 g = 0.1 mol; 0.1/0.5 L = 0.2 M.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which quantity does not change with temperature?",
+"options": [
+"Molality",
+"Molarity",
+"Normality",
+"Volume percentage"
+],
+"answer": 0,
+"explanation": "Molality depends on mass, not volume.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Who discovered the neutron?",
+"options": [
+"James Chadwick",
+"J. J. Thomson",
+"Rutherford",
+"Bohr"
+],
+"answer": 0,
+"explanation": "In 1932.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Rutherford's gold foil experiment showed what?",
+"options": [
+"Most of the atom is empty space with a small dense nucleus",
+"Electrons are in fixed orbits",
+"Atoms are indivisible",
+"Protons and neutrons are equal"
+],
+"answer": 0,
+"explanation": "Most alpha particles passed straight through.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "The maximum number of electrons in a shell is given by what formula?",
+"options": [
+"2n²",
+"n²",
+"2n",
+"n + 1"
+],
+"answer": 0,
+"explanation": "For n = 3, 18 electrons.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What are the possible values of the azimuthal quantum number l for n = 3?",
+"options": [
+"0, 1, 2",
+"1, 2, 3",
+"0, 1, 2, 3",
+"0 only"
+],
+"answer": 0,
+"explanation": "l goes from 0 to n − 1.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the electronic configuration of chromium (Z = 24)?",
+"options": [
+"[Ar] 3d5 4s1",
+"[Ar] 3d4 4s2",
+"[Ar] 3d6",
+"[Ar] 4s2 4p4"
+],
+"answer": 0,
+"explanation": "A half-filled d subshell is extra stable.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the electronic configuration of copper (Z = 29)?",
+"options": [
+"[Ar] 3d10 4s1",
+"[Ar] 3d9 4s2",
+"[Ar] 3d10 4s2",
+"[Ar] 4s1"
+],
+"answer": 0,
+"explanation": "A full d subshell is more stable.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which principle says no two electrons can have the same four quantum numbers?",
+"options": [
+"Pauli exclusion principle",
+"Hund's rule",
+"Aufbau principle",
+"Heisenberg principle"
+],
+"answer": 0,
+"explanation": "So an orbital holds at most two electrons.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many unpaired electrons does Fe2+ (Z = 26) have?",
+"options": [
+"4",
+"2",
+"6",
+"0"
+],
+"answer": 0,
+"explanation": "Fe2+ is 3d6: four unpaired.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the de Broglie wavelength relation?",
+"options": [
+"λ = h/mv",
+"λ = mv/h",
+"λ = hv/m",
+"λ = h/m"
+],
+"answer": 0,
+"explanation": "Matter waves.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Across a period from left to right, atomic radius generally does what?",
+"options": [
+"Decreases",
+"Increases",
+"Stays the same",
+"First increases then decreases"
+],
+"answer": 0,
+"explanation": "Nuclear charge increases.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which element has the highest electronegativity?",
+"options": [
+"Fluorine",
+"Oxygen",
+"Chlorine",
+"Nitrogen"
+],
+"answer": 0,
+"explanation": "About 4.0 on the Pauling scale.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which element has the highest electron gain enthalpy (most negative)?",
+"options": [
+"Chlorine",
+"Fluorine",
+"Oxygen",
+"Bromine"
+],
+"answer": 0,
+"explanation": "Fluorine's small size causes electron repulsion.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which group are the noble gases in?",
+"options": [
+"Group 18",
+"Group 1",
+"Group 17",
+"Group 16"
+],
+"answer": 0,
+"explanation": "They have filled valence shells.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which has the highest first ionisation enthalpy?",
+"options": [
+"Nitrogen",
+"Oxygen",
+"Carbon",
+"Boron"
+],
+"answer": 0,
+"explanation": "N has a stable half-filled 2p subshell.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which of these ions is the smallest?",
+"options": [
+"Al3+",
+"Mg2+",
+"Na+",
+"F-"
+],
+"answer": 0,
+"explanation": "Isoelectronic ions shrink as nuclear charge rises.",
+"topic": "chemistry:periodic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the shape of a methane molecule?",
+"options": [
+"Tetrahedral",
+"Square planar",
+"Trigonal planar",
+"Linear"
+],
+"answer": 0,
+"explanation": "sp3 hybridised carbon; bond angle 109.5°.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the shape of a water molecule?",
+"options": [
+"Bent (V-shaped)",
+"Linear",
+"Tetrahedral",
+"Trigonal planar"
+],
+"answer": 0,
+"explanation": "Two lone pairs; bond angle about 104.5°.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of carbon in ethene?",
+"options": [
+"sp2",
+"sp3",
+"sp",
+"dsp2"
+],
+"answer": 0,
+"explanation": "Each carbon forms one pi bond.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the shape of the BF3 molecule?",
+"options": [
+"Trigonal planar",
+"Pyramidal",
+"Tetrahedral",
+"T-shaped"
+],
+"answer": 0,
+"explanation": "sp2 boron with no lone pair.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the shape of NH3?",
+"options": [
+"Trigonal pyramidal",
+"Trigonal planar",
+"Tetrahedral",
+"Linear"
+],
+"answer": 0,
+"explanation": "One lone pair on nitrogen.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the shape of SF6?",
+"options": [
+"Octahedral",
+"Trigonal bipyramidal",
+"Square pyramidal",
+"Tetrahedral"
+],
+"answer": 0,
+"explanation": "sp3d2 hybridisation.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the shape of XeF4?",
+"options": [
+"Square planar",
+"Tetrahedral",
+"Octahedral",
+"See-saw"
+],
+"answer": 0,
+"explanation": "Two lone pairs on xenon.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the bond order of the O2 molecule?",
+"options": [
+"2",
+"1",
+"3",
+"2.5"
+],
+"answer": 0,
+"explanation": "By molecular orbital theory; O2 is paramagnetic.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which molecule has zero dipole moment?",
+"options": [
+"CO2",
+"H2O",
+"NH3",
+"SO2"
+],
+"answer": 0,
+"explanation": "Its linear shape cancels the bond dipoles.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Why does ice float on water?",
+"options": [
+"Hydrogen bonding gives ice an open structure with lower density",
+"Ice has trapped air",
+"Ice is heavier",
+"Water has more hydrogen"
+],
+"answer": 0,
+"explanation": "Ice is less dense than liquid water.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "For a spontaneous process at constant temperature and pressure, what must be true?",
+"options": [
+"ΔG < 0",
+"ΔG > 0",
+"ΔH > 0",
+"ΔS < 0"
+],
+"answer": 0,
+"explanation": "Gibbs energy decreases.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the relation between ΔG, ΔH and ΔS?",
+"options": [
+"ΔG = ΔH − TΔS",
+"ΔG = ΔH + TΔS",
+"ΔG = TΔS − ΔH",
+"ΔG = ΔH × ΔS"
+],
+"answer": 0,
+"explanation": "Gibbs–Helmholtz.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "An exothermic reaction has what sign of ΔH?",
+"options": [
+"Negative",
+"Positive",
+"Zero",
+"Depends on pressure"
+],
+"answer": 0,
+"explanation": "Heat is released.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What does Hess's law state?",
+"options": [
+"The total enthalpy change is the same regardless of the route",
+"Energy cannot be created",
+"Entropy always increases",
+"Heat flows from hot to cold"
+],
+"answer": 0,
+"explanation": "Enthalpy is a state function.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which of these is an extensive property?",
+"options": [
+"Enthalpy",
+"Temperature",
+"Pressure",
+"Density"
+],
+"answer": 0,
+"explanation": "Extensive properties depend on amount.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What does Le Chatelier's principle predict when pressure increases in N2 + 3H2 ⇌ 2NH3?",
+"options": [
+"Equilibrium shifts towards ammonia",
+"Shifts towards N2 and H2",
+"No change",
+"Reaction stops"
+],
+"answer": 0,
+"explanation": "Towards fewer gas moles.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the pH of a neutral solution at 25 °C?",
+"options": [
+"7",
+"0",
+"14",
+"1"
+],
+"answer": 0,
+"explanation": "[H+] = 10^-7 M.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the pH of a 0.01 M HCl solution?",
+"options": [
+"2",
+"1",
+"12",
+"0.01"
+],
+"answer": 0,
+"explanation": "pH = −log(0.01) = 2.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "At 25 °C, what is the ionic product of water (Kw)?",
+"options": [
+"1 × 10^-14",
+"1 × 10^-7",
+"1 × 10^7",
+"14"
+],
+"answer": 0,
+"explanation": "pH + pOH = 14.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "A buffer solution resists what?",
+"options": [
+"Changes in pH",
+"Changes in temperature",
+"Changes in volume",
+"Precipitation"
+],
+"answer": 0,
+"explanation": "E.g. acetic acid with sodium acetate.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the relation between Kp and Kc?",
+"options": [
+"Kp = Kc(RT)^Δn",
+"Kp = Kc/RT",
+"Kp = Kc + RT",
+"Kp = Kc × Δn"
+],
+"answer": 0,
+"explanation": "Δn is the change in moles of gas.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "According to Lewis, an acid is what?",
+"options": [
+"An electron-pair acceptor",
+"A proton donor",
+"A hydroxide donor",
+"An electron-pair donor"
+],
+"answer": 0,
+"explanation": "BF3 is a Lewis acid.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the oxidation number of manganese in KMnO4?",
+"options": [
+"+7",
+"+6",
+"+4",
+"+2"
+],
+"answer": 0,
+"explanation": "K is +1, each O is −2.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the oxidation number of chromium in K2Cr2O7?",
+"options": [
+"+6",
+"+7",
+"+3",
+"+12"
+],
+"answer": 0,
+"explanation": "2(+1) + 2x + 7(−2) = 0, so x = 6.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Oxidation is defined as what?",
+"options": [
+"Loss of electrons",
+"Gain of electrons",
+"Gain of hydrogen",
+"Loss of oxygen"
+],
+"answer": 0,
+"explanation": "OIL RIG.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which allotrope of carbon is a good conductor of electricity?",
+"options": [
+"Graphite",
+"Diamond",
+"Fullerene C60 as a solid",
+"Charcoal only"
+],
+"answer": 0,
+"explanation": "Graphite has delocalised electrons.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which noble gas is used in neon signs, giving a red glow?",
+"options": [
+"Neon",
+"Argon",
+"Helium",
+"Xenon"
+],
+"answer": 0,
+"explanation": "Argon is used in bulbs.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which gas is known as laughing gas?",
+"options": [
+"Nitrous oxide (N2O)",
+"Nitric oxide (NO)",
+"Nitrogen dioxide",
+"Ammonia"
+],
+"answer": 0,
+"explanation": "Used as an anaesthetic.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Ammonia is manufactured by which process?",
+"options": [
+"Haber process",
+"Contact process",
+"Ostwald process",
+"Solvay process"
+],
+"answer": 0,
+"explanation": "With an iron catalyst.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Sulphuric acid is manufactured by which process?",
+"options": [
+"Contact process",
+"Haber process",
+"Ostwald process",
+"Deacon process"
+],
+"answer": 0,
+"explanation": "V2O5 is the catalyst.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which halogen is a liquid at room temperature?",
+"options": [
+"Bromine",
+"Chlorine",
+"Iodine",
+"Fluorine"
+],
+"answer": 0,
+"explanation": "A reddish-brown liquid.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which is the strongest hydrogen halide acid in water?",
+"options": [
+"HI",
+"HF",
+"HCl",
+"HBr"
+],
+"answer": 0,
+"explanation": "The H–I bond is weakest.",
+"topic": "chemistry:pblock"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Why are most transition metal compounds coloured?",
+"options": [
+"d–d electron transitions",
+"They contain oxygen",
+"They are ionic",
+"They have filled shells"
+],
+"answer": 0,
+"explanation": "Partly filled d orbitals absorb visible light.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which element is called a 'lanthanoid'?",
+"options": [
+"Cerium",
+"Iron",
+"Copper",
+"Uranium"
+],
+"answer": 0,
+"explanation": "Lanthanoids are elements 57–71.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is 'lanthanoid contraction'?",
+"options": [
+"Steady decrease in size of atoms across the lanthanoids",
+"Increase in size of lanthanoids",
+"Loss of electrons by lanthanoids",
+"Radioactivity"
+],
+"answer": 0,
+"explanation": "Poor shielding by 4f electrons.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why is Zn not considered a typical transition element?",
+"options": [
+"It has a completely filled d subshell in its common ion",
+"It is not a metal",
+"It is radioactive",
+"It has no d electrons at all"
+],
+"answer": 0,
+"explanation": "Zn2+ is 3d10.",
+"topic": "chemistry:dblock"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the coordination number of the metal in [Co(NH3)6]3+?",
+"options": [
+"6",
+"3",
+"4",
+"9"
+],
+"answer": 0,
+"explanation": "Six ammonia ligands.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the oxidation state of iron in K4[Fe(CN)6]?",
+"options": [
+"+2",
+"+3",
+"+4",
+"+6"
+],
+"answer": 0,
+"explanation": "4(+1) + x + 6(−1) = 0, so x = 2.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "EDTA is what kind of ligand?",
+"options": [
+"Hexadentate",
+"Bidentate",
+"Monodentate",
+"Tridentate"
+],
+"answer": 0,
+"explanation": "It binds through six donor atoms.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the IUPAC name of [Cu(NH3)4]SO4?",
+"options": [
+"Tetraamminecopper(II) sulphate",
+"Copper tetraammine sulphate",
+"Tetraamminecopper(I) sulphate",
+"Copper(II) ammonia sulphate"
+],
+"answer": 0,
+"explanation": "Ligands come first, then the metal with its oxidation state.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which ligand is called an ambidentate ligand?",
+"options": [
+"NO2-",
+"NH3",
+"H2O",
+"Cl-"
+],
+"answer": 0,
+"explanation": "It can bind through N or O.",
+"topic": "chemistry:coord"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the IUPAC name of CH3CH2OH?",
+"options": [
+"Ethanol",
+"Methanol",
+"Ethanal",
+"Ethanoic acid"
+],
+"answer": 0,
+"explanation": "A two-carbon alcohol.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the functional group in aldehydes?",
+"options": [
+"-CHO",
+"-COOH",
+"-OH",
+"-CO-"
+],
+"answer": 0,
+"explanation": "Ketones have C=O between two carbons.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which effect explains the stability of tertiary carbocations?",
+"options": [
+"Hyperconjugation and inductive effect",
+"Resonance only",
+"Steric hindrance",
+"Hydrogen bonding"
+],
+"answer": 0,
+"explanation": "More alkyl groups stabilise the positive charge.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which is the most stable carbocation?",
+"options": [
+"Tertiary",
+"Secondary",
+"Primary",
+"Methyl"
+],
+"answer": 0,
+"explanation": "Order: 3° > 2° > 1° > methyl.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reagent converts an alkene into an alcohol by hydroboration–oxidation?",
+"options": [
+"BH3 followed by H2O2/NaOH",
+"KMnO4",
+"Br2 water",
+"HBr"
+],
+"answer": 0,
+"explanation": "Gives anti-Markovnikov alcohol.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What does Markovnikov's rule describe?",
+"options": [
+"Hydrogen adds to the carbon that already has more hydrogens",
+"Halogen adds to the carbon with more hydrogens",
+"Addition happens randomly",
+"Only to alkynes"
+],
+"answer": 0,
+"explanation": "In addition of HX to alkenes.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In the presence of peroxide, HBr adds to propene by what pattern?",
+"options": [
+"Anti-Markovnikov (Kharasch effect)",
+"Markovnikov",
+"No reaction",
+"Substitution"
+],
+"answer": 0,
+"explanation": "Through a free-radical mechanism.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Benzene shows which type of reactions mainly?",
+"options": [
+"Electrophilic substitution",
+"Electrophilic addition",
+"Nucleophilic substitution",
+"Elimination"
+],
+"answer": 0,
+"explanation": "To keep its aromatic stability.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which test distinguishes aldehydes from ketones?",
+"options": [
+"Tollens' test",
+"Lucas test",
+"Iodoform test only",
+"Bromine water test"
+],
+"answer": 0,
+"explanation": "Aldehydes give a silver mirror.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which compounds give a positive iodoform test?",
+"options": [
+"Compounds with a CH3CO- group or CH3CH(OH)- group",
+"All aldehydes",
+"All alcohols",
+"Phenols only"
+],
+"answer": 0,
+"explanation": "E.g. ethanol, acetone.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "An SN2 reaction proceeds with what?",
+"options": [
+"Inversion of configuration",
+"Retention of configuration",
+"Racemisation",
+"No change"
+],
+"answer": 0,
+"explanation": "The nucleophile attacks from the back.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "An SN1 reaction usually gives what product at a chiral centre?",
+"options": [
+"A racemic mixture (mostly)",
+"Pure inversion",
+"Pure retention",
+"No product"
+],
+"answer": 0,
+"explanation": "The carbocation intermediate is planar.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which test distinguishes 1°, 2° and 3° alcohols?",
+"options": [
+"Lucas test",
+"Tollens' test",
+"Fehling's test",
+"Biuret test"
+],
+"answer": 0,
+"explanation": "3° alcohols give turbidity at once.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction converts an amide into an amine with one carbon less?",
+"options": [
+"Hofmann bromamide degradation",
+"Gabriel synthesis",
+"Cannizzaro reaction",
+"Aldol condensation"
+],
+"answer": 0,
+"explanation": "Uses Br2 and NaOH.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reaction occurs with aldehydes lacking an alpha-hydrogen in strong base?",
+"options": [
+"Cannizzaro reaction",
+"Aldol condensation",
+"Clemmensen reduction",
+"Wurtz reaction"
+],
+"answer": 0,
+"explanation": "E.g. HCHO and benzaldehyde.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Aldol condensation needs aldehydes or ketones with what?",
+"options": [
+"At least one alpha-hydrogen",
+"No alpha-hydrogen",
+"A benzene ring",
+"A carboxyl group"
+],
+"answer": 0,
+"explanation": "Dilute base forms a beta-hydroxy carbonyl.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which amine is most basic in aqueous solution among these?",
+"options": [
+"Dimethylamine",
+"Aniline",
+"Ammonia",
+"Trimethylamine"
+],
+"answer": 0,
+"explanation": "In water, (CH3)2NH is most basic due to inductive effect and solvation.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why is aniline less basic than ammonia?",
+"options": [
+"The lone pair on N is delocalised into the benzene ring",
+"It has more hydrogens",
+"It is a gas",
+"It forms hydrogen bonds"
+],
+"answer": 0,
+"explanation": "Resonance reduces availability of the lone pair.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which reagent is used in the Clemmensen reduction?",
+"options": [
+"Zinc amalgam and concentrated HCl",
+"LiAlH4",
+"NaBH4",
+"Hydrazine and KOH"
+],
+"answer": 0,
+"explanation": "It reduces C=O to CH2.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Glucose is what type of sugar?",
+"options": [
+"Aldohexose",
+"Ketohexose",
+"Aldopentose",
+"Disaccharide"
+],
+"answer": 0,
+"explanation": "Fructose is a ketohexose.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Sucrose is made of which two monosaccharides?",
+"options": [
+"Glucose and fructose",
+"Glucose and galactose",
+"Two glucose units",
+"Fructose and galactose"
+],
+"answer": 0,
+"explanation": "It is a non-reducing sugar.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which vitamin is water-soluble?",
+"options": [
+"Vitamin C",
+"Vitamin A",
+"Vitamin D",
+"Vitamin K"
+],
+"answer": 0,
+"explanation": "B-complex and C are water-soluble.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "The alpha-helix structure of proteins is held by what?",
+"options": [
+"Hydrogen bonds",
+"Peptide bonds",
+"Disulphide bonds only",
+"Ionic bonds"
+],
+"answer": 0,
+"explanation": "It is a secondary structure.",
+"topic": "chemistry:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What does Raoult's law relate?",
+"options": [
+"Vapour pressure of a solution to the mole fraction of its components",
+"Solubility of gas to pressure",
+"Osmotic pressure to temperature",
+"Boiling point to pressure"
+],
+"answer": 0,
+"explanation": "For ideal solutions.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Henry's law is about what?",
+"options": [
+"Solubility of a gas in a liquid depending on its partial pressure",
+"Vapour pressure of solutions",
+"Freezing point of solutions",
+"Osmosis"
+],
+"answer": 0,
+"explanation": "Used in soda bottles.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which is a colligative property?",
+"options": [
+"Osmotic pressure",
+"Density",
+"Viscosity",
+"Colour"
+],
+"answer": 0,
+"explanation": "It depends on the number of solute particles.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the van 't Hoff factor (i) for NaCl assuming full dissociation?",
+"options": [
+"2",
+"1",
+"3",
+"0.5"
+],
+"answer": 0,
+"explanation": "NaCl gives Na+ and Cl-.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Why do people add salt to icy roads?",
+"options": [
+"It lowers the freezing point of water",
+"It raises the freezing point",
+"It heats the road",
+"It absorbs water"
+],
+"answer": 0,
+"explanation": "Depression of freezing point.",
+"topic": "chemistry:solutions"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "In an electrochemical cell, oxidation occurs at which electrode?",
+"options": [
+"Anode",
+"Cathode",
+"Salt bridge",
+"Both"
+],
+"answer": 0,
+"explanation": "An Ox, Red Cat.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the standard hydrogen electrode potential?",
+"options": [
+"0 V",
+"1 V",
+"−1 V",
+"0.76 V"
+],
+"answer": 0,
+"explanation": "It is the reference.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does the Nernst equation relate?",
+"options": [
+"Electrode potential to concentration",
+"Current to time",
+"Mass to charge",
+"Resistance to length"
+],
+"answer": 0,
+"explanation": "E = E° − (RT/nF) ln Q.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the relation between ΔG° and E°cell?",
+"options": [
+"ΔG° = −nFE°cell",
+"ΔG° = nFE°cell",
+"ΔG° = E°/nF",
+"ΔG° = −E°/nF"
+],
+"answer": 0,
+"explanation": "A positive E° means spontaneous.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Faraday's constant is approximately what?",
+"options": [
+"96,500 C/mol",
+"6.022 × 10^23 C",
+"1.6 × 10^-19 C",
+"8.314 C/mol"
+],
+"answer": 0,
+"explanation": "The charge of one mole of electrons.",
+"topic": "chemistry:electro"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the unit of the rate constant for a first-order reaction?",
+"options": [
+"s^-1",
+"mol L^-1 s^-1",
+"L mol^-1 s^-1",
+"No unit"
+],
+"answer": 0,
+"explanation": "It depends only on time.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the half-life of a first-order reaction?",
+"options": [
+"0.693/k",
+"1/k",
+"k/0.693",
+"0.5k"
+],
+"answer": 0,
+"explanation": "It does not depend on initial concentration.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A first-order reaction has a half-life of 10 minutes. How much remains after 30 minutes?",
+"options": [
+"12.5%",
+"25%",
+"33%",
+"50%"
+],
+"answer": 0,
+"explanation": "Three half-lives: 100 → 50 → 25 → 12.5.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What does a catalyst do?",
+"options": [
+"Lowers the activation energy",
+"Raises the equilibrium constant",
+"Is used up",
+"Changes ΔH"
+],
+"answer": 0,
+"explanation": "It speeds up both directions equally.",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What does the Arrhenius equation describe?",
+"options": [
+"How the rate constant depends on temperature",
+"How pressure affects equilibrium",
+"How concentration changes with time",
+"How gases mix"
+],
+"answer": 0,
+"explanation": "k = A e^(−Ea/RT).",
+"topic": "chemistry:kinetics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which cation gives a brick-red flame colour?",
+"options": [
+"Calcium",
+"Sodium",
+"Potassium",
+"Copper"
+],
+"answer": 0,
+"explanation": "Sodium gives golden yellow.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which gas turns lime water milky?",
+"options": [
+"Carbon dioxide",
+"Oxygen",
+"Hydrogen",
+"Ammonia"
+],
+"answer": 0,
+"explanation": "CaCO3 forms.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reagent is used to test for unsaturation in an organic compound?",
+"options": [
+"Bromine water (decolourised)",
+"Tollens' reagent",
+"Fehling's solution",
+"Lucas reagent"
+],
+"answer": 0,
+"explanation": "Alkenes and alkynes decolourise it.",
+"topic": "chemistry:practical"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "What is the SI unit of work?",
+"options": [
+"Joule",
+"Watt",
+"Newton",
+"Pascal"
+],
+"answer": 0,
+"explanation": "1 J = 1 N m.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the dimensional formula of force?",
+"options": [
+"[M L T^-2]",
+"[M L^2 T^-2]",
+"[M L T^-1]",
+"[M L^-1 T^-2]"
+],
+"answer": 0,
+"explanation": "F = ma.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which pair has the same dimensions?",
+"options": [
+"Work and torque",
+"Force and power",
+"Momentum and energy",
+"Pressure and force"
+],
+"answer": 0,
+"explanation": "Both are [M L^2 T^-2].",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which instrument measures small lengths to 0.01 mm accuracy?",
+"options": [
+"Screw gauge",
+"Metre scale",
+"Vernier callipers",
+"Measuring tape"
+],
+"answer": 0,
+"explanation": "A screw gauge reads to 0.01 mm; vernier to 0.1 mm.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "The slope of a velocity–time graph gives what?",
+"options": [
+"Acceleration",
+"Displacement",
+"Speed",
+"Jerk"
+],
+"answer": 0,
+"explanation": "The area under it gives displacement.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A body starts from rest with acceleration 2 m/s². How far does it go in 5 s?",
+"options": [
+"25 m",
+"10 m",
+"50 m",
+"5 m"
+],
+"answer": 0,
+"explanation": "s = ½at² = ½ × 2 × 25.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A ball is thrown up at 20 m/s. What height does it reach? (g = 10 m/s²)",
+"options": [
+"20 m",
+"40 m",
+"10 m",
+"2 m"
+],
+"answer": 0,
+"explanation": "h = u²/2g = 400/20.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "For maximum range on level ground, at what angle should a projectile be launched?",
+"options": [
+"45°",
+"30°",
+"60°",
+"90°"
+],
+"answer": 0,
+"explanation": "Range = u² sin 2θ / g.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Two projectiles are thrown at the same speed at 30° and 60°. How do their ranges compare?",
+"options": [
+"Equal",
+"The 30° one goes twice as far",
+"The 60° one goes twice as far",
+"Depends on mass"
+],
+"answer": 0,
+"explanation": "Complementary angles give equal range.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "At the highest point of a projectile's path, what is its vertical velocity?",
+"options": [
+"Zero",
+"Maximum",
+"Equal to horizontal velocity",
+"Equal to u"
+],
+"answer": 0,
+"explanation": "Only horizontal velocity remains.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 1,
+"kind": "Physics",
+"prompt": "Newton's first law is also called what?",
+"options": [
+"The law of inertia",
+"The law of acceleration",
+"The law of action and reaction",
+"The law of gravitation"
+],
+"answer": 0,
+"explanation": "A body stays at rest or in uniform motion unless acted on.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A 2 kg body accelerates at 3 m/s². What is the net force?",
+"options": [
+"6 N",
+"1.5 N",
+"5 N",
+"9 N"
+],
+"answer": 0,
+"explanation": "F = ma.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is impulse equal to?",
+"options": [
+"Change in momentum",
+"Force × distance",
+"Mass × acceleration",
+"Energy × time"
+],
+"answer": 0,
+"explanation": "J = FΔt = Δp.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Rocket propulsion is based on which law?",
+"options": [
+"Newton's third law",
+"Newton's first law",
+"Law of gravitation",
+"Hooke's law"
+],
+"answer": 0,
+"explanation": "Gases pushed back push the rocket forward.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the minimum speed at the top of a vertical circle of radius r for a string-held object?",
+"options": [
+"√(gr)",
+"√(2gr)",
+"√(5gr)",
+"gr"
+],
+"answer": 0,
+"explanation": "Tension is zero there.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What provides the centripetal force for a car turning on a level road?",
+"options": [
+"Friction between tyres and road",
+"Gravity",
+"Normal force",
+"Air resistance"
+],
+"answer": 0,
+"explanation": "Banking roads reduce reliance on friction.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the kinetic energy of a 2 kg body moving at 3 m/s?",
+"options": [
+"9 J",
+"6 J",
+"18 J",
+"3 J"
+],
+"answer": 0,
+"explanation": "KE = ½mv².",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "If speed doubles, kinetic energy becomes how many times?",
+"options": [
+"4 times",
+"2 times",
+"8 times",
+"Half"
+],
+"answer": 0,
+"explanation": "KE ∝ v².",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the SI unit of power?",
+"options": [
+"Watt",
+"Joule",
+"Newton",
+"Horsepower"
+],
+"answer": 0,
+"explanation": "1 W = 1 J/s.",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In a perfectly elastic collision, what is conserved?",
+"options": [
+"Both momentum and kinetic energy",
+"Only momentum",
+"Only kinetic energy",
+"Neither"
+],
+"answer": 0,
+"explanation": "In inelastic collisions only momentum is conserved.",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the moment of inertia of a ring of mass M and radius R about its axis?",
+"options": [
+"MR²",
+"½MR²",
+"⅔MR²",
+"⅖MR²"
+],
+"answer": 0,
+"explanation": "All mass is at distance R.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the moment of inertia of a solid sphere about its diameter?",
+"options": [
+"⅖MR²",
+"MR²",
+"½MR²",
+"⅔MR²"
+],
+"answer": 0,
+"explanation": "A hollow sphere is ⅔MR².",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Torque is the rotational equivalent of what?",
+"options": [
+"Force",
+"Mass",
+"Velocity",
+"Energy"
+],
+"answer": 0,
+"explanation": "τ = r × F.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A spinning ice skater pulls in her arms. What happens?",
+"options": [
+"She spins faster",
+"She spins slower",
+"Her angular momentum increases",
+"Nothing changes"
+],
+"answer": 0,
+"explanation": "Angular momentum is conserved; I falls so ω rises.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the acceleration due to gravity at Earth's surface, approximately?",
+"options": [
+"9.8 m/s²",
+"9.8 km/s²",
+"6.67 m/s²",
+"1.6 m/s²"
+],
+"answer": 0,
+"explanation": "It is slightly more at the poles than at the equator.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the escape velocity from Earth, approximately?",
+"options": [
+"11.2 km/s",
+"7.9 km/s",
+"3 km/s",
+"25 km/s"
+],
+"answer": 0,
+"explanation": "v = √(2gR).",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "The orbital speed close to Earth's surface is about what?",
+"options": [
+"7.9 km/s",
+"11.2 km/s",
+"1 km/s",
+"30 km/s"
+],
+"answer": 0,
+"explanation": "v = √(gR).",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "How is escape velocity related to orbital velocity near the surface?",
+"options": [
+"ve = √2 × vo",
+"ve = vo",
+"ve = 2vo",
+"ve = vo/√2"
+],
+"answer": 0,
+"explanation": "11.2 ≈ 1.414 × 7.9.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Kepler's second law describes what?",
+"options": [
+"A planet sweeps equal areas in equal times",
+"Orbits are circles",
+"T² ∝ r³",
+"Planets move at constant speed"
+],
+"answer": 0,
+"explanation": "It follows from conservation of angular momentum.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does Pascal's law help explain?",
+"options": [
+"Hydraulic lifts and brakes",
+"Floating of ships",
+"Flight of birds",
+"Surface tension"
+],
+"answer": 0,
+"explanation": "Pressure is passed equally in all directions.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does Bernoulli's principle say about faster-moving fluid?",
+"options": [
+"It has lower pressure",
+"It has higher pressure",
+"It has higher density",
+"It stops flowing"
+],
+"answer": 0,
+"explanation": "Used to explain lift on aeroplane wings.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Why are water drops spherical?",
+"options": [
+"Surface tension",
+"Viscosity",
+"Gravity",
+"Air pressure"
+],
+"answer": 0,
+"explanation": "A sphere has the least surface area.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is Young's modulus a measure of?",
+"options": [
+"The stiffness of a material under tension",
+"Its density",
+"Its hardness only",
+"Its melting point"
+],
+"answer": 0,
+"explanation": "Stress divided by strain.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is 0 K on the Celsius scale?",
+"options": [
+"−273.15 °C",
+"0 °C",
+"−100 °C",
+"273 °C"
+],
+"answer": 0,
+"explanation": "Absolute zero.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which mode of heat transfer does not need a medium?",
+"options": [
+"Radiation",
+"Conduction",
+"Convection",
+"Diffusion"
+],
+"answer": 0,
+"explanation": "Sunlight reaches Earth by radiation.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In an isothermal process for an ideal gas, what stays constant?",
+"options": [
+"Temperature",
+"Pressure",
+"Volume",
+"Heat"
+],
+"answer": 0,
+"explanation": "ΔU = 0, so Q = W.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In an adiabatic process, what is zero?",
+"options": [
+"Heat exchange",
+"Work done",
+"Change in temperature",
+"Change in pressure"
+],
+"answer": 0,
+"explanation": "Q = 0.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the efficiency of a Carnot engine working between 500 K and 300 K?",
+"options": [
+"40%",
+"60%",
+"100%",
+"20%"
+],
+"answer": 0,
+"explanation": "η = 1 − 300/500 = 0.4.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the time period of a simple pendulum?",
+"options": [
+"T = 2π√(l/g)",
+"T = 2π√(g/l)",
+"T = 2πlg",
+"T = √(l/g)"
+],
+"answer": 0,
+"explanation": "It does not depend on mass for small swings.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In SHM, where is the speed maximum?",
+"options": [
+"At the mean position",
+"At the extreme positions",
+"Halfway to the extreme",
+"It is constant"
+],
+"answer": 0,
+"explanation": "Acceleration is zero at the mean position.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the speed of sound in air at room temperature, approximately?",
+"options": [
+"About 340 m/s",
+"About 3 × 10^8 m/s",
+"About 1500 m/s",
+"About 34 m/s"
+],
+"answer": 0,
+"explanation": "It is faster in water and steel.",
+"topic": "physics:waves"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Sound waves in air are what kind of waves?",
+"options": [
+"Longitudinal",
+"Transverse",
+"Electromagnetic",
+"Standing only"
+],
+"answer": 0,
+"explanation": "Particles vibrate along the direction of travel.",
+"topic": "physics:waves"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the SI unit of electric charge?",
+"options": [
+"Coulomb",
+"Ampere",
+"Volt",
+"Farad"
+],
+"answer": 0,
+"explanation": "1 C = 1 A s.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Coulomb's law says force between charges varies how with distance?",
+"options": [
+"As 1/r²",
+"As 1/r",
+"As r",
+"As r²"
+],
+"answer": 0,
+"explanation": "Inverse-square law.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the electric field inside a charged hollow conducting sphere?",
+"options": [
+"Zero",
+"Maximum",
+"Equal to the surface field",
+"Infinite"
+],
+"answer": 0,
+"explanation": "Charges stay on the outer surface.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the capacitance of a capacitor that stores 10 μC at 5 V?",
+"options": [
+"2 μF",
+"50 μF",
+"0.5 μF",
+"15 μF"
+],
+"answer": 0,
+"explanation": "C = Q/V.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What happens to the capacitance when a dielectric of constant K fills a parallel-plate capacitor?",
+"options": [
+"It becomes K times",
+"It becomes 1/K times",
+"It stays the same",
+"It becomes zero"
+],
+"answer": 0,
+"explanation": "C = Kε0A/d.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does Ohm's law state?",
+"options": [
+"V = IR",
+"V = I/R",
+"V = R/I",
+"P = VI"
+],
+"answer": 0,
+"explanation": "At constant temperature.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Two 6 Ω resistors in parallel give what resistance?",
+"options": [
+"3 Ω",
+"12 Ω",
+"6 Ω",
+"1.5 Ω"
+],
+"answer": 0,
+"explanation": "For equal resistors, R/2.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the power used by a 220 V bulb drawing 0.5 A?",
+"options": [
+"110 W",
+"440 W",
+"220 W",
+"0.5 W"
+],
+"answer": 0,
+"explanation": "P = VI.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Kirchhoff's junction rule is based on conservation of what?",
+"options": [
+"Charge",
+"Energy",
+"Momentum",
+"Mass"
+],
+"answer": 0,
+"explanation": "The voltage (loop) rule is based on energy.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A Wheatstone bridge is balanced when what holds?",
+"options": [
+"P/Q = R/S",
+"P + Q = R + S",
+"PQ = RS + 1",
+"P = Q only"
+],
+"answer": 0,
+"explanation": "No current flows through the galvanometer.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the SI unit of magnetic field?",
+"options": [
+"Tesla",
+"Weber",
+"Henry",
+"Gauss"
+],
+"answer": 0,
+"explanation": "1 T = 1 N A^-1 m^-1.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the force on a charge moving parallel to a magnetic field?",
+"options": [
+"Zero",
+"Maximum",
+"qvB",
+"Infinite"
+],
+"answer": 0,
+"explanation": "F = qvB sin θ, and θ = 0.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which rule gives the direction of force on a current in a magnetic field?",
+"options": [
+"Fleming's left-hand rule",
+"Fleming's right-hand rule",
+"Lenz's law",
+"Right-hand thumb rule only"
+],
+"answer": 0,
+"explanation": "Used for motors.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which materials are strongly attracted by magnets?",
+"options": [
+"Ferromagnetic materials",
+"Diamagnetic materials",
+"Paramagnetic materials",
+"Non-magnetic materials"
+],
+"answer": 0,
+"explanation": "E.g. iron, cobalt, nickel.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does Faraday's law of induction say?",
+"options": [
+"Induced emf equals the rate of change of magnetic flux",
+"Current is proportional to voltage",
+"Flux is always constant",
+"Charges attract"
+],
+"answer": 0,
+"explanation": "Lenz's law gives its direction.",
+"topic": "physics:emi"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Lenz's law is a consequence of conservation of what?",
+"options": [
+"Energy",
+"Charge",
+"Momentum",
+"Mass"
+],
+"answer": 0,
+"explanation": "The induced current opposes the change.",
+"topic": "physics:emi"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A transformer works on which principle?",
+"options": [
+"Mutual induction",
+"Self-induction only",
+"Electrostatic induction",
+"Joule heating"
+],
+"answer": 0,
+"explanation": "It works only with AC.",
+"topic": "physics:emi"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A step-up transformer has 100 primary and 500 secondary turns. With 220 V input, what is the output?",
+"options": [
+"1100 V",
+"44 V",
+"220 V",
+"550 V"
+],
+"answer": 0,
+"explanation": "Vs/Vp = Ns/Np = 5.",
+"topic": "physics:emi"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the rms value of an AC voltage with peak value 311 V?",
+"options": [
+"About 220 V",
+"311 V",
+"About 440 V",
+"About 155 V"
+],
+"answer": 0,
+"explanation": "Vrms = V0/√2.",
+"topic": "physics:ac"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which electromagnetic waves have the shortest wavelength?",
+"options": [
+"Gamma rays",
+"X-rays",
+"Ultraviolet",
+"Radio waves"
+],
+"answer": 0,
+"explanation": "They have the highest frequency.",
+"topic": "physics:em"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the speed of light in vacuum?",
+"options": [
+"3 × 10^8 m/s",
+"3 × 10^6 m/s",
+"3 × 10^10 m/s",
+"340 m/s"
+],
+"answer": 0,
+"explanation": "All EM waves travel at this speed in vacuum.",
+"topic": "physics:em"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the focal length of a concave mirror with radius of curvature 20 cm?",
+"options": [
+"10 cm",
+"20 cm",
+"40 cm",
+"5 cm"
+],
+"answer": 0,
+"explanation": "f = R/2.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the power of a lens of focal length 0.5 m?",
+"options": [
+"+2 D",
+"+0.5 D",
+"−2 D",
+"+5 D"
+],
+"answer": 0,
+"explanation": "P = 1/f in metres.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What causes the twinkling of stars?",
+"options": [
+"Atmospheric refraction",
+"Reflection",
+"Dispersion in space",
+"Diffraction by the eye"
+],
+"answer": 0,
+"explanation": "Changing air layers bend starlight.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Why do diamonds sparkle?",
+"options": [
+"Total internal reflection",
+"Diffraction",
+"Polarisation",
+"Interference"
+],
+"answer": 0,
+"explanation": "Diamond has a high refractive index and small critical angle.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In Young's double-slit experiment, fringe width is given by what?",
+"options": [
+"β = λD/d",
+"β = λd/D",
+"β = dD/λ",
+"β = λ/dD"
+],
+"answer": 0,
+"explanation": "D is screen distance; d is slit separation.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is Brewster's law?",
+"options": [
+"tan of the polarising angle equals the refractive index",
+"sin i/sin r = constant",
+"Light travels in straight lines",
+"Intensity varies as cos²θ"
+],
+"answer": 0,
+"explanation": "Reflected light is fully polarised at this angle.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Who explained the photoelectric effect?",
+"options": [
+"Albert Einstein",
+"Max Planck",
+"Niels Bohr",
+"J. J. Thomson"
+],
+"answer": 0,
+"explanation": "He won the Nobel Prize for it in 1921.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In the photoelectric effect, the maximum kinetic energy of electrons depends on what?",
+"options": [
+"The frequency of light",
+"The intensity of light",
+"The time of exposure",
+"The area of metal"
+],
+"answer": 0,
+"explanation": "Intensity changes the number of electrons.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the energy of the ground state of a hydrogen atom?",
+"options": [
+"−13.6 eV",
+"13.6 eV",
+"−3.4 eV",
+"0 eV"
+],
+"answer": 0,
+"explanation": "En = −13.6/n² eV.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is an alpha particle?",
+"options": [
+"A helium nucleus",
+"An electron",
+"A photon",
+"A neutron"
+],
+"answer": 0,
+"explanation": "Two protons and two neutrons.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the mass–energy relation?",
+"options": [
+"E = mc²",
+"E = mv²",
+"E = hν only",
+"E = ½mv²"
+],
+"answer": 0,
+"explanation": "Used to explain binding energy.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Doping silicon with phosphorus makes what kind of semiconductor?",
+"options": [
+"n-type",
+"p-type",
+"Intrinsic",
+"Insulator"
+],
+"answer": 0,
+"explanation": "Phosphorus has five valence electrons.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In a forward-biased p–n junction, what happens to the depletion layer?",
+"options": [
+"It becomes narrower",
+"It becomes wider",
+"It disappears completely in all cases",
+"It stays the same"
+],
+"answer": 0,
+"explanation": "Current flows easily.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does a rectifier do?",
+"options": [
+"Converts AC to DC",
+"Converts DC to AC",
+"Amplifies signals",
+"Stores charge"
+],
+"answer": 0,
+"explanation": "Diodes are used as rectifiers.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which logic gate gives output 1 only when all inputs are 1?",
+"options": [
+"AND",
+"OR",
+"NAND",
+"XOR"
+],
+"answer": 0,
+"explanation": "NAND gives 0 in that case.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which gate is called a 'universal gate'?",
+"options": [
+"NAND",
+"AND",
+"OR",
+"XOR"
+],
+"answer": 0,
+"explanation": "Any gate can be built from NAND alone; NOR is also universal.",
+"topic": "physics:semiconductors"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "How many significant figures does 0.00450 have?",
+"options": [
+"3",
+"5",
+"2",
+"6"
+],
+"answer": 0,
+"explanation": "Leading zeros don't count; the trailing zero after 5 does.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the least count of a vernier callipers with 10 vernier divisions equal to 9 main-scale mm divisions?",
+"options": [
+"0.1 mm",
+"0.01 mm",
+"1 mm",
+"0.9 mm"
+],
+"answer": 0,
+"explanation": "LC = 1 MSD − 1 VSD = 1 − 0.9 mm.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If percentage errors in mass and speed are 2% and 3%, what is the maximum percentage error in kinetic energy?",
+"options": [
+"8%",
+"5%",
+"6%",
+"11%"
+],
+"answer": 0,
+"explanation": "KE = ½mv²: 2% + 2 × 3%.",
+"topic": "physics:units"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A car moves 100 m east then 100 m west in 20 s. What is its average velocity?",
+"options": [
+"0 m/s",
+"10 m/s",
+"5 m/s",
+"20 m/s"
+],
+"answer": 0,
+"explanation": "Displacement is zero.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the average speed for the trip in the previous case (200 m in 20 s)?",
+"options": [
+"10 m/s",
+"0 m/s",
+"5 m/s",
+"20 m/s"
+],
+"answer": 0,
+"explanation": "Speed uses total distance.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A stone is dropped from rest. How far does it fall in 2 s? (g = 10 m/s²)",
+"options": [
+"20 m",
+"10 m",
+"40 m",
+"5 m"
+],
+"answer": 0,
+"explanation": "s = ½gt².",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A boat crosses a river of width 100 m at 5 m/s perpendicular to the flow; the river flows at 3 m/s. How long does it take?",
+"options": [
+"20 s",
+"25 s",
+"12.5 s",
+"33 s"
+],
+"answer": 0,
+"explanation": "Time = width / perpendicular speed.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the horizontal acceleration of a projectile (ignoring air)?",
+"options": [
+"Zero",
+"g",
+"g/2",
+"Depends on angle"
+],
+"answer": 0,
+"explanation": "Only gravity acts, vertically.",
+"topic": "physics:kinematics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the momentum of a 5 kg body moving at 4 m/s?",
+"options": [
+"20 kg m/s",
+"9 kg m/s",
+"1.25 kg m/s",
+"80 kg m/s"
+],
+"answer": 0,
+"explanation": "p = mv.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A lift accelerates upward at 2 m/s². What does a 50 kg person weigh on a scale? (g = 10 m/s²)",
+"options": [
+"600 N",
+"500 N",
+"400 N",
+"100 N"
+],
+"answer": 0,
+"explanation": "N = m(g + a).",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In a lift falling freely, what does a weighing scale show?",
+"options": [
+"Zero",
+"The true weight",
+"Double the weight",
+"Half the weight"
+],
+"answer": 0,
+"explanation": "Apparent weightlessness.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "The coefficient of static friction is usually what compared with kinetic friction?",
+"options": [
+"Greater",
+"Smaller",
+"Equal",
+"Zero"
+],
+"answer": 0,
+"explanation": "It is harder to start motion than keep it going.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the angle of repose related to?",
+"options": [
+"tan θ = coefficient of static friction",
+"sin θ = μ",
+"cos θ = μ",
+"θ = μ"
+],
+"answer": 0,
+"explanation": "A block just starts sliding at this angle.",
+"topic": "physics:laws"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Work done by a force perpendicular to the displacement is what?",
+"options": [
+"Zero",
+"Maximum",
+"Negative",
+"Equal to Fd"
+],
+"answer": 0,
+"explanation": "W = Fd cos 90° = 0.",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the potential energy of a 2 kg body at 10 m height? (g = 10 m/s²)",
+"options": [
+"200 J",
+"20 J",
+"100 J",
+"2000 J"
+],
+"answer": 0,
+"explanation": "PE = mgh.",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A spring of constant 200 N/m is stretched by 0.1 m. What energy is stored?",
+"options": [
+"1 J",
+"10 J",
+"20 J",
+"2 J"
+],
+"answer": 0,
+"explanation": "E = ½kx².",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A 1 kg ball at 4 m/s hits an identical ball at rest elastically head-on. What happens?",
+"options": [
+"The first stops and the second moves at 4 m/s",
+"Both move at 2 m/s",
+"The first rebounds at 4 m/s",
+"Both stop"
+],
+"answer": 0,
+"explanation": "Equal masses exchange velocities.",
+"topic": "physics:work"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the moment of inertia of a uniform rod of length L about its centre, perpendicular to it?",
+"options": [
+"ML²/12",
+"ML²/3",
+"ML²/2",
+"ML²"
+],
+"answer": 0,
+"explanation": "About one end it is ML²/3.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Angular momentum is conserved when what is zero?",
+"options": [
+"The net external torque",
+"The net force",
+"The velocity",
+"The mass"
+],
+"answer": 0,
+"explanation": "L = Iω.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Which rolls down an incline fastest from rest: ring, disc or solid sphere?",
+"options": [
+"Solid sphere",
+"Ring",
+"Disc",
+"All arrive together"
+],
+"answer": 0,
+"explanation": "Lower I/MR² means more energy in translation.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Where is the centre of mass of a uniform ring?",
+"options": [
+"At its centre, where there is no mass",
+"On the ring itself",
+"Anywhere on it",
+"At the top"
+],
+"answer": 0,
+"explanation": "The centre of mass need not lie on the body.",
+"topic": "physics:rotation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "If Earth's radius stayed the same and its mass doubled, g would become what?",
+"options": [
+"Twice as large",
+"Half",
+"Four times",
+"Unchanged"
+],
+"answer": 0,
+"explanation": "g = GM/R².",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "How does g change as you go deep into the Earth?",
+"options": [
+"It decreases",
+"It increases",
+"It stays the same",
+"It becomes infinite"
+],
+"answer": 0,
+"explanation": "g = g0(1 − d/R).",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the period of a geostationary satellite?",
+"options": [
+"24 hours",
+"12 hours",
+"1 hour",
+"30 days"
+],
+"answer": 0,
+"explanation": "It matches Earth's rotation.",
+"topic": "physics:gravitation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the SI unit of pressure?",
+"options": [
+"Pascal",
+"Newton",
+"Bar",
+"Atmosphere"
+],
+"answer": 0,
+"explanation": "1 Pa = 1 N/m².",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does the equation of continuity say for an incompressible fluid?",
+"options": [
+"A × v is constant",
+"P + ρgh is constant",
+"A/v is constant",
+"v is constant"
+],
+"answer": 0,
+"explanation": "Water speeds up in a narrow pipe.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Why does a small needle float on water?",
+"options": [
+"Surface tension",
+"Buoyancy only",
+"Viscosity",
+"Air pressure"
+],
+"answer": 0,
+"explanation": "The water surface behaves like a stretched film.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the terminal velocity of a falling sphere proportional to?",
+"options": [
+"The square of its radius",
+"Its radius",
+"The cube of its radius",
+"The inverse of its radius"
+],
+"answer": 0,
+"explanation": "From Stokes' law: v ∝ r².",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Capillary rise of water in a narrow tube is due to what?",
+"options": [
+"Surface tension and adhesion",
+"Gravity",
+"Viscosity",
+"Atmospheric pressure only"
+],
+"answer": 0,
+"explanation": "Rise is greater in narrower tubes.",
+"topic": "physics:matter"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the specific heat capacity of water, approximately?",
+"options": [
+"4200 J/(kg K)",
+"420 J/(kg K)",
+"42 J/(kg K)",
+"1 J/(kg K)"
+],
+"answer": 0,
+"explanation": "That's why water heats and cools slowly.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the first law of thermodynamics?",
+"options": [
+"ΔQ = ΔU + ΔW",
+"ΔU = 0 always",
+"Heat cannot flow from cold to hot",
+"Entropy always increases"
+],
+"answer": 0,
+"explanation": "It is energy conservation.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "For a monatomic ideal gas, what is the ratio Cp/Cv?",
+"options": [
+"5/3",
+"7/5",
+"4/3",
+"1"
+],
+"answer": 0,
+"explanation": "For diatomic gases it is 7/5.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does Wien's displacement law state?",
+"options": [
+"λmax × T is constant",
+"E ∝ T⁴",
+"Heat flows from hot to cold",
+"λ ∝ T"
+],
+"answer": 0,
+"explanation": "Hotter bodies peak at shorter wavelengths.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "By the Stefan–Boltzmann law, if absolute temperature doubles, radiated power becomes what?",
+"options": [
+"16 times",
+"4 times",
+"2 times",
+"8 times"
+],
+"answer": 0,
+"explanation": "P ∝ T⁴.",
+"topic": "physics:thermal"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "The average kinetic energy of gas molecules depends only on what?",
+"options": [
+"Absolute temperature",
+"Pressure",
+"Volume",
+"Type of gas"
+],
+"answer": 0,
+"explanation": "KE = (3/2)kT per molecule.",
+"topic": "physics:kinetic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "The rms speed of gas molecules is proportional to what?",
+"options": [
+"√(T/M)",
+"T/M",
+"√(M/T)",
+"T²"
+],
+"answer": 0,
+"explanation": "vrms = √(3RT/M).",
+"topic": "physics:kinetic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "If the length of a pendulum is made four times, its period becomes what?",
+"options": [
+"Twice as long",
+"Four times",
+"Half",
+"The same"
+],
+"answer": 0,
+"explanation": "T ∝ √l.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the time period of a mass m on a spring of constant k?",
+"options": [
+"2π√(m/k)",
+"2π√(k/m)",
+"2πmk",
+"√(m/k)"
+],
+"answer": 0,
+"explanation": "It does not depend on g.",
+"topic": "physics:oscillations"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the relation between wave speed, frequency and wavelength?",
+"options": [
+"v = fλ",
+"v = f/λ",
+"v = λ/f",
+"v = f + λ"
+],
+"answer": 0,
+"explanation": "For all waves.",
+"topic": "physics:waves"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "In a pipe closed at one end, which harmonics are present?",
+"options": [
+"Only odd harmonics",
+"Only even harmonics",
+"All harmonics",
+"No harmonics"
+],
+"answer": 0,
+"explanation": "An open pipe has all harmonics.",
+"topic": "physics:waves"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What happens when two waves of slightly different frequencies interfere?",
+"options": [
+"Beats are heard",
+"Silence always",
+"Echo",
+"Resonance"
+],
+"answer": 0,
+"explanation": "Beat frequency = difference of frequencies.",
+"topic": "physics:waves"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the electric potential due to a point charge proportional to?",
+"options": [
+"1/r",
+"1/r²",
+"r",
+"r²"
+],
+"answer": 0,
+"explanation": "V = kq/r.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Electric field lines start and end where?",
+"options": [
+"Start on positive charges and end on negative charges",
+"Start on negative and end on positive",
+"Form closed loops",
+"Never end"
+],
+"answer": 0,
+"explanation": "Electrostatic field lines don't form loops.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Capacitors of 2 μF and 3 μF in series give what total capacitance?",
+"options": [
+"1.2 μF",
+"5 μF",
+"6 μF",
+"0.83 μF"
+],
+"answer": 0,
+"explanation": "1/C = 1/2 + 1/3.",
+"topic": "physics:electrostatics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What happens to the resistance of a wire if its length doubles (same area)?",
+"options": [
+"It doubles",
+"It halves",
+"It stays the same",
+"It becomes four times"
+],
+"answer": 0,
+"explanation": "R = ρL/A.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "If a wire is stretched to twice its length (volume fixed), its resistance becomes what?",
+"options": [
+"Four times",
+"Twice",
+"Half",
+"The same"
+],
+"answer": 0,
+"explanation": "Length doubles and area halves.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the internal resistance of an ideal cell?",
+"options": [
+"Zero",
+"Infinite",
+"1 Ω",
+"Depends on current"
+],
+"answer": 0,
+"explanation": "Real cells have some.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Heat produced in a resistor is given by which law?",
+"options": [
+"Joule's law, H = I²Rt",
+"Ohm's law",
+"Faraday's law",
+"Kirchhoff's law"
+],
+"answer": 0,
+"explanation": "Used in heaters and fuses.",
+"topic": "physics:current"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the magnetic field at the centre of a circular loop of radius R carrying current I?",
+"options": [
+"μ0I/2R",
+"μ0I/2πR",
+"μ0I/4πR",
+"μ0IR"
+],
+"answer": 0,
+"explanation": "For a long straight wire it is μ0I/2πr.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "A charged particle enters a uniform magnetic field perpendicular to it. What path does it follow?",
+"options": [
+"A circle",
+"A straight line",
+"A parabola",
+"A helix always"
+],
+"answer": 0,
+"explanation": "The magnetic force is centripetal.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "How is a galvanometer converted into an ammeter?",
+"options": [
+"By connecting a low resistance in parallel",
+"By a high resistance in series",
+"By a high resistance in parallel",
+"By a low resistance in series"
+],
+"answer": 0,
+"explanation": "The shunt carries most of the current.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "How is a galvanometer converted into a voltmeter?",
+"options": [
+"By connecting a high resistance in series",
+"By a low resistance in parallel",
+"By a capacitor",
+"By an inductor"
+],
+"answer": 0,
+"explanation": "So it draws very little current.",
+"topic": "physics:magnetism"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "In a purely inductive AC circuit, how does current relate to voltage?",
+"options": [
+"Current lags voltage by 90°",
+"Current leads voltage by 90°",
+"They are in phase",
+"Current lags by 180°"
+],
+"answer": 0,
+"explanation": "In a capacitor, current leads.",
+"topic": "physics:ac"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the resonant frequency of an LC circuit?",
+"options": [
+"1/(2π√(LC))",
+"2π√(LC)",
+"√(L/C)",
+"1/LC"
+],
+"answer": 0,
+"explanation": "At resonance, XL = XC.",
+"topic": "physics:ac"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "A ray going from glass into air at an angle greater than the critical angle does what?",
+"options": [
+"Reflects totally back into the glass",
+"Refracts into air",
+"Is absorbed",
+"Bends towards the normal"
+],
+"answer": 0,
+"explanation": "Total internal reflection.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What is the refractive index of a medium where light travels at 2 × 10^8 m/s?",
+"options": [
+"1.5",
+"2",
+"0.67",
+"3"
+],
+"answer": 0,
+"explanation": "n = c/v.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "Using the lens formula 1/v − 1/u = 1/f, where is the image for an object at 2F of a convex lens?",
+"options": [
+"At 2F on the other side, same size",
+"At F",
+"At infinity",
+"Between F and 2F"
+],
+"answer": 0,
+"explanation": "A real, inverted image of equal size.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Why does a prism split white light into colours?",
+"options": [
+"Different colours have different refractive indices",
+"Reflection inside the prism",
+"Interference",
+"Polarisation"
+],
+"answer": 0,
+"explanation": "This is dispersion; violet bends most.",
+"topic": "physics:optics"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "What does the work function of a metal mean?",
+"options": [
+"The minimum energy needed to remove an electron",
+"The energy of a photon",
+"The kinetic energy of electrons",
+"The voltage of a cell"
+],
+"answer": 0,
+"explanation": "Below the threshold frequency, no electrons are emitted.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Physics",
+"prompt": "What is the stopping potential for electrons of maximum kinetic energy 2 eV?",
+"options": [
+"2 V",
+"1 V",
+"4 V",
+"0.5 V"
+],
+"answer": 0,
+"explanation": "eV0 = KEmax.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Which spectral series of hydrogen lies in the visible region?",
+"options": [
+"Balmer series",
+"Lyman series",
+"Paschen series",
+"Brackett series"
+],
+"answer": 0,
+"explanation": "Lyman is ultraviolet.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Physics",
+"prompt": "Nuclear fission of uranium-235 is started by what?",
+"options": [
+"A slow neutron",
+"A fast proton",
+"An electron",
+"An alpha particle"
+],
+"answer": 0,
+"explanation": "Moderators slow neutrons down.",
+"topic": "physics:modern"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the empirical formula of glucose (C6H12O6)?",
+"options": [
+"CH2O",
+"C6H12O6",
+"C2H4O2",
+"CHO"
+],
+"answer": 0,
+"explanation": "Divide by the common factor 6.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "How many oxygen atoms are in 0.5 mol of CO2?",
+"options": [
+"6.022 × 10^23",
+"3.011 × 10^23",
+"1.2 × 10^24",
+"6.022 × 10^22"
+],
+"answer": 0,
+"explanation": "0.5 mol CO2 has 1 mol O atoms.",
+"topic": "chemistry:basic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the shape of a p-orbital?",
+"options": [
+"Dumbbell",
+"Spherical",
+"Double dumbbell",
+"Ring"
+],
+"answer": 0,
+"explanation": "s-orbitals are spherical.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which set of quantum numbers is not allowed?",
+"options": [
+"n = 2, l = 2, m = 0",
+"n = 3, l = 2, m = −2",
+"n = 2, l = 1, m = 0",
+"n = 1, l = 0, m = 0"
+],
+"answer": 0,
+"explanation": "l must be less than n.",
+"topic": "chemistry:atomic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which has the strongest intermolecular hydrogen bonding?",
+"options": [
+"HF",
+"HCl",
+"HBr",
+"HI"
+],
+"answer": 0,
+"explanation": "Fluorine is most electronegative.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "What is the hybridisation of the central atom in PCl5?",
+"options": [
+"sp3d",
+"sp3",
+"sp3d2",
+"dsp2"
+],
+"answer": 0,
+"explanation": "Trigonal bipyramidal shape.",
+"topic": "chemistry:bonding"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the entropy change when a solid melts?",
+"options": [
+"Positive",
+"Negative",
+"Zero",
+"Depends on mass only"
+],
+"answer": 0,
+"explanation": "Molecules become more disordered.",
+"topic": "chemistry:thermo"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the conjugate base of H2SO4?",
+"options": [
+"HSO4-",
+"SO4 2-",
+"H3SO4+",
+"H2O"
+],
+"answer": 0,
+"explanation": "Remove one proton.",
+"topic": "chemistry:equilibrium"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "In the reaction Zn + Cu2+ → Zn2+ + Cu, which species is oxidised?",
+"options": [
+"Zn",
+"Cu2+",
+"Zn2+",
+"Cu"
+],
+"answer": 0,
+"explanation": "Zn loses electrons.",
+"topic": "chemistry:redox"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "What is the general formula of alkanes?",
+"options": [
+"CnH2n+2",
+"CnH2n",
+"CnH2n−2",
+"CnHn"
+],
+"answer": 0,
+"explanation": "Alkenes are CnH2n.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which isomerism is shown by but-2-ene?",
+"options": [
+"Geometrical (cis–trans)",
+"Optical",
+"Chain only",
+"Metamerism"
+],
+"answer": 0,
+"explanation": "Each double-bond carbon has two different groups.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "A carbon atom bonded to four different groups is called what?",
+"options": [
+"Chiral (asymmetric) carbon",
+"Achiral carbon",
+"Planar carbon",
+"Primary carbon"
+],
+"answer": 0,
+"explanation": "It can show optical isomerism.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Chemistry",
+"prompt": "Which reaction makes alkanes by coupling two alkyl halides with sodium in dry ether?",
+"options": [
+"Wurtz reaction",
+"Kolbe reaction",
+"Friedel–Crafts reaction",
+"Sandmeyer reaction"
+],
+"answer": 0,
+"explanation": "E.g. 2 CH3Br → C2H6.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Chemistry",
+"prompt": "Which reagent converts benzene to toluene?",
+"options": [
+"CH3Cl with anhydrous AlCl3",
+"CH3OH with H2SO4",
+"CH4 with light",
+"CH3COCl alone"
+],
+"answer": 0,
+"explanation": "Friedel–Crafts alkylation.",
+"topic": "chemistry:organic"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which phylum has organisms with pores, canals and choanocytes?",
+"options": [
+"Porifera",
+"Cnidaria",
+"Ctenophora",
+"Platyhelminthes"
+],
+"answer": 0,
+"explanation": "Sponges have a water canal system.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Cnidoblasts (stinging cells) are characteristic of which phylum?",
+"options": [
+"Cnidaria",
+"Porifera",
+"Annelida",
+"Mollusca"
+],
+"answer": 0,
+"explanation": "E.g. Hydra, jellyfish.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Comb jellies with eight rows of ciliated plates belong to which phylum?",
+"options": [
+"Ctenophora",
+"Cnidaria",
+"Porifera",
+"Echinodermata"
+],
+"answer": 0,
+"explanation": "They show bioluminescence.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Flatworms belong to which phylum?",
+"options": [
+"Platyhelminthes",
+"Aschelminthes",
+"Annelida",
+"Arthropoda"
+],
+"answer": 0,
+"explanation": "E.g. tapeworm, liver fluke.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Flame cells help in excretion in which animals?",
+"options": [
+"Platyhelminthes",
+"Annelida",
+"Arthropoda",
+"Mollusca"
+],
+"answer": 0,
+"explanation": "Also in osmoregulation.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Metameric segmentation is first seen in which phylum?",
+"options": [
+"Annelida",
+"Arthropoda",
+"Platyhelminthes",
+"Mollusca"
+],
+"answer": 0,
+"explanation": "E.g. earthworm.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which is the largest animal phylum?",
+"options": [
+"Arthropoda",
+"Mollusca",
+"Chordata",
+"Annelida"
+],
+"answer": 0,
+"explanation": "Insects make up much of it.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Malpighian tubules are excretory organs in which animals?",
+"options": [
+"Insects (arthropods)",
+"Earthworms",
+"Fish",
+"Frogs"
+],
+"answer": 0,
+"explanation": "They remove nitrogenous waste.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Water vascular system is a feature of which phylum?",
+"options": [
+"Echinodermata",
+"Mollusca",
+"Arthropoda",
+"Hemichordata"
+],
+"answer": 0,
+"explanation": "E.g. starfish; it helps in movement.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What are the three basic features of all chordates at some stage?",
+"options": [
+"Notochord, dorsal hollow nerve cord, pharyngeal gill slits",
+"Backbone, lungs, four limbs",
+"Scales, fins, gills",
+"Hair, mammary glands, diaphragm"
+],
+"answer": 0,
+"explanation": "Plus a post-anal tail.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which class includes cartilaginous fishes like sharks?",
+"options": [
+"Chondrichthyes",
+"Osteichthyes",
+"Cyclostomata",
+"Amphibia"
+],
+"answer": 0,
+"explanation": "They have a cartilaginous endoskeleton.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which animals are 'cold-blooded' (poikilothermous)?",
+"options": [
+"Reptiles",
+"Birds",
+"Mammals",
+"All vertebrates"
+],
+"answer": 0,
+"explanation": "Birds and mammals are warm-blooded.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Platypus is unusual among mammals because it does what?",
+"options": [
+"Lays eggs",
+"Has no hair",
+"Breathes through gills",
+"Has no mammary glands"
+],
+"answer": 0,
+"explanation": "It is a monotreme.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which is a 'flightless bird'?",
+"options": [
+"Ostrich",
+"Crow",
+"Pigeon",
+"Parrot"
+],
+"answer": 0,
+"explanation": "Also emu and kiwi.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Which animal shows radial symmetry as an adult but bilateral symmetry as a larva?",
+"options": [
+"Starfish (echinoderms)",
+"Hydra",
+"Earthworm",
+"Snail"
+],
+"answer": 0,
+"explanation": "Echinoderm larvae are bilateral.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which animals have a 'pseudocoelom'?",
+"options": [
+"Aschelminthes (roundworms)",
+"Annelids",
+"Arthropods",
+"Chordates"
+],
+"answer": 0,
+"explanation": "The body cavity is not lined fully by mesoderm.",
+"topic": "zoology:animals"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which tissue lines the inner surface of blood vessels?",
+"options": [
+"Squamous epithelium",
+"Columnar epithelium",
+"Cuboidal epithelium",
+"Ciliated epithelium"
+],
+"answer": 0,
+"explanation": "Simple squamous cells form the endothelium.",
+"topic": "zoology:tissues"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which type of muscle is involuntary and has striations?",
+"options": [
+"Cardiac muscle",
+"Skeletal muscle",
+"Smooth muscle",
+"All muscles"
+],
+"answer": 0,
+"explanation": "Found only in the heart.",
+"topic": "zoology:tissues"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Tendons connect what to what?",
+"options": [
+"Muscle to bone",
+"Bone to bone",
+"Muscle to muscle",
+"Skin to muscle"
+],
+"answer": 0,
+"explanation": "Ligaments connect bone to bone.",
+"topic": "zoology:tissues"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which cells produce the matrix of bone?",
+"options": [
+"Osteoblasts",
+"Chondrocytes",
+"Fibroblasts",
+"Adipocytes"
+],
+"answer": 0,
+"explanation": "Osteocytes are mature bone cells.",
+"topic": "zoology:tissues"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Enzymes are mostly made of what?",
+"options": [
+"Proteins",
+"Lipids",
+"Carbohydrates",
+"Nucleic acids only"
+],
+"answer": 0,
+"explanation": "Some RNAs (ribozymes) are also enzymes.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which bond links amino acids in a protein?",
+"options": [
+"Peptide bond",
+"Glycosidic bond",
+"Phosphodiester bond",
+"Ester bond"
+],
+"answer": 0,
+"explanation": "Formed by dehydration.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which bond links monosaccharides in polysaccharides?",
+"options": [
+"Glycosidic bond",
+"Peptide bond",
+"Hydrogen bond only",
+"Ionic bond"
+],
+"answer": 0,
+"explanation": "E.g. starch and cellulose.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which is the most abundant protein in animals?",
+"options": [
+"Collagen",
+"Haemoglobin",
+"Insulin",
+"Keratin"
+],
+"answer": 0,
+"explanation": "RuBisCO is the most abundant in the whole biosphere.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "A competitive inhibitor of an enzyme does what?",
+"options": [
+"Binds the active site, resembling the substrate",
+"Binds elsewhere and changes the enzyme's shape",
+"Destroys the enzyme",
+"Speeds up the reaction"
+],
+"answer": 0,
+"explanation": "Malonate inhibits succinate dehydrogenase this way.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What does the Michaelis constant (Km) represent?",
+"options": [
+"Substrate concentration at half the maximum velocity",
+"Maximum velocity",
+"Enzyme concentration",
+"Product amount"
+],
+"answer": 0,
+"explanation": "A low Km means high affinity.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which nitrogen base is found in RNA but not DNA?",
+"options": [
+"Uracil",
+"Thymine",
+"Adenine",
+"Guanine"
+],
+"answer": 0,
+"explanation": "Uracil replaces thymine in RNA.",
+"topic": "zoology:biomolecules"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Where does gas exchange take place in the human lungs?",
+"options": [
+"Alveoli",
+"Bronchi",
+"Trachea",
+"Larynx"
+],
+"answer": 0,
+"explanation": "They have thin walls and many capillaries.",
+"topic": "zoology:breathing"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the volume of air breathed in or out normally in one breath called?",
+"options": [
+"Tidal volume",
+"Vital capacity",
+"Residual volume",
+"Total lung capacity"
+],
+"answer": 0,
+"explanation": "About 500 mL.",
+"topic": "zoology:breathing"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Most carbon dioxide is carried in blood in which form?",
+"options": [
+"Bicarbonate ions",
+"Dissolved in plasma",
+"Carbaminohaemoglobin only",
+"Attached to platelets"
+],
+"answer": 0,
+"explanation": "About 70% as bicarbonate.",
+"topic": "zoology:breathing"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Which centre in the brain mainly controls breathing rhythm?",
+"options": [
+"Respiratory rhythm centre in the medulla",
+"Cerebellum",
+"Hypothalamus",
+"Cerebrum"
+],
+"answer": 0,
+"explanation": "The pneumotaxic centre in the pons moderates it.",
+"topic": "zoology:breathing"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which condition involves damage to alveolar walls, often from smoking?",
+"options": [
+"Emphysema",
+"Asthma",
+"Bronchitis",
+"Pneumonia"
+],
+"answer": 0,
+"explanation": "The respiratory surface decreases.",
+"topic": "zoology:breathing"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "How many chambers does the human heart have?",
+"options": [
+"Four",
+"Three",
+"Two",
+"Five"
+],
+"answer": 0,
+"explanation": "Two atria and two ventricles.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which node is the pacemaker of the heart?",
+"options": [
+"Sino-atrial node",
+"Atrio-ventricular node",
+"Bundle of His",
+"Purkinje fibres"
+],
+"answer": 0,
+"explanation": "The SA node starts each heartbeat.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+"options": [
+"Pulmonary vein",
+"Pulmonary artery",
+"Aorta",
+"Vena cava"
+],
+"answer": 0,
+"explanation": "An exception: a vein with oxygen-rich blood.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the normal blood pressure in a healthy adult?",
+"options": [
+"About 120/80 mm Hg",
+"About 140/100 mm Hg",
+"About 90/50 mm Hg",
+"About 200/120 mm Hg"
+],
+"answer": 0,
+"explanation": "Systolic over diastolic.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "In an ECG, what does the QRS complex represent?",
+"options": [
+"Depolarisation of the ventricles",
+"Depolarisation of the atria",
+"Repolarisation of the ventricles",
+"Closing of valves"
+],
+"answer": 0,
+"explanation": "The T wave is ventricular repolarisation.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which blood cells help in clotting?",
+"options": [
+"Platelets",
+"Red blood cells",
+"Lymphocytes",
+"Monocytes"
+],
+"answer": 0,
+"explanation": "Also called thrombocytes.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which white blood cells are most abundant?",
+"options": [
+"Neutrophils",
+"Lymphocytes",
+"Monocytes",
+"Basophils"
+],
+"answer": 0,
+"explanation": "About 60–65% of WBCs.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Erythroblastosis foetalis occurs when what happens?",
+"options": [
+"An Rh-negative mother carries a second Rh-positive baby",
+"Both parents are Rh-negative",
+"The baby is Rh-negative",
+"Mother is AB blood group"
+],
+"answer": 0,
+"explanation": "Maternal antibodies attack foetal RBCs.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the lifespan of human red blood cells?",
+"options": [
+"About 120 days",
+"About 30 days",
+"About 1 year",
+"About 10 days"
+],
+"answer": 0,
+"explanation": "Old RBCs are destroyed in the spleen.",
+"topic": "zoology:circulation"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the functional unit of the kidney?",
+"options": [
+"Nephron",
+"Neuron",
+"Alveolus",
+"Villus"
+],
+"answer": 0,
+"explanation": "Each kidney has about a million.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "In which part of the nephron does most reabsorption happen?",
+"options": [
+"Proximal convoluted tubule",
+"Distal convoluted tubule",
+"Collecting duct",
+"Loop of Henle only"
+],
+"answer": 0,
+"explanation": "About 70–80% of filtrate is reabsorbed here.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Ultrafiltration takes place in which part?",
+"options": [
+"Glomerulus",
+"Loop of Henle",
+"Collecting duct",
+"Ureter"
+],
+"answer": 0,
+"explanation": "Blood is filtered into Bowman's capsule.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone increases water reabsorption in the kidney?",
+"options": [
+"ADH (vasopressin)",
+"Insulin",
+"Glucagon",
+"Thyroxine"
+],
+"answer": 0,
+"explanation": "It is released from the posterior pituitary.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Humans excrete nitrogenous waste mainly as what?",
+"options": [
+"Urea",
+"Ammonia",
+"Uric acid",
+"Creatinine only"
+],
+"answer": 0,
+"explanation": "Humans are ureotelic.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Birds and reptiles excrete waste mainly as what?",
+"options": [
+"Uric acid",
+"Urea",
+"Ammonia",
+"Amino acids"
+],
+"answer": 0,
+"explanation": "This saves water.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What is the normal glomerular filtration rate in a healthy adult?",
+"options": [
+"About 125 mL per minute",
+"About 1 L per minute",
+"About 10 mL per minute",
+"About 500 mL per minute"
+],
+"answer": 0,
+"explanation": "About 180 litres a day.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "The juxtaglomerular apparatus releases which enzyme when blood pressure falls?",
+"options": [
+"Renin",
+"Pepsin",
+"Trypsin",
+"Amylase"
+],
+"answer": 0,
+"explanation": "Renin starts the renin-angiotensin system.",
+"topic": "zoology:excretion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the functional unit of a muscle fibre?",
+"options": [
+"Sarcomere",
+"Myofibril",
+"Fascicle",
+"Tendon"
+],
+"answer": 0,
+"explanation": "Between two Z lines.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which protein forms the thick filaments of muscle?",
+"options": [
+"Myosin",
+"Actin",
+"Troponin",
+"Tropomyosin"
+],
+"answer": 0,
+"explanation": "Actin forms thin filaments.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which ion is needed to start muscle contraction?",
+"options": [
+"Calcium",
+"Sodium",
+"Potassium",
+"Chloride"
+],
+"answer": 0,
+"explanation": "Ca2+ binds troponin.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "How many bones are there in an adult human skeleton?",
+"options": [
+"206",
+"212",
+"300",
+"196"
+],
+"answer": 0,
+"explanation": "A newborn has more, which later fuse.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which is the type of joint between the atlas and axis vertebrae?",
+"options": [
+"Pivot joint",
+"Ball and socket joint",
+"Hinge joint",
+"Saddle joint"
+],
+"answer": 0,
+"explanation": "It allows turning the head.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Which disease is an autoimmune disorder affecting the neuromuscular junction?",
+"options": [
+"Myasthenia gravis",
+"Gout",
+"Osteoporosis",
+"Muscular dystrophy"
+],
+"answer": 0,
+"explanation": "It causes muscle weakness.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Gout is caused by the build-up of what in joints?",
+"options": [
+"Uric acid crystals",
+"Calcium",
+"Cholesterol",
+"Glucose"
+],
+"answer": 0,
+"explanation": "It causes painful inflammation.",
+"topic": "zoology:locomotion"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the gap between two neurons called?",
+"options": [
+"Synapse",
+"Axon",
+"Dendrite",
+"Node of Ranvier"
+],
+"answer": 0,
+"explanation": "Neurotransmitters cross it.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the resting membrane potential of a neuron?",
+"options": [
+"About −70 mV",
+"About +70 mV",
+"About 0 mV",
+"About −10 mV"
+],
+"answer": 0,
+"explanation": "The inside is negative.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which part of the brain regulates body temperature, hunger and thirst?",
+"options": [
+"Hypothalamus",
+"Cerebellum",
+"Medulla",
+"Pons"
+],
+"answer": 0,
+"explanation": "It also controls the pituitary.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "The myelin sheath in the peripheral nervous system is formed by which cells?",
+"options": [
+"Schwann cells",
+"Oligodendrocytes",
+"Astrocytes",
+"Microglia"
+],
+"answer": 0,
+"explanation": "Oligodendrocytes do it in the CNS.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Impulses jump from node to node in myelinated fibres. What is this called?",
+"options": [
+"Saltatory conduction",
+"Synaptic delay",
+"Reflex action",
+"Depolarisation"
+],
+"answer": 0,
+"explanation": "It makes conduction faster.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which part of the brain connects the two cerebral hemispheres?",
+"options": [
+"Corpus callosum",
+"Medulla",
+"Cerebellum",
+"Thalamus"
+],
+"answer": 0,
+"explanation": "A band of nerve fibres.",
+"topic": "zoology:neural"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone lowers blood sugar?",
+"options": [
+"Insulin",
+"Glucagon",
+"Adrenaline",
+"Cortisol"
+],
+"answer": 0,
+"explanation": "Made by beta cells of the pancreas.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which gland produces thyroxine?",
+"options": [
+"Thyroid",
+"Parathyroid",
+"Pituitary",
+"Adrenal"
+],
+"answer": 0,
+"explanation": "It controls metabolism.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone is called the 'fight or flight' hormone?",
+"options": [
+"Adrenaline",
+"Insulin",
+"Thyroxine",
+"Melatonin"
+],
+"answer": 0,
+"explanation": "Made by the adrenal medulla.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone regulates sleep–wake cycles?",
+"options": [
+"Melatonin",
+"Oxytocin",
+"Prolactin",
+"Thyroxine"
+],
+"answer": 0,
+"explanation": "Secreted by the pineal gland.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone raises blood calcium?",
+"options": [
+"Parathyroid hormone",
+"Calcitonin",
+"Insulin",
+"Thyroxine"
+],
+"answer": 0,
+"explanation": "Calcitonin lowers blood calcium.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone causes contraction of the uterus during childbirth?",
+"options": [
+"Oxytocin",
+"Prolactin",
+"Progesterone",
+"Relaxin only"
+],
+"answer": 0,
+"explanation": "Released by the posterior pituitary.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Diabetes insipidus is caused by a deficiency of which hormone?",
+"options": [
+"ADH",
+"Insulin",
+"Glucagon",
+"Thyroxine"
+],
+"answer": 0,
+"explanation": "It causes large volumes of dilute urine.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Excess growth hormone in adults causes which condition?",
+"options": [
+"Acromegaly",
+"Gigantism",
+"Dwarfism",
+"Cretinism"
+],
+"answer": 0,
+"explanation": "Gigantism happens if excess occurs in childhood.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Which hormone is produced by the thymus and helps T-cell maturation?",
+"options": [
+"Thymosin",
+"Thyroxine",
+"Melatonin",
+"Cortisol"
+],
+"answer": 0,
+"explanation": "The thymus shrinks with age.",
+"topic": "zoology:hormones"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Where are sperm produced?",
+"options": [
+"Seminiferous tubules of the testes",
+"Epididymis",
+"Vas deferens",
+"Prostate gland"
+],
+"answer": 0,
+"explanation": "They mature in the epididymis.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which cells in the testes secrete testosterone?",
+"options": [
+"Leydig (interstitial) cells",
+"Sertoli cells",
+"Spermatogonia",
+"Spermatids"
+],
+"answer": 0,
+"explanation": "Sertoli cells nourish developing sperm.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Where does fertilisation usually take place in humans?",
+"options": [
+"Ampullary region of the fallopian tube",
+"Uterus",
+"Ovary",
+"Cervix"
+],
+"answer": 0,
+"explanation": "The zygote then moves to the uterus.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone surge causes ovulation?",
+"options": [
+"Luteinising hormone (LH)",
+"FSH",
+"Progesterone",
+"Oxytocin"
+],
+"answer": 0,
+"explanation": "The LH surge happens mid-cycle.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "The corpus luteum secretes mainly which hormone?",
+"options": [
+"Progesterone",
+"Estrogen only",
+"LH",
+"FSH"
+],
+"answer": 0,
+"explanation": "It maintains the endometrium.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which hormone is detected in pregnancy tests?",
+"options": [
+"hCG",
+"LH",
+"Estrogen",
+"Prolactin"
+],
+"answer": 0,
+"explanation": "Made by the placenta.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the average menstrual cycle length?",
+"options": [
+"About 28 days",
+"About 14 days",
+"About 40 days",
+"About 7 days"
+],
+"answer": 0,
+"explanation": "Ovulation is around day 14.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "The acrosome of a sperm contains what?",
+"options": [
+"Enzymes to penetrate the egg",
+"The nucleus",
+"Mitochondria",
+"The tail"
+],
+"answer": 0,
+"explanation": "It is formed from the Golgi body.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "At which stage is the human embryo implanted in the uterus?",
+"options": [
+"Blastocyst",
+"Morula",
+"Gastrula",
+"Zygote"
+],
+"answer": 0,
+"explanation": "About a week after fertilisation.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "How many sperm are produced from one primary spermatocyte?",
+"options": [
+"Four",
+"One",
+"Two",
+"Eight"
+],
+"answer": 0,
+"explanation": "One primary oocyte gives only one ovum.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Oogenesis begins when?",
+"options": [
+"Before birth, during foetal development",
+"At puberty",
+"At menopause",
+"After marriage"
+],
+"answer": 0,
+"explanation": "Primary oocytes stay arrested in prophase I.",
+"topic": "zoology:reproduction"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which method of contraception is a surgical procedure in males?",
+"options": [
+"Vasectomy",
+"Tubectomy",
+"IUD",
+"Diaphragm"
+],
+"answer": 0,
+"explanation": "Tubectomy is the female procedure.",
+"topic": "zoology:reprohealth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Copper-T is an example of what?",
+"options": [
+"An intrauterine device",
+"An oral pill",
+"A barrier method",
+"A surgical method"
+],
+"answer": 0,
+"explanation": "It releases copper ions that reduce sperm motility.",
+"topic": "zoology:reprohealth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What does IVF stand for?",
+"options": [
+"In vitro fertilisation",
+"Internal vaginal fertilisation",
+"Intra-vascular fusion",
+"In vivo fertilisation"
+],
+"answer": 0,
+"explanation": "Fertilisation outside the body, as in 'test-tube babies'.",
+"topic": "zoology:reprohealth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which sexually transmitted infection is caused by a virus?",
+"options": [
+"Genital herpes",
+"Gonorrhoea",
+"Syphilis",
+"Chlamydia"
+],
+"answer": 0,
+"explanation": "Gonorrhoea, syphilis and chlamydia are bacterial.",
+"topic": "zoology:reprohealth"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What is 'ZIFT'?",
+"options": [
+"Transfer of an early embryo into the fallopian tube",
+"Injection of sperm into egg",
+"Transfer of eggs into uterus",
+"Freezing of sperm"
+],
+"answer": 0,
+"explanation": "Zygote intra-fallopian transfer.",
+"topic": "zoology:reprohealth"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is the sex of a person with XXY chromosomes?",
+"options": [
+"Male (Klinefelter syndrome)",
+"Female (Turner syndrome)",
+"Female (normal)",
+"Male (normal)"
+],
+"answer": 0,
+"explanation": "They are often sterile.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Turner's syndrome has which karyotype?",
+"options": [
+"45, XO",
+"47, XXY",
+"47, XXX",
+"46, XY"
+],
+"answer": 0,
+"explanation": "Affected females lack one X.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Down syndrome is caused by what?",
+"options": [
+"Trisomy of chromosome 21",
+"Monosomy of X",
+"Trisomy of 13",
+"Deletion on chromosome 5"
+],
+"answer": 0,
+"explanation": "It is also called trisomy 21.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Haemophilia is what kind of disorder?",
+"options": [
+"X-linked recessive",
+"Autosomal dominant",
+"Y-linked",
+"Autosomal recessive"
+],
+"answer": 0,
+"explanation": "More common in males.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Sickle-cell anaemia is caused by which change?",
+"options": [
+"A single base substitution changing glutamic acid to valine",
+"Deletion of a chromosome",
+"Trisomy",
+"An X-linked mutation"
+],
+"answer": 0,
+"explanation": "In the beta chain of haemoglobin.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Colour blindness is inherited how?",
+"options": [
+"As an X-linked recessive trait",
+"As Y-linked",
+"As autosomal dominant",
+"By mitochondria"
+],
+"answer": 0,
+"explanation": "Sons get it from carrier mothers.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "In birds, the female has which sex chromosomes?",
+"options": [
+"ZW",
+"ZZ",
+"XX",
+"XY"
+],
+"answer": 0,
+"explanation": "The female is heterogametic in birds.",
+"topic": "zoology:inheritance"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Who proposed the double-helix model of DNA?",
+"options": [
+"Watson and Crick",
+"Mendel",
+"Griffith",
+"Meselson and Stahl"
+],
+"answer": 0,
+"explanation": "In 1953.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "DNA replication is described as what?",
+"options": [
+"Semi-conservative",
+"Conservative",
+"Dispersive",
+"Random"
+],
+"answer": 0,
+"explanation": "Proved by Meselson and Stahl.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Adenine pairs with which base in DNA?",
+"options": [
+"Thymine",
+"Cytosine",
+"Guanine",
+"Uracil"
+],
+"answer": 0,
+"explanation": "With two hydrogen bonds.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which enzyme joins Okazaki fragments?",
+"options": [
+"DNA ligase",
+"DNA polymerase",
+"Helicase",
+"Primase"
+],
+"answer": 0,
+"explanation": "Okazaki fragments form on the lagging strand.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Transcription makes what from DNA?",
+"options": [
+"RNA",
+"Protein",
+"DNA",
+"Lipid"
+],
+"answer": 0,
+"explanation": "RNA polymerase carries it out.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "How many codons code for amino acids?",
+"options": [
+"61",
+"64",
+"20",
+"3"
+],
+"answer": 0,
+"explanation": "Three of the 64 are stop codons.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which is the start codon?",
+"options": [
+"AUG",
+"UAA",
+"UAG",
+"UGA"
+],
+"answer": 0,
+"explanation": "It codes for methionine.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "The genetic code is called 'degenerate' because what?",
+"options": [
+"Some amino acids have more than one codon",
+"Codons change over time",
+"Codes are random",
+"One codon codes for many amino acids"
+],
+"answer": 0,
+"explanation": "E.g. leucine has six codons.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Who showed that DNA is the genetic material using bacteriophages?",
+"options": [
+"Hershey and Chase",
+"Avery, MacLeod and McCarty",
+"Griffith",
+"Watson and Crick"
+],
+"answer": 0,
+"explanation": "Radioactive phosphorus entered the bacteria.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "In the lac operon, what acts as the inducer?",
+"options": [
+"Allolactose (lactose)",
+"Glucose",
+"Repressor protein",
+"RNA polymerase"
+],
+"answer": 0,
+"explanation": "It binds the repressor, freeing the operator.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What is the role of tRNA in translation?",
+"options": [
+"Bringing amino acids to the ribosome",
+"Carrying the genetic code from DNA",
+"Forming the ribosome",
+"Joining nucleotides"
+],
+"answer": 0,
+"explanation": "Its anticodon pairs with the mRNA codon.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What does 'splicing' remove from primary RNA transcripts in eukaryotes?",
+"options": [
+"Introns",
+"Exons",
+"The cap",
+"The poly-A tail"
+],
+"answer": 0,
+"explanation": "Exons are joined together.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "DNA fingerprinting is based on what?",
+"options": [
+"Repetitive DNA sequences (VNTRs)",
+"Protein sequences",
+"Blood groups",
+"Fingerprint patterns"
+],
+"answer": 0,
+"explanation": "Developed by Alec Jeffreys.",
+"topic": "zoology:molecular"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Who proposed the theory of natural selection?",
+"options": [
+"Charles Darwin and Alfred Wallace",
+"Lamarck",
+"Hugo de Vries",
+"Mendel"
+],
+"answer": 0,
+"explanation": "In 1858–59.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "The forelimbs of a whale, bat and human are examples of what?",
+"options": [
+"Homologous organs",
+"Analogous organs",
+"Vestigial organs",
+"Atavism"
+],
+"answer": 0,
+"explanation": "Same basic structure, different functions.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Wings of a butterfly and a bird are examples of what?",
+"options": [
+"Analogous organs",
+"Homologous organs",
+"Vestigial organs",
+"Fossils"
+],
+"answer": 0,
+"explanation": "Same function, different origin.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Miller's experiment created what from simple gases?",
+"options": [
+"Amino acids",
+"DNA",
+"Cells",
+"Proteins only"
+],
+"answer": 0,
+"explanation": "It simulated early-Earth conditions.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Industrial melanism in peppered moths is an example of what?",
+"options": [
+"Natural selection",
+"Mutation only",
+"Artificial selection",
+"Genetic drift"
+],
+"answer": 0,
+"explanation": "Dark moths survived better on soot-covered trees.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What does the Hardy–Weinberg principle state?",
+"options": [
+"Allele frequencies stay constant without evolutionary forces",
+"All populations evolve quickly",
+"Mutations always increase",
+"Dominant alleles always spread"
+],
+"answer": 0,
+"explanation": "p² + 2pq + q² = 1.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Darwin's finches show what?",
+"options": [
+"Adaptive radiation",
+"Convergent evolution",
+"Genetic drift",
+"Mutation only"
+],
+"answer": 0,
+"explanation": "One ancestor gave rise to many forms.",
+"topic": "zoology:evolution"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which disease is caused by the bacterium Salmonella typhi?",
+"options": [
+"Typhoid",
+"Malaria",
+"Pneumonia",
+"Common cold"
+],
+"answer": 0,
+"explanation": "Confirmed by the Widal test.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which parasite causes amoebic dysentery?",
+"options": [
+"Entamoeba histolytica",
+"Plasmodium vivax",
+"Ascaris",
+"Wuchereria"
+],
+"answer": 0,
+"explanation": "Spread by contaminated food and water.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Elephantiasis (filariasis) is caused by which organism?",
+"options": [
+"Wuchereria",
+"Ascaris",
+"Plasmodium",
+"Trichophyton"
+],
+"answer": 0,
+"explanation": "Spread by Culex mosquitoes.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Ringworm is caused by what?",
+"options": [
+"Fungi",
+"Worms",
+"Bacteria",
+"Viruses"
+],
+"answer": 0,
+"explanation": "Microsporum and Trichophyton.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which antibody is most abundant in blood?",
+"options": [
+"IgG",
+"IgA",
+"IgM",
+"IgE"
+],
+"answer": 0,
+"explanation": "IgG can cross the placenta.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which antibody is found in colostrum and protects the newborn?",
+"options": [
+"IgA",
+"IgG",
+"IgE",
+"IgD"
+],
+"answer": 0,
+"explanation": "Colostrum gives passive immunity.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which cells does HIV mainly attack?",
+"options": [
+"Helper T cells",
+"B cells",
+"Red blood cells",
+"Platelets"
+],
+"answer": 0,
+"explanation": "CD4 T cells decline.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which test is used to detect HIV infection?",
+"options": [
+"ELISA",
+"Widal",
+"Mantoux",
+"Western blot only"
+],
+"answer": 0,
+"explanation": "Western blot can confirm.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Allergies involve the release of which chemical from mast cells?",
+"options": [
+"Histamine",
+"Insulin",
+"Adrenaline",
+"Interferon"
+],
+"answer": 0,
+"explanation": "Antihistamines treat allergies.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Primary lymphoid organs where lymphocytes mature are what?",
+"options": [
+"Bone marrow and thymus",
+"Spleen and lymph nodes",
+"Tonsils and appendix",
+"Liver and kidney"
+],
+"answer": 0,
+"explanation": "Secondary organs include spleen and lymph nodes.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Morphine and heroin are derived from which plant?",
+"options": [
+"Poppy (Papaver somniferum)",
+"Cannabis",
+"Coca",
+"Tobacco"
+],
+"answer": 0,
+"explanation": "They are opioids.",
+"topic": "zoology:health"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which enzymes are called 'molecular scissors'?",
+"options": [
+"Restriction endonucleases",
+"DNA ligases",
+"Polymerases",
+"Kinases"
+],
+"answer": 0,
+"explanation": "They cut DNA at specific sequences.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "EcoRI is obtained from which bacterium?",
+"options": [
+"Escherichia coli",
+"Bacillus thuringiensis",
+"Agrobacterium",
+"Thermus aquaticus"
+],
+"answer": 0,
+"explanation": "R for strain RY13, I for first enzyme found.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which technique amplifies a DNA segment many times?",
+"options": [
+"PCR",
+"Gel electrophoresis",
+"ELISA",
+"Southern blotting"
+],
+"answer": 0,
+"explanation": "Polymerase chain reaction.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Taq polymerase is used in PCR because it is what?",
+"options": [
+"Heat stable",
+"Cheap",
+"Fast in cold",
+"Able to cut DNA"
+],
+"answer": 0,
+"explanation": "It comes from Thermus aquaticus.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which bacterium is used to transfer genes into plants?",
+"options": [
+"Agrobacterium tumefaciens",
+"E. coli",
+"Bacillus subtilis",
+"Salmonella"
+],
+"answer": 0,
+"explanation": "Its Ti plasmid is a vector.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "In gel electrophoresis, DNA moves towards which electrode?",
+"options": [
+"The anode (positive)",
+"The cathode (negative)",
+"Neither",
+"Both"
+],
+"answer": 0,
+"explanation": "DNA is negatively charged.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Golden rice is enriched with what?",
+"options": [
+"Vitamin A (beta-carotene)",
+"Iron",
+"Protein",
+"Vitamin C"
+],
+"answer": 0,
+"explanation": "To fight vitamin A deficiency.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Bt toxin kills insects by doing what?",
+"options": [
+"Damaging their gut lining after activation in alkaline gut",
+"Poisoning their nerves",
+"Making them sterile",
+"Blocking their breathing"
+],
+"answer": 0,
+"explanation": "The Cry protein becomes active in the insect gut.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Recombinant human insulin is produced using which organism?",
+"options": [
+"E. coli bacteria",
+"Pig cells",
+"Yeast only",
+"Cattle"
+],
+"answer": 0,
+"explanation": "Eli Lilly made it in 1983.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Which method uses RNA interference to protect tobacco plants from nematodes?",
+"options": [
+"Silencing specific nematode mRNA",
+"Adding Bt genes",
+"Using antibiotics",
+"Gene gun with insulin"
+],
+"answer": 0,
+"explanation": "dsRNA silences the parasite's genes.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "What is 'gene therapy' first used for in 1990?",
+"options": [
+"ADA deficiency",
+"Diabetes",
+"Haemophilia",
+"Cancer"
+],
+"answer": 0,
+"explanation": "Adenosine deaminase deficiency.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "What is a 'selectable marker' in a cloning vector?",
+"options": [
+"A gene that helps identify transformed cells, such as antibiotic resistance",
+"The origin of replication",
+"The restriction site",
+"The promoter"
+],
+"answer": 0,
+"explanation": "Only cells with the vector survive the antibiotic.",
+"topic": "zoology:biotech"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which microbe converts milk into curd?",
+"options": [
+"Lactobacillus",
+"Yeast",
+"Penicillium",
+"Streptococcus only"
+],
+"answer": 0,
+"explanation": "Lactic acid bacteria.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Swiss cheese has large holes made by which bacterium?",
+"options": [
+"Propionibacterium",
+"Lactobacillus",
+"Aspergillus",
+"Clostridium"
+],
+"answer": 0,
+"explanation": "It gives off a lot of CO2.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which antibiotic was the first to be discovered?",
+"options": [
+"Penicillin",
+"Streptomycin",
+"Tetracycline",
+"Erythromycin"
+],
+"answer": 0,
+"explanation": "Discovered by Fleming.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which microbe produces citric acid commercially?",
+"options": [
+"Aspergillus niger",
+"Acetobacter",
+"Clostridium",
+"Lactobacillus"
+],
+"answer": 0,
+"explanation": "A fungus.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 3,
+"kind": "Zoology",
+"prompt": "Cyclosporin A, used to suppress immunity in organ transplants, comes from which fungus?",
+"options": [
+"Trichoderma polysporum",
+"Monascus purpureus",
+"Penicillium notatum",
+"Aspergillus niger"
+],
+"answer": 0,
+"explanation": "Monascus makes statins.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which gas is the main component of biogas?",
+"options": [
+"Methane",
+"Carbon dioxide",
+"Hydrogen",
+"Nitrogen"
+],
+"answer": 0,
+"explanation": "Made by methanogens.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Which organism is used as a biofertiliser in paddy fields?",
+"options": [
+"Cyanobacteria such as Anabaena",
+"Rhizobium in rice roots",
+"Yeast",
+"Penicillium"
+],
+"answer": 0,
+"explanation": "They fix nitrogen.",
+"topic": "zoology:microbes"
+},
+{
+"subject": "neet",
+"difficulty": 2,
+"kind": "Zoology",
+"prompt": "Rhizobium forms nodules on the roots of which plants?",
+"options": [
+"Legumes",
+"Grasses",
+"Cacti",
+"Conifers"
+],
+"answer": 0,
+"explanation": "They fix atmospheric nitrogen.",
+"topic": "zoology:microbes"
+}
+]

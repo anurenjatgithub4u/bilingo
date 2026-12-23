@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BiLingo Play Store screenshots v2</title>
+<style>
+@font-face{font-family:Nunito;src:url(../../assets/fonts/Nunito-Bold.ttf);font-weight:700}
+@font-face{font-family:Nunito;src:url(../../assets/fonts/Nunito-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Nunito;src:url(../../assets/fonts/Nunito-Black.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1b1730}
+body{font-family:Nunito,'Noto Sans Malayalam','Nirmala UI',sans-serif;color:#1d1733}
+.grid{display:flex;flex-wrap:wrap;gap:40px;padding:40px;justify-content:center}
+.grid .frame{transform:scale(.3);transform-origin:top left;margin:0 -756px -1344px 0}
+body.one .grid{padding:0;gap:0}
+body.one .grid .frame{transform:none;margin:0}
+body.one .frame:not(.on){display:none}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);flex:none}
+.head{position:absolute;top:110px;left:80px;right:80px;text-align:center}
+.head h1{font-weight:900;font-size:96px;line-height:1.04;letter-spacing:-2px}
+.head h1 em{font-style:normal;color:var(--accent)}
+.head p{font-weight:700;font-size:38px;line-height:1.3;margin-top:28px;opacity:.78}
+.phone{position:absolute;left:150px;top:560px;width:780px;height:1560px;border-radius:96px;background:#16122a;padding:22px;box-shadow:0 60px 120px rgba(20,10,50,.35)}
+.screen{width:100%;height:100%;border-radius:76px;overflow:hidden;background:var(--screen,#fff);color:#1d1733;position:relative;padding:110px 48px 0}
+.notch{position:absolute;top:30px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#16122a}
+.pill{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#16122a;color:#fff;font-weight:900;font-size:40px;padding:26px 48px;border-radius:60px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.3);z-index:5}
+.pill b{color:var(--pill,#a8f06b)}
+.ghost{position:absolute;z-index:6}
+.card{background:#fff;border-radius:44px;padding:40px;box-shadow:0 20px 50px rgba(30,20,70,.12)}
+.muted{color:#7a7490}
+.row{display:flex;align-items:center;gap:20px}
+.chip{display:inline-block;padding:10px 24px;border-radius:30px;font-weight:800;font-size:28px}
+/* 1 unlock */
+.f1{--bg:linear-gradient(180deg,#f2efff,#e4ddff);--ink:#1d1733;--accent:#6c4cf5}
+.f1 .screen{background:linear-gradient(180deg,#3b2a8c,#1c1450);color:#fff;text-align:center}
+.clock{font-weight:800;font-size:150px;letter-spacing:-4px;margin-top:40px}
+.date{font-weight:700;font-size:34px;opacity:.75}
+.note{text-align:left;color:#1d1733;margin-top:70px}
+.note .app{font-size:28px;font-weight:800;color:#7a7490}
+.note .w{font-size:80px;font-weight:900;margin-top:16px}
+.note .ipa{font-size:30px;color:#7a7490;font-weight:700}
+.note .m{font-size:36px;font-weight:700;margin-top:18px;line-height:1.3}
+.note .ml{font-size:36px;font-weight:700;margin-top:14px;color:#6c4cf5;font-family:'Nirmala UI','Noto Sans Malayalam',sans-serif}
+.note .acts{display:flex;justify-content:space-between;margin-top:34px;font-weight:900;font-size:32px;color:#6c4cf5}
+
+.f1 .screen{background:linear-gradient(180deg,#2e2670,#211a55)}
+.f1 .note{margin-top:26px;padding:30px 36px;border-top:12px solid transparent;border-image:linear-gradient(90deg,#1d1733 33%,#e03131 33% 66%,#ffc531 66%) 1;border-radius:0 0 44px 44px}
+.flow{position:absolute;top:500px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px;font-weight:900;font-size:34px}
+.flow span{background:#fff;padding:20px 32px;border-radius:50px;box-shadow:0 10px 30px rgba(60,40,140,.08)}
+.flow span.on{background:#6c4cf5;color:#fff}
+.flow i{font-style:normal;color:#9a90c8}
+.unl{display:table;margin:0 auto;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:30px;padding:14px 30px;border-radius:40px}
+.av{width:72px;height:72px;border-radius:50%;background:#dcecf2;display:flex;align-items:center;justify-content:center;flex:none}
+.lvl{margin-left:auto;background:#fff3cd;color:#a06b00;font-weight:900;font-size:24px;padding:8px 18px;border-radius:20px}
+.art{color:#7a7490;font-weight:800;font-size:46px}
+.spk{width:84px;height:84px;border-radius:50%;background:#efeaff;display:flex;align-items:center;justify-content:center;font-size:40px}
+.note .ex{margin-top:16px;font-style:italic;font-size:29px;color:#4a4560;font-weight:700;padding:20px 24px;background:#f6f4fb;border-radius:24px}
+.note .ex small{display:block;font-style:normal;font-size:26px;color:#7a7490;margin-top:6px}
+.note .acts{border-top:3px solid #eeeaf6;padding-top:22px;margin-top:24px}
+.f1 .note .w{font-size:72px}.f1 .note .m{font-size:33px;margin-top:12px}
+.peek{margin:22px 30px 0;padding:26px 34px;border-radius:34px;color:#1d1733;text-align:left;background:#f1eefb}
+.peek .app{font-size:24px}.peek .pq{font-size:30px;font-weight:800;margin-top:6px}
+.apps{display:flex;justify-content:space-between;margin-top:50px;padding:0 14px}
+.apps i{width:120px;height:120px;border-radius:32px}
+
+/* g1: reference-style hero, German */
+.g1{background:linear-gradient(180deg,#fff6dc,#ffe7a8);color:#2b1a10}
+.gh{position:absolute;top:110px;left:60px;right:60px;text-align:center}
+.gh h1{font-weight:900;font-size:104px;line-height:1.02;letter-spacing:-3px}
+.gh h1 em{font-style:normal;color:#d7263d}
+.gh p{font-weight:700;font-size:39px;line-height:1.45;margin-top:40px;color:#6b5240}
+.gflow{position:absolute;top:540px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+.gflow span{display:flex;align-items:center;gap:14px;background:#fff;padding:20px 32px;border-radius:50px;font-weight:900;font-size:34px;color:#2b1a10}
+.gflow span.on{background:#d7263d;color:#fff}
+.gflow i{font-style:normal;font-size:38px;color:#c29a6a}
+.gflow svg,.gunl svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gflow svg.ok{stroke:#1f9d55}
+.gphone{position:absolute;left:162px;top:680px;width:756px;height:1400px;border-radius:96px;background:#1c1424;padding:20px}
+.gscreen{width:100%;height:100%;border-radius:78px;background:linear-gradient(180deg,#24304f,#1b2540);padding:60px 34px 0;position:relative}
+.gunl{display:table;margin:0 auto;background:rgba(255,255,255,.13);color:#fff;font-weight:800;font-size:30px;padding:14px 30px;border-radius:40px}
+.gunl svg{width:30px;height:30px;vertical-align:-5px;margin-right:12px}
+.gcard{background:#fff;border-radius:46px;padding:36px 38px 30px;margin-top:30px;color:#2b1a10;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.gtop{display:flex;align-items:center;gap:18px;font-weight:800;font-size:28px;color:#8a7461}
+.gav{width:70px;height:70px;border-radius:50%;background:#fde9c4;display:flex;align-items:center;justify-content:center}
+.gw{font-weight:900;font-size:78px;letter-spacing:-2px;margin-top:26px}
+.gipa{font-weight:700;font-size:28px;color:#b07a3a;margin-top:6px}
+.gm{font-weight:800;font-size:36px;line-height:1.3;margin-top:22px}
+.gex{font-style:italic;font-weight:700;font-size:28px;color:#7d6a5c;margin-top:18px}
+.gacts{display:flex;justify-content:space-between;border-top:3px solid #f3ead9;margin-top:26px;padding-top:24px;font-weight:900;font-size:31px;color:#d7263d}
+.gapps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 40px 0}
+.gapps i{aspect-ratio:1;border-radius:30px}
+.gpill{position:absolute;left:70px;right:70px;bottom:50px;background:#2b1a10;color:#fff;text-align:center;font-weight:900;font-size:46px;padding:34px;border-radius:44px;box-shadow:0 24px 50px rgba(60,30,0,.3)}
+.gpill b{color:#ffc531;font-size:32px;letter-spacing:2px;margin-right:12px;vertical-align:4px}
+
+/* u9: UPSC lesson */
+.u9{background:linear-gradient(180deg,#7b5cff,#6c4cf5);color:#fff}
+.uh{position:absolute;top:120px;left:40px;right:40px;text-align:center}
+.uh h1{font-weight:900;font-size:100px;line-height:1.08;letter-spacing:-2px}
+.uh h1 em{font-style:normal;color:#ffd36b}
+.uphone{position:absolute;left:140px;top:610px;width:800px;height:1500px;border-radius:70px;background:#fff;padding:60px 48px;color:#1d1733;box-shadow:0 50px 100px rgba(30,10,90,.35)}
+.ubar{display:flex;align-items:center;gap:26px}
+.ux{font-size:46px;color:#a7a1bd;font-weight:900}
+.utrack{flex:1;height:34px;border-radius:20px;background:#ece8f7;position:relative}
+.ufill{position:absolute;left:0;top:0;bottom:0;width:60%;border-radius:20px;background:#ff9f1c;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.ulab{position:absolute;left:24%;top:-42px;font-weight:900;font-size:24px;color:#ff9f1c;letter-spacing:2px}
+.uxp{font-weight:900;font-size:36px;color:#6c4cf5}
+.utitle{font-weight:900;font-size:46px;margin-top:56px}
+.uask{display:flex;align-items:flex-start;gap:24px;margin-top:44px}
+.ughost{width:190px;height:210px;flex:none}
+.ububble{position:relative;border:4px solid #e4e0f0;border-radius:34px;padding:28px 30px;font-weight:800;font-size:34px;line-height:1.35}
+.ububble::before{content:"";position:absolute;left:-22px;top:60px;width:36px;height:36px;background:#fff;border-left:4px solid #e4e0f0;border-bottom:4px solid #e4e0f0;transform:rotate(45deg)}
+.utag{display:block;font-size:24px;color:#6c4cf5;letter-spacing:1px;margin-bottom:8px}
+.uopts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.uopts div{border:4px solid #e4e0f0;border-bottom-width:10px;border-radius:30px;padding:32px 10px;text-align:center;font-weight:900;font-size:38px}
+.uopts .sel{border-color:#6c4cf5;background:#f0ebff;color:#5a3be0}
+.ucheck{margin-top:50px;background:#2bb673;color:#fff;text-align:center;font-weight:900;font-size:40px;letter-spacing:2px;padding:34px;border-radius:32px;box-shadow:0 10px 0 #1f9159}
+.upeek{position:absolute;left:375px;bottom:-140px;width:330px;height:363px;z-index:7;filter:drop-shadow(0 -10px 30px rgba(30,10,90,.25))}
+
+/* n10: NEET variant of u9 */
+.n10{background:linear-gradient(180deg,#14b886,#0c8f6a)}
+.n10 .uh h1 em{color:#fff27a}
+.n10 .uxp,.n10 .utag{color:#0c8f6a}
+.n10 .ubububble{}
+.nopts{display:flex;flex-direction:column;gap:16px;margin-top:36px}
+.nopts div{border:4px solid #e4e0f0;border-bottom-width:10px;border-radius:30px;padding:18px 34px;font-weight:900;font-size:34px;display:flex;justify-content:space-between}
+.nopts .ok{border-color:#2bb673;background:#e6f8ee;color:#168a52}
+.nsheet{position:absolute;left:0;right:0;bottom:0;background:#dcf6e8;border-radius:44px 44px 0 0;padding:34px 48px 230px}
+.nsh{font-weight:900;font-size:46px;color:#168a52;display:flex;justify-content:space-between;align-items:center}
+.nsh span{font-size:32px;background:#fff;padding:8px 22px;border-radius:24px}
+.nsx{font-weight:700;font-size:29px;color:#2d5c45;margin-top:14px;line-height:1.35}
+.nsheet .ucheck{margin-top:24px;padding:28px}
+.n10 .uphone{overflow:hidden}
+.npeek{position:absolute;right:-60px;top:470px;width:260px;height:286px;transform:rotate(-14deg);z-index:7;filter:drop-shadow(0 20px 30px rgba(0,60,40,.3))}
+
+/* s11: app-time nudge */
+.s11{background:linear-gradient(180deg,#ff6f61,#d63a5c 60%,#a3214f);color:#fff}
+.sh{position:absolute;top:100px;left:60px;right:60px;text-align:center}
+.sh h1{font-weight:900;font-size:90px;line-height:1.04;letter-spacing:-2px}
+.sh h1 em{font-style:normal;color:#ffe066}
+.sh p{font-weight:700;font-size:35px;line-height:1.4;margin-top:26px;color:#ffe3e3}
+.schips{position:absolute;top:470px;left:0;right:0;display:flex;justify-content:center;gap:16px}
+.schips span{background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.3);padding:14px 24px;border-radius:40px;font-weight:900;font-size:29px}
+.sphone{position:absolute;left:150px;top:590px;width:780px;height:1400px;border-radius:96px;background:#16122a;padding:22px;box-shadow:0 60px 120px rgba(60,0,30,.4)}
+.sscreen{position:relative;width:100%;height:100%;border-radius:76px;overflow:hidden;background:#000}
+.sfeed{position:absolute;inset:0}
+.sreel{position:absolute;inset:0}
+.sreel::after{content:"▶";position:absolute;left:50%;top:67%;width:150px;height:150px;margin:-75px;border-radius:50%;background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);font-size:60px;display:flex;align-items:center;justify-content:center}
+.sside{position:absolute;right:30px;top:780px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900}
+.sside i{font-style:normal;font-size:56px;margin-top:22px}
+.sside small{font-size:24px;opacity:.9}
+.scap{position:absolute;left:40px;bottom:330px;font-size:30px;font-weight:700;line-height:1.4}
+.scap b{font-weight:900}
+.stimer{position:absolute;left:40px;bottom:250px;background:#ff6f61;padding:12px 24px;border-radius:30px;font-weight:900;font-size:28px}
+.snote{position:absolute;left:28px;right:28px;top:70px;background:#fff;color:#1d1733;border-radius:44px;padding:30px 34px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.stop{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px;color:#7a7490}
+.sav{width:58px;height:58px;border-radius:50%;background:#fde2e4;display:flex;align-items:center;justify-content:center}
+.snow{margin-left:auto}
+.sl{margin-top:18px;font-weight:900;font-size:26px;letter-spacing:1px;color:#d63a5c;text-transform:uppercase}
+.sw{font-weight:900;font-size:72px;letter-spacing:-1.5px;margin-top:6px}
+.sw span{color:#7a7490;font-size:44px}
+.sm{font-weight:800;font-size:36px;margin-top:2px}
+.sex{font-style:italic;font-weight:700;font-size:28px;color:#4a4560;margin-top:16px;background:#f7f4fb;border-radius:22px;padding:16px 22px}
+.sex small{display:block;font-style:normal;font-size:24px;color:#7a7490;margin-top:4px}
+.sacts{display:flex;justify-content:space-between;margin-top:22px;padding-top:20px;border-top:3px solid #f0edf7;font-weight:900;font-size:29px;color:#d63a5c}
+.spill{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#16122a;color:#fff;font-weight:900;font-size:40px;padding:26px 48px;border-radius:60px;white-space:nowrap;z-index:5;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.spill b{color:#ffe066}
+/* 2 path */
+.f2{--bg:linear-gradient(180deg,#e6f7ff,#cdeeff);--ink:#0f2a3d;--accent:#1b8ee8}
+.f2 .screen{background:#f7fbff}
+.stats{display:flex;justify-content:space-between;font-weight:900;font-size:38px}
+.banner{margin-top:36px;background:#1b8ee8;color:#fff;border-radius:36px;padding:30px 36px}
+.banner small{display:block;font-size:26px;opacity:.85;font-weight:800;letter-spacing:2px}
+.banner span{font-size:42px;font-weight:900}
+.node{position:absolute;width:170px;height:156px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;font-weight:900}
+.node::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -16px 0 rgba(0,0,0,.18)}
+.done{background:#ffc531}.cur{background:#1b8ee8;outline:14px solid rgba(27,142,232,.22)}.lock{background:#d9dee6;color:#9aa3b2}.chest{background:#8b5cf6;border-radius:40px}.chest::after{border-radius:40px}
+.start{position:absolute;background:#fff;color:#1b8ee8;font-weight:900;font-size:34px;padding:16px 30px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+/* 3 exam question */
+.f3{--bg:linear-gradient(180deg,#7d1f3e,#4a0f26);--ink:#fff;--accent:#ffd166;--pill:#ffd166}
+.f3 .screen{background:#fff7f2}
+.ml{font-family:'Nirmala UI','Noto Sans Malayalam',Nunito,sans-serif}
+.toggle{display:flex;background:#f1e3dc;border-radius:40px;padding:8px;width:340px;font-weight:900;font-size:30px}
+.toggle div{flex:1;text-align:center;padding:14px;border-radius:32px;color:#8a6b62}
+.toggle .on{background:#7d1f3e;color:#fff}
+.q{font-size:48px;font-weight:800;line-height:1.45;margin-top:50px}
+.opt{margin-top:26px;border:4px solid #ecd9d0;border-radius:32px;padding:30px 34px;font-size:38px;font-weight:700;background:#fff;display:flex;justify-content:space-between;align-items:center}
+.opt.right{border-color:#2bb673;background:#e8f8ef;color:#137a48}
+.expl{margin-top:30px;background:#fff;border-radius:30px;padding:28px 32px;font-size:30px;font-weight:700;line-height:1.4;color:#5a4a46}
+/* 4 exams */
+.f4{--bg:linear-gradient(180deg,#0f1b3d,#172a63);--ink:#fff;--accent:#6fd3ff;--pill:#6fd3ff}
+.f4 .screen{background:#f6f7fb}
+.seg{display:flex;border:4px solid #d9dcea;border-radius:40px;overflow:hidden;font-weight:900;font-size:32px;margin-top:30px}
+.seg div{flex:1;text-align:center;padding:20px}
+.seg .on{background:#172a63;color:#fff}
+.tile{display:flex;align-items:center;gap:28px;background:#fff;border-radius:32px;padding:28px 30px;margin-top:22px;border:4px solid transparent}
+.tile.sel{border-color:#1b8ee8;background:#eef6ff}
+.tile .ic{width:92px;height:92px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:50px;background:#eef0f7}
+.tile b{font-size:40px;font-weight:900;display:block}
+.tile small{font-size:27px;color:#7a7490;font-weight:700}
+.tile .ck{margin-left:auto;width:56px;height:56px;border-radius:50%;border:4px solid #c9cddd;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:900}
+.tile.sel .ck{background:#1b8ee8;border-color:#1b8ee8}
+/* 5 streak */
+.f5{--bg:linear-gradient(180deg,#fff3e0,#ffd9a8);--ink:#3a1d00;--accent:#ff7a00}
+.f5 .screen{background:linear-gradient(180deg,#ff9f1c,#ff6b00);color:#fff;text-align:center}
+.big{font-size:220px;font-weight:900;line-height:1;margin-top:20px}
+.week{display:flex;justify-content:space-between;margin-top:40px;background:rgba(255,255,255,.18);border-radius:40px;padding:34px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:900;font-size:30px}
+.week i{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:38px}
+.week .y i{background:#fff;color:#ff7a00}
+.xp{display:flex;gap:24px;margin-top:36px}
+.xp div{flex:1;background:#fff;color:#3a1d00;border-radius:32px;padding:30px 10px}
+.xp small{display:block;font-size:26px;font-weight:800;color:#b07a3a}
+.xp b{font-size:52px;font-weight:900}
+/* 6 languages */
+.f6{--bg:linear-gradient(180deg,#eafff3,#c9f5dc);--ink:#0c2e1c;--accent:#14a35a}
+.lang{display:flex;align-items:center;gap:28px;padding:26px 6px;border-bottom:3px solid #eef0f4}
+.lang .fl{width:96px;height:96px;border-radius:50%;color:#fff;font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.lang b{font-size:42px;font-weight:900;display:block}
+.lang small{font-size:30px;color:#7a7490;font-weight:700}
+.lang .lv{margin-left:auto}
+/* 7 speak */
+.f7{--bg:linear-gradient(180deg,#2a145e,#5a2bb8);--ink:#fff;--accent:#ffb3ec;--pill:#ffb3ec}
+.f7 .screen{background:#fbf8ff;text-align:center}
+.slots{display:flex;justify-content:center;gap:14px;margin-top:40px}
+.slots div{width:74px;height:96px;border-bottom:8px solid #5a2bb8;font-size:60px;font-weight:900;color:#5a2bb8}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:50px}
+.tiles div{width:96px;height:96px;border-radius:26px;background:#fff;box-shadow:0 8px 0 #ddd3f2;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.mic{width:220px;height:220px;border-radius:50%;background:#5a2bb8;margin:70px auto 0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 30px rgba(90,43,184,.15),0 0 0 60px rgba(90,43,184,.07)}
+/* 8 screen time */
+.f8{--bg:linear-gradient(180deg,#141127,#2b2154);--ink:#fff;--accent:#a8f06b}
+.f8 .screen{background:#f4f6fb;text-align:center}
+.ring{width:420px;height:420px;border-radius:50%;margin:30px auto 0;background:conic-gradient(#2bb673 0 62%,#e3e7ef 62% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:340px;height:340px;border-radius:50%;background:#f4f6fb;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:86px;font-weight:900}
+.ring small{font-size:30px;font-weight:800;color:#7a7490}
+.blocked{margin-top:50px}
+.btn{background:#1b8ee8;color:#fff;font-weight:900;font-size:36px;border-radius:30px;padding:30px;margin-top:30px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ghost" viewBox="0 0 200 220">
+      <path d="M100 8C50 8 20 46 20 96v96l22-18 20 18 19-18 19 18 19-18 20 18 22-18V96C182 46 150 8 100 8z" fill="#fbf9f4" stroke="#201a33" stroke-width="10" stroke-linejoin="round"/>
+      <ellipse cx="72" cy="98" rx="13" ry="17" fill="#201a33"/><ellipse cx="128" cy="98" rx="13" ry="17" fill="#201a33"/>
+      <circle cx="76" cy="91" r="5" fill="#fff"/><circle cx="132" cy="91" r="5" fill="#fff"/>
+      <ellipse cx="52" cy="124" rx="13" ry="7" fill="#ffa37a"/><ellipse cx="148" cy="124" rx="13" ry="7" fill="#ffa37a"/>
+      <ellipse cx="100" cy="128" rx="8" ry="11" fill="#201a33"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="grid">
+
+<!-- 1. Languages & Exams: unlock -> German word -->
+<section class="frame g1" id="f1">
+  <div class="gh"><h1>Learn languages<br>&amp; <em>exams.</em></h1>
+    <p>Every time you unlock, BiLingo shows one<br>German word and its meaning.</p></div>
+  <div class="gflow">
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>Unlock</span><i>→</i>
+    <span class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>See a word</span><i>→</i>
+    <span><svg viewBox="0 0 24 24" class="ok"><path d="M5 12l5 5L20 7"/></svg>Learn it</span>
+  </div>
+  <div class="gphone"><div class="gscreen">
+    <div class="gunl"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>Just unlocked</div>
+    <div class="gcard">
+      <div class="gtop"><span class="gav"><svg width="46" height="52"><use href="#ghost"/></svg></span>BiLingo · German · now</div>
+      <div class="gw">das Fernweh</div>
+      <div class="gipa">/ˈfɛʁnˌveː/ · noun</div>
+      <div class="gm">a longing for far-off places</div>
+      <div class="gex">“Im Winter packt mich das Fernweh.”</div>
+      <div class="gacts"><span>Details</span><span>Known</span><span>Turn off</span></div>
+    </div>
+    <div class="gapps">
+      <i style="background:#8c3a5e"></i><i style="background:#2f62c4"></i><i style="background:#2a7a72"></i><i style="background:#a37748"></i>
+      <i style="background:#5b46b8"></i><i style="background:#a35858"></i><i style="background:#22709c"></i><i style="background:#96397f"></i>
+    </div>
+  </div></div>
+  <div class="gpill"><b>1 UNLOCK</b> = 1 new word</div>
+</section>
+
+<!-- 2. Level path -->
+<section class="frame f2" id="f2">
+  <div class="head"><h1>Learn <em>level by level.</em></h1>
+    <p>Beginner to Advanced. 5-question lessons and a level test to move up.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div class="stats"><span>English</span><span style="color:#ff9f1c">🔥 7</span><span style="color:#1b8ee8">⚡ 340 XP</span></div>
+    <div class="banner"><small>LEVEL 1 · BEGINNER</small><span>Day 3 · Everyday words</span></div>
+    <div style="position:relative;height:1000px">
+      <div class="node done" style="left:250px;top:50px">★</div>
+      <div class="node done" style="left:110px;top:240px">★</div>
+      <div class="start" style="left:330px;top:400px">START</div>
+      <div class="node cur" style="left:250px;top:470px">▶</div>
+      <div class="node lock" style="left:400px;top:680px">🔒</div>
+      <div class="node chest lock" style="left:250px;top:880px">🎁</div>
+    </div>
+  </div></div>
+  <svg class="ghost" style="right:60px;top:1150px;width:190px;height:210px"><use href="#ghost"/></svg>
+  <div class="pill">Daily goal <b>8 / 10 words</b></div>
+</section>
+
+<!-- 3. Exam question -->
+<section class="frame f3" id="f3">
+  <div class="head"><h1>Practise like the <em>real exam.</em></h1>
+    <p>Easy, medium and hard questions, with an explanation for every answer.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="chip" style="background:#f6dce2;color:#7d1f3e">SSC · General Awareness</span>
+      <span class="chip" style="background:#fff3cd;color:#a06b00">Medium</span>
+    </div>
+    <div class="q" style="color:#3a1a22">What does a seismograph measure?</div>
+    <div class="opt right">Earthquakes <span>✓</span></div>
+    <div class="opt">Rainfall</div>
+    <div class="opt">Blood pressure</div>
+    <div class="opt">Distance travelled by a vehicle</div>
+    <div class="expl">💡 A seismograph measures earthquakes.</div>
+  </div></div>
+  <div class="pill"><b>Explanation</b> for every answer</div>
+</section>
+
+<!-- 4. Exams -->
+<section class="frame f4" id="f4">
+  <div class="head"><h1>Prepare for <em>SSC, UPSC, NEET, JEE.</em></h1>
+    <p>8,000+ practice questions with explanations, easy to hard.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div style="font-weight:900;font-size:50px">What do you want to learn?</div>
+    <div class="seg"><div>Languages</div><div class="on">Exams</div></div>
+    <div class="tile sel"><div class="ic">🪪</div><div><b>SSC</b><small>Quant · Reasoning · English · GK</small></div><div class="ck">✓</div></div>
+    <div class="tile sel"><div class="ic">🏛️</div><div><b>UPSC</b><small>Polity · History · Geography</small></div><div class="ck">✓</div></div>
+    <div class="tile"><div class="ic">🩺</div><div><b>NEET</b><small>Biology · Chemistry · Physics</small></div><div class="ck"></div></div>
+    <div class="tile"><div class="ic">📐</div><div><b>JEE</b><small>Physics · Chemistry · Maths</small></div><div class="ck"></div></div>
+  </div></div>
+  <div class="pill">Exam question <b>on every unlock</b></div>
+</section>
+
+<!-- 5. Streak -->
+<section class="frame f5" id="f5">
+  <div class="head"><h1>Keep your <em>streak</em> alive.</h1>
+    <p>One short lesson a day. Earn XP, level up, hit your goal.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div style="font-size:110px">🔥</div>
+    <div class="big">7</div>
+    <div style="font-weight:900;font-size:64px">day streak!</div>
+    <div class="week">
+      <div class="y">M<i>✓</i></div><div class="y">T<i>✓</i></div><div class="y">W<i>✓</i></div><div class="y">T<i>✓</i></div><div class="y">F<i>✓</i></div><div class="y">S<i>✓</i></div><div class="y">S<i>✓</i></div>
+    </div>
+    <div class="xp"><div><small>XP</small><b>+35</b></div><div><small>ACCURACY</small><b>92%</b></div><div><small>TIME</small><b>2:10</b></div></div>
+  </div></div>
+  <svg class="ghost" style="left:50px;top:1260px;width:190px;height:210px"><use href="#ghost"/></svg>
+  <div class="pill" style="--pill:#ffb347">Lesson done in <b>2 minutes</b></div>
+</section>
+
+<!-- 6. Languages -->
+<section class="frame f6" id="f6">
+  <div class="head"><h1>English, Hindi <em>+ 6 more.</em></h1>
+    <p>Start at your level. Learn from words you see every day.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div style="font-weight:900;font-size:50px;margin-bottom:10px">Pick a language</div>
+    <div class="lang"><span class="fl" style="background:#1b8ee8">EN</span><div><b>English</b><small>Vocabulary &amp; grammar</small></div><span class="chip lv" style="background:#dff5e8;color:#14a35a">Level 2</span></div>
+    <div class="lang"><span class="fl" style="background:#ff8a00">HI</span><div><b>Hindi</b><small>शब्द और वाक्य</small></div></div>
+    <div class="lang"><span class="fl" style="background:#e0b400">DE</span><div><b>German</b><small>Wörter &amp; Sätze</small></div></div>
+    <div class="lang"><span class="fl" style="background:#3b5bdb">FR</span><div><b>French</b><small>Mots &amp; phrases</small></div></div>
+    <div class="lang"><span class="fl" style="background:#e03131">ES</span><div><b>Spanish</b><small>Palabras y frases</small></div></div>
+    <div class="lang"><span class="fl" style="background:#c2255c">JA</span><div><b>Japanese</b><small>言葉とフレーズ</small></div></div>
+    <div class="lang"><span class="fl" style="background:#495057">KO</span><div><b>Korean</b><small>단어와 표현</small></div></div>
+    <div class="lang"><span class="fl" style="background:#2f9e44">AR</span><div><b>Arabic</b><small>كلمات وعبارات</small></div></div>
+  </div></div>
+  <div class="pill" style="--pill:#7ff0b0">Beginner → <b>Advanced</b></div>
+</section>
+
+<!-- 7. Speak & play -->
+<section class="frame f7" id="f7">
+  <div class="head"><h1>Speak, spell and <em>play.</em></h1>
+    <p>Say words out loud, spell them, find them. Learning that feels like a game.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div class="chip" style="background:#efe7ff;color:#5a2bb8;margin-top:10px">SPELL IT</div>
+    <div style="font-weight:800;font-size:38px;margin-top:30px;color:#5a5070">feeling sure about yourself</div>
+    <div class="slots"><div>c</div><div>o</div><div>n</div><div>f</div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="tiles"><div>i</div><div>e</div><div>d</div><div>n</div><div>t</div></div>
+    <div class="mic"><svg width="100" height="100" viewBox="0 0 24 24" fill="#fff"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></div>
+    <div style="font-weight:900;font-size:36px;margin-top:70px;color:#5a2bb8">Tap and say “confident”</div>
+  </div></div>
+  <div class="pill">Speak · Spell · <b>Word search</b></div>
+</section>
+
+<!-- 8. Screen time (bonus) -->
+<section class="frame f8" id="f8">
+  <div class="head"><h1>Less scrolling.<br>More <em>learning.</em></h1>
+    <p>Set a daily limit, block distracting apps, and take a learning break instead.</p></div>
+  <div class="phone"><div class="screen"><div class="notch"></div>
+    <div style="font-weight:900;font-size:46px;text-align:left">Your time</div>
+    <div class="ring"><div><b>1h 15m</b><small>left today</small></div></div>
+    <div class="card blocked">
+      <div style="font-size:90px">📵</div>
+      <div style="font-weight:900;font-size:46px;margin-top:10px">App blocked</div>
+      <div class="muted" style="font-weight:700;font-size:30px;margin-top:10px">Back in 42 minutes</div>
+      <div class="btn">⚡ Take a quick learning break</div>
+    </div>
+  </div></div>
+  <svg class="ghost" style="right:50px;top:1200px;width:190px;height:210px"><use href="#ghost"/></svg>
+  <div class="pill">Bonus: <b>screen time</b> built in</div>
+</section>
+
+<!-- 9. UPSC bite-sized lesson -->
+<section class="frame u9" id="f9">
+  <div class="uh"><h1>quick, bite-sized<br>UPSC lessons<br><em>that stick</em></h1></div>
+  <div class="uphone"><div class="uscreen">
+    <div class="ubar"><span class="ux">✕</span><div class="utrack"><div class="ufill"></div><span class="ulab">3 OF 5</span></div><span class="uxp">⚡ 15</span></div>
+    <div class="utitle">Choose the right answer</div>
+    <div class="uask">
+      <svg class="ughost" viewBox="0 0 200 220"><use href="#ghost"/></svg>
+      <div class="ububble"><span class="utag">UPSC · Polity</span>President’s Rule in a state is imposed under which Article?</div>
+    </div>
+    <div class="uopts">
+      <div class="sel">Article 356</div><div>Article 352</div><div>Article 360</div><div>Article 365</div>
+    </div>
+    <div class="ucheck">CHECK</div>
+  </div></div>
+  <svg class="upeek" viewBox="0 0 200 220"><use href="#ghost"/></svg>
+</section>
+
+<!-- 10. NEET bite-sized lesson (answered) -->
+<section class="frame u9 n10" id="f10">
+  <div class="uh"><h1>short, daily<br>NEET practice<br><em>that sticks</em></h1></div>
+  <div class="uphone"><div class="uscreen">
+    <div class="ubar"><span class="ux">✕</span><div class="utrack"><div class="ufill" style="width:80%"></div><span class="ulab" style="left:32%">4 OF 5</span></div><span class="uxp">⚡ 25</span></div>
+    <div class="utitle">Choose the right answer</div>
+    <div class="uask">
+      <svg class="ughost" viewBox="0 0 200 220"><use href="#ghost"/></svg>
+      <div class="ububble"><span class="utag">NEET · Botany</span>Which layer of the anther wall nourishes pollen grains?</div>
+    </div>
+    <div class="nopts">
+      <div class="ok">Tapetum <b>✓</b></div><div>Endothecium</div><div>Epidermis</div><div>Middle layer</div>
+    </div>
+    <div class="nsheet">
+      <div class="nsh">🎉 Correct! <span>+5 XP</span></div>
+      <div class="nsx">The tapetum feeds the pollen grains. Its cells are multinucleate.</div>
+      <div class="ucheck">CONTINUE</div>
+    </div>
+  </div></div>
+  <svg class="npeek" viewBox="0 0 200 220"><use href="#ghost"/></svg>
+</section>
+
+<!-- 11. App-time nudge: word on top of a long scroll -->
+<section class="frame s11" id="f11">
+  <div class="sh"><h1>Scrolling too long?<br>Learn a <em>word</em> instead.</h1>
+    <p>Stay too long on social media, games or apps you pick, and BiLingo drops a word or exam question on top.</p></div>
+  <div class="schips"><span>📱 Social media</span><span>🎮 Games</span><span>⭐ Your picked apps</span></div>
+  <div class="sphone"><div class="sscreen">
+    <div class="sfeed">
+      <div class="sreel" style="background:radial-gradient(circle at 40% 70%,#7a3a8c 0,transparent 45%),linear-gradient(170deg,#2a2150,#43215c 55%,#160f2c)"></div>
+      <div class="sside"><i>♥</i><small>12k</small><i>💬</i><small>318</small><i>↗</i></div>
+      <div class="scap"><b>@travel.daily</b><br>day 14 of the trip ✈️</div>
+      <div class="stimer">⏱ 25 min today</div>
+    </div>
+    <div class="snote">
+      <div class="stop"><span class="sav"><svg width="40" height="44"><use href="#ghost"/></svg></span>
+        <span>BiLingo · 25 min on Reels</span><span class="snow">now</span></div>
+      <div class="sl">Time for a word break</div>
+      <div class="sw"><span>die</span> Geduld</div>
+      <div class="sm">patience</div>
+      <div class="sex">“Geduld ist eine Tugend.” <small>Patience is a virtue.</small></div>
+      <div class="sacts"><span>Learn 3 words</span><span>Known</span><span>Snooze 30m</span></div>
+    </div>
+  </div></div>
+  <div class="spill">⏱ Too long in an app <b>→ a new word</b></div>
+</section>
+
+</div>
+<script>
+const f=new URLSearchParams(location.search).get('f');
+if(f){document.body.classList.add('one');document.getElementById('f'+f).classList.add('on');}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1F5FD0; font-family: "Baloo ML", sans-serif; }
+    .rv-shot { position: absolute; inset: 0; }
+    .rv-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .rv-card { position: absolute; left: 130px; width: 820px; top: 470px; padding: 28px 32px; border-radius: 40px; background: #FFFFFF; box-shadow: 0 30px 70px rgba(10, 20, 60, 0.45); display: flex; gap: 26px; align-items: flex-start; }
+    .rv-card img { width: 104px; height: 104px; border-radius: 26px; flex: none; }
+    .rv-meta { font-family: "Nunito Local", sans-serif; font-size: 28px; font-weight: 900; color: #6B7280; letter-spacing: 0.02em; }
+    .rv-word { font-family: "Nunito Local", sans-serif; font-size: 76px; font-weight: 900; color: #1E2028; line-height: 1.05; margin-top: 4px; }
+    .rv-mean { font-size: 50px; font-weight: 800; color: #2F80FF; line-height: 1.25; margin-top: 6px; }
+    #rv-brand { position: absolute; left: 0; right: 0; top: 340px; display: flex; justify-content: center; align-items: center; gap: 22px; color: #FFFFFF; font-size: 60px; font-weight: 800; }
+    #rv-brand img { width: 110px; height: 110px; border-radius: 28px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+    #rv-eq { position: absolute; left: 110px; right: 110px; top: 1340px; text-align: center; white-space: nowrap; padding: 14px 0 20px; border-radius: 60px; background: rgba(10, 18, 50, 0.82); font-size: 60px; font-weight: 800; color: #FFE066; text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rv-main" class="clip rv-shot" data-start="0" data-duration="10.1" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="rv-bg" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#5CA0FF" /><stop offset="1" stop-color="#1846A8" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#rv-bg)" />
+        <g id="rv-phw"><g id="rv-phone" transform="translate(540 1080) scale(0.92)"></g></g>
+        <g id="rv-thumbw"><g id="rv-thumb" transform="translate(540 1800) scale(0.9)"></g></g>
+      </svg>
+      <div id="rv-brand"><img src="assets/img/icon.png" alt="BiLingo icon" /><span>അതാണ് BiLingo!</span></div>
+      <div id="rv-c1" class="rv-card"><img src="assets/img/icon.png" alt="" /><div><div class="rv-meta">BILINGO · NOW</div><div class="rv-word">Resilient</div><div class="rv-mean">പ്രതിസന്ധിയിൽ തളരാത്ത</div></div></div>
+      <div id="rv-c2" class="rv-card"><img src="assets/img/icon.png" alt="" /><div><div class="rv-meta">BILINGO · NOW</div><div class="rv-word">Eloquent</div><div class="rv-mean">ഭംഗിയായി സംസാരിക്കുന്ന</div></div></div>
+      <div id="rv-c3" class="rv-card"><img src="assets/img/icon.png" alt="" /><div><div class="rv-meta">BILINGO · NOW</div><div class="rv-word">Diligent</div><div class="rv-mean">കഠിനാധ്വാനിയായ</div></div></div>
+      <div id="rv-eq">അൺലോക്ക് = ഒരു വേഡ്</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ph = Phone.mount(document.getElementById("rv-phone"), { id: "rvp" });
+      Phone.thumb(document.getElementById("rv-thumb"));
+      // Each word: a thumb swipe unlocks, the card drops in with a bounce.
+      const drops = [["#rv-c1", 2.15, 6.45], ["#rv-c2", 6.85, 7.55], ["#rv-c3", 7.95, 10.1]];
+      const swipes = [1.8, 6.5, 7.6];
+      for (const s of swipes) {
+        tl.fromTo("#rv-thumbw", { y: 0 }, { y: -150, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, s);
+      }
+      // Each swipe: the screen relocks for a blink, then unlocks again.
+      function unlockAt(t) {
+        let i = -1;
+        for (let k = 0; k < swipes.length && swipes[k] <= t; k++) i = k;
+        if (i < 0) return 0;
+        return Math.min(1, (t - swipes[i]) / 0.4);
+      }
+      tl.fromTo(ph.glow, { opacity: 0 }, { opacity: 0.35, duration: 0.3 }, 0.6);
+      tl.eventCallback("onUpdate", () => Phone.unlock(ph, unlockAt(tl.time())));
+      Phone.unlock(ph, 0);
+      for (const [id, at, out] of drops) {
+        tl.fromTo(id, { y: -1000, opacity: 1 }, { y: 0, duration: 0.55, ease: "back.out(1.7)" }, at);
+        if (out < 10.1) tl.to(id, { y: -1000, duration: 0.3, ease: "power2.in" }, out);
+      }
+      tl.fromTo("#rv-brand", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.15);
+      gsap.set("#rv-phone", { svgOrigin: "540 1080" });
+      tl.fromTo("#rv-eq", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in" }, 8.6);
+      tl.to("#rv-phw", { y: 40, duration: 9.5, ease: "none" }, 0);
+      tl.set({}, {}, 10.1);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

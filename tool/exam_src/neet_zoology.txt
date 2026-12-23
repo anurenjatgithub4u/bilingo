@@ -1,0 +1,145 @@
+zoology:animals|2|Which phylum has organisms with pores, canals and choanocytes?|Porifera|Cnidaria|Ctenophora|Platyhelminthes|Sponges have a water canal system.
+zoology:animals|2|Cnidoblasts (stinging cells) are characteristic of which phylum?|Cnidaria|Porifera|Annelida|Mollusca|E.g. Hydra, jellyfish.
+zoology:animals|2|Comb jellies with eight rows of ciliated plates belong to which phylum?|Ctenophora|Cnidaria|Porifera|Echinodermata|They show bioluminescence.
+zoology:animals|2|Flatworms belong to which phylum?|Platyhelminthes|Aschelminthes|Annelida|Arthropoda|E.g. tapeworm, liver fluke.
+zoology:animals|2|Flame cells help in excretion in which animals?|Platyhelminthes|Annelida|Arthropoda|Mollusca|Also in osmoregulation.
+zoology:animals|2|Metameric segmentation is first seen in which phylum?|Annelida|Arthropoda|Platyhelminthes|Mollusca|E.g. earthworm.
+zoology:animals|2|Which is the largest animal phylum?|Arthropoda|Mollusca|Chordata|Annelida|Insects make up much of it.
+zoology:animals|2|Malpighian tubules are excretory organs in which animals?|Insects (arthropods)|Earthworms|Fish|Frogs|They remove nitrogenous waste.
+zoology:animals|2|Water vascular system is a feature of which phylum?|Echinodermata|Mollusca|Arthropoda|Hemichordata|E.g. starfish; it helps in movement.
+zoology:animals|2|What are the three basic features of all chordates at some stage?|Notochord, dorsal hollow nerve cord, pharyngeal gill slits|Backbone, lungs, four limbs|Scales, fins, gills|Hair, mammary glands, diaphragm|Plus a post-anal tail.
+zoology:animals|2|Which class includes cartilaginous fishes like sharks?|Chondrichthyes|Osteichthyes|Cyclostomata|Amphibia|They have a cartilaginous endoskeleton.
+zoology:animals|2|Which animals are 'cold-blooded' (poikilothermous)?|Reptiles|Birds|Mammals|All vertebrates|Birds and mammals are warm-blooded.
+zoology:animals|3|Platypus is unusual among mammals because it does what?|Lays eggs|Has no hair|Breathes through gills|Has no mammary glands|It is a monotreme.
+zoology:animals|2|Which is a 'flightless bird'?|Ostrich|Crow|Pigeon|Parrot|Also emu and kiwi.
+zoology:animals|3|Which animal shows radial symmetry as an adult but bilateral symmetry as a larva?|Starfish (echinoderms)|Hydra|Earthworm|Snail|Echinoderm larvae are bilateral.
+zoology:animals|2|Which animals have a 'pseudocoelom'?|Aschelminthes (roundworms)|Annelids|Arthropods|Chordates|The body cavity is not lined fully by mesoderm.
+zoology:tissues|2|Which tissue lines the inner surface of blood vessels?|Squamous epithelium|Columnar epithelium|Cuboidal epithelium|Ciliated epithelium|Simple squamous cells form the endothelium.
+zoology:tissues|2|Which type of muscle is involuntary and has striations?|Cardiac muscle|Skeletal muscle|Smooth muscle|All muscles|Found only in the heart.
+zoology:tissues|2|Tendons connect what to what?|Muscle to bone|Bone to bone|Muscle to muscle|Skin to muscle|Ligaments connect bone to bone.
+zoology:tissues|2|Which cells produce the matrix of bone?|Osteoblasts|Chondrocytes|Fibroblasts|Adipocytes|Osteocytes are mature bone cells.
+zoology:biomolecules|2|Enzymes are mostly made of what?|Proteins|Lipids|Carbohydrates|Nucleic acids only|Some RNAs (ribozymes) are also enzymes.
+zoology:biomolecules|2|Which bond links amino acids in a protein?|Peptide bond|Glycosidic bond|Phosphodiester bond|Ester bond|Formed by dehydration.
+zoology:biomolecules|2|Which bond links monosaccharides in polysaccharides?|Glycosidic bond|Peptide bond|Hydrogen bond only|Ionic bond|E.g. starch and cellulose.
+zoology:biomolecules|2|Which is the most abundant protein in animals?|Collagen|Haemoglobin|Insulin|Keratin|RuBisCO is the most abundant in the whole biosphere.
+zoology:biomolecules|3|A competitive inhibitor of an enzyme does what?|Binds the active site, resembling the substrate|Binds elsewhere and changes the enzyme's shape|Destroys the enzyme|Speeds up the reaction|Malonate inhibits succinate dehydrogenase this way.
+zoology:biomolecules|3|What does the Michaelis constant (Km) represent?|Substrate concentration at half the maximum velocity|Maximum velocity|Enzyme concentration|Product amount|A low Km means high affinity.
+zoology:biomolecules|2|Which nitrogen base is found in RNA but not DNA?|Uracil|Thymine|Adenine|Guanine|Uracil replaces thymine in RNA.
+zoology:breathing|2|Where does gas exchange take place in the human lungs?|Alveoli|Bronchi|Trachea|Larynx|They have thin walls and many capillaries.
+zoology:breathing|2|What is the volume of air breathed in or out normally in one breath called?|Tidal volume|Vital capacity|Residual volume|Total lung capacity|About 500 mL.
+zoology:breathing|2|Most carbon dioxide is carried in blood in which form?|Bicarbonate ions|Dissolved in plasma|Carbaminohaemoglobin only|Attached to platelets|About 70% as bicarbonate.
+zoology:breathing|3|Which centre in the brain mainly controls breathing rhythm?|Respiratory rhythm centre in the medulla|Cerebellum|Hypothalamus|Cerebrum|The pneumotaxic centre in the pons moderates it.
+zoology:breathing|2|Which condition involves damage to alveolar walls, often from smoking?|Emphysema|Asthma|Bronchitis|Pneumonia|The respiratory surface decreases.
+zoology:circulation|2|How many chambers does the human heart have?|Four|Three|Two|Five|Two atria and two ventricles.
+zoology:circulation|2|Which node is the pacemaker of the heart?|Sino-atrial node|Atrio-ventricular node|Bundle of His|Purkinje fibres|The SA node starts each heartbeat.
+zoology:circulation|2|Which blood vessel carries oxygenated blood from the lungs to the heart?|Pulmonary vein|Pulmonary artery|Aorta|Vena cava|An exception: a vein with oxygen-rich blood.
+zoology:circulation|2|What is the normal blood pressure in a healthy adult?|About 120/80 mm Hg|About 140/100 mm Hg|About 90/50 mm Hg|About 200/120 mm Hg|Systolic over diastolic.
+zoology:circulation|2|In an ECG, what does the QRS complex represent?|Depolarisation of the ventricles|Depolarisation of the atria|Repolarisation of the ventricles|Closing of valves|The T wave is ventricular repolarisation.
+zoology:circulation|2|Which blood cells help in clotting?|Platelets|Red blood cells|Lymphocytes|Monocytes|Also called thrombocytes.
+zoology:circulation|2|Which white blood cells are most abundant?|Neutrophils|Lymphocytes|Monocytes|Basophils|About 60–65% of WBCs.
+zoology:circulation|3|Erythroblastosis foetalis occurs when what happens?|An Rh-negative mother carries a second Rh-positive baby|Both parents are Rh-negative|The baby is Rh-negative|Mother is AB blood group|Maternal antibodies attack foetal RBCs.
+zoology:circulation|2|What is the lifespan of human red blood cells?|About 120 days|About 30 days|About 1 year|About 10 days|Old RBCs are destroyed in the spleen.
+zoology:excretion|2|What is the functional unit of the kidney?|Nephron|Neuron|Alveolus|Villus|Each kidney has about a million.
+zoology:excretion|2|In which part of the nephron does most reabsorption happen?|Proximal convoluted tubule|Distal convoluted tubule|Collecting duct|Loop of Henle only|About 70–80% of filtrate is reabsorbed here.
+zoology:excretion|2|Ultrafiltration takes place in which part?|Glomerulus|Loop of Henle|Collecting duct|Ureter|Blood is filtered into Bowman's capsule.
+zoology:excretion|2|Which hormone increases water reabsorption in the kidney?|ADH (vasopressin)|Insulin|Glucagon|Thyroxine|It is released from the posterior pituitary.
+zoology:excretion|2|Humans excrete nitrogenous waste mainly as what?|Urea|Ammonia|Uric acid|Creatinine only|Humans are ureotelic.
+zoology:excretion|2|Birds and reptiles excrete waste mainly as what?|Uric acid|Urea|Ammonia|Amino acids|This saves water.
+zoology:excretion|3|What is the normal glomerular filtration rate in a healthy adult?|About 125 mL per minute|About 1 L per minute|About 10 mL per minute|About 500 mL per minute|About 180 litres a day.
+zoology:excretion|3|The juxtaglomerular apparatus releases which enzyme when blood pressure falls?|Renin|Pepsin|Trypsin|Amylase|Renin starts the renin-angiotensin system.
+zoology:locomotion|2|What is the functional unit of a muscle fibre?|Sarcomere|Myofibril|Fascicle|Tendon|Between two Z lines.
+zoology:locomotion|2|Which protein forms the thick filaments of muscle?|Myosin|Actin|Troponin|Tropomyosin|Actin forms thin filaments.
+zoology:locomotion|2|Which ion is needed to start muscle contraction?|Calcium|Sodium|Potassium|Chloride|Ca2+ binds troponin.
+zoology:locomotion|2|How many bones are there in an adult human skeleton?|206|212|300|196|A newborn has more, which later fuse.
+zoology:locomotion|2|Which is the type of joint between the atlas and axis vertebrae?|Pivot joint|Ball and socket joint|Hinge joint|Saddle joint|It allows turning the head.
+zoology:locomotion|3|Which disease is an autoimmune disorder affecting the neuromuscular junction?|Myasthenia gravis|Gout|Osteoporosis|Muscular dystrophy|It causes muscle weakness.
+zoology:locomotion|2|Gout is caused by the build-up of what in joints?|Uric acid crystals|Calcium|Cholesterol|Glucose|It causes painful inflammation.
+zoology:neural|2|What is the gap between two neurons called?|Synapse|Axon|Dendrite|Node of Ranvier|Neurotransmitters cross it.
+zoology:neural|2|What is the resting membrane potential of a neuron?|About −70 mV|About +70 mV|About 0 mV|About −10 mV|The inside is negative.
+zoology:neural|2|Which part of the brain regulates body temperature, hunger and thirst?|Hypothalamus|Cerebellum|Medulla|Pons|It also controls the pituitary.
+zoology:neural|2|The myelin sheath in the peripheral nervous system is formed by which cells?|Schwann cells|Oligodendrocytes|Astrocytes|Microglia|Oligodendrocytes do it in the CNS.
+zoology:neural|3|Impulses jump from node to node in myelinated fibres. What is this called?|Saltatory conduction|Synaptic delay|Reflex action|Depolarisation|It makes conduction faster.
+zoology:neural|2|Which part of the brain connects the two cerebral hemispheres?|Corpus callosum|Medulla|Cerebellum|Thalamus|A band of nerve fibres.
+zoology:hormones|2|Which hormone lowers blood sugar?|Insulin|Glucagon|Adrenaline|Cortisol|Made by beta cells of the pancreas.
+zoology:hormones|2|Which gland produces thyroxine?|Thyroid|Parathyroid|Pituitary|Adrenal|It controls metabolism.
+zoology:hormones|2|Which hormone is called the 'fight or flight' hormone?|Adrenaline|Insulin|Thyroxine|Melatonin|Made by the adrenal medulla.
+zoology:hormones|2|Which hormone regulates sleep–wake cycles?|Melatonin|Oxytocin|Prolactin|Thyroxine|Secreted by the pineal gland.
+zoology:hormones|2|Which hormone raises blood calcium?|Parathyroid hormone|Calcitonin|Insulin|Thyroxine|Calcitonin lowers blood calcium.
+zoology:hormones|2|Which hormone causes contraction of the uterus during childbirth?|Oxytocin|Prolactin|Progesterone|Relaxin only|Released by the posterior pituitary.
+zoology:hormones|2|Diabetes insipidus is caused by a deficiency of which hormone?|ADH|Insulin|Glucagon|Thyroxine|It causes large volumes of dilute urine.
+zoology:hormones|3|Excess growth hormone in adults causes which condition?|Acromegaly|Gigantism|Dwarfism|Cretinism|Gigantism happens if excess occurs in childhood.
+zoology:hormones|3|Which hormone is produced by the thymus and helps T-cell maturation?|Thymosin|Thyroxine|Melatonin|Cortisol|The thymus shrinks with age.
+zoology:reproduction|2|Where are sperm produced?|Seminiferous tubules of the testes|Epididymis|Vas deferens|Prostate gland|They mature in the epididymis.
+zoology:reproduction|2|Which cells in the testes secrete testosterone?|Leydig (interstitial) cells|Sertoli cells|Spermatogonia|Spermatids|Sertoli cells nourish developing sperm.
+zoology:reproduction|2|Where does fertilisation usually take place in humans?|Ampullary region of the fallopian tube|Uterus|Ovary|Cervix|The zygote then moves to the uterus.
+zoology:reproduction|2|Which hormone surge causes ovulation?|Luteinising hormone (LH)|FSH|Progesterone|Oxytocin|The LH surge happens mid-cycle.
+zoology:reproduction|2|The corpus luteum secretes mainly which hormone?|Progesterone|Estrogen only|LH|FSH|It maintains the endometrium.
+zoology:reproduction|2|Which hormone is detected in pregnancy tests?|hCG|LH|Estrogen|Prolactin|Made by the placenta.
+zoology:reproduction|2|What is the average menstrual cycle length?|About 28 days|About 14 days|About 40 days|About 7 days|Ovulation is around day 14.
+zoology:reproduction|2|The acrosome of a sperm contains what?|Enzymes to penetrate the egg|The nucleus|Mitochondria|The tail|It is formed from the Golgi body.
+zoology:reproduction|2|At which stage is the human embryo implanted in the uterus?|Blastocyst|Morula|Gastrula|Zygote|About a week after fertilisation.
+zoology:reproduction|3|How many sperm are produced from one primary spermatocyte?|Four|One|Two|Eight|One primary oocyte gives only one ovum.
+zoology:reproduction|3|Oogenesis begins when?|Before birth, during foetal development|At puberty|At menopause|After marriage|Primary oocytes stay arrested in prophase I.
+zoology:reprohealth|2|Which method of contraception is a surgical procedure in males?|Vasectomy|Tubectomy|IUD|Diaphragm|Tubectomy is the female procedure.
+zoology:reprohealth|2|Copper-T is an example of what?|An intrauterine device|An oral pill|A barrier method|A surgical method|It releases copper ions that reduce sperm motility.
+zoology:reprohealth|2|What does IVF stand for?|In vitro fertilisation|Internal vaginal fertilisation|Intra-vascular fusion|In vivo fertilisation|Fertilisation outside the body, as in 'test-tube babies'.
+zoology:reprohealth|2|Which sexually transmitted infection is caused by a virus?|Genital herpes|Gonorrhoea|Syphilis|Chlamydia|Gonorrhoea, syphilis and chlamydia are bacterial.
+zoology:reprohealth|3|What is 'ZIFT'?|Transfer of an early embryo into the fallopian tube|Injection of sperm into egg|Transfer of eggs into uterus|Freezing of sperm|Zygote intra-fallopian transfer.
+zoology:inheritance|2|What is the sex of a person with XXY chromosomes?|Male (Klinefelter syndrome)|Female (Turner syndrome)|Female (normal)|Male (normal)|They are often sterile.
+zoology:inheritance|2|Turner's syndrome has which karyotype?|45, XO|47, XXY|47, XXX|46, XY|Affected females lack one X.
+zoology:inheritance|2|Down syndrome is caused by what?|Trisomy of chromosome 21|Monosomy of X|Trisomy of 13|Deletion on chromosome 5|It is also called trisomy 21.
+zoology:inheritance|2|Haemophilia is what kind of disorder?|X-linked recessive|Autosomal dominant|Y-linked|Autosomal recessive|More common in males.
+zoology:inheritance|2|Sickle-cell anaemia is caused by which change?|A single base substitution changing glutamic acid to valine|Deletion of a chromosome|Trisomy|An X-linked mutation|In the beta chain of haemoglobin.
+zoology:inheritance|2|Colour blindness is inherited how?|As an X-linked recessive trait|As Y-linked|As autosomal dominant|By mitochondria|Sons get it from carrier mothers.
+zoology:inheritance|3|In birds, the female has which sex chromosomes?|ZW|ZZ|XX|XY|The female is heterogametic in birds.
+zoology:molecular|2|Who proposed the double-helix model of DNA?|Watson and Crick|Mendel|Griffith|Meselson and Stahl|In 1953.
+zoology:molecular|2|DNA replication is described as what?|Semi-conservative|Conservative|Dispersive|Random|Proved by Meselson and Stahl.
+zoology:molecular|2|Adenine pairs with which base in DNA?|Thymine|Cytosine|Guanine|Uracil|With two hydrogen bonds.
+zoology:molecular|2|Which enzyme joins Okazaki fragments?|DNA ligase|DNA polymerase|Helicase|Primase|Okazaki fragments form on the lagging strand.
+zoology:molecular|2|Transcription makes what from DNA?|RNA|Protein|DNA|Lipid|RNA polymerase carries it out.
+zoology:molecular|2|How many codons code for amino acids?|61|64|20|3|Three of the 64 are stop codons.
+zoology:molecular|2|Which is the start codon?|AUG|UAA|UAG|UGA|It codes for methionine.
+zoology:molecular|2|The genetic code is called 'degenerate' because what?|Some amino acids have more than one codon|Codons change over time|Codes are random|One codon codes for many amino acids|E.g. leucine has six codons.
+zoology:molecular|2|Who showed that DNA is the genetic material using bacteriophages?|Hershey and Chase|Avery, MacLeod and McCarty|Griffith|Watson and Crick|Radioactive phosphorus entered the bacteria.
+zoology:molecular|3|In the lac operon, what acts as the inducer?|Allolactose (lactose)|Glucose|Repressor protein|RNA polymerase|It binds the repressor, freeing the operator.
+zoology:molecular|3|What is the role of tRNA in translation?|Bringing amino acids to the ribosome|Carrying the genetic code from DNA|Forming the ribosome|Joining nucleotides|Its anticodon pairs with the mRNA codon.
+zoology:molecular|3|What does 'splicing' remove from primary RNA transcripts in eukaryotes?|Introns|Exons|The cap|The poly-A tail|Exons are joined together.
+zoology:molecular|2|DNA fingerprinting is based on what?|Repetitive DNA sequences (VNTRs)|Protein sequences|Blood groups|Fingerprint patterns|Developed by Alec Jeffreys.
+zoology:evolution|2|Who proposed the theory of natural selection?|Charles Darwin and Alfred Wallace|Lamarck|Hugo de Vries|Mendel|In 1858–59.
+zoology:evolution|2|The forelimbs of a whale, bat and human are examples of what?|Homologous organs|Analogous organs|Vestigial organs|Atavism|Same basic structure, different functions.
+zoology:evolution|2|Wings of a butterfly and a bird are examples of what?|Analogous organs|Homologous organs|Vestigial organs|Fossils|Same function, different origin.
+zoology:evolution|2|Miller's experiment created what from simple gases?|Amino acids|DNA|Cells|Proteins only|It simulated early-Earth conditions.
+zoology:evolution|2|Industrial melanism in peppered moths is an example of what?|Natural selection|Mutation only|Artificial selection|Genetic drift|Dark moths survived better on soot-covered trees.
+zoology:evolution|3|What does the Hardy–Weinberg principle state?|Allele frequencies stay constant without evolutionary forces|All populations evolve quickly|Mutations always increase|Dominant alleles always spread|p² + 2pq + q² = 1.
+zoology:evolution|2|Darwin's finches show what?|Adaptive radiation|Convergent evolution|Genetic drift|Mutation only|One ancestor gave rise to many forms.
+zoology:health|2|Which disease is caused by the bacterium Salmonella typhi?|Typhoid|Malaria|Pneumonia|Common cold|Confirmed by the Widal test.
+zoology:health|2|Which parasite causes amoebic dysentery?|Entamoeba histolytica|Plasmodium vivax|Ascaris|Wuchereria|Spread by contaminated food and water.
+zoology:health|2|Elephantiasis (filariasis) is caused by which organism?|Wuchereria|Ascaris|Plasmodium|Trichophyton|Spread by Culex mosquitoes.
+zoology:health|2|Ringworm is caused by what?|Fungi|Worms|Bacteria|Viruses|Microsporum and Trichophyton.
+zoology:health|2|Which antibody is most abundant in blood?|IgG|IgA|IgM|IgE|IgG can cross the placenta.
+zoology:health|2|Which antibody is found in colostrum and protects the newborn?|IgA|IgG|IgE|IgD|Colostrum gives passive immunity.
+zoology:health|2|Which cells does HIV mainly attack?|Helper T cells|B cells|Red blood cells|Platelets|CD4 T cells decline.
+zoology:health|2|Which test is used to detect HIV infection?|ELISA|Widal|Mantoux|Western blot only|Western blot can confirm.
+zoology:health|3|Allergies involve the release of which chemical from mast cells?|Histamine|Insulin|Adrenaline|Interferon|Antihistamines treat allergies.
+zoology:health|2|Primary lymphoid organs where lymphocytes mature are what?|Bone marrow and thymus|Spleen and lymph nodes|Tonsils and appendix|Liver and kidney|Secondary organs include spleen and lymph nodes.
+zoology:health|2|Morphine and heroin are derived from which plant?|Poppy (Papaver somniferum)|Cannabis|Coca|Tobacco|They are opioids.
+zoology:biotech|2|Which enzymes are called 'molecular scissors'?|Restriction endonucleases|DNA ligases|Polymerases|Kinases|They cut DNA at specific sequences.
+zoology:biotech|2|EcoRI is obtained from which bacterium?|Escherichia coli|Bacillus thuringiensis|Agrobacterium|Thermus aquaticus|R for strain RY13, I for first enzyme found.
+zoology:biotech|2|Which technique amplifies a DNA segment many times?|PCR|Gel electrophoresis|ELISA|Southern blotting|Polymerase chain reaction.
+zoology:biotech|2|Taq polymerase is used in PCR because it is what?|Heat stable|Cheap|Fast in cold|Able to cut DNA|It comes from Thermus aquaticus.
+zoology:biotech|2|Which bacterium is used to transfer genes into plants?|Agrobacterium tumefaciens|E. coli|Bacillus subtilis|Salmonella|Its Ti plasmid is a vector.
+zoology:biotech|2|In gel electrophoresis, DNA moves towards which electrode?|The anode (positive)|The cathode (negative)|Neither|Both|DNA is negatively charged.
+zoology:biotech|2|Golden rice is enriched with what?|Vitamin A (beta-carotene)|Iron|Protein|Vitamin C|To fight vitamin A deficiency.
+zoology:biotech|2|Bt toxin kills insects by doing what?|Damaging their gut lining after activation in alkaline gut|Poisoning their nerves|Making them sterile|Blocking their breathing|The Cry protein becomes active in the insect gut.
+zoology:biotech|2|Recombinant human insulin is produced using which organism?|E. coli bacteria|Pig cells|Yeast only|Cattle|Eli Lilly made it in 1983.
+zoology:biotech|3|Which method uses RNA interference to protect tobacco plants from nematodes?|Silencing specific nematode mRNA|Adding Bt genes|Using antibiotics|Gene gun with insulin|dsRNA silences the parasite's genes.
+zoology:biotech|3|What is 'gene therapy' first used for in 1990?|ADA deficiency|Diabetes|Haemophilia|Cancer|Adenosine deaminase deficiency.
+zoology:biotech|2|What is a 'selectable marker' in a cloning vector?|A gene that helps identify transformed cells, such as antibiotic resistance|The origin of replication|The restriction site|The promoter|Only cells with the vector survive the antibiotic.
+zoology:microbes|2|Which microbe converts milk into curd?|Lactobacillus|Yeast|Penicillium|Streptococcus only|Lactic acid bacteria.
+zoology:microbes|2|Swiss cheese has large holes made by which bacterium?|Propionibacterium|Lactobacillus|Aspergillus|Clostridium|It gives off a lot of CO2.
+zoology:microbes|2|Which antibiotic was the first to be discovered?|Penicillin|Streptomycin|Tetracycline|Erythromycin|Discovered by Fleming.
+zoology:microbes|2|Which microbe produces citric acid commercially?|Aspergillus niger|Acetobacter|Clostridium|Lactobacillus|A fungus.
+zoology:microbes|3|Cyclosporin A, used to suppress immunity in organ transplants, comes from which fungus?|Trichoderma polysporum|Monascus purpureus|Penicillium notatum|Aspergillus niger|Monascus makes statins.
+zoology:microbes|2|Which gas is the main component of biogas?|Methane|Carbon dioxide|Hydrogen|Nitrogen|Made by methanogens.
+zoology:microbes|2|Which organism is used as a biofertiliser in paddy fields?|Cyanobacteria such as Anabaena|Rhizobium in rice roots|Yeast|Penicillium|They fix nitrogen.
+zoology:microbes|2|Rhizobium forms nodules on the roots of which plants?|Legumes|Grasses|Cacti|Conifers|They fix atmospheric nitrogen.

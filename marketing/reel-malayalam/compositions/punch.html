@@ -1,0 +1,180 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #06050A; font-family: "Baloo ML", sans-serif; }
+    .pn-shot { position: absolute; inset: 0; }
+    .pn-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="punch" data-width="1080" data-height="1920">
+    <!-- A: four hours a day -->
+    <div id="pn-clock" class="clip pn-shot" data-start="0" data-duration="2.2" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="pn-bg1" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#2A0E16" /><stop offset="1" stop-color="#06050A" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#pn-bg1)" />
+        <g id="pn-cam1">
+          <g id="pn-num" font-weight="800" text-anchor="middle">
+            <text x="540" y="470" font-size="140" fill="#FFC24A">4 മണിക്കൂർ</text>
+            <text x="540" y="570" font-size="70" fill="#FFFFFF" opacity="0.85">ഓരോ ദിവസവും</text>
+          </g>
+          <g transform="translate(0 -60)"><circle cx="540" cy="1000" r="320" fill="#120C14" stroke="#3A2A3A" stroke-width="10" />
+          <path id="pn-wedge" fill="#FF2D4B" opacity="0.85" d="M540,1000 L540,690 Z" />
+          <g id="pn-ticks"></g>
+          <g id="pn-hand"><line x1="540" y1="1000" x2="540" y2="720" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" /></g>
+          <circle cx="540" cy="1000" r="22" fill="#FFFFFF" />
+          <text x="540" y="1190" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF" opacity="0.55">24 മണിക്കൂർ</text></g>
+        </g>
+        <rect id="pn-flash1" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: fifty years go by -->
+    <div id="pn-years" class="clip pn-shot" data-start="2.2" data-duration="1.5" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><linearGradient id="pn-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0710" stop-opacity="0" /><stop offset="1" stop-color="#0A0710" stop-opacity="1" /></linearGradient></defs>
+        <rect width="1080" height="1920" fill="#0A0710" />
+        <g id="pn-pages"></g>
+        <text id="pn-yr" x="540" y="440" text-anchor="middle" font-size="250" font-weight="800" fill="#FFFFFF">1</text>
+        <text x="540" y="540" text-anchor="middle" font-size="80" font-weight="800" fill="#FFC24A">വർഷം</text>
+        <g id="pn-rig" transform="translate(195 600) scale(1.15)"></g>
+        <rect x="0" y="1200" width="1080" height="720" fill="url(#pn-fd)" />
+      </svg>
+    </div>
+
+    <!-- C: eight years. then silence -->
+    <div id="pn-eight" class="clip pn-shot" data-start="3.7" data-duration="2.73" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="pn-bg3" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#4A0A16" /><stop offset="1" stop-color="#050408" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="#050408" />
+        <rect id="pn-red" width="1080" height="1920" fill="url(#pn-bg3)" opacity="0" />
+        <g id="pn-cam3">
+          <g id="pn-ghost" opacity="0.3"><g id="pn-hgC" transform="translate(540 960) scale(1.15)"></g></g>
+          <g id="pn-8w">
+            <text id="pn-8" x="540" y="1090" text-anchor="middle" font-size="640" font-weight="800" fill="#FF2D4B">8</text>
+          </g>
+          <text id="pn-8y" x="540" y="1270" text-anchor="middle" font-size="150" font-weight="800" fill="#FFFFFF">വർഷം</text>
+        </g>
+        <rect id="pn-flash3" width="1080" height="1920" fill="#FFFFFF" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- D: eight of your fifty years, gone into a screen -->
+    <div id="pn-grid" class="clip pn-shot" data-start="6.43" data-duration="3.65" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#07060B" />
+        <g id="pn-camD">
+          <text x="540" y="420" text-anchor="middle" font-size="54" font-weight="800" fill="#FFFFFF" opacity="0.8">നിങ്ങളുടെ 50 വർഷം</text>
+          <g id="pn-sq"></g>
+          <g transform="translate(0 -110)"><g id="pn-phw"><g id="pn-ph">
+            <rect x="415" y="1060" width="250" height="400" rx="40" fill="#15131C" stroke="#2C2A36" stroke-width="4" />
+            <rect id="pn-scr" x="430" y="1075" width="220" height="370" rx="28" fill="#1C2E66" />
+            <rect id="pn-off" x="430" y="1075" width="220" height="370" rx="28" fill="#F2F6FF" opacity="0" />
+          </g></g></g>
+        </g>
+        <rect id="pn-dark" width="1080" height="1920" fill="#000000" opacity="0" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const el = HG.el;
+      const tl = gsap.timeline({ paused: true });
+      const r = FX.rnd(31);
+
+      // A: the 24-hour dial; a red wedge sweeps four hours of it
+      const ticks = document.getElementById("pn-ticks");
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2, L = i % 6 === 0 ? 40 : 20;
+        el("line", { x1: (540 + Math.sin(a) * 300).toFixed(1), y1: (1000 - Math.cos(a) * 300).toFixed(1), x2: (540 + Math.sin(a) * (300 - L)).toFixed(1), y2: (1000 - Math.cos(a) * (300 - L)).toFixed(1), stroke: "#FFFFFF", "stroke-width": i % 6 === 0 ? 8 : 4, opacity: 0.7 }, ticks);
+      }
+      const clk = { a: 0 };
+      tl.to(clk, { a: 60, duration: 1.3, ease: "power2.inOut" }, 0.3);
+      gsap.set("#pn-num", { svgOrigin: "540 470" });
+      tl.fromTo("#pn-num", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 0.6);
+      FX.flash(tl, "#pn-flash1", 0.82, 0.4, 0.2);
+      FX.shake(tl, "#pn-cam1", 0.82, 0.25, 16, 3);
+      gsap.set("#pn-cam1", { svgOrigin: "540 1000" });
+
+      // B: the year counter, pages flying, sand racing
+      const rig = Rig.mount(document.getElementById("pn-rig"), { id: "pnr" });
+      const rs = { age: 0, smile: 0, sad: 0.2, eye: 1, glow: 0.9, ly: 1, lx: 0, tilt: 4, nod: 6, breath: 0, phone: 1, armR: 0, shirt: "#3F6E7A" };
+      const shirts = ["#3F6E7A", "#7A3F55", "#4A5A2E", "#5C6470", "#2E3F7A", "#6B5A3A"];
+      const race = { k: 0 };
+      tl.to(race, { k: 1, duration: 1.5, ease: "power1.in" }, 2.2);
+      const pages = document.getElementById("pn-pages"), pg = [];
+      for (let i = 0; i < 22; i++) {
+        const g = el("g", { opacity: 0 }, pages);
+        el("rect", { x: -60, y: -70, width: 120, height: 140, rx: 10, fill: "#F4F6FA" }, g);
+        el("rect", { x: -60, y: -70, width: 120, height: 36, rx: 10, fill: "#FF2D4B" }, g);
+        pg.push({ g, x: r() * 1080, d: 0.45 + r() * 0.4, at: r() * 1.1, rot: (r() * 2 - 1) * 300 });
+      }
+
+      // C
+      const hgC = HG.mount(document.getElementById("pn-hgC"), { id: "pnc" });
+      const sC = { top: 0.1, bot: 0.8, flow: 1, t: 0, speed: 1800 };
+      gsap.set("#pn-8w", { svgOrigin: "540 870" });
+      gsap.set("#pn-cam3", { svgOrigin: "540 1000" });
+      tl.fromTo("#pn-8w", { scale: 3.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 4.14);
+      FX.flash(tl, "#pn-flash3", 4.34, 0.9, 0.3);
+      FX.shake(tl, "#pn-cam3", 4.34, 0.4, 30, 8);
+      tl.fromTo("#pn-red", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.34);
+      tl.fromTo("#pn-8y", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2.5)" }, 4.68);
+      // the silence: a slow push in, the room breathes red with the heartbeat, the glass cracks
+      tl.fromTo("#pn-cam3", { scale: 1 }, { scale: 1.12, duration: 1.7, ease: "sine.inOut", immediateRender: false }, 4.75);
+      tl.to("#pn-red", { opacity: 0.45, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.45);
+      tl.to("#pn-red", { opacity: 0.45, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.0);
+      tl.to(hgC.crack, { opacity: 1, duration: 0.06, ease: "none" }, 5.9);
+      tl.to("#pn-ghost", { opacity: 0.6, duration: 0.06, yoyo: true, repeat: 1, ease: "none" }, 5.9);
+      tl.to(sC, { flow: 0, duration: 0.6, ease: "power1.out" }, 5.4);
+
+      // D: 50 year-squares; the last 8 turn red and fly into the phone, the screen dies
+      const sqg = document.getElementById("pn-sq"), sq = [];
+      for (let i = 0; i < 50; i++) {
+        const cx = 160 + (i % 10) * 84, cy = 500 + Math.floor(i / 10) * 84;
+        const q = el("rect", { x: cx - 35, y: cy - 35, width: 70, height: 70, rx: 14, fill: "#FFB938" }, sqg);
+        sq.push({ q, cx, cy });
+      }
+      tl.fromTo(sq.map((o) => o.q), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2)", stagger: 0.004 }, 6.43);
+      const lost = sq.slice(42);
+      lost.forEach((o, k) => {
+        tl.to(o.q, { fill: "#FF2D4B", duration: 0.08, ease: "none" }, 7.38 + k * 0.04);
+        tl.fromTo(o.q, { scale: 1.35, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(3)", immediateRender: false }, 7.38 + k * 0.04);
+        tl.to(o.q, { x: 540 - o.cx, y: 1150 - o.cy, opacity: 0, duration: 0.42, ease: "power3.in" }, 8.47 + k * 0.035);
+      });
+      tl.fromTo("#pn-phw", { y: 900 }, { y: 0, duration: 0.4, ease: "expo.out" }, 7.9);
+      tl.to("#pn-scr", { fill: "#FF2D4B", duration: 0.2, ease: "none" }, 8.8);
+      gsap.set("#pn-ph", { svgOrigin: "540 1260" });
+      tl.to("#pn-ph", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 8.85);
+      // the screen switches off like an old TV
+      tl.to("#pn-off", { opacity: 1, duration: 0.06, ease: "none" }, 9.01);
+      gsap.set("#pn-off", { svgOrigin: "540 1260" });
+      tl.to("#pn-off", { scaleY: 0.02, duration: 0.16, ease: "power3.in" }, 9.07);
+      tl.to("#pn-off", { scaleX: 0.02, duration: 0.12, ease: "power3.in" }, 9.23);
+      tl.to("#pn-scr", { fill: "#000000", duration: 0.05, ease: "none" }, 9.07);
+      tl.to("#pn-dark", { opacity: 0.92, duration: 0.6, ease: "power1.in" }, 9.4);
+
+      function draw() {
+        const t = tl.time();
+        if (t < 2.2) {
+          const a = (clk.a * Math.PI) / 180;
+          document.getElementById("pn-wedge").setAttribute("d", `M540,1000 L540,690 A310,310 0 0 1 ${(540 + Math.sin(a) * 310).toFixed(1)},${(1000 - Math.cos(a) * 310).toFixed(1)} Z`);
+          document.getElementById("pn-hand").setAttribute("transform", `rotate(${clk.a.toFixed(2)} 540 1000)`);
+        } else if (t < 3.7) {
+          const u = t - 2.2;
+          document.getElementById("pn-yr").textContent = String(Math.min(50, 1 + Math.floor(Math.pow(u / 1.4, 1.4) * 49)));
+          rs.age = race.k; rs.sad = 0.2 + 0.6 * race.k; rs.shirt = shirts[Math.floor(u * 5) % shirts.length]; rs.eye = Rig.blink(t, 9); rs.armR = Math.max(0, Math.sin(t * 11)) * 0.2; rs.breath = (Math.sin(t * 2) + 1) / 2; rig.apply(rs);
+          for (const p of pg) {
+            const k = (u - p.at) / p.d;
+            if (k < 0 || k > 1) { p.g.setAttribute("opacity", 0); continue; }
+            p.g.setAttribute("opacity", 0.85);
+            p.g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(-150 + k * 2200).toFixed(1)}) rotate(${(p.rot * k).toFixed(1)})`);
+          }
+        } else if (t < 6.43) { sC.t = t; hgC.set(sC); }
+      }
+      tl.eventCallback("onUpdate", draw);
+      rig.apply(rs);
+      draw();
+      tl.set({}, {}, 10.08);
+      window.__timelines["punch"] = tl;
+    })();
+  </script>
+</template>

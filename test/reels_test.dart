@@ -324,7 +324,9 @@ void main() {
       'b',
       'a',
     ]);
-    // Kept on the phone.
+    // Kept on the phone once saved (the app saves when it goes to the
+    // background, and every few marks).
+    seen.save();
     await seen.load();
     expect(seen.has('a'), isTrue);
     expect(seen.has('c'), isFalse);

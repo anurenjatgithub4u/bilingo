@@ -1,0 +1,89 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Nunito Local", sans-serif;
+      background: #f7f9fc;
+      color: #fff8f5;
+    }
+    #end-wine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #650d28 0%, #3d091b 100%);
+    }
+    #end-icon {
+      position: absolute;
+      left: 390px;
+      top: 470px;
+      width: 300px;
+      height: 300px;
+      border-radius: 68px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    }
+    #end-name {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 812px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 112px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    #end-line {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 968px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 1.1;
+    }
+    #end-line .w { display: inline-block; }
+    #end-line .c { color: #ff526d; }
+    #end-cta {
+      position: absolute;
+      left: 250px;
+      width: 580px;
+      top: 1112px;
+      height: 104px;
+      border-radius: 52px;
+      background: #ff526d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 44px;
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="end-wine"></div>
+    <img id="end-icon" src="assets/img/icon.png" alt="BiLingo" />
+    <div id="end-name">BiLingo</div>
+    <p id="end-line">
+      <span class="w">Win</span> <span class="w">back</span> <span class="w c">your</span> <span class="w c">time.</span>
+    </p>
+    <div id="end-cta">Free on Google Play</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Colour flood back to the Life Clock's wine.
+    tl.fromTo("#end-wine", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0);
+
+    // The real icon springs in, the name wipes in beside the same beat.
+    tl.fromTo("#end-icon", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "elastic.out(1, 0.6)" }, 0.3);
+    tl.fromTo("#end-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, 0.75);
+    tl.fromTo("#end-line .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" }, 1.1);
+    tl.fromTo("#end-cta", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 1.5);
+
+    window.__timelines["end"] = tl;
+  </script>
+</template>

@@ -1,0 +1,212 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 900; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Nunito Local", sans-serif;
+      color: #fff8f5;
+    }
+    #clock-ground {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #650d28 0%, #3d091b 100%);
+    }
+    #clock-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #clock-hook {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 560px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 92px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    #clock-hook .w { display: inline-block; }
+    #clock-left {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 330px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 44px;
+      color: #d9aab6;
+    }
+    #clock-glass {
+      position: absolute;
+      left: 380px;
+      top: 410px;
+      width: 320px;
+      height: 458px;
+    }
+    #clock-glass svg { width: 100%; height: 100%; overflow: visible; }
+    #clock-count {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 896px;
+      text-align: center;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #clock-num {
+      display: inline-block;
+      font-size: 200px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #fff8f5;
+      transform-origin: 50% 70%;
+    }
+    #clock-years {
+      display: inline-block;
+      font-size: 72px;
+      margin-left: 18px;
+    }
+    #clock-phone {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 1104px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 56px;
+    }
+    #clock-note {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 1196px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 30px;
+      color: #d9aab6;
+    }
+  </style>
+  <div id="root" data-composition-id="clock" data-width="1080" data-height="1920">
+    <div id="clock-ground"></div>
+    <div id="clock-stage">
+      <h1 id="clock-hook">
+        <span class="w">How</span> <span class="w">many</span> <span class="w" id="clock-hook-years">years</span><br />
+        <span class="w">will</span> <span class="w">your</span> <span class="w">phone</span><br />
+        <span class="w">take?</span>
+      </h1>
+
+      <p id="clock-left">Of the 48 years you have left</p>
+
+      <!-- The Life Clock hourglass: _GlassPainter's own paths, in its 200 x 286 box -->
+      <div id="clock-glass">
+        <svg viewBox="0 0 200 286" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clock-glass-clip">
+              <path d="M34 16 C34 82 94 122 98 143 C94 164 34 204 34 270 L166 270 C166 204 106 164 102 143 C106 122 166 82 166 16 Z" />
+            </clipPath>
+          </defs>
+          <path d="M34 16 C34 82 94 122 98 143 C94 164 34 204 34 270 L166 270 C166 204 106 164 102 143 C106 122 166 82 166 16 Z" fill="rgba(255,248,245,0.07)" />
+          <g clip-path="url(#clock-glass-clip)">
+            <rect id="clock-sand-top" x="0" y="20" width="200" height="123" fill="#FFF1EC" />
+            <rect id="clock-sand-bottom" x="0" y="270" width="200" height="0" fill="#FF526D" />
+          </g>
+          <line id="clock-stream" x1="100" y1="141" x2="100" y2="141" stroke="#FF526D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 6" />
+          <path d="M34 16 C34 82 94 122 98 143 C94 164 34 204 34 270 L166 270 C166 204 106 164 102 143 C106 122 166 82 166 16 Z" fill="none" stroke="rgba(255,248,245,0.85)" stroke-width="3.5" stroke-linejoin="round" />
+          <rect x="14" y="2" width="172" height="14" rx="7" fill="#FFB0BD" />
+          <rect x="14" y="270" width="172" height="14" rx="7" fill="#FFB0BD" />
+        </svg>
+      </div>
+
+      <div id="clock-count"><span id="clock-num">0.0</span><span id="clock-years">YEARS</span></div>
+      <p id="clock-phone">could go to your phone.</p>
+      <p id="clock-note">Example: 4h 12m a day. Yours uses your real screen time.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // The hourglass sums, ported from _GlassPainter so the sand rests where the app draws it.
+      const curve = (t) => {
+        const u = 1 - t;
+        const c = (a, b, cc, d) => u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * d;
+        return [c(34, 34, 94, 98), c(16, 82, 122, 141)];
+      };
+      const top = [];
+      for (let i = 0; i <= 120; i++) top.push(curve(i / 120));
+      const areaDown = (y) => {
+        let a = 0;
+        for (let i = 1; i < top.length; i++) {
+          const p0 = top[i - 1], p1 = top[i];
+          if (p0[1] >= y) break;
+          const y1 = Math.min(p1[1], y);
+          const w0 = 100 - p0[0];
+          const w1 = w0 + (100 - p1[0] - w0) * ((y1 - p0[1]) / (p1[1] - p0[1]));
+          a += (w0 + w1) * (y1 - p0[1]);
+        }
+        return a;
+      };
+      const full = areaDown(141);
+      const levelFor = (area) => {
+        let lo = 16, hi = 141;
+        for (let k = 0; k < 30; k++) {
+          const m = (lo + hi) / 2;
+          areaDown(m) < area ? (lo = m) : (hi = m);
+        }
+        return (lo + hi) / 2;
+      };
+      const YEARS_LEFT = 48;
+      const SHARE = 8.4 / YEARS_LEFT;
+      const usable = full * 0.94;
+
+      const sandTop = document.getElementById("clock-sand-top");
+      const sandBottom = document.getElementById("clock-sand-bottom");
+      const stream = document.getElementById("clock-stream");
+      const num = document.getElementById("clock-num");
+
+      const state = { share: 0, flow: 0, stream: 0 };
+      const draw = () => {
+        const up = levelFor(full - usable * (1 - state.share));
+        const down = 286 - levelFor(Math.max(0.0001, usable * state.share));
+        sandTop.setAttribute("y", up.toFixed(2));
+        sandTop.setAttribute("height", Math.max(0, 143 - up).toFixed(2));
+        sandBottom.setAttribute("y", down.toFixed(2));
+        sandBottom.setAttribute("height", Math.max(0, 270 - down).toFixed(2));
+        stream.setAttribute("y2", (141 + (down - 2 - 141) * state.stream).toFixed(2));
+        stream.setAttribute("stroke-dashoffset", (-state.flow * 10).toFixed(2));
+        num.textContent = (Math.round(state.share * YEARS_LEFT * 10) / 10).toFixed(1);
+      };
+
+      const tl = gsap.timeline({ paused: true, onUpdate: draw });
+
+      // 1. The hook, on screen from frame 0; "years" turns coral.
+      tl.set("#clock-hook .w", { opacity: 1, filter: "blur(0px)" }, 0);
+      tl.fromTo("#clock-hook-years", { color: "#FFF8F5" }, { color: "#FF526D", duration: 0.3, ease: "power2.inOut" }, 0.5);
+
+      // 2. The hourglass rises as the hook blurs away.
+      tl.to("#clock-hook .w", { opacity: 0, filter: "blur(10px)", duration: 0.2, stagger: 0.035, ease: "power3.in" }, 2.0);
+      tl.fromTo("#clock-glass", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, 2.0);
+      tl.fromTo("#clock-left", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.55);
+
+      // The sand drains and the count rolls.
+      tl.fromTo("#clock-count", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 3.0);
+      tl.fromTo("#clock-note", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.3);
+      tl.fromTo(state, { stream: 0 }, { stream: 1, duration: 0.25, ease: "power2.out" }, 3.0);
+      tl.fromTo(state, { share: 0 }, { share: SHARE, duration: 3.4, ease: "power1.inOut" }, 3.0);
+      tl.fromTo(state, { flow: 0 }, { flow: 6 * 30, duration: 6, ease: "none" }, 3.0);
+
+      // The slam on 6.4 s: the number turns coral and "YEARS" lands with it.
+      tl.fromTo("#clock-num", { scale: 1.35, color: "#FFF8F5" }, { scale: 1, color: "#FF526D", duration: 0.35, ease: "expo.out", immediateRender: false }, 6.4);
+      tl.fromTo("#clock-phone", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 6.7);
+
+      // 3. Whip up into the lock screen.
+      tl.to("#clock-stage", { y: -520, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, 8.7);
+
+      draw();
+      window.__timelines["clock"] = tl;
+    })();
+  </script>
+</template>

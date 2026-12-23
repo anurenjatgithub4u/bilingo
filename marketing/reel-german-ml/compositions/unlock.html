@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .ul-shot { position: absolute; inset: 0; }
+    .ul-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #ul-head { position: absolute; left: 150px; right: 190px; top: 320px; text-align: center; color: #FFF4EE; font-size: 54px; font-weight: 800; line-height: 1.24; white-space: nowrap; }
+    #ul-head b { color: #FFCE00; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="unlock" data-width="1080" data-height="1920">
+    <div id="ul-main" class="clip ul-shot" data-start="0" data-duration="3.72" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <g id="ul-phw"><g id="ul-phone" transform="translate(540 1110) scale(0.78)"></g></g>
+        <g id="ul-thumbw"><g id="ul-thumb" transform="translate(540 1640) scale(0.8)"></g></g>
+      </svg>
+      <div id="ul-head">പകരം, നിങ്ങളുടെ ഫോൺ<br />ഒന്ന് <b>Unlock</b> ചെയ്താൽ<br />മാത്രം മതി!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ph = Phone.mount(document.getElementById("ul-phone"), { id: "ulp", wallTop: "#3D091B", wallBottom: "#FF526D", glow: "#FF8AA0" });
+      Phone.thumb(document.getElementById("ul-thumb"));
+      const swipe = 1.6;
+      tl.fromTo("#ul-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#ul-phw", { y: 500 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ul-thumbw", { y: 400 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0.8);
+      tl.to("#ul-thumbw", { y: -170, duration: 0.25, ease: "power2.out" }, swipe);
+      tl.to("#ul-thumbw", { y: 420, duration: 0.45, ease: "power2.in" }, swipe + 0.3);
+      tl.fromTo(ph.glow, { opacity: 0 }, { opacity: 0.45, duration: 0.35 }, swipe + 0.1);
+      tl.eventCallback("onUpdate", () => Phone.unlock(ph, Math.max(0, Math.min(1, (tl.time() - swipe) / 0.45))));
+      Phone.unlock(ph, 0);
+      tl.set({}, {}, 3.72);
+      window.__timelines["unlock"] = tl;
+    })();
+  </script>
+</template>

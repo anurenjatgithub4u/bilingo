@@ -20,6 +20,7 @@ class Arrest {
     required this.at,
     required this.offence,
     this.app = '',
+    this.package = '',
     this.minutes = 0,
     this.bailPaid = false,
     this.seen = false,
@@ -32,6 +33,9 @@ class Arrest {
   final String app;
   final int minutes;
 
+  /// The app's package, so it can be locked; empty when it isn't known.
+  final String package;
+
   bool bailPaid;
 
   /// Shown on the arrest screen already, so it doesn't pop up again.
@@ -41,6 +45,7 @@ class Arrest {
     'at': at.millisecondsSinceEpoch,
     'offence': offence.name,
     'app': app,
+    if (package.isNotEmpty) 'package': package,
     'minutes': minutes,
     'bailPaid': bailPaid,
     'seen': seen,
@@ -50,6 +55,7 @@ class Arrest {
     at: DateTime.fromMillisecondsSinceEpoch((j['at'] as num).toInt()),
     offence: Offence.values.asNameMap()[j['offence']] ?? Offence.scrolling,
     app: j['app'] as String? ?? '',
+    package: j['package'] as String? ?? '',
     minutes: (j['minutes'] as num?)?.toInt() ?? 0,
     bailPaid: j['bailPaid'] as bool? ?? false,
     seen: j['seen'] as bool? ?? false,
@@ -213,6 +219,7 @@ class ArrestStore extends ChangeNotifier {
     required Offence offence,
     DateTime? at,
     String app = '',
+    String package = '',
     int minutes = 0,
     int? bail,
   }) {
@@ -220,6 +227,7 @@ class ArrestStore extends ChangeNotifier {
       at: at ?? clock(),
       offence: offence,
       app: app,
+      package: package,
       minutes: minutes,
     );
     _arrests.add(arrest);
@@ -241,19 +249,31 @@ class ArrestStore extends ChangeNotifier {
     _save();
   }
 
-  /// One reel answered. Returns true when that pays the last of the bail;
+  /// One question answered. Returns true when that pays the last of the bail;
   /// the caller hands out [bailReward] (read it before the next arrest).
   bool onAnswered() {
     if (!serving) return false;
     _bailLeft--;
-    if (_bailLeft == 0) {
-      for (final a in _arrests) {
-        if (!a.bailPaid) _totalPaid++;
-        a.bailPaid = true;
-      }
-    }
+    if (_bailLeft == 0) _clearCharges();
     _save();
     return _bailLeft == 0;
+  }
+
+  /// Won the trial: free at once. Returns the XP earned, or 0 when bail had
+  /// already been paid.
+  int release() {
+    if (!serving) return 0;
+    _bailLeft = 0;
+    _clearCharges();
+    _save();
+    return _bailReward;
+  }
+
+  void _clearCharges() {
+    for (final a in _arrests) {
+      if (!a.bailPaid) _totalPaid++;
+      a.bailPaid = true;
+    }
   }
 
   static String _day(DateTime d) => '${d.year}-${d.month}-${d.day}';

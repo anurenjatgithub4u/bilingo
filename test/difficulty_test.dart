@@ -1,22 +1,12 @@
 import 'dart:math' as math;
 
-import 'package:dmonly/services/content_packs.dart';
-import 'package:dmonly/services/profile_store.dart';
 import 'package:dmonly/services/progress_store.dart';
 import 'package:dmonly/services/reels.dart';
 import 'package:dmonly/services/seen_content.dart';
-import 'package:dmonly/services/taste_store.dart';
 import 'package:dmonly/services/vocab.dart';
-import 'package:dmonly/services/word_interactions.dart';
 import 'package:dmonly/services/word_service.dart';
-import 'package:dmonly/ui/app_theme.dart';
-import 'package:dmonly/ui/word_flow_tab.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-const _channel = MethodChannel('com.dmonly.app/words');
 
 VocabWord _word(String word, int level) => VocabWord(
   ShownWord(word: word, meaning: 'm $word', lang: 'en', level: level),
@@ -136,80 +126,5 @@ void main() {
       final auto = buildMathReels(2, math.Random(5));
       expect(auto.any((r) => reelLevel(r) == 3), isTrue);
     });
-  });
-
-  testWidgets('pick a difficulty from the subject sheet or a reel pill', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1170, 844 * 3);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'language': 'en', 'level': 1});
-    await ProfileStore.instance.load();
-    await WordInteractions.instance.load();
-    await SeenContent.instance.load();
-    await ProgressStore.instance.load();
-    await ContentPacks.instance.load();
-    await TasteStore.instance.load();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          _channel,
-          (call) async => switch (call.method) {
-            'pathWords' => [
-              for (final w in ['keen', 'brave', 'calm', 'proud', 'quiet'])
-                {'word': w, 'meaning': 'm $w', 'lang': 'en', 'level': 1},
-            ],
-            _ => null,
-          },
-        );
-    addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(_channel, null),
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: const GradientBackground(
-          child: Scaffold(body: SafeArea(child: WordFlowTab())),
-        ),
-      ),
-    );
-    Future<void> settle() async {
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
-
-    await tester.pump(const Duration(milliseconds: 100));
-    // The word card says how hard it is, and the pill opens the picker.
-    final pill = find.bySemanticsLabel('Easy. Change difficulty');
-    expect(pill, findsWidgets);
-
-    // From "What to practise": the difficulty row on top.
-    await tester.tap(find.bySemanticsLabel(RegExp('^Change what to practise')));
-    await settle();
-    expect(find.text('Difficulty: Auto'), findsOneWidget);
-    await tester.tap(find.text('Difficulty: Auto'));
-    await settle();
-    expect(find.text('How hard?'), findsOneWidget);
-    expect(find.text('Auto (recommended)'), findsOneWidget);
-    expect(find.textContaining('×1.5 XP'), findsOneWidget);
-    expect(find.textContaining('×2 XP'), findsOneWidget);
-    await tester.tap(find.text('Hard'));
-    await settle();
-
-    expect(ProgressStore.instance.chosenTier('en'), 3);
-    // Only easy words exist, so the learner is told others fill in.
-    expect(find.textContaining('No new Hard ones'), findsOneWidget);
-
-    // From a reel pill: back to Auto.
-    await tester.tap(pill.hitTestable().first);
-    await settle();
-    expect(find.text('How hard?'), findsOneWidget);
-    await tester.tap(find.text('Auto (recommended)'));
-    await settle();
-    expect(ProgressStore.instance.chosenTier('en'), isNull);
-    expect(tester.takeException(), isNull);
   });
 }

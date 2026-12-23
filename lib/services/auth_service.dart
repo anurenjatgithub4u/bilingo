@@ -32,6 +32,12 @@ class AuthService {
   /// Fails quietly when offline or when anonymous sign-in is disabled.
   Future<void> ensureUser() async {
     if (_auth.currentUser != null) return;
+    await (_ensuring ??= _becomeGuest().whenComplete(() => _ensuring = null));
+  }
+
+  Future<void>? _ensuring;
+
+  Future<void> _becomeGuest() async {
     try {
       await _auth.signInAnonymously();
     } catch (e) {
@@ -74,14 +80,7 @@ class AuthService {
       _guard(() => _auth.sendPasswordResetEmail(email: email.trim()));
 
   Future<void> signInWithGoogle() => _guard(() async {
-    _googleInit ??= GoogleSignIn.instance.initialize();
-    await _googleInit;
-    final account = await GoogleSignIn.instance.authenticate();
-    final idToken = account.authentication.idToken;
-    if (idToken == null) {
-      throw const AuthException('Google sign-in did not return a token.');
-    }
-    final credential = GoogleAuthProvider.credential(idToken: idToken);
+    final credential = await _googleCredential();
     final guest = _auth.currentUser;
     if (guest != null && guest.isAnonymous) {
       try {
@@ -108,19 +107,79 @@ class AuthService {
     if (guest != null) await CloudSync.instance.adoptGuestData(guest);
   }
 
-  /// Signs out and starts a fresh guest user for this install.
-  Future<void> signOut() async {
+  /// Signs out of Firebase and Google. Use Account.signOut, which also
+  /// clears the learner's progress from the phone.
+  Future<void> signOut() => _guard(() async {
     await _auth.signOut();
+    await _forgetGoogle();
+  });
+
+  Future<void> _forgetGoogle() async {
     try {
       await GoogleSignIn.instance.signOut();
     } catch (_) {
       // Not signed in with Google, or plugin not initialised: nothing to clear.
     }
-    await ensureUser();
   }
+
+  /// Whether deleting the account is confirmed with its password; otherwise
+  /// Google confirms it.
+  bool get confirmsWithPassword {
+    final providers = {
+      for (final p in currentUser?.providerData ?? const <UserInfo>[])
+        p.providerId,
+    };
+    return providers.contains('password') && !providers.contains('google.com');
+  }
+
+  /// Checks it really is the account's owner: Firebase needs a recent sign-in
+  /// before it deletes an account.
+  Future<void> confirmIdentity({String? password}) => _guard(() async {
+    final user = _auth.currentUser;
+    if (user == null) throw const AuthException('You are not signed in.');
+    final credential = confirmsWithPassword
+        ? EmailAuthProvider.credential(
+            email: user.email ?? '',
+            password: password ?? '',
+          )
+        : await _googleCredential();
+    await user.reauthenticateWithCredential(credential);
+  });
+
+  /// Deletes the signed-in account, after [before] has removed its data.
+  Future<void> deleteUser({
+    required Future<void> Function(String uid) before,
+  }) => _guard(() async {
+    final user = _auth.currentUser;
+    if (user == null) throw const AuthException('You are not signed in.');
+    await before(user.uid);
+    await user.delete();
+    await _forgetGoogle();
+  });
+
+  Future<AuthCredential> _googleCredential() async {
+    _googleInit ??= GoogleSignIn.instance.initialize();
+    try {
+      await _googleInit;
+    } catch (_) {
+      _googleInit = null; // Tried again next time.
+      rethrow;
+    }
+    final account = await GoogleSignIn.instance.authenticate();
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw const AuthException(_googleFailed);
+    return GoogleAuthProvider.credential(idToken: idToken);
+  }
+
+  static const _googleFailed =
+      'Google sign-in didn’t work. Please try again, or use your email.';
+  static const _unknown =
+      'Something went wrong. Check your connection and try again.';
 
   Future<void> _guard(Future<void> Function() action) async {
     try {
+      // A guest sign-in still on its way would replace the account.
+      await _ensuring;
       await action();
     } on AuthException {
       rethrow;
@@ -128,11 +187,17 @@ class AuthService {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw const AuthException('Sign-in cancelled.');
       }
-      throw AuthException(
-        'Google sign-in failed (${e.code.name}). Check the SHA-1 in Firebase.',
-      );
+      // A configuration error here usually means the app's signing SHA-1 is
+      // missing from the Firebase project.
+      debugPrint('AuthService: Google sign-in: ${e.code.name} $e');
+      throw const AuthException(_googleFailed);
     } on FirebaseAuthException catch (e) {
+      debugPrint('AuthService: ${e.code}');
       throw AuthException(_message(e.code));
+    } catch (e) {
+      // Anything else must still reach the learner as a message.
+      debugPrint('AuthService: $e');
+      throw const AuthException(_unknown);
     }
   }
 
@@ -142,13 +207,16 @@ class AuthService {
     'wrong-password' ||
     'invalid-credential' => 'Incorrect email or password.',
     'user-disabled' => 'This account has been disabled.',
-    'email-already-in-use' => 'An account already exists for that email.',
+    'email-already-in-use' =>
+      'An account already exists for that email. Log in instead.',
     'weak-password' => 'Password must be at least 6 characters.',
     'too-many-requests' => 'Too many attempts. Try again later.',
     'credential-already-in-use' ||
     'provider-already-linked' => 'That account is already in use.',
     'requires-recent-login' => 'Please sign in again to continue.',
+    'user-mismatch' =>
+      'That is a different account. Choose the one you are signed in with.',
     'network-request-failed' => 'No internet connection.',
-    _ => 'Something went wrong ($code).',
+    _ => _unknown,
   };
 }

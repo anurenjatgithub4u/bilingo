@@ -21,7 +21,7 @@ Future<bool> shareWordCard(
 }) async {
   Uint8List? png;
   try {
-    png = await _renderCard(context, word);
+    png = await renderShareImage(context, ShareCard(word: word));
   } catch (e) {
     debugPrint('shareWordCard: could not draw the card: $e');
   }
@@ -43,9 +43,10 @@ Future<bool> shareWordCard(
   }
 }
 
-/// Lays the card out off screen for a frame and captures it as a PNG
+/// Lays [card] out off screen for a frame and captures it as a PNG
 /// (1080 × 1350, the 4:5 portrait size Instagram and WhatsApp show in full).
-Future<Uint8List?> _renderCard(BuildContext context, VocabWord word) async {
+/// [card] is [ShareCard.width] × [ShareCard.height] logical pixels.
+Future<Uint8List?> renderShareImage(BuildContext context, Widget card) async {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return null;
   final key = GlobalKey();
@@ -61,7 +62,7 @@ Future<Uint8List?> _renderCard(BuildContext context, VocabWord word) async {
           data: theme,
           child: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.noScaling),
-            child: ShareCard(word: word),
+            child: card,
           ),
         ),
       ),

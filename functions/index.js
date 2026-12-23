@@ -1,6 +1,8 @@
 // Weekly job: asks OpenAI for new BiLingo questions, checks every one, and
 // publishes those that pass to Firestore `contentPacks`, shared by all users.
-// Phones only read packs. Nothing in the app can call OpenAI or start this.
+// Phones only read packs and can't start this. The one place the app reaches
+// OpenAI is the Premium tutor chat in tutor.js, behind a Premium check and
+// a daily cap.
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { defineSecret, defineString, defineInt } = require('firebase-functions/params');
 const { logger } = require('firebase-functions');
@@ -154,7 +156,7 @@ async function recentPrompts(db, subject, difficulty) {
 }
 
 async function generateAll() {
-  if (!admin.apps.length) admin.initializeApp();
+  if (!admin.apps.some((a) => a?.name === '[DEFAULT]')) admin.initializeApp();
   const db = admin.firestore();
   const summary = [];
   for (const subject of SUBJECTS) {
@@ -199,3 +201,18 @@ exports.generateContentPacks = onSchedule(
   },
   generateAll,
 );
+
+// Invite codes and the week of Premium for both sides.
+exports.onUserWritten = require('./referrals').onUserWritten;
+
+// Clears what is left of a deleted account.
+exports.onAccountDeleted = require('./accounts').onAccountDeleted;
+
+// Friends, public profiles and weekly leagues.
+const social = require('./social');
+exports.onUserLeague = social.onUserLeague;
+exports.onFriendRequest = social.onFriendRequest;
+exports.weeklyLeagues = social.weeklyLeagues;
+
+// The Premium tutor chat.
+exports.tutorChat = require('./tutor').tutorChat;

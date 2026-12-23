@@ -1,0 +1,148 @@
+maths:sets|1|If A = {1, 2, 3} and B = {2, 3, 4}, what is A ∩ B?|{2, 3}|{1, 2, 3, 4}|{1}|{4}|Common elements.
+maths:sets|2|How many subsets does a set with 4 elements have?|16|8|4|24|2^n subsets.
+maths:sets|2|If n(A) = 10, n(B) = 15 and n(A ∩ B) = 5, what is n(A ∪ B)?|20|25|30|15|n(A∪B) = 10 + 15 − 5.
+maths:sets|3|A relation R on {1, 2, 3} is {(1,1), (2,2), (3,3), (1,2)}. Which is it?|Reflexive but not symmetric|Symmetric only|An equivalence relation|Neither reflexive nor transitive|(1,2) is present but (2,1) is not.
+maths:sets|2|How many relations are possible from a set of 2 elements to a set of 3 elements?|64|6|8|32|2^(2×3) = 64.
+maths:functions|2|What is the domain of f(x) = √(x − 2)?|x ≥ 2|x > 2|All real x|x ≤ 2|The expression under the root must be non-negative.
+maths:functions|2|If f(x) = 2x + 3, what is f⁻¹(x)?|(x − 3)/2|(x + 3)/2|2x − 3|1/(2x + 3)|Swap and solve: x = 2y + 3.
+maths:functions|2|If f(x) = x² and g(x) = x + 1, what is f(g(2))?|9|5|4|7|g(2) = 3, f(3) = 9.
+maths:functions|3|How many one-one functions are there from a set of 3 elements to a set of 4 elements?|24|64|12|81|4 × 3 × 2.
+maths:functions|3|What is the range of f(x) = sin x + cos x?|[−√2, √2]|[−1, 1]|[−2, 2]|[0, √2]|sin x + cos x = √2 sin(x + π/4).
+maths:trig|1|What is sin 30°?|1/2|√3/2|1|1/√2|A standard value.
+maths:trig|2|What is the value of sin²θ + cos²θ?|1|0|2|tan θ|A Pythagorean identity.
+maths:trig|2|What is sin 2θ equal to?|2 sin θ cos θ|sin²θ − cos²θ|2 sin θ|cos²θ − sin²θ|Double-angle formula.
+maths:trig|2|What is the period of tan x?|π|2π|π/2|4π|sin and cos have period 2π.
+maths:trig|2|What is the value of cos 120°?|−1/2|1/2|−√3/2|√3/2|cos(180° − 60°) = −cos 60°.
+maths:trig|3|What is the general solution of sin x = 0?|x = nπ, n an integer|x = 2nπ|x = nπ/2|x = (2n + 1)π/2|sin is zero at multiples of π.
+maths:trig|3|What is the maximum value of 3 sin x + 4 cos x?|5|7|4|3|√(3² + 4²) = 5.
+maths:trig|3|What is tan 15°?|2 − √3|2 + √3|√3 − 1|1/√3|tan(45° − 30°).
+maths:trig|3|What is the principal value of sin⁻¹(−1/2)?|−π/6|7π/6|−π/3|5π/6|Principal range is [−π/2, π/2].
+maths:trig|3|What is tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3)?|π|π/2|3π/4|2π|A well-known identity.
+maths:complex|1|What is i² where i = √−1?|−1|1|i|0|By definition.
+maths:complex|2|What is i^100?|1|−1|i|−i|100 is a multiple of 4.
+maths:complex|2|What is the modulus of 3 + 4i?|5|7|1|25|√(9 + 16).
+maths:complex|2|What is the conjugate of 2 − 5i?|2 + 5i|−2 + 5i|−2 − 5i|5 − 2i|Change the sign of the imaginary part.
+maths:complex|3|What is the sum of the cube roots of unity?|0|1|−1|3|1 + ω + ω² = 0.
+maths:complex|3|What is the argument of −1 + i (principal value)?|3π/4|π/4|−π/4|5π/4|It is in the second quadrant.
+maths:complex|3|If z = cos θ + i sin θ, what is ∣z∣?|1|θ|0|2|cos² + sin² = 1.
+maths:quadratic|2|What is the sum of roots of 2x² − 5x + 3 = 0?|5/2|−5/2|3/2|−3/2|−b/a.
+maths:quadratic|2|What is the product of roots of x² − 7x + 12 = 0?|12|7|−12|−7|c/a.
+maths:quadratic|2|For which condition does ax² + bx + c = 0 have equal roots?|b² = 4ac|b² > 4ac|b² < 4ac|a = c|The discriminant is zero.
+maths:quadratic|3|For what value of k does x² + kx + 9 = 0 have equal roots (k > 0)?|6|3|9|12|k² = 36.
+maths:quadratic|3|If α and β are roots of x² − 3x + 1 = 0, what is α² + β²?|7|9|11|5|(α + β)² − 2αβ = 9 − 2.
+maths:quadratic|3|The quadratic with roots 2 and −3 is which?|x² + x − 6 = 0|x² − x − 6 = 0|x² + x + 6 = 0|x² − 5x + 6 = 0|Sum −1, product −6.
+maths:quadratic|3|For what values of x is x² − 5x + 6 < 0?|2 < x < 3|x < 2 or x > 3|x > 3|x < 2|The roots are 2 and 3; the parabola is below zero between them.
+maths:pnc|2|In how many ways can 5 people sit in a row?|120|25|60|24|5! = 120.
+maths:pnc|2|What is ⁵C₂?|10|20|5|15|5!/(2! 3!).
+maths:pnc|2|How many ways can a committee of 3 be chosen from 7 people?|35|210|21|7|⁷C₃.
+maths:pnc|3|How many arrangements of the letters of 'LEVEL' are there?|30|120|60|20|5!/(2! 2!) = 30.
+maths:pnc|3|In how many ways can 6 people sit around a round table?|120|720|360|60|(n − 1)!.
+maths:pnc|3|How many diagonals does a hexagon have?|9|6|15|12|n(n − 3)/2 = 9.
+maths:pnc|3|How many 3-digit numbers can be formed using digits 1–5 without repetition?|60|125|10|120|5 × 4 × 3.
+maths:binomial|2|How many terms are in the expansion of (x + y)^10?|11|10|12|20|n + 1 terms.
+maths:binomial|2|What is the sum of binomial coefficients in (1 + x)^6?|64|32|12|36|Put x = 1: 2^6.
+maths:binomial|3|What is the coefficient of x² in (1 + x)^5?|10|5|20|1|⁵C₂.
+maths:binomial|3|What is the middle term's coefficient in (1 + x)^8?|70|56|28|8|⁸C₄.
+maths:binomial|3|What is the term independent of x in (x + 1/x)^4?|6|4|1|12|⁴C₂ x²·x⁻² = 6.
+maths:sequences|1|What is the 10th term of the AP 2, 5, 8, ...?|29|30|32|27|a + 9d = 2 + 27.
+maths:sequences|2|What is the sum of the first 20 natural numbers?|210|200|190|420|n(n + 1)/2.
+maths:sequences|2|What is the sum of the infinite GP 1 + 1/2 + 1/4 + ...?|2|1|1.5|Infinite|a/(1 − r) = 1/(1/2).
+maths:sequences|2|What is the 5th term of the GP 3, 6, 12, ...?|48|24|96|36|3 × 2⁴.
+maths:sequences|3|For two positive numbers, how do the AM and GM compare?|AM ≥ GM|AM ≤ GM|AM = GM always|No fixed relation|Equality holds only when the numbers are equal.
+maths:sequences|3|What is the sum of squares of the first n natural numbers?|n(n + 1)(2n + 1)/6|n(n + 1)/2|[n(n + 1)/2]²|n²(n + 1)/2|For n = 3: 1 + 4 + 9 = 14.
+maths:sequences|3|What is the sum of cubes of the first 10 natural numbers?|3025|385|55|1000|(10 × 11 / 2)² = 55².
+maths:sequences|3|If a, b, c are in AP and also in GP, what must be true?|a = b = c|a + c = b|b = 0|ac = 1|Only a constant sequence is both.
+maths:straight|2|What is the slope of the line 3x + 4y = 12?|−3/4|3/4|−4/3|4/3|y = −(3/4)x + 3.
+maths:straight|2|What is the distance between points (1, 2) and (4, 6)?|5|7|25|√7|√(9 + 16).
+maths:straight|2|Two lines are perpendicular when the product of their slopes is what?|−1|1|0|Infinity|m1 m2 = −1.
+maths:straight|2|What is the midpoint of (2, 4) and (6, 8)?|(4, 6)|(8, 12)|(2, 2)|(3, 4)|Average the coordinates.
+maths:straight|3|What is the distance of the point (3, 4) from the line 3x + 4y − 5 = 0?|4|5|3|20|∣9 + 16 − 5∣/5 = 4.
+maths:straight|3|What is the area of the triangle with vertices (0, 0), (4, 0) and (0, 3)?|6|12|7|3.5|½ × 4 × 3.
+maths:straight|3|What is the distance between the parallel lines 3x + 4y = 5 and 3x + 4y = 15?|2|10|5|1|∣15 − 5∣/5.
+maths:straight|3|What is the centroid of the triangle (0,0), (6,0), (0,9)?|(2, 3)|(3, 4.5)|(6, 9)|(2, 4)|Average of vertices.
+maths:conics|2|What is the radius of the circle x² + y² − 4x − 6y + 9 = 0?|2|3|4|√13|Centre (2, 3); r² = 4 + 9 − 9.
+maths:conics|2|What is the centre of the circle (x − 1)² + (y + 2)² = 25?|(1, −2)|(−1, 2)|(1, 2)|(5, 5)|Read off from the standard form.
+maths:conics|2|What is the focus of the parabola y² = 8x?|(2, 0)|(8, 0)|(0, 2)|(4, 0)|y² = 4ax with a = 2.
+maths:conics|3|What is the length of the latus rectum of y² = 12x?|12|3|6|24|4a with a = 3.
+maths:conics|3|What is the eccentricity of the ellipse x²/25 + y²/16 = 1?|3/5|4/5|5/3|1/5|b² = a²(1 − e²): 16 = 25(1 − e²).
+maths:conics|3|What is the eccentricity of a rectangular hyperbola?|√2|1|2|1/√2|x² − y² = a².
+maths:conics|3|What is the equation of the directrix of y² = 4x?|x = −1|x = 1|y = −1|x = 4|x = −a with a = 1.
+maths:conics|3|What is the eccentricity of the hyperbola x²/9 − y²/16 = 1?|5/3|4/3|3/5|5/4|e² = 1 + 16/9 = 25/9.
+maths:limits|2|What is lim (x→0) sin x / x?|1|0|Infinity|Undefined|A standard limit.
+maths:limits|2|What is lim (x→2) (x² − 4)/(x − 2)?|4|0|2|Undefined|Factor: x + 2 → 4.
+maths:limits|3|What is lim (x→0) (eˣ − 1)/x?|1|0|e|Infinity|A standard limit.
+maths:limits|3|What is lim (x→∞) (1 + 1/x)^x?|e|1|Infinity|0|The definition of e.
+maths:limits|3|What is lim (x→0) (1 − cos x)/x²?|1/2|1|0|2|1 − cos x ≈ x²/2.
+maths:limits|3|What is lim (x→0) tan 3x / x?|3|1|1/3|0|tan 3x ≈ 3x.
+maths:continuity|3|At x = 0, the function f(x) = ∣x∣ is what?|Continuous but not differentiable|Differentiable but not continuous|Both|Neither|It has a corner at 0.
+maths:derivatives|1|What is d/dx (x³)?|3x²|x²|3x|x⁴/4|Power rule.
+maths:derivatives|2|What is d/dx (sin x)?|cos x|−cos x|−sin x|tan x|A standard derivative.
+maths:derivatives|2|What is d/dx (eˣ)?|eˣ|x eˣ⁻¹|1|e|eˣ is its own derivative.
+maths:derivatives|2|What is d/dx (ln x)?|1/x|ln x|x|eˣ|For x > 0.
+maths:derivatives|2|What is d/dx (x² sin x)?|2x sin x + x² cos x|2x cos x|x² cos x|2x sin x − x² cos x|Product rule.
+maths:derivatives|3|What is d/dx (sin(x²))?|2x cos(x²)|cos(x²)|2 cos x|2x sin(x²)|Chain rule.
+maths:derivatives|3|What is d/dx (tan⁻¹ x)?|1/(1 + x²)|1/√(1 − x²)|−1/(1 + x²)|sec² x|A standard result.
+maths:derivatives|3|If y = xˣ, what is dy/dx?|xˣ(1 + ln x)|x · xˣ⁻¹|xˣ ln x|ln x|Take logs: ln y = x ln x.
+maths:derivatives|3|What is the second derivative of x⁴?|12x²|4x³|12x|24|Differentiate twice.
+maths:applications|2|What is the slope of the tangent to y = x² at x = 3?|6|9|3|2|dy/dx = 2x.
+maths:applications|3|What is the minimum value of f(x) = x² − 4x + 7?|3|7|4|0|At x = 2: 4 − 8 + 7.
+maths:applications|3|On what interval is f(x) = x² decreasing?|(−∞, 0)|(0, ∞)|All real x|Nowhere|f'(x) = 2x < 0 for x < 0.
+maths:applications|3|The radius of a circle grows at 2 cm/s. How fast does its area grow when r = 5 cm?|20π cm²/s|10π cm²/s|25π cm²/s|4π cm²/s|dA/dt = 2πr dr/dt.
+maths:applications|3|What is the maximum value of f(x) = x(10 − x)?|25|10|50|100|At x = 5.
+maths:integrals|1|What is ∫ x² dx?|x³/3 + C|2x + C|x³ + C|3x² + C|Power rule.
+maths:integrals|2|What is ∫ cos x dx?|sin x + C|−sin x + C|cos x + C|−cos x + C|A standard integral.
+maths:integrals|2|What is ∫ 1/x dx?|ln∣x∣ + C|x⁻² + C|1/x² + C|eˣ + C|For x ≠ 0.
+maths:integrals|2|What is ∫₀¹ x dx?|1/2|1|2|0|[x²/2] from 0 to 1.
+maths:integrals|3|What is ∫₀^π sin x dx?|2|0|1|π|[−cos x] from 0 to π.
+maths:integrals|3|What is ∫ eˣ (sin x + cos x) dx?|eˣ sin x + C|eˣ cos x + C|eˣ + C|−eˣ sin x + C|∫ eˣ [f + f'] dx = eˣ f.
+maths:integrals|3|What is ∫ 1/(1 + x²) dx?|tan⁻¹ x + C|ln(1 + x²) + C|sin⁻¹ x + C|x/(1 + x²) + C|A standard integral.
+maths:integrals|3|What is ∫₋₁¹ x³ dx?|0|1/2|1|2|An odd function over a symmetric interval.
+maths:integrals|3|What is ∫ x eˣ dx?|(x − 1)eˣ + C|x eˣ + C|(x + 1)eˣ + C|x²eˣ/2 + C|Integration by parts.
+maths:integrals|3|What is ∫₀^(π/2) sin²x dx?|π/4|π/2|1|1/2|Using the average of sin² and cos² over this range.
+maths:area|3|What is the area under y = x² from x = 0 to x = 3?|9|27|3|6|[x³/3] from 0 to 3.
+maths:area|3|What is the area enclosed by the circle x² + y² = 16?|16π|8π|4π|64π|πr² with r = 4.
+maths:diffeq|2|What is the order of the differential equation d²y/dx² + 3 dy/dx = 0?|2|1|3|0|The highest derivative is second order.
+maths:diffeq|3|What is the general solution of dy/dx = y?|y = Ceˣ|y = x + C|y = Cx|y = eˣ + C|Separate variables: dy/y = dx.
+maths:diffeq|3|What is the degree of (d²y/dx²)³ + (dy/dx)² = 0?|3|2|1|6|The power of the highest-order derivative.
+maths:diffeq|3|What is the integrating factor of dy/dx + y/x = x²?|x|1/x|eˣ|ln x|e^∫(1/x)dx = x.
+maths:matrices|2|If A is a 2×3 matrix and B is a 3×4 matrix, what is the order of AB?|2×4|3×3|2×3|4×2|Inner dimensions match.
+maths:matrices|2|What is the determinant of [[2, 3], [1, 4]]?|5|11|8|−5|2×4 − 3×1.
+maths:matrices|2|A square matrix with determinant zero is called what?|Singular|Non-singular|Identity|Orthogonal|It has no inverse.
+maths:matrices|3|For a 3×3 matrix A with ∣A∣ = 4, what is ∣2A∣?|32|8|16|64|∣kA∣ = kⁿ∣A∣.
+maths:matrices|3|If A is invertible, what is (AB)⁻¹?|B⁻¹A⁻¹|A⁻¹B⁻¹|AB|BA|The order reverses.
+maths:matrices|3|What is ∣adj A∣ for a 3×3 matrix with ∣A∣ = 5?|25|5|125|15|∣adj A∣ = ∣A∣^(n−1).
+maths:matrices|3|For what value of k is [[1, 2], [3, k]] singular?|6|3|2|−6|k − 6 = 0.
+maths:matrices|3|A matrix with Aᵀ = −A is called what?|Skew-symmetric|Symmetric|Orthogonal|Diagonal|Its diagonal entries are all zero.
+maths:matrices|3|What is the trace of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]?|15|45|12|0|1 + 5 + 9.
+maths:matrices|3|What is the determinant of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]?|0|1|−3|6|Rows are in arithmetic progression, so it is singular.
+maths:vectors|2|What is the magnitude of the vector 3i + 4j?|5|7|1|25|√(9 + 16).
+maths:vectors|2|If a · b = 0 for non-zero vectors, what is the angle between them?|90°|0°|180°|45°|They are perpendicular.
+maths:vectors|2|What is i × j?|k|−k|0|1|Right-handed system.
+maths:vectors|3|What is (i + j) · (i − j)?|0|2|1|−1|1 − 1.
+maths:vectors|3|What is the area of the parallelogram formed by a = i and b = j?|1|2|0|√2|∣a × b∣ = ∣k∣ = 1.
+maths:vectors|3|What is the projection of a = 2i + 3j on b = i?|2|3|√13|1|(a · b)/∣b∣.
+maths:vectors|3|When are three vectors coplanar?|When their scalar triple product is zero|When their dot products are zero|When they are equal|When their sum is zero|[a b c] = 0.
+maths:3d|2|What is the distance from the origin to the point (1, 2, 2)?|3|5|9|√5|√(1 + 4 + 4).
+maths:3d|3|What are the direction cosines of the line along the vector i + j + k?|1/√3, 1/√3, 1/√3|1, 1, 1|1/3, 1/3, 1/3|√3, √3, √3|Divide by the magnitude √3.
+maths:3d|3|What is the distance of the point (1, 1, 1) from the plane x + y + z = 0?|√3|3|1|1/√3|∣1 + 1 + 1∣/√3.
+maths:3d|3|The planes 2x + y − z = 3 and x − y + z = 5 are perpendicular when the dot product of their normals is what?|0|1|−1|3|Here 2 − 1 − 1 = 0, so they are perpendicular.
+maths:3d|3|What is the angle between the planes x + y = 1 and x − y = 2?|90°|45°|60°|0°|Normals (1,1,0) and (1,−1,0) have dot product 0.
+maths:3d|3|What is the sum of the squares of the direction cosines of any line?|1|0|3|2|l² + m² + n² = 1.
+maths:probability|1|What is the probability of getting a head when a fair coin is tossed?|1/2|1|1/4|0|Two equally likely outcomes.
+maths:probability|2|Two dice are thrown. What is the probability of a sum of 7?|1/6|1/12|7/36|1/36|Six of 36 outcomes.
+maths:probability|2|A card is drawn from a pack of 52. What is the probability it is a king?|1/13|1/52|1/4|4/13|4 kings out of 52.
+maths:probability|3|Two coins are tossed. What is the probability of at least one head?|3/4|1/2|1/4|1|1 − P(no heads) = 1 − 1/4.
+maths:probability|3|If P(A) = 0.5, P(B) = 0.4 and A, B are independent, what is P(A ∩ B)?|0.2|0.9|0.1|0.45|Multiply for independent events.
+maths:probability|3|If P(A) = 0.6, P(B) = 0.5 and P(A ∩ B) = 0.3, what is P(A ∪ B)?|0.8|1.1|0.3|0.9|0.6 + 0.5 − 0.3.
+maths:probability|3|What is P(A ∣ B) if P(A ∩ B) = 0.2 and P(B) = 0.5?|0.4|0.1|0.7|0.25|P(A ∩ B)/P(B).
+maths:probability|3|A bag has 3 red and 2 blue balls. Two are drawn without replacement. What is the probability both are red?|3/10|9/25|3/5|1/5|(3/5) × (2/4).
+maths:statistics|2|What is the mean of 2, 4, 6, 8, 10?|6|5|8|30|Sum 30 ÷ 5.
+maths:statistics|2|What is the median of 3, 7, 1, 9, 5?|5|7|3|9|Ordered: 1, 3, 5, 7, 9.
+maths:statistics|3|What is the variance of 2, 4, 6, 8, 10?|8|4|6|10|Mean 6; squared deviations 16, 4, 0, 4, 16; average 8.
+maths:statistics|3|If every observation is increased by 5, what happens to the variance?|It stays the same|It increases by 5|It increases by 25|It doubles|Adding a constant doesn't change spread.
+maths:statistics|3|If every observation is multiplied by 3, the standard deviation becomes what?|3 times|9 times|The same|1/3 of it|SD scales with ∣k∣.
+maths:misc|2|What is log₁₀ 1000?|3|2|10|100|10³ = 1000.
+maths:misc|2|What is log₂ 32?|5|4|6|16|2⁵ = 32.
+maths:misc|3|What is the value of logₐ a?|1|0|a|Undefined|Any base to the power 1.
+maths:misc|3|How many real solutions does ∣x − 2∣ = 5 have?|2|1|0|Infinitely many|x = 7 or x = −3.
+maths:misc|3|What is the remainder when 2^10 is divided by 7?|2|1|4|3|2³ = 8 ≡ 1, so 2^10 = 2^9 × 2 ≡ 2.

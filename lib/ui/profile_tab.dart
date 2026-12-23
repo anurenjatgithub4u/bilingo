@@ -1,28 +1,40 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../home_screen.dart';
+import '../services/arrest_store.dart';
 import '../services/auth_service.dart';
+import '../services/malayalam_meanings.dart';
 import '../services/profile_store.dart';
 import '../services/word_interactions.dart';
 import '../services/word_service.dart';
 import 'about_screen.dart';
 import 'app_theme.dart';
+import 'arrest_screen.dart';
 import 'auth_screens.dart';
-import 'interests_sheet.dart';
+import 'bold_style.dart';
 import 'mascot.dart';
-import 'path_tab.dart';
 import 'premium_screen.dart';
 import 'tracked_apps_screen.dart';
+import 'path_tab.dart' show subjectName;
+import 'boo_progress_card.dart';
 import 'patrol.dart';
 import 'saved_words_screen.dart';
 import 'word_status_screen.dart';
+import 'revision_screen.dart';
+import 'word_reminders.dart';
 import '../services/premium_store.dart';
 import '../services/progress_store.dart';
-import '../services/taste_store.dart';
-import '../services/reels.dart' show kCodeNames;
+import '../services/streak.dart';
 import '../services/vocab.dart' show kLanguageNames;
+import '../services/goals_store.dart';
+import 'goals_ui.dart';
+import 'invite_ui.dart';
+import '../services/social_store.dart';
+import 'social_ui.dart';
+import 'account_ui.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key, this.onBack});
@@ -35,8 +47,6 @@ class ProfileTab extends StatefulWidget {
 }
 
 class _ProfileTabState extends State<ProfileTab> {
-  static const _amber = Color(0xFFFFB300);
-
   final _store = ProfileStore.instance;
   final _words = const WordService();
   bool _wordsOn = false;
@@ -78,93 +88,11 @@ class _ProfileTabState extends State<ProfileTab> {
   }
 
   Future<void> _editName() async {
-    final controller = TextEditingController(text: _store.name);
     final value = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Your name'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(hintText: 'Name'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-            onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
+      builder: (_) => _NameDialog(name: _store.name),
     );
-    controller.dispose();
     if (value != null && value.trim().isNotEmpty) await _store.setName(value);
-  }
-
-  /// The officer or the ghost, each shown as it looks in the app.
-  Future<void> _pickMascot() async {
-    final picked = await showModalBottomSheet<MascotStyle>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Choose your character',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  for (final (style, name, note) in const [
-                    (
-                      MascotStyle.police,
-                      'Police officer',
-                      'Keeps your scrolling in check',
-                    ),
-                    (
-                      MascotStyle.ghost,
-                      'Classic ghost',
-                      'The original BiLingo',
-                    ),
-                  ])
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: _MascotChoice(
-                          style: style,
-                          name: name,
-                          note: note,
-                          selected: _store.mascot == style,
-                          onTap: () => Navigator.pop(context, style),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (picked != null && picked != _store.mascot) {
-      await _store.setMascot(picked);
-      try {
-        // Arrest or plain nudge, for the background tracker.
-        await const WordService().update(mascot: picked.name);
-      } catch (_) {
-        // No native side.
-      }
-    }
   }
 
   void _openNotificationSettings() => Navigator.of(context).push(
@@ -174,704 +102,673 @@ class _ProfileTabState extends State<ProfileTab> {
     ),
   );
 
-  /// The path for the subject being practised; from its current stop,
-  /// Practise goes back to the feed.
+  /// The learning path lives on the Revise tab.
   void _openLearningPath() {
-    final code =
-        _store.flowCode ?? (_store.flowMaths ? 'math' : _store.language);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (routeContext) => GradientBackground(
-          child: Scaffold(
-            appBar: AppBar(title: Text('Learning Path · ${subjectName(code)}')),
-            body: SafeArea(
-              top: false,
-              child: PathTab(
-                onPractise: () async {
-                  if (code == 'math') {
-                    await _store.setFlowMaths(true);
-                  } else if (kCodeNames.containsKey(code)) {
-                    await _store.setFlowCode(code);
-                  } else {
-                    if (code != _store.language) {
-                      await _store.setLanguage(code);
-                    }
-                    await _store.setFlowMaths(false);
-                  }
-                  shellTabRequest.value = 0;
-                  if (routeContext.mounted) {
-                    Navigator.of(routeContext).popUntil((r) => r.isFirst);
-                  }
-                  widget.onBack?.call();
-                },
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    shellTabRequest.value = 0;
   }
 
-  Future<void> _signOut() async {
-    await AuthService.instance.signOut();
-    if (mounted) setState(() {});
+  /// The signed-in user, or null (also when Firebase isn't running).
+  dynamic get _user {
+    try {
+      return AuthService.instance.currentUser;
+    } catch (_) {
+      return null;
+    }
   }
+
+  void _open(Widget page) =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => page))
+          .then((_) => _loadWordState());
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
-    return ListenableBuilder(
-      listenable: Listenable.merge([_store, ProgressStore.instance]),
-      builder: (context, _) {
-        final user = AuthService.instance.currentUser;
-        // Everything up top follows the subject being practised now.
-        final progress = ProgressStore.instance;
-        final subject =
-            _store.flowCode ?? (_store.flowMaths ? 'math' : _store.language);
-        final level = progress.levelOf(subject);
-        final isLanguage = kLanguageNames.containsKey(subject);
-        final streak = math.max(_stats?.streak ?? 0, progress.practiceStreak);
-
-        // The shell's SafeArea starts us below the status bar; reach up behind
-        // it so the wash fills the status bar too.
-        final view = View.of(context);
-        final statusBar = view.padding.top / view.devicePixelRatio;
-
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            // Soft blue wash behind the header, fading out like the reference.
-            Positioned(
-              top: -statusBar,
-              left: 0,
-              right: 0,
-              height: 320 + statusBar,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: dark
-                        ? const [Color(0xFF1B3A7A), Color(0x001B3A7A)]
-                        : const [Color(0xFFA9CCF5), Color(0x00A9CCF5)],
-                  ),
-                ),
-              ),
-            ),
-            ListView(
-              padding: const EdgeInsets.only(bottom: 120),
-              children: [
-                _topBar(theme),
-                const SizedBox(height: 12),
-                _header(theme, level, streak),
-                const SizedBox(height: 28),
-                _statsRow(
-                  theme,
-                  level: level.level,
-                  count: isLanguage
-                      ? _stats?.learned[subject] ?? 0
-                      : progress.correctIn(subject),
-                  countLabel: isLanguage ? 'Words' : 'Solved',
-                  accuracy: progress.accuracyIn(subject),
-                ),
-                _progressSection(theme, subject),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                  child: PatrolRecordCard(onPayBail: widget.onBack),
-                ),
-                _sectionTitle(theme, 'Your Learning Profile'),
-                ListenableBuilder(
-                  listenable: PremiumStore.instance,
-                  builder: (context, _) => _tile(
-                    icon: Icons.workspace_premium_rounded,
-                    color: const Color(0xFFE08A00),
-                    title: PremiumStore.instance.isPremium
-                        ? 'BiLingo Premium ✨'
-                        : 'Go Premium',
-                    subtitle: PremiumStore.instance.isPremium
-                        ? 'Thanks for supporting BiLingo'
-                        : 'No ads, unlimited apps and Hard reels',
-                    onTap: () => showPremium(context),
-                  ),
-                ),
-                _tile(
-                  icon: Icons.route_rounded,
-                  color: const Color(0xFF8E5CF7),
-                  title: 'Learning Path',
-                  subtitle: isLanguage
-                      ? 'Lessons and level tests, step by step'
-                      : 'Your levels in ${subjectName(subject)}, step by step',
-                  onTap: _openLearningPath,
-                ),
-                ListenableBuilder(
-                  listenable: WordInteractions.instance,
-                  builder: (context, _) {
-                    final saved = WordInteractions.instance.savedIds.length;
-                    final liked = WordInteractions.instance.likedCount;
-                    return _tile(
-                      icon: Icons.bookmark_rounded,
-                      color: _amber,
-                      title: 'Saved Words',
-                      subtitle: '$saved saved · $liked liked',
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const SavedWordsScreen(),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                _tile(
-                  icon: Icons.interests_rounded,
-                  color: const Color(0xFFEC4899),
-                  title: 'Your interests',
-                  subtitle: TasteStore.instance.picked.isEmpty
-                      ? 'Choose what you’d like to see more of'
-                      : [
-                          for (final t in TasteStore.instance.picked)
-                            kInterestTopics[t],
-                        ].join(', '),
-                  onTap: () async {
-                    await showInterestsSheet(context);
-                    if (mounted) setState(() {});
-                  },
-                ),
-                _tile(
-                  icon: Icons.apps_rounded,
-                  color: const Color(0xFFE5484D),
-                  title: 'Tracked apps',
-                  subtitle: switch (_stats) {
-                    final s? when s.trackedApps.isNotEmpty =>
-                      '${s.trackedApps.length} '
-                          '${s.trackedApps.length == 1 ? 'app' : 'apps'} · '
-                          'warn after ${s.limitMinutes} min',
-                    _ => 'Pick apps to monitor and limit',
-                  },
-                  onTap: () => Navigator.of(context)
-                      .push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const TrackedAppsScreen(),
-                        ),
-                      )
-                      .then((_) => _loadWordState()),
-                ),
-                _tile(
-                  icon: Icons.notifications_active_rounded,
-                  color: const Color(0xFF8E5CF7),
-                  title: 'Word Notifications',
-                  subtitle: 'Languages and unlock settings',
-                  onTap: _openNotificationSettings,
-                ),
-                _tile(
-                  icon: Icons.visibility_off_rounded,
-                  color: const Color(0xFF2EB67D),
-                  title: 'Known & Hidden Words',
-                  subtitle: 'Words you skipped; restore any of them',
-                  onTap: () => Navigator.of(context)
-                      .push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const WordStatusScreen(),
-                        ),
-                      )
-                      .then((_) => _loadWordState()),
-                ),
-                _sectionTitle(theme, 'Settings'),
-                _tile(
-                  icon: Icons.local_police_rounded,
-                  color: const Color(0xFFDC447D),
-                  title: 'Character',
-                  subtitle: _store.mascot == MascotStyle.police
-                      ? 'Police officer'
-                      : 'Classic ghost',
-                  onTap: _pickMascot,
-                ),
-                _switchTile(
-                  icon: Icons.lock_open_rounded,
-                  color: const Color(0xFF2EB67D),
-                  title: 'Word on unlock',
-                  subtitle: 'Show a new word when you unlock',
-                  value: _wordsOn,
-                  onChanged: _setWordsOn,
-                ),
-                _switchTile(
-                  icon: Icons.dark_mode_rounded,
-                  color: const Color(0xFF5B6B8C),
-                  title: 'Dark theme',
-                  subtitle: 'Easier on the eyes at night',
-                  value: dark,
-                  onChanged: (v) {
-                    themeModeNotifier.value = v
-                        ? ThemeMode.dark
-                        : ThemeMode.light;
-                    _store.setDarkTheme(v);
-                  },
-                ),
-                // Guests have an anonymous Firebase user; they can still sign in.
-                if (user == null || user.isAnonymous)
-                  _tile(
-                    icon: Icons.login_rounded,
-                    color: kBrandBlue,
-                    title: 'Sign in',
-                    subtitle: 'Keep your progress if you change phones',
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const LoginScreen(),
-                      ),
-                    ),
-                  )
-                else
-                  _tile(
-                    icon: Icons.logout_rounded,
-                    color: const Color(0xFFE5484D),
-                    title: 'Sign out',
-                    subtitle: user.email ?? 'Signed in',
-                    onTap: _signOut,
-                  ),
-                _tile(
-                  icon: Icons.info_rounded,
-                  color: const Color(0xFF5B6B8C),
-                  title: 'About BiLingo',
-                  subtitle: 'What it does, your data, rate and share',
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const AboutScreen(),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _circleButton(IconData icon, VoidCallback? onTap) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: dark
-          ? const Color(0x33FFFFFF)
-          : Colors.white.withValues(alpha: 0.7),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(width: 48, height: 48, child: Icon(icon, size: 20)),
-      ),
-    );
-  }
-
-  Widget _topBar(ThemeData theme) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _circleButton(Icons.arrow_back_ios_new_rounded, widget.onBack),
-        Text(
-          'Profile',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        _circleButton(Icons.edit_outlined, _editName),
-      ],
-    ),
-  );
-
-  Widget _header(
-    ThemeData theme,
-    SubjectLevel level,
-    int streak,
-  ) {
-    final dark = theme.brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Row(
-        children: [
-          Stack(
+    final c = BoldPalette.of(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ListenableBuilder(
+        listenable: Listenable.merge([
+          _store,
+          ProgressStore.instance,
+          ArrestStore.instance,
+          PremiumStore.instance,
+          WordInteractions.instance,
+        ]),
+        builder: (context, _) {
+          final arrests = ArrestStore.instance;
+          // The ghost has no patrol, unless bail is still open.
+          final jail = arrests.serving;
+          final look = jail ? HeroLook.crimson : HeroLook.brand(context);
+          final view = View.of(context);
+          final top = view.padding.top / view.devicePixelRatio;
+          final bottom = -view.padding.bottom / view.devicePixelRatio;
+          return Stack(
             clipBehavior: Clip.none,
             children: [
-              Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(
-                    color: dark ? const Color(0xFF16254A) : Colors.white,
-                    width: 3,
-                  ),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: dark
-                        ? const [Color(0xFF16254A), Color(0xFF0B1220)]
-                        : const [Color(0xFFDCEBFF), Color(0xFFF4F8FF)],
-                  ),
-                ),
-                child: const Center(
-                  child: SizedBox(
-                    width: 70,
-                    height: 70,
-                    child: FittedBox(child: Mascot(size: 90)),
-                  ),
-                ),
+              // The hero colour runs on behind the status bar.
+              Positioned(
+                top: -top,
+                left: 0,
+                right: 0,
+                bottom: bottom,
+                child: ColoredBox(color: look.hero),
               ),
               Positioned(
-                right: -6,
-                bottom: -6,
-                child: Material(
-                  color: const Color(0xFF3A3F4B),
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: _editName,
-                    child: const SizedBox(
-                      width: 32,
-                      height: 32,
-                      child: Icon(
-                        Icons.edit_outlined,
-                        size: 16,
-                        color: Colors.white,
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: bottom,
+                child: ColoredBox(color: c.sheet),
+              ),
+              ListView(
+                physics: const ClampingScrollPhysics(),
+                padding: const EdgeInsets.only(bottom: 130),
+                children: [
+                  _hero(look, jail),
+                  ColoredBox(
+                    color: look.hero,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                      decoration: BoxDecoration(
+                        color: c.sheet,
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(30),
+                        ),
+                      ),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: _sheet(c, jail),
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
             ],
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _hero(HeroLook look, bool jail) {
+    final level = ProgressStore.instance.levelOf(currentSubject());
+    final bail = ArrestStore.instance.bailLeft;
+    return Container(
+      color: look.hero,
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 16, 8),
+            child: Row(
               children: [
-                Text(
-                  _store.name.isEmpty ? 'Learner' : _store.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Text(
+                    'Profile',
+                    style: boldType(
+                      20,
+                      Colors.white,
+                      weight: FontWeight.w900,
+                      spacing: -0.3,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.local_fire_department_rounded,
-                      size: 18,
-                      color: streak > 0
-                          ? const Color(0xFFFF7A1A)
-                          : theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        streak > 0
-                            ? '$streak day streak'
-                            : 'Start your streak today',
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    _pill('Level ${level.level}', _amber, Colors.black87),
-                    _pill(
-                      level.rank,
-                      const Color(0xFF7DB8F7),
-                      Colors.white,
-                    ),
-                  ],
+                BoldPill(
+                  label: 'Edit',
+                  semantics: 'Edit your name',
+                  background: look.pill,
+                  foreground: Colors.white,
+                  onTap: _editName,
                 ),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _pill(String text, Color color, Color textColor) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Text(
-      text,
-      style: TextStyle(
-        color: textColor,
-        fontWeight: FontWeight.w600,
-        fontSize: 13,
-      ),
-    ),
-  );
-
-  Widget _statsRow(
-    ThemeData theme, {
-    required int level,
-    required int count,
-    required String countLabel,
-    required int? accuracy,
-  }) {
-    Widget stat(String value, String label) => Expanded(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: theme.textTheme.displaySmall?.copyWith(
-              fontWeight: FontWeight.w300,
+          Semantics(
+            image: true,
+            label:
+                '${level.xpIntoLevel} of ${level.xpNeeded} XP to level '
+                '${level.level + 1}',
+            excludeSemantics: true,
+            child: SizedBox.square(
+              dimension: 180,
+              child: CustomPaint(
+                painter: RingPainter(
+                  fraction: level.fraction,
+                  color: look.ring,
+                  track: look.pill,
+                  width: 16,
+                ),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Mascot(
+                      size: 150,
+                      mood: jail ? GhostMood.sad : GhostMood.happy,
+                    ),
+                    if (jail)
+                      const Positioned.fill(
+                        child: IgnorePointer(
+                          child: CustomPaint(painter: _RingBarsPainter()),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 2),
-          Text(label, style: theme.textTheme.bodyMedium),
-        ],
-      ),
-    );
-    final divider = Container(
-      width: 1,
-      height: 44,
-      color: theme.colorScheme.outlineVariant,
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        children: [
-          stat('$level', 'Level'),
-          divider,
-          stat('$count', countLabel),
-          divider,
-          stat(accuracy == null ? '--' : '$accuracy%', 'Accuracy'),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                _store.name.isEmpty ? 'Learner' : _store.name,
+                maxLines: 1,
+                style: boldType(
+                  46,
+                  Colors.white,
+                  weight: FontWeight.w900,
+                  height: 1.1,
+                  spacing: -1.5,
+                ),
+              ),
+            ),
+          ),
+          Text(
+            jail ? 'You’re in jail' : 'Level ${level.level} ${level.rank}',
+            textAlign: TextAlign.center,
+            style: boldType(
+              21,
+              Colors.white,
+              weight: FontWeight.w900,
+              spacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            jail
+                ? 'Answer $bail ${bail == 1 ? 'question' : 'questions'} to walk free.'
+                : '${level.xpNeeded - level.xpIntoLevel} XP to level '
+                      '${level.level + 1}',
+            textAlign: TextAlign.center,
+            style: boldType(
+              16,
+              look.tint,
+              weight: FontWeight.w700,
+              height: 1.25,
+            ),
+          ),
         ],
       ),
     );
   }
 
-  /// Level, rank and words mastered per subject, once there is any.
-  Widget _progressSection(ThemeData theme, String current) {
+  Widget _sheet(BoldPalette c, bool jail) {
     final progress = ProgressStore.instance;
-    // Only the subject being practised now; switching subject on Home
-    // switches this card too.
-    final subjects = [current];
-    String name(String code) =>
-        kLanguageNames[code] ?? kCodeNames[code] ?? (code == 'math' ? 'Maths' : code);
+    final subject = currentSubject();
+    final level = progress.levelOf(subject);
+    final isLanguage = kLanguageNames.containsKey(subject);
+    final streak = currentStreak();
+    final count = isLanguage
+        ? _stats?.learned[subject] ?? 0
+        : progress.correctIn(subject);
+    final accuracy = progress.accuracyIn(subject);
+    final bail = ArrestStore.instance.bailLeft;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final premium = PremiumStore.instance.isPremium;
+    final saved = WordInteractions.instance.savedIds.length;
+    final tracked = _stats?.trackedApps.length ?? 0;
+    final user = _user;
+    final guest = user == null || user.isAnonymous == true;
+
+    Widget stat(String value, String label) => Expanded(
+      child: MergeSemantics(
+        child: Column(
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                style: boldType(
+                  32,
+                  c.ink,
+                  weight: FontWeight.w900,
+                  height: 1.1,
+                  spacing: -1,
+                ),
+              ),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: boldType(15, c.muted, weight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
+    );
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _sectionTitle(theme, 'Your Progress'),
-        for (final code in subjects)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-            child: Builder(
-              builder: (context) {
-                final level = progress.levelOf(code);
-                final mastered = progress.masteredCount(code);
-                return GlassCard(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        if (jail) ...[
+          BigButton(
+            label:
+                'Pay bail: $bail ${bail == 1 ? 'question' : 'questions'} left',
+            background: c.urge,
+            foreground: c.urgeInk,
+            onTap: () => widget.onBack?.call(),
+          ),
+          if (ArrestStore.instance.current case final arrest?)
+            PlainButton(
+              label: 'Stand trial',
+              color: c.ink,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  fullscreenDialog: true,
+                  builder: (_) => ArrestScreen(arrest: arrest),
+                ),
+              ),
+            ),
+          const SizedBox(height: 14),
+        ],
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            stat('$streak', 'day streak'),
+            stat('$count', isLanguage ? 'words' : 'solved'),
+            stat(
+              accuracy == null ? '–' : '$accuracy%',
+              isLanguage ? 'correct' : 'accuracy',
+            ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        Semantics(
+          button: true,
+          label:
+              '${subjectName(subject)}, ${level.xpIntoLevel} of '
+              '${level.xpNeeded} XP. Open learning path',
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: _openLearningPath,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                children: [
+                  Row(
                     children: [
+                      Expanded(
+                        child: Text(
+                          subjectName(subject),
+                          style: boldType(20, c.ink, weight: FontWeight.w900),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                       Text(
-                        '${name(code)} · Level ${level.level} · ${level.rank}',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                        '${level.xpIntoLevel} / ${level.xpNeeded} XP',
+                        style: boldType(16, c.muted),
                       ),
-                      const SizedBox(height: 8),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: LinearProgressIndicator(
-                          value: level.fraction,
-                          minHeight: 8,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '${level.xpIntoLevel} / ${level.xpNeeded} XP to next level'
-                        '${kLanguageNames.containsKey(code) ? ' · $mastered words mastered' : ''}',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      Icon(Icons.chevron_right_rounded, color: c.muted),
                     ],
                   ),
-                );
-              },
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(9),
+                    child: Container(
+                      height: 18,
+                      color: c.soft,
+                      alignment: Alignment.centerLeft,
+                      child: FractionallySizedBox(
+                        widthFactor: level.fraction.clamp(0.0, 1.0),
+                        heightFactor: 1,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: c.within,
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
+        ),
+        if (isLanguage) ...[
+          BooProgressCard(lang: subject, color: c.soft),
+          const SizedBox(height: 12),
+        ],
+        const RapSheetCard(),
+        const SizedBox(height: 12),
+        Material(
+          color: const Color(0xFFFFC53D),
+          borderRadius: BorderRadius.circular(26),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => showPremium(context),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          premium ? 'BiLingo Premium' : 'Go Premium',
+                          style: boldType(
+                            19,
+                            const Color(0xFF2B1C00),
+                            weight: FontWeight.w900,
+                          ),
+                        ),
+                        Text(
+                          premium
+                              ? 'Thanks for supporting BiLingo'
+                              : 'No ads, and limit every app you want',
+                          style: boldType(
+                            15,
+                            const Color(0xFF2B1C00),
+                            weight: FontWeight.w700,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Color(0xFF2B1C00),
+                    size: 28,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (guest)
+          _Row(
+            icon: Icons.cloud_upload_outlined,
+            label: 'Sign in',
+            value: 'Save progress',
+            onTap: () => _open(const LoginScreen()),
+          ),
+        _group('Learning', c),
+        _Row(
+          icon: Icons.shield_outlined,
+          label: 'Leagues',
+          value: SocialStore.instance.optIn
+              ? '${SocialStore.instance.tierName} League'
+              : 'Join',
+          onTap: () => _open(const LeaguesScreen()),
+        ),
+        _Row(
+          icon: Icons.people_outline_rounded,
+          label: 'Friends',
+          value: '${SocialStore.instance.friends.length}',
+          onTap: () => _open(const FriendsScreen()),
+        ),
+        _Row(
+          icon: Icons.card_giftcard_rounded,
+          label: 'Invite friends',
+          value: 'Get Premium',
+          onTap: () => showInviteSheet(context),
+        ),
+        _Row(
+          icon: Icons.emoji_events_outlined,
+          label: 'Badges',
+          value:
+              '${GoalsStore.achievements.where((a) => GoalsStore.instance.levelOf(a) > 0).length}'
+              ' of ${GoalsStore.achievements.length}',
+          onTap: () => _open(const AchievementsScreen()),
+        ),
+        _Row(
+          icon: Icons.flag_outlined,
+          label: 'Daily quests',
+          value: '${GoalsStore.instance.questsDone} of 3',
+          onTap: () => showTodaySheet(context),
+        ),
+        _Row(
+          icon: Icons.bookmark_outline_rounded,
+          label: isLanguage ? 'Saved words' : 'Saved questions',
+          value: '$saved',
+          onTap: () => _open(const SavedWordsScreen()),
+        ),
+        // Marking known or hidden is for words only.
+        if (isLanguage)
+          _Row(
+            icon: Icons.visibility_off_outlined,
+            label: 'Known and hidden words',
+            onTap: () => _open(const WordStatusScreen()),
+          ),
+        _Row(
+          icon: Icons.notifications_none_rounded,
+          label: isLanguage ? 'Word notifications' : 'Question notifications',
+          onTap: _openNotificationSettings,
+        ),
+        _Row(
+          icon: Icons.lock_open_rounded,
+          label: isLanguage ? 'Words on unlock' : 'Questions on unlock',
+          value: _stats == null
+              ? ''
+              : kUnlockChoices[_stats!.unlockEvery] ?? '',
+          onTap: () async {
+            await showWordFrequencySheet(context, service: _words);
+            _loadWordState();
+          },
+        ),
+        _Row(
+          icon: Icons.replay_rounded,
+          label: isLanguage
+              ? 'Revise today’s words'
+              : 'Revise today’s questions',
+          value: (_stats?.revisionPending ?? 0) > 0 ? 'Ready' : '',
+          onTap: () async {
+            await showRevision(context, service: _words);
+            _loadWordState();
+          },
+        ),
+        if (isLanguage)
+          _Row(
+            icon: Icons.translate_rounded,
+            label: 'Meanings in Malayalam',
+            on: MalayalamMeanings.instance.enabled.value,
+            onTap: () async {
+              final ml = MalayalamMeanings.instance;
+              await ml.setEnabled(!ml.enabled.value, service: _words);
+              if (mounted) setState(() {});
+            },
+          )
+        else if (subject == 'psc')
+          _Row(
+            icon: Icons.translate_rounded,
+            label: 'Questions in Malayalam',
+            on: ProfileStore.instance.pscMalayalam,
+            onTap: () async {
+              final p = ProfileStore.instance;
+              await p.setPscMalayalam(!p.pscMalayalam);
+              if (mounted) setState(() {});
+            },
+          ),
+        _group('App', c),
+        _Row(
+          icon: Icons.apps_rounded,
+          label: 'Tracked apps',
+          value: tracked == 0
+              ? 'Choose'
+              : '$tracked ${tracked == 1 ? 'app' : 'apps'}',
+          onTap: () => _open(const TrackedAppsScreen()),
+        ),
+        _Row(
+          icon: Icons.lock_open_rounded,
+          label: 'Word on unlock',
+          on: _wordsOn,
+          onTap: () => _setWordsOn(!_wordsOn),
+        ),
+        _Row(
+          icon: Icons.volume_up_outlined,
+          label: 'Sound effects',
+          on: _store.soundEffects,
+          onTap: () => _store.setSoundEffects(!_store.soundEffects),
+        ),
+        _Row(
+          icon: Icons.dark_mode_outlined,
+          label: 'Dark theme',
+          on: dark,
+          onTap: () {
+            themeModeNotifier.value = dark ? ThemeMode.light : ThemeMode.dark;
+            _store.setDarkTheme(!dark);
+          },
+        ),
+        // Guests have an anonymous Firebase user; they can still sign in.
+        if (!guest) ...[
+          _Row(
+            icon: Icons.logout_rounded,
+            label: 'Sign out',
+            value: user.email as String? ?? '',
+            onTap: () => confirmSignOut(context),
+          ),
+          _Row(
+            icon: Icons.delete_outline_rounded,
+            label: 'Delete account',
+            onTap: () => _open(
+              DeleteAccountScreen(
+                email: user.email as String? ?? '',
+                needsPassword: AuthService.instance.confirmsWithPassword,
+              ),
+            ),
+          ),
+        ],
+        _Row(
+          icon: Icons.info_outline_rounded,
+          label: 'About BiLingo',
+          onTap: () => _open(const AboutScreen()),
+        ),
       ],
     );
   }
 
-  Widget _sectionTitle(ThemeData theme, String text) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 28, 24, 12),
+  Widget _group(String title, BoldPalette c) => Padding(
+    padding: const EdgeInsets.fromLTRB(0, 30, 0, 6),
     child: Text(
-      text,
-      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-    ),
-  );
-
-  /// Rounded square with a tinted background, standing in for the reference's illustrations.
-  Widget _iconBox(IconData icon, Color color) => Container(
-    width: 52,
-    height: 52,
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Icon(icon, color: color, size: 28),
-  );
-
-  Widget _text(String title, String subtitle) {
-    final theme = Theme.of(context);
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _tile({
-    required IconData icon,
-    required Color color,
-    required String title,
-    required String subtitle,
-    required VoidCallback? onTap,
-  }) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-    child: GlassCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(14),
-      child: Row(
-        children: [
-          _iconBox(icon, color),
-          const SizedBox(width: 16),
-          _text(title, subtitle),
-          if (onTap != null) const Icon(Icons.chevron_right_rounded),
-        ],
-      ),
-    ),
-  );
-
-  Widget _switchTile({
-    required IconData icon,
-    required Color color,
-    required String title,
-    required String subtitle,
-    required bool value,
-    required ValueChanged<bool> onChanged,
-  }) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-    child: GlassCard(
-      padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
-      child: Row(
-        children: [
-          _iconBox(icon, color),
-          const SizedBox(width: 16),
-          _text(title, subtitle),
-          Switch(value: value, onChanged: onChanged),
-        ],
-      ),
+      title,
+      style: boldType(22, c.ink, weight: FontWeight.w900, spacing: -0.4),
     ),
   );
 }
 
-/// One character in the picker: a live preview, its name and a tick.
-class _MascotChoice extends StatelessWidget {
-  const _MascotChoice({
-    required this.style,
-    required this.name,
-    required this.note,
-    required this.selected,
+/// Asks for a name. Owns its controller, which must outlive the dialog's
+/// closing animation.
+class _NameDialog extends StatefulWidget {
+  const _NameDialog({required this.name});
+
+  final String name;
+
+  @override
+  State<_NameDialog> createState() => _NameDialogState();
+}
+
+class _NameDialogState extends State<_NameDialog> {
+  late final _controller = TextEditingController(text: widget.name);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Your name'),
+    content: TextField(
+      controller: _controller,
+      autofocus: true,
+      textCapitalization: TextCapitalization.words,
+      decoration: const InputDecoration(hintText: 'Name'),
+      onSubmitted: (v) => Navigator.pop(context, v),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+      FilledButton(
+        style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+        onPressed: () => Navigator.pop(context, _controller.text),
+        child: const Text('Save'),
+      ),
+    ],
+  );
+}
+
+/// One option: an icon, a name, and its value or a switch.
+class _Row extends StatelessWidget {
+  const _Row({
+    required this.icon,
+    required this.label,
     required this.onTap,
+    this.value = '',
+    this.on,
   });
 
-  final MascotStyle style;
-  final String name;
-  final String note;
-  final bool selected;
+  final IconData icon;
+  final String label;
+  final String value;
+
+  /// For a switch: whether it is on.
+  final bool? on;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: name,
-      child: Material(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(
-          alpha: 0.5,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: selected ? kBrandBlue : Colors.transparent,
-            width: 2.5,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
+    final c = BoldPalette.of(context);
+    return MergeSemantics(
+      child: Semantics(
+        button: on == null,
         child: InkWell(
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 12, 8, 14),
-            child: Column(
+          borderRadius: BorderRadius.circular(16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
+            child: Row(
               children: [
-                IgnorePointer(
-                  child: Mascot(size: 120, mood: GhostMood.happy, style: style),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (selected) ...[
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: kBrandBlue,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 4),
-                    ],
-                    Flexible(
-                      child: Text(
-                        name,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  note,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: c.soft,
+                    shape: BoxShape.circle,
                   ),
+                  child: Icon(icon, size: 22, color: c.accent),
                 ),
+                const SizedBox(width: 14),
+                Expanded(
+                  flex: 3,
+                  child: Text(label, style: boldType(17, c.ink)),
+                ),
+                if (on != null)
+                  Switch(
+                    value: on!,
+                    onChanged: (_) => onTap(),
+                    activeTrackColor: brandAccent(context),
+                    activeThumbColor: Colors.white,
+                  )
+                else if (value.isNotEmpty) ...[
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      textAlign: TextAlign.end,
+                      overflow: TextOverflow.ellipsis,
+                      style: boldType(15, c.muted, weight: FontWeight.w700),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -879,4 +776,27 @@ class _MascotChoice extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Four bars across the ring, for a learner in jail.
+class _RingBarsPainter extends CustomPainter {
+  const _RingBarsPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bar = Paint()
+      ..color = const Color(0xFFFFC9CF)
+      ..strokeWidth = 7
+      ..strokeCap = StrokeCap.round;
+    final center = size.center(Offset.zero);
+    final r = size.width / 2 - 18;
+    for (final dx in [-0.6, -0.2, 0.2, 0.6]) {
+      final x = r * dx;
+      final y = math.sqrt(r * r - x * x) - 4;
+      canvas.drawLine(center + Offset(x, -y), center + Offset(x, y), bar);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingBarsPainter old) => false;
 }

@@ -1,3 +1,4 @@
+import 'package:dmonly/services/app_block_store.dart';
 import 'package:dmonly/services/profile_store.dart';
 import 'package:dmonly/ui/app_theme.dart';
 import 'package:dmonly/ui/onboarding_screen.dart';
@@ -109,7 +110,11 @@ bool _enabled(WidgetTester tester, Finder button) =>
     tester.widget<FilledButton>(button).onPressed != null;
 
 void main() {
-  testWidgets('six steps: welcome, name, subjects, usage, how, setup', (
+  // Home opens on Your Time, which uses this store; its ticker starts here,
+  // outside each test's fake clock.
+  setUpAll(() => AppBlockStore.instance);
+
+  testWidgets('steps: welcome, name, language, apps, limit, permissions', (
     tester,
   ) async {
     _phone(tester);
@@ -118,7 +123,7 @@ void main() {
     await _settle(tester);
 
     // 1. Welcome
-    expect(find.text('Focus, uninterrupted.'), findsOneWidget);
+    expect(find.text('Chat with Boo every day.'), findsOneWidget);
     expect(find.text('SCROLLING'), findsOneWidget);
     expect(find.text('BILINGO'), findsOneWidget);
     await _tapContinue(tester);
@@ -134,53 +139,16 @@ void main() {
     expect(_enabled(tester, _continue), isTrue);
     await _tapContinue(tester);
 
-    // 3. Subjects: several allowed, at least one, no Hindi.
-    expect(find.text('What would you like to learn?'), findsOneWidget);
-    expect(find.text('Hindi'), findsNothing);
+    // Language: at least one is required.
+    expect(find.text('What do you want to learn?'), findsOneWidget);
     expect(_enabled(tester, _continue), isFalse);
-    await tester.tap(find.text('German'));
-    await tester.tap(find.text('Mathematics'));
-    await tester.pump();
+    await tester.tap(find.text('English').hitTestable());
+    await _settle(tester);
     expect(_enabled(tester, _continue), isTrue);
-    await tester.tap(find.text('German'));
-    await tester.pump();
-    expect(_enabled(tester, _continue), isTrue); // Maths still picked.
     await _tapContinue(tester);
 
-    // 4. Usage awareness: auto-detect prompt by default; user can estimate manually.
-    expect(find.text('Track actual time automatically'), findsOneWidget);
-    expect(find.text("I'd rather estimate manually"), findsOneWidget);
-    await tester.tap(find.text("I'd rather estimate manually"));
-    await _settle(tester);
-
-    expect(find.text('3 hours a day'), findsOneWidget);
-    expect(find.text('21 h'), findsOneWidget);
-    expect(
-      find.text('That’s 21 hours every week. Imagine what you could learn!'),
-      findsOneWidget,
-    );
-    final slider = find.byType(Slider);
-    final box = tester.getRect(slider);
-    // Far right: 8 hours.
-    await tester.tapAt(Offset(box.right - 26, box.center.dy));
-    await _settle(tester);
-    expect(find.text('8 hours a day'), findsOneWidget);
-    expect(find.text('56 h'), findsOneWidget);
-    expect(find.text('2,920 h'), findsOneWidget);
-    expect(find.textContaining('We need a little change.'), findsOneWidget);
-    // Far left: 1 hour.
-    await tester.tapAt(Offset(box.left + 26, box.center.dy));
-    await _settle(tester);
-    expect(find.text('1 hour a day'), findsOneWidget);
-    expect(find.textContaining("Let's make them count!"), findsOneWidget);
-    await _tapContinue(tester);
-
-    // 5. How it works
-    expect(find.text('Scrolling reminders'), findsOneWidget);
-    expect(find.text('Unlock learning'), findsOneWidget);
-    expect(find.text('WordFlow'), findsOneWidget);
-    expect(find.textContaining('does not read your messages'), findsOneWidget);
-    await _tapContinue(tester);
+    // No "how it works" step: straight on to the apps.
+    expect(find.text('Turn scrolling into learning'), findsNothing);
 
     // 6. Apps: Instagram is preselected.
     expect(find.text('Which apps eat your time?'), findsOneWidget);
@@ -218,15 +186,15 @@ void main() {
     expect(find.text('Usage access'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Get started'), findsOneWidget);
     // Back and forth keeps every answer.
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.tap(find.byIcon(Icons.arrow_back));
       await _settle(tester);
     }
-    expect(find.text('1 hour a day'), findsOneWidget);
+    expect(find.text('What do you want to learn?'), findsOneWidget);
+    expect(_enabled(tester, _continue), isTrue);
     await tester.tap(find.byIcon(Icons.arrow_back));
     await _settle(tester);
     expect(_enabled(tester, _continue), isTrue);
-    await _tapContinue(tester);
     await _tapContinue(tester);
     await _tapContinue(tester);
 
@@ -252,9 +220,9 @@ void main() {
     final store = ProfileStore.instance;
     expect(store.onboarded, isTrue);
     expect(store.name, 'Anu');
-    expect(store.topics, {'math'});
-    expect(store.flowMaths, isTrue);
-    expect(store.scrollHoursEstimate, 1);
+    expect(store.topics, {'en'});
+    expect(store.flowMaths, isFalse);
+    expect(store.scrollHoursEstimate, isNull);
     expect(store.onboardingSetup['appMonitoring'], isFalse);
     expect(store.onboardingSetup['unlockLearning'], isTrue);
     expect(store.onboardingSetup['notificationsGranted'], isTrue);
@@ -265,33 +233,107 @@ void main() {
     expect(args['trackedApps'], isEmpty);
   });
 
-  testWidgets('onboarding shows language, maths and coding without sub-languages', (
+  testWidgets('the picked languages set the feed and the unlock words', (
     tester,
   ) async {
     _phone(tester);
-    await _setUp(apps: const []);
+    final calls = await _setUp(apps: const []);
     await tester.pumpWidget(_app());
     await _settle(tester);
     await _tapContinue(tester);
     await tester.enterText(find.byType(TextField), 'Sam');
     await tester.pump();
     await _tapContinue(tester);
-    expect(find.text('English'), findsOneWidget);
-    expect(find.text('German'), findsOneWidget);
-    expect(find.text('Mathematics'), findsOneWidget);
-    expect(find.text('Coding'), findsOneWidget);
-    expect(find.text('Python'), findsNothing);
-    expect(find.text('JavaScript'), findsNothing);
-    await tester.tap(find.text('Coding'));
-    await tester.pump();
-    expect(_enabled(tester, _continue), isTrue);
-    for (var i = 0; i < 4; i++) {
-      await _tapContinue(tester);
-    }
+    // French first, then Japanese: French is the main feed.
+    await tester.tap(find.text('French').hitTestable());
+    await _settle(tester);
+    await tester.tap(find.text('Japanese').hitTestable());
+    await _settle(tester);
+    expect(find.textContaining('You start with French'), findsOneWidget);
+    await _tapContinue(tester);
+    await _tapContinue(tester);
     await _getStarted(tester);
     final store = ProfileStore.instance;
-    expect(store.topics, {'coding'});
-    expect(store.flowCode, 'coding');
+    expect(store.topics, {'fr', 'ja'});
+    expect(store.language, 'fr');
+    expect(store.flowCode, isNull);
+    expect(store.flowMaths, isFalse);
+    final settings = calls.lastWhere((c) => c.method == 'setSettings');
+    expect((settings.arguments as Map)['languages'], ['fr', 'ja']);
+  });
+
+  testWidgets('old maths and coding picks fall back; exams stay', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'topics': ['math', 'coding', 'jee'],
+      'flow_maths': true,
+      'flow_code': 'jee',
+    });
+    await ProfileStore.instance.load();
+    final store = ProfileStore.instance;
+    expect(store.topics, {'jee'});
+    expect(store.flowMaths, isFalse);
+    expect(store.flowCode, 'jee');
+    expect(store.exams, ['jee']);
+    expect(store.learnsLanguage, isFalse);
+
+    // Languages or exams, not both: an old profile with both keeps its
+    // language and leaves the exam feed.
+    SharedPreferences.setMockInitialValues({
+      'topics': ['en', 'jee'],
+      'flow_code': 'jee',
+    });
+    await ProfileStore.instance.load();
+    expect(store.topics, {'en'});
+    expect(store.flowCode, isNull);
+
+    // Switching modes clears the other side.
+    await store.setFlowCode('neet');
+    expect(store.topics, {'neet'});
+    expect(store.learnsLanguage, isFalse);
+    await store.setLanguage('de');
+    expect(store.topics, {'de'});
+    expect(store.exams, isEmpty);
+
+    SharedPreferences.setMockInitialValues({
+      'topics': ['en', 'coding'],
+      'flow_code': 'coding',
+    });
+    await ProfileStore.instance.load();
+    expect(store.topics, {'en'});
+    expect(store.flowCode, isNull);
+  });
+
+  testWidgets('an exam-only learner gets exam questions on unlock', (
+    tester,
+  ) async {
+    _phone(tester);
+    final calls = await _setUp(apps: const []);
+    await tester.pumpWidget(_app());
+    await _settle(tester);
+    await _tapContinue(tester);
+    await tester.enterText(find.byType(TextField), 'Asha');
+    await tester.pump();
+    await _tapContinue(tester);
+    expect(find.text('What do you want to learn?'), findsOneWidget);
+    await tester.tap(find.text('Exams').hitTestable());
+    await _settle(tester);
+    await tester.tap(find.text('Kerala PSC').hitTestable());
+    await _settle(tester);
+    expect(find.text('Kerala PSC questions in Malayalam'), findsOneWidget);
+    expect(_enabled(tester, _continue), isTrue);
+    await _tapContinue(tester);
+    await _tapContinue(tester);
+    await _getStarted(tester);
+    final store = ProfileStore.instance;
+    expect(store.flowCode, 'psc');
+    expect(store.exams, ['psc']);
+    expect(store.learnsLanguage, isFalse);
+    expect(store.pscMalayalam, isTrue);
+    final settings = calls.lastWhere((c) => c.method == 'setSettings');
+    expect((settings.arguments as Map)['unlockExams'], ['psc']);
+    expect((settings.arguments as Map)['pscMalayalam'], isTrue);
   });
 
   testWidgets('a double tap on Continue moves one step only', (tester) async {
@@ -304,10 +346,7 @@ void main() {
     await tester.tap(_continue, warnIfMissed: false);
     await _settle(tester);
     expect(find.text('What should I call you?'), findsOneWidget);
-    expect(
-      find.text('What would you like to learn?').hitTestable(),
-      findsNothing,
-    );
+    expect(find.text('What do you want to learn?').hitTestable(), findsNothing);
   });
 
   testWidgets('setup with no reminders needs no permissions', (tester) async {
@@ -319,10 +358,8 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Sam');
     await tester.pump();
     await _tapContinue(tester);
-    await tester.tap(find.text('English'));
-    await tester.pump();
-    await _tapContinue(tester);
-    await _tapContinue(tester);
+    await tester.tap(find.text('English').hitTestable());
+    await _settle(tester);
     await _tapContinue(tester);
     expect(tester.takeException(), isNull);
     await _tapContinue(tester);
@@ -340,7 +377,8 @@ void main() {
     expect(store.language, 'en');
     expect(store.topics, {'en'});
     expect(store.flowMaths, isFalse);
-    expect(store.scrollHoursEstimate, 3);
+    // The scrolling guess left with the step that asked for it.
+    expect(store.scrollHoursEstimate, isNull);
     expect(store.onboardingSetup['unlockLearning'], isFalse);
   });
 }

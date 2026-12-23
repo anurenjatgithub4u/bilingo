@@ -1,0 +1,67 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04050A; font-family: "Baloo ML", sans-serif; }
+    .hk-shot { position: absolute; inset: 0; }
+    .hk-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #hk-title { position: absolute; left: 120px; right: 120px; top: 280px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.22; color: #FFFFFF; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.8); }
+    #hk-title span { display: inline-block; margin: 0 9px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-main" class="clip hk-shot" data-start="0" data-duration="2.9" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="hk-bg" cx="0.5" cy="0.48" r="0.62"><stop offset="0" stop-color="#4A2C08" /><stop offset="0.5" stop-color="#120C0A" /><stop offset="1" stop-color="#04050A" /></radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="#04050A" />
+        <rect id="hk-glow" width="1080" height="1920" fill="url(#hk-bg)" />
+        <g id="hk-dust"></g>
+        <g id="hk-camw"><g id="hk-cam"><g id="hk-hg" transform="translate(540 960)"></g></g></g>
+        <rect id="hk-flash" width="1080" height="1920" fill="#FFE2A8" opacity="0" />
+      </svg>
+      <div id="hk-title"><span id="hk-t1">നിങ്ങളുടെ</span><span id="hk-t2">ജീവിതം</span><span id="hk-t3">ഒരു</span><span id="hk-t4" style="color: #ffc24a">ഹവർഗ്ലാസ്</span><span id="hk-t5">ആണെങ്കിൽ?</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const r = FX.rnd(7);
+      const hg = HG.mount(document.getElementById("hk-hg"), { id: "hkh" });
+      const s = { top: 0.82, bot: 0.14, flow: 1, t: 0 };
+
+      // the camera starts on the glowing neck and pulls back to the whole glass
+      gsap.set("#hk-cam", { svgOrigin: "540 1000" });
+      tl.fromTo("#hk-cam", { scale: 3.4 }, { scale: 0.86, duration: 2.35, ease: "power3.inOut" }, 0);
+      tl.fromTo("#hk-glow", { opacity: 0.55 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 0);
+      FX.flash(tl, "#hk-flash", 0, 0.5, 0.25);
+      // "ജീവിതമാണ്" lands with a heartbeat pulse
+      FX.flash(tl, "#hk-flash", 1.61, 0.3, 0.3);
+      FX.punch(tl, "#hk-camw", 1.61, 0.06, "540px 920px");
+      tl.fromTo("#hk-glow", { opacity: 1.0 }, { opacity: 0.8, duration: 0.5, ease: "power2.out", immediateRender: false }, 1.61);
+
+      ["#hk-t1", "#hk-t2", "#hk-t3", "#hk-t4", "#hk-t5"].forEach((id, i) => {
+        tl.fromTo(id, { y: 50, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.08 + i * 0.12);
+      });
+
+      const dust = document.getElementById("hk-dust"), ds = [];
+      for (let i = 0; i < 60; i++) {
+        const c = HG.el("circle", { r: (1.5 + r() * 4).toFixed(1), fill: "#FFD27A" }, dust);
+        ds.push({ c, x: r() * 1080, y: r() * 1920, v: 20 + r() * 60, a: 0.15 + r() * 0.5, ph: r() * 6 });
+      }
+      function draw() {
+        const t = tl.time();
+        s.t = t; s.top = 0.82 - 0.02 * t; s.bot = 0.14 + 0.02 * t;
+        hg.set(s);
+        for (const p of ds) {
+          const y = (p.y - p.v * t + 1920) % 1920, x = p.x + Math.sin(t * 1.3 + p.ph) * 14;
+          p.c.setAttribute("cx", x.toFixed(1)); p.c.setAttribute("cy", y.toFixed(1));
+          p.c.setAttribute("opacity", (p.a * (0.6 + 0.4 * Math.sin(t * 3 + p.ph))).toFixed(3));
+        }
+      }
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      tl.set({}, {}, 2.9);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

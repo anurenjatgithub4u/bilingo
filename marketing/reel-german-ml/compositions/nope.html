@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; background: radial-gradient(circle at 50% 46%, #9A1C45 0%, #6D1030 45%, #3D091B 100%); }
+    .np-shot { position: absolute; inset: 0; }
+    #np-head { position: absolute; left: 150px; right: 190px; top: 320px; text-align: center; color: #FFF4EE; font-size: 84px; font-weight: 800; line-height: 1.2; }
+    .np-row { position: absolute; left: 150px; width: 730px; height: 190px; border-radius: 44px; background: #FFF4EE; display: flex; align-items: center; gap: 26px; padding: 0 30px; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35); }
+    #np-r1 { top: 470px; }
+    #np-r2 { top: 700px; }
+    #np-r3 { top: 930px; }
+    .np-ico { width: 104px; height: 104px; flex: none; }
+    .np-label { font-size: 54px; font-weight: 800; color: #3D091B; white-space: nowrap; }
+    .np-two { white-space: normal; line-height: 1.1; font-size: 50px; }
+    .np-strike { position: absolute; left: 30px; right: 30px; top: 91px; height: 12px; border-radius: 6px; background: #FF526D; transform-origin: 0 50%; }
+    .np-x { position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: #FF526D; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+    .np-x svg { width: 92px; height: 92px; }
+    #np-end { position: absolute; left: 150px; right: 190px; top: 1170px; text-align: center; color: #FFCE00; font-size: 70px; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="nope" data-width="1080" data-height="1920">
+    <div id="np-main" class="clip np-shot" data-start="0" data-duration="6.2" data-track-index="0">
+      <div id="np-head">പക്ഷേ അതിന്...</div>
+      <div id="np-r1" class="np-row">
+        <svg class="np-ico" viewBox="0 0 120 120"><rect x="10" y="22" width="100" height="76" rx="14" fill="#2F80FF" /><path d="M48 44 L76 60 L48 76 Z" fill="#FFFFFF" /><rect x="70" y="4" width="46" height="34" rx="10" fill="#FFCE00" /><text x="93" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#3D091B" font-family="Nunito Local, sans-serif">₹</text></svg>
+        <div class="np-label">കോഴ്സ് വാങ്ങണ്ട</div>
+        <div class="np-strike"></div>
+        <div class="np-x"><svg viewBox="0 0 92 92"><path d="M30 30 L62 62 M62 30 L30 62" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" /></svg></div>
+      </div>
+      <div id="np-r2" class="np-row">
+        <svg class="np-ico" viewBox="0 0 120 120"><path d="M60 26 C44 16 24 14 10 18 L10 98 C24 94 44 96 60 106 Z" fill="#FF9F43" /><path d="M60 26 C76 16 96 14 110 18 L110 98 C96 94 76 96 60 106 Z" fill="#FFB86B" /><path d="M60 26 L60 106" stroke="#B5651D" stroke-width="5" /></svg>
+        <div class="np-label">ബുക്ക് തുറക്കണ്ട</div>
+        <div class="np-strike"></div>
+        <div class="np-x"><svg viewBox="0 0 92 92"><path d="M30 30 L62 62 M62 30 L30 62" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" /></svg></div>
+      </div>
+      <div id="np-r3" class="np-row">
+        <svg class="np-ico" viewBox="0 0 120 120"><circle cx="60" cy="62" r="50" fill="#9B5CFF" /><circle cx="60" cy="62" r="38" fill="#FFFFFF" /><path d="M60 36 L60 62 L80 74" stroke="#3D091B" stroke-width="8" stroke-linecap="round" fill="none" /></svg>
+        <div class="np-label np-two">മണിക്കൂറുകളോളം<br />പഠിക്കേം വേണ്ട</div>
+        <div class="np-strike"></div>
+        <div class="np-x"><svg viewBox="0 0 92 92"><path d="M30 30 L62 62 M62 30 L30 62" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" /></svg></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#np-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      // Each item slides in, then a strike and an X stamp cross it out.
+      const rows = [["#np-r1", 0.5, 1.4], ["#np-r2", 1.95, 2.65], ["#np-r3", 3.35, 5.45]];
+      for (const [id, inAt, xAt] of rows) {
+        tl.fromTo(id, { x: -900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, inAt);
+        tl.fromTo(id + " .np-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out" }, xAt);
+        tl.fromTo(id + " .np-x", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, xAt + 0.08);
+        tl.to(id, { opacity: 0.55, duration: 0.3, ease: "power1.out" }, xAt + 0.4);
+      }
+      tl.set({}, {}, 6.2);
+      window.__timelines["nope"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,189 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    @font-face { font-family: "Nunito Local"; src: url("assets/fonts/Nunito-Black.ttf"); font-weight: 400 900; }
+    @font-face { font-family: "Nunito XB"; src: url("assets/fonts/Nunito-ExtraBold.ttf"); font-weight: 400 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Baloo ML", sans-serif; }
+    .scene-svg { position: absolute; left: 0; top: 0; }
+    .full { position: absolute; inset: 0; }
+
+    #nt-card { position: absolute; left: 150px; width: 738px; top: 380px; padding: 30px 34px 34px; border-radius: 40px; background: #FFFFFF; box-shadow: 0 30px 80px rgba(0,0,0,.5); font-family: "Nunito Local", sans-serif; color: #1B1414; }
+    #nt-card .hd { display: flex; align-items: center; gap: 14px; font-size: 28px; color: #6B6478; }
+    #nt-card .hd img { width: 54px; height: 54px; border-radius: 14px; }
+    #nt-card .hd .now { margin-left: auto; }
+    #nt-card .msg { margin-top: 18px; font-family: "Nunito XB", sans-serif; font-size: 38px; line-height: 1.25; color: #3D2A40; }
+    #nt-card .word { margin-top: 22px; font-size: 76px; letter-spacing: 2px; color: #9A1C45; line-height: 1; }
+    #nt-card .mean { margin-top: 10px; font-family: "Nunito XB", sans-serif; font-size: 36px; color: #2E2A38; }
+    #nt-bubble { opacity: 0; }
+    #nt-bags { opacity: 1; }
+    #nt-bang { position: absolute; left: 330px; top: 900px; font-family: "Nunito Local", sans-serif; font-size: 150px; color: #FFD166; }
+
+  </style>
+  <div id="root" data-composition-id="notif" data-width="1080" data-height="1920">
+    <div id="notif-main" class="clip full" data-start="0" data-duration="7.6" data-track-index="0">
+
+      <div id="nt-cam" class="full">
+    <svg class="scene-svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+      <defs>
+        <linearGradient id="nt-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2140"/><stop offset="1" stop-color="#262B52"/></linearGradient>
+        <linearGradient id="nt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1030"/><stop offset="1" stop-color="#27346B"/></linearGradient>
+        <radialGradient id="nt-cone" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#9CC8FF" stop-opacity=".55"/><stop offset="1" stop-color="#9CC8FF" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#nt-wall)"/>
+      <g opacity=".07"><rect x="30" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="120" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="210" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="300" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="390" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="480" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="570" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="660" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="750" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="840" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="930" y="0" width="22" height="1460" fill="#FFFFFF"/><rect x="1020" y="0" width="22" height="1460" fill="#FFFFFF"/></g>
+      <!-- window -->
+      <g id="nt-window">
+        <rect x="596" y="516" width="372" height="432" rx="18" fill="#3B2F52"/>
+        <rect x="618" y="538" width="328" height="388" rx="10" fill="url(#nt-sky)"/>
+        <circle id="nt-moon" cx="860" cy="640" r="46" fill="#FFF2C4"/><circle cx="878" cy="628" r="40" fill="#121A3E" opacity=".9" id="nt-moonbite"/>
+        <circle class="nt-star" cx="660" cy="570" r="4" fill="#FFF6D8"/><circle class="nt-star" cx="760" cy="640" r="3" fill="#FFF6D8"/><circle class="nt-star" cx="890" cy="590" r="5" fill="#FFF6D8"/><circle class="nt-star" cx="700" cy="760" r="3" fill="#FFF6D8"/><circle class="nt-star" cx="900" cy="720" r="4" fill="#FFF6D8"/><circle class="nt-star" cx="820" cy="560" r="3" fill="#FFF6D8"/>
+        <rect x="778" y="538" width="10" height="388" fill="#3B2F52"/><rect x="618" y="726" width="328" height="10" fill="#3B2F52"/>
+        <path d="M580,500 L640,500 C630,640 660,800 610,980 L580,980Z" fill="#6D3C6E"/>
+        <path d="M984,500 L924,500 C934,640 904,800 954,980 L984,980Z" fill="#6D3C6E"/>
+      </g>
+      <!-- dream poster -->
+      <g id="nt-poster">
+        <rect x="92" y="560" width="250" height="320" rx="10" fill="#F5E6C8" transform="rotate(-4 217 720)"/>
+        <g transform="rotate(-4 217 720)">
+          <path d="M217,590 L229,622 L262,622 L235,642 L245,674 L217,654 L189,674 L199,642 L172,622 L205,622Z" fill="#F4C430"/>
+          <path d="M140,720 L230,690 L300,700 L230,712 L190,760 L176,754 L196,716 L150,730Z" fill="#2E86C1"/>
+          <path d="M150,812 L217,786 L284,812 L217,838Z" fill="#1B1414"/><rect x="208" y="812" width="18" height="30" fill="#1B1414"/>
+        </g>
+      </g>
+      <!-- clock -->
+      <g id="nt-clock">
+        <circle cx="470" cy="640" r="78" fill="#F4EFE6" stroke="#3B2F52" stroke-width="12"/>
+        <rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(0 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(30 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(60 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(90 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(120 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(150 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(180 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(210 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(240 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(270 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(300 470 640)"/><rect x="467" y="572" width="6" height="16" fill="#3B2F52" transform="rotate(330 470 640)"/>
+        <rect id="nt-hour" x="465" y="600" width="10" height="46" rx="5" fill="#1B1414"/>
+        <rect id="nt-min" x="467" y="580" width="6" height="66" rx="3" fill="#C0392B"/>
+        <circle cx="470" cy="640" r="9" fill="#1B1414"/>
+      </g>
+      <!-- floor -->
+      <rect x="0" y="1440" width="1080" height="480" fill="#2C2440"/>
+      <ellipse cx="540" cy="1640" rx="470" ry="120" fill="#3D3260"/>
+      
+      <g id="nt-mess">
+        <path d="M120,1560 C140,1500 230,1490 270,1530 C300,1500 360,1520 350,1570 C330,1600 150,1610 120,1560Z" fill="#5C4C9A"/>
+        <path d="M200,1530 L260,1520 L250,1556Z" fill="#43367A"/>
+        <rect x="430" y="1540" width="190" height="40" rx="6" fill="#C98B4B"/>
+        <path d="M450,1540 L520,1505 L590,1540Z" fill="#E7B46A"/><circle cx="505" cy="1528" r="7" fill="#C0392B"/><circle cx="540" cy="1530" r="6" fill="#C0392B"/>
+        <rect x="700" y="1500" width="38" height="70" rx="8" fill="#D64545"/><rect x="700" y="1508" width="38" height="10" fill="#F2F2F2" opacity=".6"/>
+        <rect x="752" y="1540" width="70" height="34" rx="8" fill="#D64545" transform="rotate(-80 787 1557)"/>
+        <path d="M860,1530 L960,1515 L975,1575 L870,1585Z" fill="#E8C547"/><path d="M880,1540 L950,1532" stroke="#B8962B" stroke-width="6"/>
+        <path d="M600,1640 C620,1620 690,1625 700,1650 C680,1670 610,1668 600,1640Z" fill="#EFEFEF"/>
+        <path d="M300,1680 C330,1660 380,1660 400,1690" stroke="#5DADE2" stroke-width="18" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- bed -->
+      <rect x="56" y="980" width="58" height="440" rx="16" fill="#6B4433"/>
+      <rect x="96" y="1300" width="910" height="110" rx="14" fill="#6B4433"/>
+      <rect x="120" y="1400" width="30" height="70" fill="#4E3125"/><rect x="960" y="1400" width="30" height="70" fill="#4E3125"/>
+      <rect x="96" y="1210" width="920" height="108" rx="28" fill="#E3DDF5"/>
+      <ellipse cx="236" cy="1178" rx="150" ry="62" fill="#F7F3FF"/>
+      <!-- the man, lying -->
+      <g id="nt-man">
+        <path d="M300,1150 C380,1110 520,1120 600,1150 C680,1100 780,1110 860,1160 C930,1150 990,1180 1000,1230 L1000,1290 L300,1290Z" fill="#3E7CC0"/>
+        <g opacity=".25"><path d="M380,1160 L340,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M460,1160 L420,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M540,1160 L500,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M620,1160 L580,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M700,1160 L660,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M780,1160 L740,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M860,1160 L820,1290" stroke="#FFFFFF" stroke-width="10"/><path d="M940,1160 L900,1290" stroke="#FFFFFF" stroke-width="10"/></g>
+        <path d="M300,1150 C330,1132 380,1128 420,1136 L420,1210 L300,1210Z" fill="#F2A93B"/>
+        <!-- arms up to the phone -->
+        <path d="M330,1150 C340,1060 360,990 400,930" stroke="#F2A93B" stroke-width="58" fill="none" stroke-linecap="round"/>
+        <path d="M392,950 C400,910 420,880 440,860" stroke="#C68863" stroke-width="44" fill="none" stroke-linecap="round"/>
+        <path d="M420,1160 C470,1080 500,1000 520,930" stroke="#C68863" stroke-width="44" fill="none" stroke-linecap="round"/>
+        <g id="nt-phone">
+          <rect x="400" y="720" width="150" height="250" rx="24" fill="#16131C" transform="rotate(-12 475 845)"/>
+          <rect x="418" y="740" width="114" height="210" rx="14" fill="#2B2740" transform="rotate(-12 475 845)"/>
+          <circle cx="452" cy="768" r="9" fill="#444" transform="rotate(-12 475 845)"/>
+          <circle cx="440" cy="868" r="26" fill="#C68863"/><circle cx="522" cy="900" r="26" fill="#C68863"/>
+          <ellipse id="nt-thumb" cx="508" cy="852" rx="14" ry="22" fill="#9E6444"/>
+        </g>
+        <polygon id="nt-cone" points="420,960 520,960 330,1150 160,1110" fill="url(#nt-cone)"/>
+        <g transform="translate(232 1080) rotate(-8)">
+    <g id="nt-head">
+      <rect x="-34" y="96" width="68" height="70" rx="20" fill="#9E6444"/>
+      <circle cx="-104" cy="10" r="24" fill="#B97A55"/><circle cx="104" cy="10" r="24" fill="#B97A55"/>
+      <ellipse cx="0" cy="0" rx="104" ry="122" fill="#C68863"/>
+      <path d="M-112,-6 C-126,-104 -52,-160 8,-156 C84,-156 130,-98 112,-6 C104,-52 84,-74 56,-78 C40,-98 12,-104 -14,-86 C-44,-100 -84,-70 -112,-6Z" fill="#231B1B"/><path d="M-30,-150 L-44,-190 L-6,-156 Z M10,-156 L26,-198 L36,-150 Z M54,-142 L92,-170 L76,-126 Z M-74,-128 L-110,-150 L-92,-110 Z" fill="#231B1B"/>
+      <g id="nt-brows">
+        <path id="nt-browL" d="M-66,-50 Q-44,-62 -20,-52" stroke="#231B1B" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path id="nt-browR" d="M20,-52 Q44,-62 66,-50" stroke="#231B1B" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="nt-eyes">
+        <ellipse cx="-42" cy="-8" rx="24" ry="27" fill="#FFFFFF"/>
+        <ellipse cx="42" cy="-8" rx="24" ry="27" fill="#FFFFFF"/>
+        <g id="nt-pupils">
+          <circle cx="-40" cy="-6" r="12" fill="#1B1414"/><circle cx="44" cy="-6" r="12" fill="#1B1414"/>
+          <circle cx="-36" cy="-11" r="4" fill="#FFFFFF"/><circle cx="48" cy="-11" r="4" fill="#FFFFFF"/>
+        </g>
+        <g id="nt-lids">
+          <ellipse id="nt-lidL" cx="-42" cy="-8" rx="26" ry="29" fill="#C68863" opacity="0"/>
+          <ellipse id="nt-lidR" cx="42" cy="-8" rx="26" ry="29" fill="#C68863" opacity="0"/>
+        </g>
+      </g>
+      <g id="nt-bags" opacity="0">
+        <path d="M-64,20 Q-42,34 -20,20" stroke="#7E4B5E" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M20,20 Q42,34 64,20" stroke="#7E4B5E" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M2,8 Q12,36 -6,42" stroke="#9E6444" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g id="nt-blush" opacity="0"><ellipse cx="-66" cy="40" rx="18" ry="10" fill="#E8776F"/><ellipse cx="66" cy="40" rx="18" ry="10" fill="#E8776F"/></g>
+      <path id="nt-mFlat" d="M-26,74 Q0,70 26,74" stroke="#6B2C2C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path id="nt-mSmile" d="M-38,62 Q0,104 38,62 Z" fill="#7A2E2E" stroke="#6B2C2C" stroke-width="6" stroke-linejoin="round" opacity="0"/>
+      <ellipse id="nt-mO" cx="0" cy="74" rx="15" ry="19" fill="#5A1F1F" opacity="0"/>
+      <ellipse id="nt-glow" cx="0" cy="-10" rx="104" ry="122" fill="#7FB4FF" opacity="0.12"/>
+    </g></g>
+      </g>
+      <!-- dream thought bubble -->
+      <g id="nt-bubble" transform="translate(95 20)">
+        <circle cx="250" cy="930" r="14" fill="#FFFFFF"/><circle cx="290" cy="880" r="22" fill="#FFFFFF"/>
+        <path d="M400,700 C380,620 460,560 540,590 C580,520 700,520 740,580 C820,560 900,620 870,700 C920,760 860,850 780,830 C740,890 600,900 560,840 C480,880 380,820 400,700Z" fill="#FFFFFF"/>
+        <g id="nt-d1"><path d="M470,720 L530,698 L590,720 L530,742Z" fill="#1B1414"/><rect x="522" y="720" width="16" height="30" fill="#1B1414"/><path d="M582,722 L582,760" stroke="#F2A93B" stroke-width="5"/></g>
+        <g id="nt-d2"><path d="M620,700 L720,668 L790,676 L720,690 L680,740 L664,734 L686,694 L632,712Z" fill="#2E86C1"/></g>
+        <g id="nt-d3"><path d="M660,760 L720,760 L716,790 C714,812 666,812 664,790Z" fill="#F4C430"/><rect x="682" y="808" width="16" height="16" fill="#F4C430"/><rect x="668" y="822" width="44" height="10" rx="4" fill="#C49A1A"/></g>
+        <g id="nt-d4"><path d="M500,770 C520,740 560,740 580,770 L560,820 L520,820Z" fill="#E74C3C"/><circle cx="540" cy="776" r="10" fill="#FFFFFF"/></g>
+      </g>
+    </svg></div>
+      <div id="nt-bang">!</div>
+      <div id="nt-card">
+        <div class="hd"><img src="assets/img/icon.png" alt="" />BiLingo<span class="now">now</span></div>
+        <div class="msg">Enough scrolling for now! How about learning a new word?</div>
+        <div class="word">SERENDIPITY</div>
+        <div class="mean">Finding something good unexpectedly.</div>
+      </div>
+
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#notif-main", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#nt-cam", { scale: 1.0 }, { scale: 1.45, duration: 3.0, ease: "power2.inOut", transformOrigin: "26% 52%" }, 0);
+      tl.to("#nt-thumb", { y: -24, duration: 0.18, yoyo: true, repeat: 7, repeatDelay: 0.25, ease: "power2.in" }, 0.1);
+      // the phone buzzes
+      tl.to("#nt-phone", { keyframes: [{ x: -8 }, { x: 8 }, { x: -6 }, { x: 6 }, { x: -4 }, { x: 0 }], duration: 0.5, ease: "none" }, 2.6);
+      tl.to("#nt-phone", { keyframes: [{ x: -8 }, { x: 8 }, { x: -6 }, { x: 0 }], duration: 0.35, ease: "none" }, 3.3);
+      tl.to("#nt-glow", { opacity: 0.55, fill: "#FFE6A8", duration: 0.3 }, 2.6);
+      // he stops: wide eyes, brows up, an O mouth
+      tl.to("#nt-pupils", { x: 14, y: -12, scale: 1.25, transformOrigin: "50% 50%", duration: 0.2 }, 2.9);
+      tl.to("#nt-brows", { y: -14, duration: 0.2, ease: "back.out(3)" }, 2.9);
+      tl.to("#nt-mFlat", { opacity: 0, duration: 0.1 }, 2.9);
+      tl.to("#nt-mO", { opacity: 1, duration: 0.1 }, 2.9);
+      tl.to("#nt-bags", { opacity: 0.3, duration: 0.6 }, 3.0);
+      tl.fromTo("#nt-bang", { scale: 0, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 8, duration: 0.35, ease: "back.out(3)" }, 3.0);
+      tl.to("#nt-bang", { opacity: 0, y: -40, duration: 0.3 }, 3.9);
+      // the notification drops in
+      tl.fromTo("#nt-card", { y: -620, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 4.3);
+      tl.from("#nt-card .word", { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, 5.1);
+      tl.from("#nt-card .mean", { y: 16, opacity: 0, duration: 0.35, ease: "power2.out" }, 5.5);
+      tl.to("#nt-card .word", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.0);
+      tl.to("#nt-mO", { opacity: 0, duration: 0.15 }, 5.9);
+      tl.to("#nt-mSmile", { opacity: 1, duration: 0.15 }, 5.9);
+      tl.to("#nt-blush", { opacity: 0.7, duration: 0.4 }, 6.0);
+      tl.to("#nt-lids ellipse", { keyframes: [{ opacity: 1, duration: 0.02 }, { opacity: 1, duration: 0.1 }, { opacity: 0, duration: 0.02 }] }, 1.2);
+      tl.to("#nt-lids ellipse", { keyframes: [{ opacity: 1, duration: 0.02 }, { opacity: 1, duration: 0.1 }, { opacity: 0, duration: 0.02 }] }, 3.9);
+      tl.to("#nt-lids ellipse", { keyframes: [{ opacity: 1, duration: 0.02 }, { opacity: 1, duration: 0.1 }, { opacity: 0, duration: 0.02 }] }, 6.8);
+
+      tl.set({}, {}, 7.6);
+      window.__timelines["notif"] = tl;
+    })();
+  </script>
+</template>

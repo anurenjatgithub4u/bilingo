@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo ML"; src: url("assets/fonts/BalooChettan2.ttf"); font-weight: 400 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04050A; font-family: "Baloo ML", sans-serif; }
+    .ct-shot { position: absolute; inset: 0; }
+    .ct-shot svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #ct-end { background: radial-gradient(circle at 50% 38%, #4A8DFF 0%, #1F5FD0 55%, #0E2C6E 100%); }
+    #ct-icon { position: absolute; left: 420px; top: 400px; width: 240px; height: 240px; border-radius: 56px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+    #ct-name { position: absolute; left: 100px; right: 100px; top: 660px; text-align: center; font-weight: 800; font-size: 110px; color: #FFFFFF; }
+    .ct-h { position: absolute; left: 100px; right: 100px; text-align: center; font-weight: 800; font-size: 80px; line-height: 1.1; color: #FFFFFF; white-space: nowrap; }
+    #ct-h1 { top: 890px; }
+    #ct-h2 { top: 1015px; color: #FFE066; }
+    #ct-btn { position: absolute; left: 160px; width: 760px; top: 1185px; height: 120px; border-radius: 65px; background: #FFFFFF; color: #1F5FD0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 46px; white-space: nowrap; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <!-- A: one last grain -->
+    <div id="ct-grain" class="clip ct-shot" data-start="0" data-duration="2.25" data-track-index="0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="ct-bg" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#3A2208" /><stop offset="1" stop-color="#04050A" /></radialGradient></defs>
+        <rect width="1080" height="1920" fill="url(#ct-bg)" />
+        <g id="ct-cam">
+          <g id="ct-hg" transform="translate(540 820) scale(1.2)"></g>
+          <circle id="ct-g" cx="540" cy="820" r="9" fill="#FFD27A" />
+          <ellipse id="ct-ring" cx="540" cy="1077" rx="40" ry="10" fill="none" stroke="#FFE2A8" stroke-width="4" opacity="0" />
+        </g>
+        <rect id="ct-black" width="1080" height="1920" fill="#000000" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- B: the end card -->
+    <div id="ct-end" class="clip ct-shot" data-start="2.25" data-duration="4.4" data-track-index="0">
+      <img id="ct-icon" src="assets/img/icon.png" alt="BiLingo icon" />
+      <div id="ct-name">BiLingo</div>
+      <div id="ct-h1" class="ct-h">ബാക്കിയുള്ള സമയം</div>
+      <div id="ct-h2" class="ct-h">നിങ്ങളുടെ കൈയിൽ.</div>
+      <div id="ct-btn">Google Play-ൽ ഫ്രീ ഡൗൺലോഡ്</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hg = HG.mount(document.getElementById("ct-hg"), { id: "cth" });
+      const s = { top: 0.02, bot: 0.5, flow: 0, t: 0 };
+      hg.set(s);
+      // the last grain leaves the neck and lands, slowly
+      tl.fromTo("#ct-g", { attr: { cy: 820 } }, { attr: { cy: 1071 }, duration: 1.45, ease: "power2.in" }, 0.55);
+      tl.to("#ct-g", { opacity: 0, duration: 0.05, ease: "none" }, 2.0);
+      tl.fromTo("#ct-ring", { opacity: 0.9, attr: { rx: 20, ry: 5 } }, { opacity: 0, attr: { rx: 170, ry: 36 }, duration: 0.5, ease: "power2.out" }, 2.0);
+      gsap.set("#ct-cam", { svgOrigin: "540 1000" });
+      tl.fromTo("#ct-cam", { scale: 1 }, { scale: 1.18, duration: 2.25, ease: "sine.inOut" }, 0);
+      tl.to("#ct-black", { opacity: 1, duration: 0.2, ease: "power1.in" }, 2.05);
+
+      // B
+      tl.fromTo("#ct-icon", { y: 160, scale: 0.4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 2.28);
+      tl.fromTo("#ct-name", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power3.out" }, 2.42);
+      tl.fromTo("#ct-btn", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 2.8);
+      tl.fromTo("#ct-h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 3.65);
+      tl.fromTo("#ct-h2", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 4.35);
+      tl.set({}, {}, 6.65);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

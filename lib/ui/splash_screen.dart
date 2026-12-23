@@ -20,17 +20,24 @@ class SplashScreen extends StatefulWidget {
 
 class _RainLetter {
   _RainLetter(math.Random r)
-      : char = _glyphs[r.nextInt(_glyphs.length)],
-        x = r.nextDouble(),
-        delay = r.nextDouble() * 0.34,
-        span = 0.18 + r.nextDouble() * 0.18,
-        size = 16 + r.nextDouble() * 30,
-        spin = (r.nextDouble() - 0.5) * 1.6,
-        hueMix = r.nextDouble();
+    : char = _glyphs[r.nextInt(_glyphs.length)],
+      x = r.nextDouble(),
+      delay = r.nextDouble() * 0.34,
+      span = 0.18 + r.nextDouble() * 0.18,
+      size = 16 + r.nextDouble() * 30,
+      spin = (r.nextDouble() - 0.5) * 1.6,
+      hueMix = r.nextDouble();
 
   static final _glyphs = [
     ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabdeghilmnoprstuy'.split(''),
-    'ñ', 'é', 'ü', 'あ', '你', 'अ', 'ق', 'Ж',
+    'ñ',
+    'é',
+    'ü',
+    'あ',
+    '你',
+    'अ',
+    'ق',
+    'Ж',
   ];
 
   final String char;
@@ -165,13 +172,13 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
-  Widget _buildLetter(
-      _RainLetter l, double t, Size area, ColorScheme scheme) {
+  Widget _buildLetter(_RainLetter l, double t, Size area, ColorScheme scheme) {
     final p = ((t - l.delay) / l.span).clamp(0.0, 1.0);
     if (p <= 0 || p >= 1) return const SizedBox.shrink();
     // Fall with acceleration, fade in at the top and out near the bottom.
     final y = -60 + Curves.easeIn.transform(p) * (area.height + 120);
-    final opacity = (p * 6).clamp(0.0, 1.0) * (1 - ((p - 0.8) / 0.2).clamp(0.0, 1.0));
+    final opacity =
+        (p * 6).clamp(0.0, 1.0) * (1 - ((p - 0.8) / 0.2).clamp(0.0, 1.0));
     final color = Color.lerp(scheme.primary, scheme.tertiary, l.hueMix)!;
     return Positioned(
       left: l.x * (area.width - l.size),
