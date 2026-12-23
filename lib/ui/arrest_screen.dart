@@ -609,7 +609,7 @@ class _ArrestScreenState extends State<ArrestScreen> {
           Text(
             bail == 0
                 ? 'Sentence served.'
-                : 'Bail: answer $bail ${bail == 1 ? 'reel' : 'reels'}',
+                : 'Bail: answer $bail ${bail == 1 ? 'question' : 'questions'}',
             textAlign: TextAlign.center,
             style: boldType(24, Colors.white, weight: FontWeight.w900),
           ),

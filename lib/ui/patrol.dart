@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../services/app_block_store.dart';
 import '../services/arrest_store.dart';
 import '../services/profile_store.dart';
+import '../services/progress_store.dart';
 import '../services/usage_summary.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
@@ -303,7 +304,8 @@ class WantedPoster extends StatelessWidget {
     final left = (goal - answered).clamp(1, ArrestStore.maxWantedBail);
     ArrestStore.instance.book(offence: Offence.goal, bail: left);
     Navigator.of(context).pop();
-    shellTabRequest.value = 0;
+    // Boo's questions pay the bail.
+    shellTabRequest.value = 1;
   }
 
   @override
@@ -357,7 +359,7 @@ class WantedPoster extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'For skipping study: $answered of $goal reels today',
+              'For skipping study: $answered of $goal questions today',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: _ink.withValues(alpha: 0.85),
@@ -422,7 +424,7 @@ class BailBanner extends StatelessWidget {
       final paid = total - store.bailLeft;
       return Semantics(
         label:
-            'Bail: ${store.bailLeft} more reels to answer, '
+            'Bail: ${store.bailLeft} more questions to answer, '
             '${store.bailReward} XP when free',
         excludeSemantics: true,
         child: Container(
@@ -440,7 +442,7 @@ class BailBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Bail: answer ${store.bailLeft} more '
-                  '${store.bailLeft == 1 ? 'reel' : 'reels'}',
+                  '${store.bailLeft == 1 ? 'question' : 'questions'}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w700),
@@ -461,6 +463,15 @@ class BailBanner extends StatelessWidget {
       );
     },
   );
+}
+
+/// One question answered with Boo or in a lesson, towards any bail; the
+/// last one frees the learner, with their XP.
+Future<void> payBailWithAnswer(BuildContext context, String lang) async {
+  final xp = ArrestStore.instance.bailReward;
+  if (!ArrestStore.instance.onAnswered()) return;
+  ProgressStore.instance.addXp(lang, xp);
+  if (context.mounted) await showReleased(context, xp);
 }
 
 /// Bail paid: the officer lets the learner go, with their XP.

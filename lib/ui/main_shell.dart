@@ -8,14 +8,14 @@ import 'app_theme.dart';
 import 'life_clock_view.dart';
 import 'patrol.dart';
 import 'profile_tab.dart';
+import 'revise_tab.dart';
 import 'tutor_chat_screen.dart';
-import 'word_flow_tab.dart';
 import 'word_links.dart';
 import '../services/goals_store.dart';
 import 'goals_ui.dart';
 
-/// Holds WordFlow (Reels), the tutor chat and Profile with a floating pill
-/// navigation bar.
+/// Holds Revise (the learning path), Boo's chat and Profile with a floating
+/// pill navigation bar.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -24,8 +24,8 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
-  /// Opens on the learning tab (Levels), the app's home.
-  int _index = 0;
+  /// Opens on Boo's chat, where learning happens.
+  int _index = 1;
 
   @override
   void initState() {
@@ -87,7 +87,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
             index: _index,
             // Keyed so Profile reloads its stats each time the tab is opened.
             children: [
-              const WordFlowTab(),
+              const ReviseTab(),
               // The tutor, in the language the path follows; a new language
               // starts a new chat.
               ListenableBuilder(
@@ -115,10 +115,6 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
             padding: const EdgeInsets.only(bottom: 8),
             child: _PillNav(
               index: _index,
-              // The feed is only dark in the dark theme.
-              onReels:
-                  _index == 0 &&
-                  Theme.of(context).brightness == Brightness.dark,
               onChanged: (i) {
                 if (i == 1 && _index != 1) {
                   Analytics.log('word_boo_open', {
@@ -136,14 +132,8 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
 }
 
 class _PillNav extends StatelessWidget {
-  const _PillNav({
-    required this.index,
-    required this.onReels,
-    required this.onChanged,
-  });
+  const _PillNav({required this.index, required this.onChanged});
 
-  /// Over the dark-theme reel feed: a dark bar.
-  final bool onReels;
   final int index;
   final ValueChanged<int> onChanged;
 
@@ -151,7 +141,7 @@ class _PillNav extends StatelessWidget {
   Widget build(BuildContext context) {
     // The dark theme has the wine bar on every tab; light is white + blue,
     // the Life Clock included.
-    final wine = onReels || Theme.of(context).brightness == Brightness.dark;
+    final wine = Theme.of(context).brightness == Brightness.dark;
     final dark = wine;
     final bar = wine ? const Color(0xFF5A1530) : Colors.white;
     final idle = wine ? LifeColors.muted : const Color(0xFF6B7280);
@@ -213,9 +203,9 @@ class _PillNav extends StatelessWidget {
                 children: [
                   side(
                     0,
-                    Icons.smart_display_outlined,
-                    Icons.smart_display_rounded,
-                    'Reels',
+                    Icons.school_outlined,
+                    Icons.school_rounded,
+                    'Revise',
                   ),
                   // Room for the raised button in the middle.
                   const SizedBox(width: 84),

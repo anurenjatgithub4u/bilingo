@@ -69,7 +69,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('node0')));
     await _settle(tester);
     expect(find.text('Day 1 · Lesson 1'), findsOneWidget);
-    expect(find.text('START +65 XP'), findsOneWidget);
+    // The next lesson is taught by Boo in the chat.
+    expect(find.text('LEARN WITH BOO +65 XP'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

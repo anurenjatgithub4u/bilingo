@@ -16,9 +16,10 @@ import 'arrest_screen.dart';
 import 'auth_screens.dart';
 import 'bold_style.dart';
 import 'mascot.dart';
-import 'path_tab.dart';
 import 'premium_screen.dart';
 import 'tracked_apps_screen.dart';
+import 'path_tab.dart' show subjectName;
+import 'boo_progress_card.dart';
 import 'patrol.dart';
 import 'saved_words_screen.dart';
 import 'word_status_screen.dart';
@@ -27,7 +28,6 @@ import 'word_reminders.dart';
 import '../services/premium_store.dart';
 import '../services/progress_store.dart';
 import '../services/streak.dart';
-import '../services/reels.dart' show kCodeNames;
 import '../services/vocab.dart' show kLanguageNames;
 import '../services/goals_store.dart';
 import 'goals_ui.dart';
@@ -102,42 +102,9 @@ class _ProfileTabState extends State<ProfileTab> {
     ),
   );
 
-  /// The path for the subject being practised; from its current stop,
-  /// Practise goes back to the feed.
+  /// The learning path lives on the Revise tab.
   void _openLearningPath() {
-    final code =
-        _store.flowCode ?? (_store.flowMaths ? 'math' : _store.language);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (routeContext) => GradientBackground(
-          child: Scaffold(
-            appBar: AppBar(title: Text('Learning Path · ${subjectName(code)}')),
-            body: SafeArea(
-              top: false,
-              child: PathTab(
-                onPractise: () async {
-                  if (code == 'math') {
-                    await _store.setFlowMaths(true);
-                  } else if (kCodeNames.containsKey(code)) {
-                    await _store.setFlowCode(code);
-                  } else {
-                    if (code != _store.language) {
-                      await _store.setLanguage(code);
-                    }
-                    await _store.setFlowMaths(false);
-                  }
-                  shellTabRequest.value = 0;
-                  if (routeContext.mounted) {
-                    Navigator.of(routeContext).popUntil((r) => r.isFirst);
-                  }
-                  widget.onBack?.call();
-                },
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    shellTabRequest.value = 0;
   }
 
   /// The signed-in user, or null (also when Firebase isn't running).
@@ -320,7 +287,7 @@ class _ProfileTabState extends State<ProfileTab> {
           const SizedBox(height: 4),
           Text(
             jail
-                ? 'Answer $bail ${bail == 1 ? 'reel' : 'reels'} to walk free.'
+                ? 'Answer $bail ${bail == 1 ? 'question' : 'questions'} to walk free.'
                 : '${level.xpNeeded - level.xpIntoLevel} XP to level '
                       '${level.level + 1}',
             textAlign: TextAlign.center,
@@ -386,7 +353,8 @@ class _ProfileTabState extends State<ProfileTab> {
       children: [
         if (jail) ...[
           BigButton(
-            label: 'Pay bail: $bail ${bail == 1 ? 'reel' : 'reels'} left',
+            label:
+                'Pay bail: $bail ${bail == 1 ? 'question' : 'questions'} left',
             background: c.urge,
             foreground: c.urgeInk,
             onTap: () => widget.onBack?.call(),
@@ -469,6 +437,10 @@ class _ProfileTabState extends State<ProfileTab> {
             ),
           ),
         ),
+        if (isLanguage) ...[
+          BooProgressCard(lang: subject, color: c.soft),
+          const SizedBox(height: 12),
+        ],
         const RapSheetCard(),
         const SizedBox(height: 12),
         Material(

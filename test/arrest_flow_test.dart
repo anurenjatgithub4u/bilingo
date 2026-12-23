@@ -57,9 +57,8 @@ Future<void> _pump(
         debugShowCheckedModeBanner: false,
         theme: buildTheme(brightness),
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
         home: child,
@@ -269,10 +268,7 @@ void main() {
   });
 
   testWidgets('sharing sends the picture and the charge', (tester) async {
-    await _pump(
-      tester,
-      MugshotPage(arrest: _arrest(), onDone: () {}),
-    );
+    await _pump(tester, MugshotPage(arrest: _arrest(), onDone: () {}));
     await tester.runAsync(() async {
       await tester.tap(find.text('Share'));
       await Future<void>.delayed(const Duration(seconds: 1));
@@ -338,7 +334,7 @@ void main() {
         await _settle(tester);
         expect(find.text('You’re in jail'), findsOneWidget);
         await _shot(tester, 'profile_jail_${b.name}');
-        await tester.tap(find.text('Pay bail: 3 reels left'));
+        await tester.tap(find.text('Pay bail: 3 questions left'));
         expect(paying, isTrue);
         await _tap(tester, 'Stand trial');
         expect(find.text('BUSTED'), findsOneWidget);

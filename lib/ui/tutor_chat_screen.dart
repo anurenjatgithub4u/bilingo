@@ -6,7 +6,9 @@ import 'package:flutter/services.dart';
 
 import '../services/ad_service.dart';
 import '../services/analytics.dart';
+import '../services/boo_progress.dart';
 import '../services/goals_store.dart';
+import '../services/path_plan.dart';
 import '../services/premium_store.dart';
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
@@ -14,10 +16,13 @@ import '../services/sound_service.dart';
 import '../services/streak.dart';
 import '../services/tutor_questions.dart';
 import '../services/tutor_store.dart';
+import '../services/units.dart';
 import '../services/vocab.dart';
 import '../services/word_service.dart';
 import 'app_theme.dart';
+import 'boo_progress_card.dart';
 import 'mascot.dart';
+import 'patrol.dart';
 import 'tutor_upgrade_sheet.dart';
 
 /// Roleplays the Premium tutor plays; ids match the server's.
@@ -39,7 +44,9 @@ class _Line {
       tag = null,
       good = false,
       score = null,
-      message = null;
+      message = null,
+      word = null,
+      tip = null;
 
   const _Line.tutor(
     this.text, {
@@ -48,6 +55,8 @@ class _Line {
     this.tag,
     this.good = false,
     this.score,
+    this.word,
+    this.tip,
   }) : mine = false,
        message = null;
 
@@ -58,7 +67,9 @@ class _Line {
       after = '',
       tag = null,
       good = false,
-      score = null;
+      score = null,
+      word = null,
+      tip = null;
 
   final bool mine;
   final String text;
@@ -75,12 +86,21 @@ class _Line {
   /// A Premium reply, with its correction and new word.
   final TutorMessage? message;
 
+  /// A new word Boo is teaching, shown as a card.
+  final ShownWord? word;
+
+  /// A unit's grammar tip, shown as a card.
+  final GrammarTip? tip;
+
   /// This line as saved in a chat.
   TutorMessage get saved =>
       message ??
       TutorMessage(
         mine: mine,
-        text: text,
+        text: switch (word) {
+          final w? => '$text ${VocabWord(w).headword}: ${VocabWord(w).meaning}',
+          null => tip == null ? text : '$text ${tip!.title}',
+        },
         bold: bold,
         after: after,
         tag: tag,
@@ -105,7 +125,11 @@ class _Line {
   }
 }
 
-enum _Step { home, busy, games, ask, build, end, offerAd }
+enum _Step { home, busy, games, ask, build, end, offerAd, card, lessonEnd }
+
+/// What the questions on screen are for: a free round, one of Boo's path
+/// lessons, a level test or a revision of words met before.
+enum _Mode { round, lesson, test, revision }
 
 /// The tutor chat for a language. Free learners pick a topic and answer the
 /// tutor's questions by tapping; Premium learners can also type anything,
@@ -151,6 +175,22 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
   int _right = 0;
   final List<int> _built = [];
 
+  _Mode _mode = _Mode.round;
+
+  /// The path, for Boo's lessons, and the stop to learn next (null when the
+  /// path is done or not loaded).
+  List<PathStop> _stops = const [];
+  int? _next;
+
+  /// The path stop being taught or tested.
+  PathStop? _stop;
+  List<ShownWord> _cards = const [];
+  int _cardAt = 0;
+  final _lessonClock = Stopwatch();
+
+  /// Lesson questions already asked again after a wrong answer.
+  final Set<TutorQuestion> _again = {};
+
   /// The Premium chat being had, saved as it grows.
   TutorChat? _chat;
 
@@ -170,7 +210,21 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
   void initState() {
     super.initState();
     _premium.addListener(_refresh);
+    booTeachRequest.addListener(_onTeachRequest);
     _load();
+  }
+
+  /// Teach the next lesson once the path is loaded.
+  bool _teachWhenLoaded = false;
+
+  /// The Revise tab asked for the next lesson or test.
+  void _onTeachRequest() {
+    if (_stops.isEmpty) {
+      _teachWhenLoaded = true;
+      return;
+    }
+    _home();
+    _startNext();
   }
 
   Future<void> _load() async {
@@ -183,6 +237,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
         _words = words;
         _today = today;
       });
+      _refreshPath();
     } catch (_) {
       // No native side (tests): rounds use whatever words were given.
     }
@@ -192,9 +247,27 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
     if (mounted) setState(() {});
   }
 
+  /// Works out the path's stops and which one is next.
+  void _refreshPath() {
+    final stops = buildPathStops([
+      for (final w in _words)
+        if (w.lang == widget.lang) w,
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _stops = stops;
+      _next = stops.isEmpty ? null : currentStop(stops, widget.lang);
+    });
+    if (_teachWhenLoaded && stops.isNotEmpty) {
+      _teachWhenLoaded = false;
+      _startNext();
+    }
+  }
+
   @override
   void dispose() {
     _premium.removeListener(_refresh);
+    booTeachRequest.removeListener(_onTeachRequest);
     for (final t in _timers) {
       t.cancel();
     }
@@ -297,6 +370,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
   }
 
   void _startRound(TutorTopic topic, {TutorGame game = TutorGame.match}) {
+    _mode = _Mode.round;
     _topic = topic;
     _game = game;
     if (!_isPremium && _store.needsAdForRound) {
@@ -367,6 +441,11 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
     final question = _round[_q];
     final ok = question.isRight(text);
     _you(text);
+    BooProgress.instance.recordAnswer(question.wordKey, correct: ok);
+    // In a lesson a missed word comes back once at the end.
+    if (!ok && _mode == _Mode.lesson && _again.add(question)) {
+      _round = [..._round, question];
+    }
     if (ok) {
       _right++;
       _run++;
@@ -377,6 +456,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
       _run = 0;
     }
     unawaited(SoundService.play(ok ? Sfx.correct : Sfx.wrong));
+    unawaited(payBailWithAnswer(context, widget.lang));
     _say(
       [
         _Line.tutor(
@@ -387,6 +467,19 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
       ],
       () {
         if (_q + 1 < _round.length) return _ask(_q + 1);
+        switch (_mode) {
+          case _Mode.lesson:
+            unawaited(_lessonFinished());
+            return;
+          case _Mode.test:
+            unawaited(_testFinished());
+            return;
+          case _Mode.revision:
+            _revisionFinished();
+            return;
+          case _Mode.round:
+            break;
+        }
         unawaited(SoundService.play(Sfx.complete));
         _roundDone();
         _say([
@@ -463,7 +556,349 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
       _session = null;
       _round = const [];
       _step = _Step.home;
+      _mode = _Mode.round;
+      _stop = null;
+      _cards = const [];
     });
+    _refreshPath();
+  }
+
+  // --- Boo's lessons, level tests and revision ----------------------------
+
+  String _stopTitle(PathStop s) => s.checkpoint
+      ? 'Level ${s.level} test'
+      : s.chest
+      ? 'Day ${s.day} reward'
+      : 'Day ${s.day} \u00b7 Lesson ${s.number}';
+
+  String _stopAction(PathStop s) => s.checkpoint
+      ? 'Take the level test'
+      : s.chest
+      ? 'Open my reward'
+      : 'Teach me the next lesson';
+
+  /// The next stop on the path: a lesson, a level test or a reward chest.
+  void _startNext() {
+    final i = _next;
+    if (i == null || i >= _stops.length) return;
+    final stop = _stops[i];
+    _you(_stopAction(stop));
+    _teach(stop);
+  }
+
+  void _teach(PathStop stop) {
+    _stop = stop;
+    _session = TutorChat(
+      id: '${DateTime.now().millisecondsSinceEpoch}',
+      lang: widget.lang,
+      title: _stopTitle(stop),
+      free: true,
+    );
+    if (stop.chest) {
+      unawaited(_openChest(stop));
+    } else if (stop.checkpoint) {
+      _startTest(stop);
+    } else {
+      _startLesson(stop);
+    }
+  }
+
+  void _beginQuestions(List<TutorQuestion> round, String intro) {
+    _round = round;
+    _right = 0;
+    _run = 0;
+    _bestRun = 0;
+    _again.clear();
+    _say([_Line.tutor(intro)], () => _ask(0));
+  }
+
+  void _startLesson(PathStop stop) {
+    _mode = _Mode.lesson;
+    _cards = [
+      for (final w in stop.words)
+        if (w.meaning.trim().isNotEmpty) w,
+    ];
+    _cardAt = 0;
+    _round = const [];
+    _lessonClock
+      ..reset()
+      ..start();
+    unawaited(
+      Analytics.log('boo_lesson_start', {
+        'lang': widget.lang,
+        'day': stop.day,
+        'lesson': stop.number,
+      }),
+    );
+    final unit = stop.number == 1 && startsUnit(widget.lang, stop.day)
+        ? unitsFor(widget.lang)[unitIndexForDay(widget.lang, stop.day)!]
+        : null;
+    if (_cards.isEmpty) {
+      unawaited(_lessonFinished());
+      return;
+    }
+    _say([
+      if (unit != null) ...[
+        _Line.tutor('New unit: ${unit.title}! Goal: ${unit.goal}.'),
+        _Line.tutor('First, a quick tip.', tip: unit.tip),
+      ],
+      _Line.tutor(
+        'Day ${stop.day}, lesson ${stop.number}: ${_cards.length} new '
+        'words. I\u2019ll show you each one, then quiz you.',
+      ),
+    ], () => _showCard(0));
+  }
+
+  void _showCard(int i) {
+    _cardAt = i;
+    _say([
+      _Line.tutor(
+        i == 0
+            ? 'New word!'
+            : i == _cards.length - 1
+            ? 'Last new word!'
+            : 'Next word:',
+        word: _cards[i],
+      ),
+    ], () => setState(() => _step = _Step.card));
+  }
+
+  void _cardDone() {
+    _you('Got it');
+    if (_cardAt + 1 < _cards.length) return _showCard(_cardAt + 1);
+    final round = _maker.lesson(words: _cards, pool: _words, lang: widget.lang);
+    if (round.isEmpty) {
+      unawaited(_lessonFinished());
+      return;
+    }
+    _beginQuestions(
+      round,
+      'Now let\u2019s see if they stuck! ${round.length} questions.',
+    );
+  }
+
+  /// Words learned, XP, quests and the day's streak, like a path lesson.
+  Future<void> _lessonFinished() async {
+    final stop = _stop;
+    if (stop == null) return;
+    _lessonClock.stop();
+    final total = _round.length;
+    final xp = _right * 10 + 15;
+    ProgressStore.instance.addBonusXp(widget.lang, 15);
+    await ProfileStore.instance.markLearned(_cards.map((w) => w.key));
+    ProgressStore.instance.addLearning(
+      math.min(_lessonClock.elapsedMilliseconds, 20 * 60000),
+    );
+    GoalsStore.instance.lessonDone(
+      xp: xp,
+      words: _cards.length,
+      perfect: _right == total,
+      bestRun: _bestRun,
+    );
+    final grew =
+        learningSubject() == widget.lang && countLearningDay(widget.lang);
+    BooProgress.instance.lessonTaught(widget.lang, _cards.length);
+    unawaited(
+      Analytics.log('boo_lesson_end', {
+        'lang': widget.lang,
+        'day': stop.day,
+        'lesson': stop.number,
+        'right': _right,
+        'total': total,
+      }),
+    );
+    unawaited(SoundService.play(Sfx.complete));
+    if (!mounted) return;
+    _refreshPath();
+    _say([
+      _Line.tutor(
+        'Lesson done! You learned ${_cards.length} new words.',
+        score: (_right, total, xp),
+      ),
+      if (grew)
+        _Line.tutor(
+          'Your streak grew: ${currentStreak()} '
+          '${currentStreak() == 1 ? 'day' : 'days'}! \u{1F525}',
+        ),
+      _Line.tutor(
+        _next == null
+            ? 'That was the last lesson on your path. Wunderbar!'
+            : 'Ready for the next one?',
+      ),
+    ], () => setState(() => _step = _Step.lessonEnd));
+  }
+
+  void _startTest(PathStop stop) {
+    _mode = _Mode.test;
+    final round = _maker.mixed(
+      words: stop.words,
+      pool: _words,
+      lang: widget.lang,
+    );
+    if (round.isEmpty) {
+      _round = const [];
+      _say([
+        _Line.tutor(
+          'I don\u2019t have enough $_language words for this test yet.',
+        ),
+      ], () => setState(() => _step = _Step.lessonEnd));
+      return;
+    }
+    unawaited(
+      Analytics.log('boo_test_start', {
+        'lang': widget.lang,
+        'level': stop.level,
+      }),
+    );
+    _beginQuestions(
+      round,
+      'Level ${stop.level} test! ${round.length} questions from the whole '
+      'level. Get ${_passMark(round.length)} right to pass.',
+    );
+  }
+
+  static int _passMark(int total) => (total * 0.75).ceil();
+
+  Future<void> _testFinished() async {
+    final stop = _stop;
+    if (stop == null) return;
+    final total = _round.length;
+    final passed = _right >= _passMark(total);
+    final xp = _right * 10 + (passed ? 30 : 0);
+    BooProgress.instance.testTaken(widget.lang, right: _right, total: total);
+    if (passed) {
+      await ProfileStore.instance.passCheckpoint(widget.lang, stop.level);
+      ProgressStore.instance.addBonusXp(widget.lang, 30);
+      GoalsStore.instance.lessonDone(
+        xp: xp,
+        words: 0,
+        perfect: _right == total,
+        bestRun: _bestRun,
+      );
+      if (learningSubject() == widget.lang) countLearningDay(widget.lang);
+    }
+    unawaited(
+      Analytics.log('boo_test_end', {
+        'lang': widget.lang,
+        'level': stop.level,
+        'right': _right,
+        'total': total,
+        'passed': passed ? 1 : 0,
+      }),
+    );
+    unawaited(SoundService.play(passed ? Sfx.complete : Sfx.wrong));
+    if (!mounted) return;
+    _refreshPath();
+    _say([
+      _Line.tutor(
+        passed
+            ? 'You passed the level ${stop.level} test!'
+            : 'Not this time: you need ${_passMark(total)} right to pass.',
+        score: (_right, total, xp),
+      ),
+      _Line.tutor(
+        passed
+            ? (_next == null
+                  ? 'That was the last test on your path. Wunderbar!'
+                  : 'The next level is open. Ready?')
+            : 'Let\u2019s revise these words, then try again.',
+      ),
+    ], () => setState(() => _step = _Step.lessonEnd));
+  }
+
+  /// The chest that closes a path day.
+  Future<void> _openChest(PathStop stop) async {
+    const xp = 20;
+    _mode = _Mode.lesson;
+    _round = const [];
+    ProgressStore.instance.addBonusXp(widget.lang, xp);
+    await ProfileStore.instance.claimChest(widget.lang, stop.day);
+    unawaited(SoundService.play(Sfx.complete));
+    if (!mounted) return;
+    _refreshPath();
+    _say([
+      _Line.tutor(
+        'Day ${stop.day} done! Here\u2019s your reward chest: '
+        '+$xp XP. \u{1F381}',
+      ),
+    ], () => setState(() => _step = _Step.lessonEnd));
+  }
+
+  /// Words to revise: those due back first, then other learned words.
+  List<ShownWord> _revisionWords() {
+    final byKey = {for (final w in _words) w.key: w};
+    final due = [
+      for (final k in BooProgress.instance.dueWords(widget.lang))
+        if (byKey[k] case final w?) w,
+    ];
+    if (due.length >= 8) return due.take(10).toList();
+    final more = [
+      for (final w in _words)
+        if (w.lang == widget.lang && isWordLearned(w) && !due.contains(w)) w,
+    ]..shuffle();
+    return [...due, ...more].take(8).toList();
+  }
+
+  void _startRevision() {
+    _you('Revise my words');
+    _mode = _Mode.revision;
+    _stop = null;
+    _session = TutorChat(
+      id: '${DateTime.now().millisecondsSinceEpoch}',
+      lang: widget.lang,
+      title: 'Revision',
+      free: true,
+    );
+    final words = _revisionWords();
+    final round = _maker.mixed(
+      words: words,
+      pool: _words,
+      lang: widget.lang,
+      count: words.length,
+    );
+    if (round.isEmpty) {
+      _round = const [];
+      _say([
+        const _Line.tutor(
+          'Nothing to revise yet. Learn a lesson first, and I\u2019ll bring '
+          'its words back at the right time.',
+        ),
+      ], () => setState(() => _step = _Step.lessonEnd));
+      return;
+    }
+    unawaited(
+      Analytics.log('boo_revision_start', {
+        'lang': widget.lang,
+        'words': round.length,
+      }),
+    );
+    _beginQuestions(
+      round,
+      'Revision time! ${round.length} words you\u2019ve met before.',
+    );
+  }
+
+  void _revisionFinished() {
+    final xp = _right * 10;
+    BooProgress.instance.revisionDone(widget.lang);
+    GoalsStore.instance.chatRoundDone(xp: xp, bestRun: _bestRun);
+    if (learningSubject() == widget.lang) countLearningDay(widget.lang);
+    unawaited(
+      Analytics.log('boo_revision_end', {
+        'lang': widget.lang,
+        'right': _right,
+        'total': _round.length,
+      }),
+    );
+    unawaited(SoundService.play(Sfx.complete));
+    _say([
+      _Line.tutor('Revision done!', score: (_right, _round.length, xp)),
+      _Line.tutor(
+        _right == _round.length
+            ? 'All right! I\u2019ll bring them back later so they stay.'
+            : 'The ones you missed will come back tomorrow.',
+      ),
+    ], () => setState(() => _step = _Step.lessonEnd));
   }
 
   // --- Premium chat --------------------------------------------------------
@@ -733,13 +1168,16 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'What do you want to practise today?',
+          _next == null
+              ? 'What do you want to practise today?'
+              : 'Ready for today\u2019s lesson?',
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: 22),
+        ..._learnCards(theme),
         for (var r = 0; r < topics.length; r += 2)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -766,6 +1204,138 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
         ],
       ],
     );
+  }
+
+  /// The next stop on the path, and words due for revision, above the
+  /// practice topics.
+  List<Widget> _learnCards(ThemeData theme) {
+    final i = _next;
+    final due = BooProgress.instance.dueWords(widget.lang).length;
+    final accent = brandAccent(context);
+    final stop = i == null || i >= _stops.length ? null : _stops[i];
+    final unit = stop == null || stop.chest
+        ? null
+        : unitIndexForDay(widget.lang, stop.day);
+    final subtitle = stop == null
+        ? ''
+        : stop.checkpoint
+        ? 'Pass it to open level ${stop.level + 1}'
+        : stop.chest
+        ? 'You finished day ${stop.day}. Claim your reward!'
+        : '${stop.words.length} new words'
+              '${unit == null ? '' : ' \u00b7 ${unitsFor(widget.lang)[unit].title}'}';
+    return [
+      if (stop != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Semantics(
+            button: true,
+            label: '${_stopTitle(stop)}. $subtitle. Start with Boo',
+            excludeSemantics: true,
+            child: Material(
+              color: accent,
+              borderRadius: BorderRadius.circular(22),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(22),
+                onTap: _startNext,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              stop.checkpoint
+                                  ? 'LEVEL TEST'
+                                  : stop.chest
+                                  ? 'REWARD'
+                                  : 'YOUR NEXT LESSON',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.8,
+                                color: Colors.white70,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _stopTitle(stop),
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              subtitle,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: Colors.white.withValues(alpha: 0.9),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          stop.chest ? 'Open' : 'Start',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: accent,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      if (due > 0)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Material(
+            color: _card(context),
+            borderRadius: BorderRadius.circular(20),
+            child: ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              leading: Icon(Icons.replay_rounded, color: accent),
+              title: Text(
+                'Revise $due ${due == 1 ? 'word' : 'words'}',
+                style: const TextStyle(fontWeight: FontWeight.w900),
+              ),
+              subtitle: const Text(
+                'Boo brings back what you\u2019re forgetting',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: _startRevision,
+            ),
+          ),
+        ),
+      if (stop != null || due > 0)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
+          child: Text(
+            'Or practise',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+    ];
   }
 
   /// Asks why the AI reply at [i] is a problem and files the report.
@@ -852,6 +1422,7 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
         !building &&
         _step != _Step.ask &&
         _step != _Step.games &&
+        _step != _Step.card &&
         !_typing;
     final accent = brandAccent(context);
     return Padding(
@@ -1069,6 +1640,25 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
           ),
           chip('Another topic', _home),
         ];
+      case _Step.card:
+        return [chip('Got it', _cardDone, primary: true)];
+      case _Step.lessonEnd:
+        final next = _next == null ? null : _stops[_next!];
+        final due = BooProgress.instance.dueWords(widget.lang).isNotEmpty;
+        return [
+          if (next != null)
+            chip(
+              next.checkpoint
+                  ? 'Take the level test'
+                  : next.chest
+                  ? 'Open my reward'
+                  : 'Next lesson',
+              _startNext,
+              primary: true,
+            ),
+          if (_mode == _Mode.test || due) chip('Revise words', _startRevision),
+          chip('Back to topics', _home),
+        ];
       case _Step.home:
       case _Step.busy:
         return const [];
@@ -1135,6 +1725,8 @@ class _TutorChatScreenState extends State<TutorChatScreen> {
               icon: const Icon(Icons.add_rounded),
               label: const Text('New chat'),
             ),
+            const SizedBox(height: 12),
+            BooProgressCard(lang: widget.lang),
             if (chats.isNotEmpty) ...[
               const SizedBox(height: 12),
               Padding(
@@ -1398,6 +1990,21 @@ class _TutorLine extends StatelessWidget {
                   ],
                 ),
               ),
+              if (line.word case final w?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: _WordCard(
+                    word: w,
+                    lang: lang,
+                    service: service,
+                    card: card,
+                  ),
+                ),
+              if (line.tip case final tip?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: _TipCard(tip: tip, card: card),
+                ),
               if (line.score case (final right, final total, final xp))
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -1459,6 +2066,170 @@ class _TutorLine extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A new word in Boo's lesson: the word with Listen and Slow, its plural,
+/// meaning and a sentence with it.
+class _WordCard extends StatelessWidget {
+  const _WordCard({
+    required this.word,
+    required this.lang,
+    required this.service,
+    required this.card,
+  });
+
+  final ShownWord word;
+  final String lang;
+  final WordService service;
+  final Color card;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = brandAccent(context);
+    final v = VocabWord(word);
+    final example = v.example;
+    Widget sound(String label, IconData icon, {bool slow = false}) =>
+        ActionChip(
+          avatar: Icon(icon, size: 18, color: accent),
+          label: Text(label),
+          onPressed: () => service.speak(v.headword, lang, slow: slow),
+        );
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          Text(
+            v.headword,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          if (v.romanised case final r?)
+            Text(r, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              sound('Listen', Icons.volume_up_rounded),
+              sound('Slow', Icons.slow_motion_video_rounded, slow: true),
+            ],
+          ),
+          if (v.pluralLine case final plural?)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                plural,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text(
+            v.meaning,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge,
+          ),
+          if (example != null) ...[
+            const SizedBox(height: 10),
+            const Divider(height: 1),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        example,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (v.translation case final t?)
+                        Text(
+                          t,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Listen to the sentence',
+                  onPressed: () => service.speak(example, lang),
+                  icon: Icon(Icons.volume_up_rounded, color: accent),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A unit's grammar tip in Boo's lesson.
+class _TipCard extends StatelessWidget {
+  const _TipCard({required this.tip, required this.card});
+
+  final GrammarTip tip;
+  final Color card;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tip.title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          for (final p in tip.body)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(p, style: theme.textTheme.bodyMedium),
+            ),
+          for (final (text, meaning) in tip.examples)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: text,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    TextSpan(text: '  $meaning'),
+                  ],
+                ),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

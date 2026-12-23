@@ -1,14 +1,9 @@
-import 'package:dmonly/services/content_packs.dart';
 import 'package:dmonly/services/premium_store.dart';
 import 'package:dmonly/services/profile_store.dart';
 import 'package:dmonly/services/progress_store.dart';
-import 'package:dmonly/services/seen_content.dart';
-import 'package:dmonly/services/taste_store.dart';
-import 'package:dmonly/services/word_interactions.dart';
 import 'package:dmonly/ui/app_theme.dart';
 import 'package:dmonly/ui/premium_screen.dart';
 import 'package:dmonly/ui/tracked_apps_screen.dart';
-import 'package:dmonly/ui/word_flow_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -201,41 +196,5 @@ void main() {
       final saved = calls.lastWhere((c) => c.method == 'setSettings');
       expect((saved.arguments as Map)['trackedApps'], hasLength(2));
     });
-  });
-
-  testWidgets('Hard reels are free: no daily cap, no Premium prompt', (
-    tester,
-  ) async {
-    _phone(tester);
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(_channel, (call) async => null);
-    addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(_channel, null),
-    );
-    await WordInteractions.instance.load();
-    await SeenContent.instance.load();
-    await ContentPacks.instance.load();
-    await TasteStore.instance.load();
-    final p = ProgressStore.instance;
-    await p.setDifficulty('en', 3);
-    for (var i = 0; i < 12; i++) {
-      p.record('en', correct: true, difficulty: 3);
-    }
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: const GradientBackground(
-          child: Scaffold(
-            body: SafeArea(child: WordFlowTab(startOnLevels: false)),
-          ),
-        ),
-      ),
-    );
-    await _settle(tester, 30);
-    // Still on Hard after a dozen, with nothing asking for Premium.
-    expect(p.chosenTier('en'), 3);
-    expect(find.textContaining('free Hard reels'), findsNothing);
-    expect(tester.takeException(), isNull);
   });
 }

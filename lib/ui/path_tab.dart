@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../services/path_plan.dart';
 import '../services/profile_store.dart';
 import '../services/progress_store.dart';
 import '../services/reels.dart' show kCodeNames, kExamNames;
@@ -14,6 +15,7 @@ import 'exam_path.dart';
 import 'lesson_screen.dart';
 import 'mascot.dart';
 import 'mistakes_review.dart';
+import 'patrol.dart' show shellTabRequest;
 import 'notifications_card.dart';
 import 'revision_screen.dart';
 import 'streak_hearts.dart';
@@ -40,13 +42,6 @@ const _levelTitles = {
 const _gold = Color(0xFFFFB627);
 const _streakOrange = Color(0xFFFF9F1C);
 
-/// Target words per lesson; a level's words are split evenly around this.
-const _lessonSize = 5;
-
-/// Lessons in one path day; with five words each, a day matches the default
-/// daily goal of ten words. A reward chest closes every day.
-const _lessonsPerDay = 2;
-
 /// Stops drawn past the learner's current one; the rest appear as they go.
 const _aheadStops = 40;
 
@@ -65,37 +60,8 @@ const _unitHeight = 176.0;
 /// Sideways position of the k-th node in a section, as a fraction of the swing.
 const _snake = [0.0, 0.5, 0.85, 0.5, 0.0, -0.5, -0.85, -0.5];
 
-enum _Status { done, current, open, locked }
-
-class _Node {
-  _Node.lesson(this.level, this.day, this.words, this.number)
-    : checkpoint = false,
-      chest = false;
-  _Node.checkpoint(this.level, this.day, this.words)
-    : checkpoint = true,
-      chest = false,
-      number = 0;
-  _Node.chest(this.level, this.day)
-    : checkpoint = false,
-      chest = true,
-      words = const [],
-      number = 0;
-
-  final int level;
-
-  /// The path day (1-based, counting on across levels) this stop belongs to.
-  final int day;
-  final List<ShownWord> words;
-
-  /// Lesson number within its day (1-based); 0 for a test or chest.
-  final int number;
-
-  /// The level test at the end of each level; it covers the whole level.
-  final bool checkpoint;
-
-  /// The reward chest that closes each day.
-  final bool chest;
-}
+typedef _Status = PathStatus;
+typedef _Node = PathStop;
 
 /// Home: a winding path of lessons for the chosen language, grouped into one
 /// coloured section per level, with a level test (checkpoint) at the end of each.
@@ -133,9 +99,8 @@ class _PathTabState extends State<PathTab> {
   /// The unlock-word streak from the native side, part of the shared streak.
   int _wordStreak = 0;
 
-  /// Learned in a lesson, or known from the reels.
-  bool _learned(ShownWord w) =>
-      _store.isLearned(w.key) || ProgressStore.instance.isKnown(w.key);
+  /// Learned in a lesson, or already known.
+  bool _learned(ShownWord w) => isWordLearned(w);
 
   /// Section start offsets (y) by day, filled during layout.
   final Map<int, double> _sectionTops = {};
@@ -189,71 +154,12 @@ class _PathTabState extends State<PathTab> {
     });
   }
 
-  static List<_Node> _buildNodes(List<ShownWord> words) {
-    final nodes = <_Node>[];
-    var day = 0;
-    for (final level in const [1, 2, 3]) {
-      final inLevel = [
-        for (final w in words)
-          if ((w.level == 0 ? 2 : w.level) == level) w,
-      ];
-      if (inLevel.isEmpty) continue;
-      // Spread words evenly: 16 words become 4 lessons of 4 rather than 5+5+5+1.
-      final count = (inLevel.length / _lessonSize).ceil();
-      var start = 0;
-      for (var i = 0; i < count; i++) {
-        if (i % _lessonsPerDay == 0) day++;
-        final size = ((inLevel.length - start) / (count - i)).ceil();
-        nodes.add(
-          _Node.lesson(
-            level,
-            day,
-            inLevel.sublist(start, start + size),
-            i % _lessonsPerDay + 1,
-          ),
-        );
-        start += size;
-        // Each day ends with its chest.
-        if (i % _lessonsPerDay == _lessonsPerDay - 1 || i == count - 1) {
-          nodes.add(_Node.chest(level, day));
-        }
-      }
-      nodes.add(_Node.checkpoint(level, day, inLevel));
-    }
-    return nodes;
-  }
+  static List<_Node> _buildNodes(List<ShownWord> words) =>
+      buildPathStops(words);
 
-  bool _isDone(_Node n) => n.checkpoint
-      ? _store.checkpointPassed(_lang!, n.level)
-      : n.chest
-      ? _store.chestClaimed(_lang!, n.day)
-      : n.words.every(_learned);
+  bool _isDone(_Node n) => isStopDone(n, _lang!);
 
-  /// Lessons below the chosen level stay open; from there on the path unlocks in order.
-  List<_Status> _statuses() {
-    var start = _nodes.indexWhere(
-      (n) => n.level >= _store.levelFor(_lang ?? _store.language),
-    );
-    if (start < 0) start = 0;
-    var current = -1;
-    for (var i = start; i < _nodes.length; i++) {
-      if (!_isDone(_nodes[i])) {
-        current = i;
-        break;
-      }
-    }
-    return [
-      for (var i = 0; i < _nodes.length; i++)
-        if (_isDone(_nodes[i]))
-          _Status.done
-        else if (i == current)
-          _Status.current
-        else if (i < start)
-          _Status.open
-        else
-          _Status.locked,
-    ];
-  }
+  List<_Status> _statuses() => pathStatuses(_nodes, _lang ?? _store.language);
 
   void _trackSection() {
     final y = _scroll.hasClients
@@ -364,11 +270,18 @@ class _PathTabState extends State<PathTab> {
             : node.chest
             ? 'Claimed: +$_chestXp XP. On to Day ${node.day + 1}!'
             : 'Done. Practise these ${node.words.length} words again.',
+      _Status.current =>
+        node.checkpoint
+            ? 'Get 75% right to finish ${kLevelNames[node.level]}. '
+                  'Boo gives you the test in the chat.'
+            : '${node.words.length} new words. Boo teaches them in the chat.',
       _ =>
         node.checkpoint
             ? 'Get 75% right to finish ${kLevelNames[node.level]}.'
             : '${node.words.length} new words',
     };
+    // Boo teaches the next lesson and gives the next test.
+    final withBoo = status == _Status.current;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
@@ -433,11 +346,20 @@ class _PathTabState extends State<PathTab> {
                   ),
                   onPressed: () {
                     Navigator.pop(context);
+                    if (withBoo) {
+                      booTeachRequest.value++;
+                      shellTabRequest.value = 1;
+                      return;
+                    }
                     _start(index);
                   },
                   child: Text(
                     status == _Status.done
                         ? 'PRACTISE'
+                        : withBoo
+                        ? (node.checkpoint
+                              ? 'TEST WITH BOO +$xp XP'
+                              : 'LEARN WITH BOO +$xp XP')
                         : node.checkpoint
                         ? 'START TEST +$xp XP'
                         : 'START +$xp XP',

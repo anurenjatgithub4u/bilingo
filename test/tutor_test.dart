@@ -234,10 +234,15 @@ void main() {
       // A short phone, so the round scrolls and the end has to be kept in view.
       await _open(tester, height: 1800);
       expect(find.text('Hallo, Anu!'), findsOneWidget);
+      // The path's next lesson comes first, then the practice topics.
+      expect(find.text('YOUR NEXT LESSON'), findsOneWidget);
+      expect(find.text('Day 1 \u00b7 Lesson 1'), findsOneWidget);
       for (final card in ['Grammar', 'Words', 'Daily words', 'Games']) {
+        await tester.scrollUntilVisible(find.text(card), 100);
         expect(find.text(card), findsOneWidget);
       }
       expect(find.byType(TextField), findsNothing);
+      await tester.scrollUntilVisible(find.text('Words'), -100);
       await tester.tap(find.text('Words'));
       await _settle(tester);
       expect(find.textContaining('Question 1 of'), findsOneWidget);

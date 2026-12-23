@@ -287,7 +287,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
 
   void _learn() {
     Navigator.of(context).popUntil((r) => r.isFirst);
-    shellTabRequest.value = 0;
+    shellTabRequest.value = 1;
   }
 
   Future<void> _block(String package, String label) async {

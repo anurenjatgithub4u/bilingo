@@ -249,7 +249,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Japanese').hitTestable());
     await _settle(tester);
-    expect(find.textContaining('Reels start with French'), findsOneWidget);
+    expect(find.textContaining('You start with French'), findsOneWidget);
     await _tapContinue(tester);
     await _tapContinue(tester);
     await _getStarted(tester);

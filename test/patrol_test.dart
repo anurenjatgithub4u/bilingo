@@ -156,7 +156,7 @@ void main() {
       expect(find.text('WANTED'), findsOneWidget);
       expect(find.text('ANU'), findsOneWidget);
       expect(
-        find.text('For skipping study: 3 of 10 reels today'),
+        find.text('For skipping study: 3 of 10 questions today'),
         findsOneWidget,
       );
       await tester.tap(find.text('Turn myself in'));
@@ -164,7 +164,7 @@ void main() {
       expect(store.current?.offence, Offence.goal);
       expect(store.bailLeft, ArrestStore.maxWantedBail);
       expect(store.bailReward, ArrestStore.wantedXp);
-      expect(shellTabRequest.value, 0);
+      expect(shellTabRequest.value, 1);
       expect(tester.takeException(), isNull);
     });
   });
@@ -178,11 +178,11 @@ void main() {
     expect(find.textContaining('Bail'), findsNothing);
     store.book(offence: Offence.scrolling, app: 'X', minutes: 5);
     await tester.pump();
-    expect(find.text('Bail: answer 3 more reels'), findsOneWidget);
+    expect(find.text('Bail: answer 3 more questions'), findsOneWidget);
     store.onAnswered();
     store.onAnswered();
     await tester.pump();
-    expect(find.text('Bail: answer 1 more reel'), findsOneWidget);
+    expect(find.text('Bail: answer 1 more question'), findsOneWidget);
     store.onAnswered();
     await tester.pump();
     expect(find.textContaining('Bail'), findsNothing);

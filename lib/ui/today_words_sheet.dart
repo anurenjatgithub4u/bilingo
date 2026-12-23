@@ -45,7 +45,7 @@ class TodayWords {
         builder: (_) =>
             _TodayWordsSheet(words: words, fresh: words.length - seen),
       );
-      if (practise == true) shellTabRequest.value = 0;
+      if (practise == true) shellTabRequest.value = 1;
     } finally {
       _busy = false;
     }

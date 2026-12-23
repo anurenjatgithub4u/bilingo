@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import 'arrest_store.dart';
 import 'auth_service.dart';
+import 'boo_progress.dart';
 import 'goals_store.dart';
 import 'hearts_store.dart';
 import 'passage_service.dart';
@@ -71,6 +72,7 @@ class CloudSync {
     PremiumStore.instance.addListener(_schedulePush);
     GoalsStore.instance.addListener(_schedulePush);
     HeartsStore.instance.addListener(_schedulePush);
+    BooProgress.instance.addListener(_schedulePush);
     _lifecycle ??= AppLifecycleListener(
       onResume: () {
         _failures = 0;
@@ -174,6 +176,7 @@ class CloudSync {
         await WordInteractions.instance.mergeCloud(part('interactions'));
         HeartsStore.instance.mergeCloud(part('hearts'));
         GoalsStore.instance.mergeCloud(data['goals']);
+        BooProgress.instance.mergeCloud(part('booProgress'));
         SocialStore.instance.mergeCloud(part('league'));
       }
       _merged = uid;
@@ -214,6 +217,7 @@ class CloudSync {
       'premium': PremiumStore.instance.toCloud(),
       'hearts': HeartsStore.instance.toCloud(),
       'goals': GoalsStore.instance.toCloud(),
+      'booProgress': BooProgress.instance.toCloud(),
       if (words != null)
         'wordNotifications': {
           'enabled': words.enabled,

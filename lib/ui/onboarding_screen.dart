@@ -1139,8 +1139,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         if (_pickedLanguages.length + _exams.length > 1) ...[
           const SizedBox(height: 14),
           Text(
-            'Reels start with ${_pickedLanguages.isNotEmpty ? kTopics.firstWhere((t) => t.code == _pickedLanguages.first).name : kExams.firstWhere((t) => t.code == _exams.first).name}. '
-            'Switch any time from the feed.',
+            'You start with ${_pickedLanguages.isNotEmpty ? kTopics.firstWhere((t) => t.code == _pickedLanguages.first).name : kExams.firstWhere((t) => t.code == _exams.first).name}. '
+            'Switch any time from the Revise tab.',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,

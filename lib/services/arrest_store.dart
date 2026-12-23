@@ -249,7 +249,7 @@ class ArrestStore extends ChangeNotifier {
     _save();
   }
 
-  /// One reel answered. Returns true when that pays the last of the bail;
+  /// One question answered. Returns true when that pays the last of the bail;
   /// the caller hands out [bailReward] (read it before the next arrest).
   bool onAnswered() {
     if (!serving) return false;

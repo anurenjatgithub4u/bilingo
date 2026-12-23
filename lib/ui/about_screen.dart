@@ -147,12 +147,12 @@ class _AboutScreenState extends State<AboutScreen> {
                         'lock screen.',
                   ),
                   _Feature(
-                    icon: Icons.play_circle_fill_rounded,
+                    icon: Icons.chat_bubble_rounded,
                     color: kBrandBlue,
-                    title: 'Learning reels',
+                    title: 'Learn with Boo',
                     text:
-                        'Swipe through English and German words, quizzes, '
-                        'spelling and read-aloud, at your level.',
+                        'Boo teaches each lesson in a chat, quizzes you and '
+                        'brings back the words you need to revise.',
                   ),
                   _Feature(
                     icon: Icons.local_police_rounded,

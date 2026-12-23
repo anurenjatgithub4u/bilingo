@@ -346,7 +346,7 @@ class _MistakesReviewScreenState extends State<MistakesReviewScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Anything you get wrong in lessons or Reels shows up here, '
+          'Anything you get wrong in lessons shows up here, '
           'until you get it right.',
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyLarge,

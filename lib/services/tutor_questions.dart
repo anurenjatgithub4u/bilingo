@@ -30,7 +30,11 @@ class TutorQuestion {
     this.answerText = '',
     required this.good,
     required this.bad,
+    this.wordKey,
   });
+
+  /// The word ("lang|word") this question tests, if it is about one.
+  final String? wordKey;
 
   /// "What does ", then [bold] in the accent colour, then [after].
   final String prompt;
@@ -138,6 +142,57 @@ class TutorQuestions {
     return out;
   }
 
+  /// Questions on a lesson's new [words]: one on each word's meaning or
+  /// its word, then a few gap sentences. [pool] gives the wrong options.
+  List<TutorQuestion> lesson({
+    required List<ShownWord> words,
+    required List<ShownWord> pool,
+    required String lang,
+  }) {
+    final mine = _usable(words, lang);
+    final others = _usable(pool, lang);
+    final options = others.length >= 3 ? others : [...mine, ...others];
+    final out = <TutorQuestion>[];
+    for (var i = 0; i < mine.length; i++) {
+      final q = i.isEven
+          ? _meaning(mine[i], options) ?? _word(mine[i], options)
+          : _word(mine[i], options) ?? _meaning(mine[i], options);
+      if (q != null) out.add(q);
+    }
+    var gaps = 0;
+    for (final w in _shuffled(mine)) {
+      if (gaps == 3) break;
+      if (_gap(w, options) case final q?) {
+        out.add(q);
+        gaps++;
+      }
+    }
+    return out;
+  }
+
+  /// [count] questions across [words], for a level test or a revision.
+  List<TutorQuestion> mixed({
+    required List<ShownWord> words,
+    required List<ShownWord> pool,
+    required String lang,
+    int count = 10,
+  }) {
+    final mine = _shuffled(_usable(words, lang));
+    final others = _usable(pool, lang);
+    final options = others.length >= 3 ? others : [...mine, ...others];
+    final out = <TutorQuestion>[];
+    for (var i = 0; i < mine.length && out.length < count; i++) {
+      final w = mine[i];
+      final q = switch (i % 3) {
+        0 => _meaning(w, options),
+        1 => _word(w, options),
+        _ => _gap(w, options) ?? _meaning(w, options),
+      };
+      if (q != null) out.add(q);
+    }
+    return out;
+  }
+
   /// Words of [lang] with a meaning, once each.
   List<ShownWord> _usable(List<ShownWord> words, String lang) {
     final seen = <String>{};
@@ -190,6 +245,7 @@ class TutorQuestions {
           ? '${v.headword} means “$right”.'
           : 'In a sentence: “${v.example}”',
       bad: '${v.headword} means “$right”.',
+      wordKey: w.key,
     );
   }
 
@@ -206,6 +262,7 @@ class TutorQuestions {
       answer: c.$2,
       good: 'Yes, ${v.headword} is “$meaning”.',
       bad: 'It is ${v.headword}.',
+      wordKey: w.key,
     );
   }
 
@@ -232,6 +289,7 @@ class TutorQuestions {
       answer: c.$2,
       good: '“$example”$meaning',
       bad: 'It is “$shown”: $example',
+      wordKey: w.key,
     );
   }
 
@@ -246,6 +304,7 @@ class TutorQuestions {
       answer: options.indexOf(article),
       good: 'It is $article ${v.word}: “${_clip(v.meaning)}”.',
       bad: 'It is $article ${v.word}. Learn each noun with its article.',
+      wordKey: w.key,
     );
   }
 

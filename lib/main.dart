@@ -8,6 +8,7 @@ import 'services/ad_service.dart';
 import 'services/arrest_store.dart';
 import 'services/cloud_sync.dart';
 import 'services/content_packs.dart';
+import 'services/boo_progress.dart';
 import 'services/goals_store.dart';
 import 'services/hearts_store.dart';
 import 'services/like_counts.dart';
@@ -44,6 +45,7 @@ Future<void> main() async {
   await PremiumStore.instance.load();
   await HeartsStore.instance.load();
   await GoalsStore.instance.load();
+  await BooProgress.instance.load();
   // Quest rewards go to the level of whatever is being learned.
   GoalsStore.onBonusXp = (xp) =>
       ProgressStore.instance.addBonusXp(learningSubject(), xp);

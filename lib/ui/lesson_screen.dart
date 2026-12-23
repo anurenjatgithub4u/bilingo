@@ -19,6 +19,7 @@ import '../services/sound_service.dart';
 import 'app_theme.dart';
 import 'lesson_celebration.dart';
 import 'mascot.dart';
+import 'patrol.dart';
 import 'streak_hearts.dart';
 
 part 'lesson_exercises.dart';
@@ -388,6 +389,10 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     });
     ProfileStore.instance.recordAnswer(correct: right);
+    final lang = widget.words.isEmpty
+        ? ProfileStore.instance.language
+        : widget.words.first.lang;
+    payBailWithAnswer(context, lang);
     SoundService.play(
       !right
           ? Sfx.wrong
